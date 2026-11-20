@@ -110,7 +110,7 @@ def test_style_covers_every_column_once():
     from pipeline.upload_sheet import WIDTH
     from pipeline.upload_sheet_style import CATEGORIES, LAST, rgb
     cols = sorted(c for _, _, cs in CATEGORIES.values() for c in cs)
-    assert cols == list(range(LAST)) and LAST == WIDTH
+    assert cols == list(range(LAST)) and LAST == WIDTH - 1  # AD (the user's Upload column) is not styled
     assert rgb("#FF8000") == {"red": 1.0, "green": 128 / 255, "blue": 0.0}
 
 
@@ -151,21 +151,27 @@ def test_sync_writes_json_first_then_sheet_and_refills_an_empty_tab(tmp_path, mo
     assert json.loads(snap_path.read_text("utf-8"))["tabs"]["Health_Decode"]["rows"] == written["Health_Decode"]["rows"]
 
 
-def test_merge_fills_upload_times_but_keeps_the_users_own():
+def test_merge_fills_date_and_times_but_keeps_the_users_own():
     from datetime import date
-    from pipeline.upload_sheet import REFRESH, SCHEDULE
+    from pipeline.upload_sheet import DATE_COL, REFRESH, SCHEDULE
     own = [""] * WIDTH
-    own[1], own[23], own[24] = "01__09-NOV-2026__A", "20-Nov-2026 7:30 PM", "6:00 PM"  # user's own, old time-only default
+    own[1], own[DATE_COL], own[24] = "01__09-NOV-2026__A", "20 Nov 2026", "7:30 PM"  # user's own date and time
     rows = merge([own], {"01__09-NOV-2026__A": {}, "03__11-NOV-2026__C": {}, "02__10-NOV-2026__B": {}},
                  today=date(2026, 11, 18))
     by = {r[1]: r for r in rows}
-    assert by["01__09-NOV-2026__A"][23] == "20-Nov-2026 7:30 PM"  # the user's own date stays
-    # the day after the latest date in the column, oldest project first
-    assert by["02__10-NOV-2026__B"][23] == "21-Nov-2026 5:00 PM" and by["03__11-NOV-2026__C"][23] == "22-Nov-2026 5:00 PM"
-    # a column with no date yet starts today, never in the past
-    assert [by[n][24] for n in ("01__09-NOV-2026__A", "02__10-NOV-2026__B", "03__11-NOV-2026__C")] == [
-        "18-Nov-2026 6:00 PM", "19-Nov-2026 6:00 PM", "20-Nov-2026 6:00 PM"]
-    assert REFRESH == WIDTH - 1 and REFRESH not in SCHEDULE
+    assert by["01__09-NOV-2026__A"][DATE_COL] == "20 Nov 2026" and by["01__09-NOV-2026__A"][24] == "7:30 PM"
+    # the day after the latest date in the column, oldest project first, one date per project
+    assert by["02__10-NOV-2026__B"][DATE_COL] == "21 Nov 2026" and by["03__11-NOV-2026__C"][DATE_COL] == "22 Nov 2026"
+    # times only (no date inside), defaults per platform
+    assert [by["02__10-NOV-2026__B"][c] for c in sorted(SCHEDULE)] == ["5:00 PM", "6:00 PM", "6:00 PM", "6:00 PM"]
+    assert REFRESH == WIDTH - 2 and REFRESH not in SCHEDULE and DATE_COL not in SCHEDULE  # AD: the user's Upload column
+
+
+def test_merge_carries_the_users_upload_column_with_its_row():
+    old = [""] * WIDTH
+    old[1], old[WIDTH - 1] = "01__09-NOV-2026__A", "✅ DONE"
+    rows = merge([old], {"02__10-NOV-2026__B": {}, "01__09-NOV-2026__A": {}})
+    assert {r[1]: r[WIDTH - 1] for r in rows} == {"02__10-NOV-2026__B": "", "01__09-NOV-2026__A": "✅ DONE"}
 
 
 def test_backup_last_column_letter_matches_width():
@@ -176,14 +182,15 @@ def test_backup_last_column_letter_matches_width():
     assert n == WIDTH
 
 
-def test_col_letter_past_z_and_style_puts_a_calendar_on_upload_times():
-    from pipeline.upload_sheet import SCHEDULE
+def test_col_letter_past_z_and_style_puts_a_calendar_on_the_date_only():
+    from pipeline.upload_sheet import DATE_COL, SCHEDULE
     from pipeline.upload_sheet_backup import col_letter
     from pipeline.upload_sheet_style import requests_for
-    assert [col_letter(i) for i in (0, 25, 26, 27)] == ["A", "Z", "AA", "AB"]
+    assert [col_letter(i) for i in (0, 25, 26, 27, 29)] == ["A", "Z", "AA", "AB", "AD"]
     dv = [r["setDataValidation"] for r in requests_for(7) if "setDataValidation" in r]
     assert dv[0]["rule"]["condition"]["type"] == "DATE_IS_VALID"
-    assert (dv[0]["range"]["startColumnIndex"], dv[0]["range"]["endColumnIndex"]) == (min(SCHEDULE), max(SCHEDULE) + 1)
+    assert (dv[0]["range"]["startColumnIndex"], dv[0]["range"]["endColumnIndex"]) == (DATE_COL, DATE_COL + 1)
+    assert "rule" not in dv[1] and dv[1]["range"]["startColumnIndex"] == min(SCHEDULE)  # time columns: calendar cleared
 
 
 def test_scan_prefers_project_thumbnail_folder(tmp_path):

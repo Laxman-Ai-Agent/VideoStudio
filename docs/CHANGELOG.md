@@ -72,3 +72,4 @@ Older entries (2026-11-11 and earlier): docs/CHANGELOG_2026-11a.md.
 - 2026-11-20: Health Decode title style: [Topic] + what it explains | curiosity; 5 title_options, first = recommended.
 - 2026-11-20: Health Decode Shorts description template is now ~900 chars (hook, summary, 4-5 bullets from the script, warning, comment keyword, subscribe, disclaimer, hashtags); 8 Shorts rewritten.
 - 2026-11-20: Shorts description now in the Facebook/Instagram caption style (~800 chars, emoji bullets, question); 8 rewritten.
+- 2026-11-20: Upload sheet: new X "Date" column (one date per project), Y-AB times only, AC Refresh, AD user's own Upload column (carried with its row); Dark_World migrated the same way; picker script split into date / time.

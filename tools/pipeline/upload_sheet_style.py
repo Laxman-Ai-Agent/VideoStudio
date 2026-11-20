@@ -2,7 +2,7 @@
 tint on its column, frozen header + project name, column widths, "Not found" in red. Values are never touched.
 Run again after adding a column: `python -c "from pipeline.upload_sheet_style import style; style()"`."""
 from .config import SHEET_ID, SHEET_TABS
-from .upload_sheet import SCHEDULE, _ok, _session
+from .upload_sheet import DATE_COL, SCHEDULE, _ok, _session
 
 # category: (header color, column tint, column indexes)
 CATEGORIES = {
@@ -12,12 +12,12 @@ CATEGORIES = {
     "facebook": ("#1565C0", "#E3F2FD", (19,)),                                   # T
     "instagram": ("#AD1457", "#FCE4EC", (20,)),                                  # U
     "products": ("#2E7D32", "#E8F5E9", (21, 22)),                                # V-W
-    "schedule": ("#6A1B9A", "#F3E5F5", (23, 24, 25, 26)),                         # X-AA upload times
-    "refresh": ("#00695C", "#B7E1CD", (27,)),                                    # AB
+    "schedule": ("#6A1B9A", "#F3E5F5", (23, 24, 25, 26, 27)),                     # X date, Y-AB times
+    "refresh": ("#00695C", "#B7E1CD", (28,)),                                    # AC
 }
-WIDTHS = {0: 50, 1: 230, 5: 280, 6: 300, 7: 320, 14: 260, 15: 300, 23: 130, 24: 130, 25: 130, 26: 130, 27: 120}  # titles, title options, descriptions
+WIDTHS = {0: 50, 1: 230, 5: 280, 6: 300, 7: 320, 14: 260, 15: 300, 23: 130, 24: 130, 25: 130, 26: 130, 27: 130, 28: 120}  # titles, title options, descriptions
 DEFAULT_WIDTH = 220
-LAST = 28  # A..AB
+LAST = 29  # A..AC; AD (the user's own "Upload" column) is never styled
 
 
 def rgb(hex_color: str) -> dict:
@@ -46,11 +46,15 @@ def requests_for(sheet_id: int) -> list[dict]:
                  "properties": {"pixelSize": 48}, "fields": "pixelSize"}})
     reqs.append({"updateDimensionProperties": {"range": {"sheetId": sheet_id, "dimension": "ROWS", "startIndex": 1},
                  "properties": {"pixelSize": 36}, "fields": "pixelSize"}})  # one line per row; full text in the cell
-    sched = {"sheetId": sheet_id, "startRowIndex": 1, "startColumnIndex": min(SCHEDULE), "endColumnIndex": max(SCHEDULE) + 1}
-    reqs.append({"repeatCell": {"range": sched, "cell": {"userEnteredFormat": {"numberFormat": {
-        "type": "DATE_TIME", "pattern": "dd-mmm-yyyy h:mm am/pm"}}}, "fields": "userEnteredFormat.numberFormat"}})
-    reqs.append({"setDataValidation": {"range": sched, "rule": {  # double-click a cell -> calendar (user, 2026-11-18)
+    date = {"sheetId": sheet_id, "startRowIndex": 1, "startColumnIndex": DATE_COL, "endColumnIndex": DATE_COL + 1}
+    times = {**date, "startColumnIndex": min(SCHEDULE), "endColumnIndex": max(SCHEDULE) + 1}
+    reqs.append({"repeatCell": {"range": date, "cell": {"userEnteredFormat": {"numberFormat": {
+        "type": "DATE", "pattern": "d mmm yyyy"}}}, "fields": "userEnteredFormat.numberFormat"}})
+    reqs.append({"setDataValidation": {"range": date, "rule": {  # double-click the date -> calendar (user, 2026-11-18)
         "condition": {"type": "DATE_IS_VALID"}, "strict": False, "showCustomUi": True}}})
+    reqs.append({"repeatCell": {"range": times, "cell": {"userEnteredFormat": {"numberFormat": {
+        "type": "TIME", "pattern": "h:mm am/pm"}}}, "fields": "userEnteredFormat.numberFormat"}})
+    reqs.append({"setDataValidation": {"range": times}})  # no rule = clears the old calendar: these columns are time only
     reqs.append({"addConditionalFormatRule": {"index": 0, "rule": {
         "ranges": [{"sheetId": sheet_id, "startRowIndex": 1, "startColumnIndex": 0, "endColumnIndex": LAST}],
         "booleanRule": {"condition": {"type": "TEXT_EQ", "values": [{"userEnteredValue": "Not found"}]},

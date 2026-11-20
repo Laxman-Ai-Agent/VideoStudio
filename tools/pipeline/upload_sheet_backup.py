@@ -9,10 +9,10 @@ from urllib.parse import quote
 
 from .config import PROJECTS, SHEET_ID
 from .project import atomic_write
-from .upload_sheet import REFRESH_COL, SCHEDULE, WIDTH, _ok, _session
+from .upload_sheet import DATE_COL, LAST_COL, SCHEDULE, WIDTH, _ok, _session
 
 SNAPSHOT = PROJECTS / "upload_sheet.json"
-LAST = REFRESH_COL  # last column letter ("AB"); chr() arithmetic breaks past Z
+LAST = LAST_COL  # last column letter ("AD"); chr() arithmetic breaks past Z
 API = f"https://sheets.googleapis.com/v4/spreadsheets/{SHEET_ID}/values/"
 
 
@@ -55,8 +55,8 @@ def write_sheet(s, snap: dict) -> None:
         _ok(s.put(API + quote(f"'{tab}'!A1:{LAST}{len(values)}", safe=""), params={"valueInputOption": "RAW"},
                   json={"values": values}))
         _ok(s.post(API + quote(f"'{tab}'!A{len(values) + 1}:{LAST}", safe="") + ":clear"))
-        if rows:  # upload times again as real dates (USER_ENTERED parses them), so the cell's calendar picker works
-            c0, c1 = min(SCHEDULE), max(SCHEDULE)
+        if rows:  # the date and the times again as real dates / times (USER_ENTERED parses them), so the calendar picker works
+            c0, c1 = DATE_COL, max(SCHEDULE)
             _ok(s.put(API + quote(f"'{tab}'!{col_letter(c0)}2:{col_letter(c1)}{len(values)}", safe=""),
                       params={"valueInputOption": "USER_ENTERED"}, json={"values": [r[c0:c1 + 1] for r in rows]}))
 

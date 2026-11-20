@@ -22,16 +22,18 @@ captions come from `<fmt>/output/metadata.json` (`docs/UPLOAD_METADATA.md`) and 
 Log: `tools/.cache/sheet_watch.log`. Start with Windows: put a shortcut to `sheet_watch.vbs` in the Startup folder
 (Win+R, `shell:startup`). Stop: Task Manager > python.exe. `sheet.cmd` stays the manual Run button.
 
-Upload times: columns X-AA (YouTube Long Video, YT Short Video, Insta Short Video, Facebook Video) get the
-user's fixed times with the day after the latest date already in that column (never before today; a new video = next free day) ("18-Nov-2026 5:00 PM": YouTube long 5:00 PM, Shorts / Instagram / Facebook 6:00 PM, `SCHEDULE`) in empty cells only; they are real date-times (double-click a cell for the calendar, then type the time); a
-time the user types stays.
+Upload date + times (user, 2026-11-20): column X "Date" = one upload date per project (a new video = the day after the
+latest date in the column, never before today; a calendar opens on double-click); Y-AB (YouTube Long Video, YT Short
+Video, Insta Short Video, Facebook Video) = the time only ("5:00 PM" for long, "6:00 PM" for the others, `SCHEDULE`).
+Both only fill empty cells; a date or time the user types stays. AD "Upload" is the user's own column: it is carried
+with its row, never written or styled by the code.
 
-Date + time picker (one time setup): open the sheet > Extensions > Apps Script, replace Code.gs with
-`tools/appsscript/UploadTimePicker.gs`, Save, reload the sheet, allow access once. Then select a cell in X-AA >
-menu "📅 Upload time" > "Pick date & time" (date + time, quick 5 PM / 6 PM buttons; several cells = same time).
+Date / time picker (one time setup; paste it again after this change): open the sheet > Extensions > Apps Script,
+replace Code.gs with `tools/appsscript/UploadTimePicker.gs`, Save, reload the sheet, allow access once. Then select
+cells in X (date picker) or in Y-AB (time picker, quick 5 PM / 6 PM) > menu "Upload time" > "Pick date / time".
 Google does not let a script open a window on a plain click, so it runs from the menu.
 
-Button in the sheet: the last column AB "Refresh" has a dropdown on every row (`install_buttons()` set it up). Pick "RUN" or "START";
+Button in the sheet: column AC "Refresh" has a dropdown on every row (`install_buttons()` set it up). Pick "RUN" or "START";
 the running watcher shows "RUNNING", syncs within ~30 s and sets "DONE" ("ASK" = the sync failed, ask Claude). If it stays RUN, the watcher is not running
 (double-click `sheet_watch.vbs`).
 

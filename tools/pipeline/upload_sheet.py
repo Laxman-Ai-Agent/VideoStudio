@@ -12,11 +12,12 @@ from .config import PROJECTS, SHEET_ID, SHEET_KEY, SHEET_SKIP, SHEET_TABS
 from .project import PROJECT, project_dirs, project_order, variations
 
 NOT_FOUND = "Not found"
-WIDTH = 28  # A..AB (AB = the Refresh dropdown, last column, carried with its row)
-REFRESH, REFRESH_COL = 27, "AB"  # always the last column (user, 2026-11-18)
+WIDTH = 30  # A..AD (AC = the Refresh dropdown, AD = the user's own "Upload" column; both carried with their row)
+LAST_COL = "AD"
+REFRESH, REFRESH_COL = 28, "AC"
 # Column layout (user, 2026-11-18): every group side by side. 0-based indexes.
 #   A-B project | C-K YouTube long (16x9) | L-S YouTube Shorts (9x16) | T Facebook | U Instagram | V-W products
-#   | X-AA upload times | AB Refresh
+#   | X upload date | Y-AB upload times (time only, 2026-11-20) | AC Refresh | AD Upload (the user's own, never written)
 COLS = {"16x9": (2, 3, 4), "9x16": (11, 12, 13)}  # video, script, thumbnail path (C D E, L M N)
 PATH_COLS = (2, 3, 4, 11, 12, 13)
 TEXT_COLS = {"16x9": (5, 7, 8), "9x16": (14, 15, 16)}  # title, description, tags (F H I, O P Q)
@@ -30,9 +31,10 @@ def thumbnail_cell(options: list[dict]) -> str:
     """Thumbnail text options as one readable cell: number + main line, sub line, highlight + visual idea."""
     return "\n\n".join(f"{i}. {o.get('main', '')}\n   {o.get('sub', '')}\n   Highlight: {o.get('highlight', '')}"
                        f" · Visual: {o.get('visual', '')}" for i, o in enumerate(options, 1))
-# Upload time per platform (user, 2026-11-18): header -> default time, filled only in empty cells (X Y Z AA).
-SCHEDULE = {23: ("YouTube Long Video", "5:00 PM"), 24: ("YT Short Video", "6:00 PM"),
-            25: ("Insta Short Video", "6:00 PM"), 26: ("Facebook Video", "6:00 PM")}
+# One upload date per project (X) + a time per platform (user, 2026-11-20): header -> default time, empty cells only (Y Z AA AB).
+DATE_COL = 23
+SCHEDULE = {24: ("YouTube Long Video", "5:00 PM"), 25: ("YT Short Video", "6:00 PM"),
+            26: ("Insta Short Video", "6:00 PM"), 27: ("Facebook Video", "6:00 PM")}
 PRODUCT_LINKS = 22  # W: affiliate links the user gives, one per line, same order as the products
 TITLE_OPTIONS = 6  # G: the 16x9 file's 3 title options, one per line, for YouTube "Test & Compare"
 METADATA = "metadata.json"  # output/metadata.json, written by Claude after a final (docs/UPLOAD_METADATA.md)
@@ -107,25 +109,29 @@ def _metadata(path: Path, fmt: str) -> dict[int, str]:
 
 
 def _day(cell: str):
-    """The date in an upload-time cell ("18-Nov-2026 5:00 PM", as the sheet shows it), or None."""
+    """The date in the Date cell ("23 Nov 2026", or the older "18-Nov-2026 5:00 PM"), or None."""
     from datetime import datetime
-    try:
-        return datetime.strptime(str(cell).split(" ")[0], "%d-%b-%Y").date()
-    except ValueError:
-        return None
+    text = str(cell).strip()
+    for t, fmt in ((text, "%d %b %Y"), (text.split(" ")[0], "%d-%b-%Y")):
+        try:
+            return datetime.strptime(t, fmt).date()
+        except ValueError:
+            pass
+    return None
 
 
 def fill_times(rows: list[list[str]], today=None) -> None:
-    """Empty upload-time cells get the day after the latest date already in that column (never before today),
-    oldest project first, one day each (user, 2026-11-18). Cells the user filled are never touched."""
+    """An empty Date cell gets the day after the latest date in the column (never before today), oldest project
+    first, one day each; empty time cells get the platform's default time. Cells the user filled are never touched."""
     from datetime import date, timedelta
     today = today or date.today()
-    for c, (_, time) in SCHEDULE.items():
-        last = max((d for r in rows if (d := _day(r[c]))), default=today - timedelta(days=1))
-        for r in sorted(rows, key=lambda r: _order(r[1]), reverse=True):  # oldest project first
-            if not r[c] or r[c] == time:  # empty, or the earlier time-only default
-                last = max(last + timedelta(days=1), today)
-                r[c] = f"{last.day:02d}-{last:%b}-{last.year} {time}"
+    last = max((d for r in rows if (d := _day(r[DATE_COL]))), default=today - timedelta(days=1))
+    for r in sorted(rows, key=lambda r: _order(r[1]), reverse=True):  # oldest project first
+        if not r[DATE_COL]:
+            last = max(last + timedelta(days=1), today)
+            r[DATE_COL] = f"{last.day} {last:%b} {last.year}"
+        for c, (_, time) in SCHEDULE.items():
+            r[c] = r[c] or time
 
 
 def _order(name: str) -> tuple:
@@ -135,7 +141,7 @@ def _order(name: str) -> tuple:
 
 
 def merge(existing: list[list[str]], scanned: dict[str, dict[int, str]], today=None) -> list[list[str]]:
-    """Sheet rows (A2:X, as read) + scanned projects -> the rows to write back."""
+    """Sheet rows (A2:AD, as read) + scanned projects -> the rows to write back."""
     rows = {}
     for r in existing:
         r = (list(r) + [""] * WIDTH)[:WIDTH]
