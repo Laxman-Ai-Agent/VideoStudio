@@ -15,6 +15,8 @@ NOT_FOUND = "Not found"
 WIDTH = 30  # A..AD (AC = the Refresh dropdown, AD = the user's own "Upload" column; both carried with their row)
 LAST_COL = "AD"
 REFRESH, REFRESH_COL = 28, "AC"
+UPLOAD_COL = WIDTH - 1  # AD: the user's own "Upload" column, DONE once the video is on YouTube
+THUMB_UPLOADED = "Thumbnail uploaded"
 # Column layout (user, 2026-11-18): every group side by side. 0-based indexes.
 #   A-B project | C-K YouTube long (16x9) | L-S YouTube Shorts (9x16) | T Facebook | U Instagram | V-W products
 #   | X upload date | Y-AB upload times (time only, 2026-11-20) | AC Refresh | AD Upload (the user's own, never written)
@@ -159,6 +161,11 @@ def merge(existing: list[list[str]], scanned: dict[str, dict[int, str]], today=N
             if c not in PATH_COLS and not r[c]:  # text the user already has in the sheet is never replaced
                 r[c] = v
     fill_times(list(rows.values()), today)
+    for r in rows.values():  # video already uploaded (Upload = DONE): its thumbnail went up with it (user, 2026-11-20)
+        if "DONE" in str(r[UPLOAD_COL]).upper():
+            for cv, _, ct in COLS.values():
+                if r[cv] not in ("", NOT_FOUND):
+                    r[ct] = THUMB_UPLOADED
     for r in rows.values():  # Refresh shows DONE / PENDING by itself; ASK (a failed sync) stays until the user asks again
         if r[REFRESH] != ASK:
             r[REFRESH] = row_status(r)

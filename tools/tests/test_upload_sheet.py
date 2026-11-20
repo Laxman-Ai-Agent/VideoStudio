@@ -219,3 +219,13 @@ def test_refresh_shows_done_only_when_every_column_is_filled():
     assert merge([full], {})[0][REFRESH] == ASK  # a failed sync stays until the user asks again
     full[REFRESH] = DONE
     assert merge([full], {})[0][REFRESH] == PENDING
+
+
+def test_uploaded_video_shows_thumbnail_uploaded():
+    from pipeline.upload_sheet import THUMB_UPLOADED, UPLOAD_COL
+    r = [""] * WIDTH
+    r[1], r[V16], r[T16], r[UPLOAD_COL] = "01__09-NOV-2026__A", "a.mp4", NOT_FOUND, "✅ DONE"
+    out = merge([r], {"01__09-NOV-2026__A": {V16: "a.mp4", T16: "t.png"}})[0]
+    assert out[T16] == THUMB_UPLOADED and out[COLS["9x16"][2]] == NOT_FOUND  # no 9x16 video: nothing uploaded, nothing to mark
+    r[UPLOAD_COL] = ""
+    assert merge([r], {"01__09-NOV-2026__A": {V16: "a.mp4"}})[0][T16] == NOT_FOUND  # not uploaded yet: still Not found
