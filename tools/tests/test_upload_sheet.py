@@ -203,3 +203,17 @@ def test_scan_prefers_project_thumbnail_folder(tmp_path):
     got = scan(p)
     assert got[T16] == str(t16) and got[V16] == str(v16)
     assert got[COLS["9x16"][2]] == str(t9) and got[COLS["9x16"][0]] == str(v9)
+
+
+def test_refresh_shows_done_only_when_every_column_is_filled():
+    from pipeline.upload_sheet import ASK, DONE, PENDING, REFRESH, row_status
+    full = ["x"] * WIDTH
+    assert row_status(full) == DONE
+    assert row_status(full[:4] + [""] + full[5:]) == PENDING and row_status(full[:4] + [NOT_FOUND] + full[5:]) == PENDING
+    assert row_status(full[:REFRESH] + [""] * 2) == DONE  # Refresh and Upload themselves do not count
+    full[1], full[REFRESH] = "01__09-NOV-2026__A", "▶ RUN"
+    assert merge([full], {})[0][REFRESH] == DONE  # RUN asks for a refresh, the answer is the status
+    full[22], full[REFRESH] = "", ASK
+    assert merge([full], {})[0][REFRESH] == ASK  # a failed sync stays until the user asks again
+    full[REFRESH] = DONE
+    assert merge([full], {})[0][REFRESH] == PENDING

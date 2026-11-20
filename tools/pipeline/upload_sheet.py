@@ -159,6 +159,9 @@ def merge(existing: list[list[str]], scanned: dict[str, dict[int, str]], today=N
             if c not in PATH_COLS and not r[c]:  # text the user already has in the sheet is never replaced
                 r[c] = v
     fill_times(list(rows.values()), today)
+    for r in rows.values():  # Refresh shows DONE / PENDING by itself; ASK (a failed sync) stays until the user asks again
+        if r[REFRESH] != ASK:
+            r[REFRESH] = row_status(r)
     out = sorted(rows.values(), key=lambda r: _order(r[1]))
     for i, r in enumerate(out, 1):
         r[0] = i
@@ -226,6 +229,12 @@ WATCHED = IMAGES | {".mp4", ".txt", ".json"}
 # Refresh column (AB) dropdown (same look as the user's script sheet): the user picks RUN or START, the watcher shows
 # RUNNING while it syncs, then DONE, or ASK when the sync failed (ask Claude).
 RUN, START, RUNNING, DONE, ASK = "▶ RUN", "▶ START", "⏳ RUNNING", "✅ DONE", "❌ ASK"
+PENDING = "🕓 PENDING"
+
+
+def row_status(r: list) -> str:
+    """DONE when every column before Refresh (A..AB, products links included) has a value (user, 2026-11-20), else PENDING."""
+    return DONE if all(str(c).strip() and c != NOT_FOUND for c in r[:REFRESH]) else PENDING
 
 
 def run_rows(column: list[list[str]]) -> list[int]:
@@ -247,7 +256,7 @@ def install_buttons(s=None) -> None:
             {"updateCells": {"rows": [{"values": [{"userEnteredValue": {"stringValue": "▶ Refresh"}}]}],
                              "fields": "userEnteredValue", "start": {"sheetId": ids[tab], "rowIndex": 0, "columnIndex": REFRESH}}},
             {"setDataValidation": {"range": {**col, "startRowIndex": 1}, "rule": {
-                "condition": {"type": "ONE_OF_LIST", "values": [{"userEnteredValue": v} for v in (RUN, START, RUNNING, DONE, ASK)]},
+                "condition": {"type": "ONE_OF_LIST", "values": [{"userEnteredValue": v} for v in (RUN, START, RUNNING, PENDING, DONE, ASK)]},
                 "showCustomUi": True, "strict": False}}},
             {"repeatCell": {"range": col, "cell": {"userEnteredFormat": {
                 "backgroundColor": {"red": 0.72, "green": 0.88, "blue": 0.8},
@@ -287,7 +296,7 @@ def signature(projects_dir: Path = PROJECTS) -> tuple:
 
 def watch(every: float = 30, projects_dir: Path = PROJECTS) -> None:
     """`studio.cmd sheet --watch`: sync once, then again whenever signature() changes or a row's Refresh cell (last column) says
-    RUN (both checked every 30 s); asked rows are set to DONE after the sync.
+    RUN (both checked every 30 s); every row shows DONE (all columns filled) or PENDING after the sync.
     ponytail: polling, no OS file events; 15 projects scan in milliseconds, add watchdog only if that changes."""
     import msvcrt
     import time
@@ -312,8 +321,8 @@ def watch(every: float = 30, projects_dir: Path = PROJECTS) -> None:
             print(time.strftime("%Y-%m-%d %H:%M:%S"), why + ", syncing", flush=True)
             try:
                 _mark(s, asked, RUNNING)
-                ok = sync_safe()
-                _mark(s, asked, DONE if ok else ASK)
+                if not sync_safe():  # a good sync already wrote DONE / PENDING for every row
+                    _mark(s, asked, ASK)
             except Exception as e:
                 print(f"  sheet: could not update the Refresh column ({e})")
             print(flush=True)  # the log is a file: show the sync result now, not when the buffer fills
