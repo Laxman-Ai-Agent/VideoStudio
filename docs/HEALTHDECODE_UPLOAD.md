@@ -189,9 +189,23 @@ Subscribe to Health Decode for more educational videos about health, medical sci
 ```
 
 ### Shorts (9x16)
+User (2026-11-20): the old 4-line Shorts description was too short. Now ~500-900 characters, every fact from that
+Short's own script (never invent), the topic name in the first line (only ~100 characters show before "more").
 ```
-[Telugu hook question]? [English hook sentence with the main health keyword].
-👉 Full video: [link]   (if known; otherwise: Comment "[keyword]" for the full video link.)
+[Topic] [Telugu hook question from the Short]? [one English sentence with the main search keyword].
+
+[2-3 short lines: what the Short explains, Telugu + English medical terms]
+
+ఈ Short లో:
+✅ [point 1 from the script]
+✅ [point 2]
+✅ [point 3]
+✅ [point 4, optional]
+🚨 [the warning sign / when to see a doctor, if the Short says one]
+
+👉 Full video: [link]   (if known; otherwise: Comment "[keyword the Short says]" చేయండి, full video link వస్తుంది.)
+🔔 Health Decode ని Subscribe చేయండి: Health Science తెలుగులో, simple గా.
 ⚠️ Educational only, not medical advice. Consult your doctor. Emergency: 108.[ Tele-MANAS: 14416.][ Some visuals are AI-generated.]
-#shorts #[TopicKeyword] #HealthDecode
+#shorts #[TopicKeyword] #[TopicKeyword]Telugu #HealthDecode #HealthTips
 ```
+
