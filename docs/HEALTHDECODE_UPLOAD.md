@@ -4,21 +4,30 @@ Only for Health Decode projects (The Dark World has its own: `docs/DARKWORLD_UPL
 Process and file shape: `docs/UPLOAD_METADATA.md`. Sheet only, never posted to the channel by Claude.
 
 ## Rules
-- Title (16x9): the words Telugu viewers search with: "లక్షణాలు" (symptoms), "కారణాలు" (causes), "ఎలా
-  తగ్గించుకోవాలి / control" (care), e.g. "థైరాయిడ్ లక్షణాలు & కారణాలు | Thyroid Symptoms in Telugu". Disease
-  name + one of these words first, Telugu + English, 60-70 chars. Say "control / manage", never "cure"; no fear words.
-  Shorts title: short hook + `#shorts`.
-  Title rules (user, 2026-11-18), both formats:
-  1. The main keyword inside the first 40 characters (mobile cuts the rest).
-  2. A number or a specific fact when the video has one ("3 లక్షణాలు", "5 కారణాలు"), not vague words like "interesting facts".
-  3. Curiosity (a question or a contrast, "...సాధ్యమా?", "అసలు నిజం") but only what the video really delivers:
-     no clickbait, no false promise (YouTube misleading-metadata rules; viewers leave and reach drops).
-  4. Telugu for the feeling, English for the search keyword; "in Telugu" at the end.
-  5. Pairs with the thumbnail: never repeat the thumbnail text; thumbnail = the shock, title = the question.
-  6. Clean: no ALL CAPS, no "!!!", at most one emoji (usually none); no fear words, no "cure".
-  7. Shorts title: hook under 40 characters + " #shorts".
-  8. Three options: `title_options` (3 titles, the first = `title`) in the 16x9 metadata.json -> sheet column G,
-     for YouTube Studio "Test & Compare" or for the user to pick.
+- Title style (user, 2026-11-20; replaces the 2026-11-18 rules). Format:
+  `[Main Topic] + [what the video explains] | [curiosity question or key detail]`
+  Examples of the style (do not copy one sentence shape for every video; keep the identity, fit the wording
+  to this video's actual content):
+  - Acidity అంటే ఏమిటి? | కారణాలు, లక్షణాలు & అసలు సమస్య ఏంటి?
+  - Acidity ఎందుకు వస్తుంది? | కడుపులో అసలు ఏం జరుగుతుంది?
+  - Acidity సమస్య | కేవలం Acid ఎక్కువ అవ్వడమే కారణమా?
+  - Thyroid సమస్యలు ఎందుకు వస్తాయి? | లక్షణాలు & అసలు కారణాలు
+  - Thyroid అంటే ఏమిటి? | మన Body పై ఎలాంటి ప్రభావం చూపిస్తుంది?
+  - Asthma ఎందుకు వస్తుంది? | ఊపిరితిత్తుల్లో అసలు ఏం జరుగుతుంది?
+  - Asthma లక్షణాలు | శ్వాస తీసుకోవడంలో ఇబ్బంది ఎందుకు వస్తుంది?
+  - Diabetes ఎందుకు వస్తుంది? | Blood Sugar పెరగడానికి అసలు కారణం ఏంటి?
+  - Diabetes లక్షణాలు | Body లో Sugar పెరిగితే ఏం జరుగుతుంది?
+  Rules:
+  1. First identify the video's main health topic from the script; the title ALWAYS starts with that exact
+     name (Acidity, Thyroid, Asthma, Diabetes), instantly recognizable.
+  2. Natural Telugu + English medical terms; never a fully English title, never overly formal Telugu.
+  3. Keywords where they fit: కారణాలు, లక్షణాలు, సమస్య, ఎందుకు వస్తుంది, ఎలా పనిచేస్తుంది.
+  4. Curiosity only when the video's content supports it; never invent a medical fact for a hook.
+  5. Never generic (the health topic must be clear); concise, readable, SEO-friendly.
+  6. Kept from before: no "cure", no fear words, no ALL CAPS / "!!!"; never repeat the thumbnail text.
+  7. Five options: `title_options` (5 titles, the first = the recommended one = `title`) in the 16x9
+     metadata.json -> sheet column G; tell the user which one is recommended and why in one line.
+  8. Shorts title: same identity (topic first), under 40 characters + " #shorts".
 - Description: the templates below (long and Shorts).
 - Tags: NO Telugu letters (user, 2026-11-18): English ("thyroid symptoms") + Tenglish / misspellings people type
   ("thyroid lakshanalu", "thairoid telugu"), 500 characters max as YouTube counts them (commas count, a tag with

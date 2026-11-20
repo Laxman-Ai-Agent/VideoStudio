@@ -69,3 +69,4 @@
 
 Older entries (2026-11-11 and earlier): docs/CHANGELOG_2026-11a.md.
 - 2026-11-20: upload sheet: thumbnails from the project's thumbnail/ folder first (format in the name picks 16x9/9x16), else input/.
+- 2026-11-20: Health Decode title style: [Topic] + what it explains | curiosity; 5 title_options, first = recommended.
