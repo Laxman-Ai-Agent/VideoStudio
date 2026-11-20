@@ -229,3 +229,11 @@ def test_uploaded_video_shows_thumbnail_uploaded():
     assert out[T16] == THUMB_UPLOADED and out[COLS["9x16"][2]] == NOT_FOUND  # no 9x16 video: nothing uploaded, nothing to mark
     r[UPLOAD_COL] = ""
     assert merge([r], {"01__09-NOV-2026__A": {V16: "a.mp4"}})[0][T16] == NOT_FOUND  # not uploaded yet: still Not found
+
+
+def test_time_columns_keep_only_the_time_of_day():
+    from pipeline.upload_sheet import DATE_COL, SCHEDULE
+    r = [""] * WIDTH
+    r[1], r[DATE_COL], r[25] = "01__09-NOV-2026__A", "22 Nov 2026", "27-Nov-2026 6:00 PM"  # an older version's date-time
+    out = merge([r], {})[0]
+    assert out[25] == "6:00 PM" and out[DATE_COL] == "22 Nov 2026" and out[24] == "5:00 PM"

@@ -122,6 +122,12 @@ def _day(cell: str):
     return None
 
 
+def _clock(cell) -> str:
+    """The time of day only: "27-Nov-2026 6:00 PM" (a date-time an older version wrote) -> "6:00 PM"."""
+    text = str(cell).strip()
+    return text.split(" ", 1)[1] if _day(text.split(" ")[0]) and " " in text else text
+
+
 def fill_times(rows: list[list[str]], today=None) -> None:
     """An empty Date cell gets the day after the latest date in the column (never before today), oldest project
     first, one day each; empty time cells get the platform's default time. Cells the user filled are never touched."""
@@ -133,7 +139,7 @@ def fill_times(rows: list[list[str]], today=None) -> None:
             last = max(last + timedelta(days=1), today)
             r[DATE_COL] = f"{last.day} {last:%b} {last.year}"
         for c, (_, time) in SCHEDULE.items():
-            r[c] = r[c] or time
+            r[c] = _clock(r[c]) or time
 
 
 def _order(name: str) -> tuple:
