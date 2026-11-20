@@ -74,3 +74,4 @@ Older entries (2026-11-11 and earlier): docs/CHANGELOG_2026-11a.md.
 - 2026-11-20: Shorts description now in the Facebook/Instagram caption style (~800 chars, emoji bullets, question); 8 rewritten.
 - 2026-11-20: Upload sheet: new X "Date" column (one date per project), Y-AB times only, AC Refresh, AD user's own Upload column (carried with its row); Dark_World migrated the same way; picker script split into date / time.
 - 2026-11-20: Upload sheet Refresh column = DONE when every column A-AB is filled, else PENDING (set on every sync).
+- 2026-11-20: Refresh ignores Product Links; Instagram captions checked against the Short scripts, 5 lines with facts not in the Short fixed (HD 01-04, Dark World 03).

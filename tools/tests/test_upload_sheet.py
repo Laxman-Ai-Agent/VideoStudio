@@ -213,7 +213,9 @@ def test_refresh_shows_done_only_when_every_column_is_filled():
     assert row_status(full[:REFRESH] + [""] * 2) == DONE  # Refresh and Upload themselves do not count
     full[1], full[REFRESH] = "01__09-NOV-2026__A", "▶ RUN"
     assert merge([full], {})[0][REFRESH] == DONE  # RUN asks for a refresh, the answer is the status
-    full[22], full[REFRESH] = "", ASK
+    full[22] = ""  # Product Links are ignored (user, 2026-11-20)
+    assert row_status(full) == DONE
+    full[4], full[REFRESH] = "", ASK
     assert merge([full], {})[0][REFRESH] == ASK  # a failed sync stays until the user asks again
     full[REFRESH] = DONE
     assert merge([full], {})[0][REFRESH] == PENDING

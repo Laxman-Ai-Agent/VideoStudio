@@ -233,8 +233,8 @@ PENDING = "🕓 PENDING"
 
 
 def row_status(r: list) -> str:
-    """DONE when every column before Refresh (A..AB, products links included) has a value (user, 2026-11-20), else PENDING."""
-    return DONE if all(str(c).strip() and c != NOT_FOUND for c in r[:REFRESH]) else PENDING
+    """DONE when every column before Refresh (A..AB, except Product Links) has a value (user, 2026-11-20), else PENDING."""
+    return DONE if all(str(c).strip() and c != NOT_FOUND for i, c in enumerate(r[:REFRESH]) if i != PRODUCT_LINKS) else PENDING
 
 
 def run_rows(column: list[list[str]]) -> list[int]:

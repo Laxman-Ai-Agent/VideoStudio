@@ -34,7 +34,7 @@ cells in X (date picker) or in Y-AB (time picker, quick 5 PM / 6 PM) > menu "Upl
 Google does not let a script open a window on a plain click, so it runs from the menu.
 
 Button in the sheet: column AC "Refresh" has a dropdown on every row (`install_buttons()` set it up). Pick "RUN" or "START";
-the running watcher shows "RUNNING" and syncs within ~30 s. After every sync each row shows "DONE" when all columns A-AB are filled (Product Links too, no "Not found"), else "PENDING" ("ASK" = the sync failed, ask Claude). If it stays RUN, the watcher is not running
+the running watcher shows "RUNNING" and syncs within ~30 s. After every sync each row shows "DONE" when all columns A-AB are filled (except Product Links, no "Not found"), else "PENDING" ("ASK" = the sync failed, ask Claude). If it stays RUN, the watcher is not running
 (double-click `sheet_watch.vbs`).
 
 ## Look
