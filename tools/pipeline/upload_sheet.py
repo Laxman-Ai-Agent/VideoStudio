@@ -1,6 +1,6 @@
 """upload sheet: the Google Sheet "Video_Upload_Path" lists each project's upload files, one tab per channel.
 
-Paths come only from output/ (final videos, output/script.txt); thumbnails from input/ (the user puts them there).
+Paths come only from output/ (final videos, output/script.txt); thumbnails from thumbnail/ (else input/; the user puts them there).
 Runs after every final and from `studio.cmd sheet` (the Run button, sheet.cmd): new projects are added, empty or
 "Not found" path cells are filled, a path already in the sheet is never erased. Titles, descriptions, tags,
 products and captions come from output/metadata.json and only fill empty cells (the user's edits stay). Rows are sorted newest project first, S.No renumbered."""
@@ -39,9 +39,15 @@ METADATA = "metadata.json"  # output/metadata.json, written by Claude after a fi
 IMAGES = {".png", ".jpg", ".jpeg", ".webp"}
 
 
+def _fmt(f: Path, fmt: str) -> bool:
+    """'acidity 9x16.jpg', 'thumb_9X16.png', 'x 9-16.jpg' all name 9x16."""
+    return fmt in f.name.lower().replace("-", "x").replace(" x ", "x")
+
+
 def scan(project: Path) -> dict[int, str]:
     """Column -> path for the files this project has: final videos and script.txt in output/, a thumbnail image
-    in the input/ next to that output/ (one with the format in its name wins, e.g. thumb_16x9.png)."""
+    from the project's thumbnail/ folder, else the input/ next to that output/ (one with the format in its name wins,
+    e.g. thumb_16x9.png; one naming the other format is never used)."""
     found: dict[int, str] = {}
     for out in [project / "output"] + [v / "output" for v in variations(project)]:
         if not out.is_dir():
@@ -55,11 +61,13 @@ def scan(project: Path) -> dict[int, str]:
             found[cv] = str(mine[-1])
             if (out / "script.txt").is_file():
                 found[cs] = str(out / "script.txt")
-            inp = out.parent / "input"
-            pics = sorted(f for f in inp.iterdir() if f.suffix.lower() in IMAGES) if inp.is_dir() else []
-            pics = [f for f in pics if fmt in f.name.lower()] or pics
-            if pics:
-                found[ct] = str(pics[0])
+            other = next(k for k in COLS if k != fmt)
+            for d in (project / "thumbnail", out.parent / "input"):  # thumbnail/ folder first, then input/
+                pics = sorted(f for f in d.iterdir() if f.suffix.lower() in IMAGES) if d.is_dir() else []
+                pics = [f for f in pics if _fmt(f, fmt)] or [f for f in pics if not _fmt(f, other)]
+                if pics:
+                    found[ct] = str(pics[0])
+                    break
             found.update(_metadata(out / METADATA, fmt))
     return found
 
@@ -264,7 +272,7 @@ def signature(projects_dir: Path = PROJECTS) -> tuple:
         if p.relative_to(projects_dir).parts[0] not in SHEET_TABS:
             continue
         for d in [p] + variations(p):
-            for sub in ("input", "output"):
+            for sub in ("input", "output", "thumbnail"):
                 if (d / sub).is_dir():
                     sig += [(str(f), f.stat().st_size, f.stat().st_mtime_ns) for f in (d / sub).iterdir()
                             if f.is_file() and f.suffix.lower() in WATCHED]

@@ -68,3 +68,4 @@
 - 2026-11-18 18 Acidity_GERD: new kit acid_kit (ac.js core, ac2.js science parts) + written sequences gd_l01-l28 / gd_v01-v07; finals 1080p QA PASS.
 
 Older entries (2026-11-11 and earlier): docs/CHANGELOG_2026-11a.md.
+- 2026-11-20: upload sheet: thumbnails from the project's thumbnail/ folder first (format in the name picks 16x9/9x16), else input/.

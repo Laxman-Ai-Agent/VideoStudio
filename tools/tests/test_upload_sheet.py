@@ -184,3 +184,15 @@ def test_col_letter_past_z_and_style_puts_a_calendar_on_upload_times():
     dv = [r["setDataValidation"] for r in requests_for(7) if "setDataValidation" in r]
     assert dv[0]["rule"]["condition"]["type"] == "DATE_IS_VALID"
     assert (dv[0]["range"]["startColumnIndex"], dv[0]["range"]["endColumnIndex"]) == (min(SCHEDULE), max(SCHEDULE) + 1)
+
+
+def test_scan_prefers_project_thumbnail_folder(tmp_path):
+    p = tmp_path / "Healthdecode" / "08__18-NOV-2026__Acidity"
+    v16 = touch(p / "16x9" / "output" / "x_16x9.mp4")
+    v9 = touch(p / "9x16" / "output" / "x_9x16.mp4")
+    touch(p / "16x9" / "input" / "old_16x9.png")
+    t9 = touch(p / "thumbnail" / "acidity 9x16.jpg")
+    t16 = touch(p / "thumbnail" / "zz_main.jpg")  # no format in the name -> 16x9, never the 9x16 one
+    got = scan(p)
+    assert got[T16] == str(t16) and got[V16] == str(v16)
+    assert got[COLS["9x16"][2]] == str(t9) and got[COLS["9x16"][0]] == str(v9)
