@@ -3,6 +3,13 @@
 Updated 2026-11-18. Phases 0-5 done, plus paper style, transitions, kinetic text, UI cards, free asset sources,
 per-video themes, quote template, timeline page (dashboard `/timeline.html`: live preview of the real templates, scene list, warnings, transport, Render button), visual-assets.json and the Visual Assets dashboard. History: `docs/CHANGELOG.md` and git log.
 
+## Zumba Fitness 01 Visceral_Fat_Workout (2026-11-25) - look samples waiting for the user's OK
+- First Zumba Fitness short, 9:16 only: `projects/Zumba Fitness/01__25-NOV-2026__Visceral_Fat_Workout/`; audio 58.47 s, transcript from the aligned gemini.json; plan.md approved.
+- Channel direction: `scriprt writing/script-system/rules/zumba-fitness/ZUMBA_FITNESS_VISUAL_DIRECTION.md` (zero text in AI images, bold overlays, captions always on).
+- Theme "inner burn" (Anton + Timmana + Montserrat; navy / amber / cyan / coral; captions pop, dark pill, kit CSS 6.2u); kit `tools/templates/zumba_kit/zf.js`; prefix `zf_`.
+- Samples `9x16/work/samples/sample_zf_s07_visceral.mp4`, `sample_zf_s12_tower.mp4` (`scripts/sample.py`, procedural cell placeholders). Kaggle prompts `work/kaggle_zumba.json` (18, Z01-Z18 = plan shots). Next: user OK -> Kaggle -> image QC -> all sequences -> 480p -> QA -> final.
+- No Zumba upload rules doc yet (metadata.json after the final needs one).
+
 ## 19 Cyclone_Akwan (2026-11-18) - finals done (new "eye of the storm" look, The Dark World)
 - Paired topic (Cyclone Akwan, third Bay of Bengal storm in 3 weeks): `projects/The Dark World/10__18-NOV-2026__Cyclone_Akwan/{16x9,9x16}`; 16x9 = 3 mp3s merged, 1.15x -> `<fmt>/audio.mp3`; user's gemini.json aligned (align_mms) -> `input/gemini_corrected.json`. 9x16 audio has no first script paragraph (JSON matches the audio).
 - plan.md approved (cinematic mode); user: 480p -> QC -> 1080p finals without asking.

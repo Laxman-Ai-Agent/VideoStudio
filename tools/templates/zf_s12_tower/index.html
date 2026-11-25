@@ -1,0 +1,31 @@
+<!doctype html><html><head><meta charset="utf-8">
+<script src="gsap.min.js"></script><script src="scene.js"></script>
+<link rel="stylesheet" href="studio.css"><script src="studio.js"></script>
+<script src="zf.js"></script>
+<style>/* Zumba 01 zf_s12_tower: shot 12: 'radio tower laaga signals ollanta paakutaayi' - a fat cell sends amber signal rings and particles across the body */</style></head><body>
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}">
+  <div id="stage"></div>
+</div>
+<script>
+  const { W, H, D, V, u, K, tl, E, R, $, mk, place, out, show, svg, run, canvas, cell, atmo, motes, shot, enter, dim, big, tag, callout, ripple, glow, thru, flash, cam } = ZF;
+  const T = (x) => Math.max(0, x - 27.7);
+  atmo();
+  const s = shot("Z12", { t: 0, d: 3.5, mv: "push", in: "thru", fy: .42, ph: "fat" });
+  const X = W * .5, Y = H * .42;
+  glow(X, Y, u * 30, T(28.2), { a: .9 });
+  ripple(X, Y, T(28.3), { r: u * 80, every: .42, d: 1.9 });
+  dim(s, T(28.2), null, .35);
+  big("RADIO TOWER", T(28.3), { y: H * .07, size: 15, c: K.sky, g: K.cy, until: T(29.4) });
+  big("SIGNALS", T(29.5), { y: H * .07, size: 15, c: K.yl });
+  /* cytokine particles spray out from the cell to the edges ("ollanta paakutaayi") */
+  const cv = canvas([0, 0, W, H], 13, $("stage"), .5), g = cv.getContext("2d"), t0 = T(29.5);
+  run((t) => { g.clearRect(0, 0, cv.width, cv.height); if (t < t0) return; const k = t - t0;
+    for (let i = 0; i < 70; i++) { const a = R(i, 21) * 6.283, sp = .25 + R(i, 22) * .55, d = ((k * sp + R(i, 23) * .4) % 1);
+      const x = (X + Math.cos(a) * d * W * .9) / 2, y = (Y + Math.sin(a) * d * H * .55) / 2;
+      g.fillStyle = `rgba(250,204,21,${.9 * (1 - d)})`; g.beginPath(); g.arc(x, y, u * .9 * (1 - d * .5), 0, 6.283); g.fill(); } });
+  tag("WHOLE BODY", T(30.0), { align: "center", y: H * .66, c: K.am });
+  cam(0, 3.5, { scale: 1.06 });
+  motes({ n: 28 });
+  ZF.done();
+</script>
+</body></html>

@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-11-25
+- Zumba Fitness 01 Visceral_Fat_Workout: theme "inner burn", new kit `zumba_kit` (zf.js), two sample sequences zf_s07_visceral / zf_s12_tower (480p via scripts/sample.py), 18 Kaggle prompts work/kaggle_zumba.json.
+
 ## 2026-11-18
 - Sheet upload times for new videos: the day after the latest date in that column (not before today), oldest project first; the user's own dates stay. Picker script now bound to the sheet (menu shows). Test: `test_merge_fills_upload_times_but_keeps_the_users_own`.
 - Sheet date + time picker: `tools/appsscript/UploadTimePicker.gs` (menu "📅 Upload time", datetime-local dialog, writes real date-times to X-AA); the user pastes it once (docs/SHEET_SETUP.md).
