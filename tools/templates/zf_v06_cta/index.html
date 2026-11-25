@@ -1,0 +1,42 @@
+<!doctype html><html><head><meta charset="utf-8">
+<script src="gsap.min.js"></script><script src="scene.js"></script>
+<link rel="stylesheet" href="studio.css"><script src="studio.js"></script>
+<script src="zf.js"></script>
+<style>/* Zumba 01 zf_v06_cta: shots 18-20: when did you last check your waist? comment honestly; follow for fitness facts */</style></head><body>
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}">
+  <div id="stage"></div>
+</div>
+<script>
+  const { W, H, D, V, u, K, tl, E, R, $, mk, place, out, show, svg, run, canvas, cell, atmo, motes, shot, enter, dim, big, tag, callout, ripple, glow, thru, flash, cam } = ZF;
+  const T = (x) => Math.max(0, x - 51.0);
+  atmo();
+  const a = shot("Z15", { t: 0, d: 3.2, mv: "dive", a: .5, in: "thru", fy: .6, ph: "flow", until: T(54.05) });
+  thru(T(51.0));
+  dim(a, T(52.0), null, .3);
+  big("YOUR WAIST?", T(51.21), { y: H * .1, size: 17, c: K.yl, until: T(53.2) });
+  const q = big("?", T(53.27), { y: H * .3, size: 60, c: K.yl, until: T(54.05) });
+  tl.to(q, { scale: 1.15, duration: .25, ease: E.soft, repeat: 2, yoyo: true }, T(53.6));
+  /* comment bubble: draws in, three typing dots, then the word COMMENT */
+  const b = place(mk("div", "zf-call"), W * .5, H * .38); b.style.zIndex = 20;
+  const bw = W * .56, bh = W * .34;
+  b.innerHTML = svg(1, 1, `<path d="M${-bw / 2} ${-bh / 2} h${bw} a${u * 4} ${u * 4} 0 0 1 ${u * 4} ${u * 4} v${bh - u * 8} a${u * 4} ${u * 4} 0 0 1 ${-u * 4} ${u * 4} h${-bw * .55} l${-u * 6} ${u * 6} v${-u * 6} h${-bw * .45 + u * 6} a${u * 4} ${u * 4} 0 0 1 ${-u * 4} ${-u * 4} v${-bh + u * 8} a${u * 4} ${u * 4} 0 0 1 ${u * 4} ${-u * 4}z" fill="${K.panel}" stroke="${K.cy}" stroke-width="${u * .6}" style="filter:drop-shadow(0 0 ${u * 1.5}px ${K.cy})"/>` +
+    [0, 1, 2].map((i) => `<circle class="dt" cx="${(i - 1) * u * 7}" cy="0" r="${u * 2}" fill="${K.yl}"/>`).join(""));
+  tl.fromTo(b, { autoAlpha: 0, scale: .3 }, { autoAlpha: 1, scale: 1, duration: .5, ease: E.pop, immediateRender: true }, T(54.05));
+  tl.fromTo(b.querySelectorAll(".dt"), { y: 0 }, { y: -u * 2.5, duration: .25, ease: E.soft, stagger: .12, repeat: 3, yoyo: true }, T(54.3));
+  big("COMMENT", T(54.67), { y: H * .14, size: 20, c: K.yl, g: K.cy, until: T(55.7) });
+  out(b, T(55.7));
+  const f = shot("Z16", { t: T(55.75), d: 2.8, mv: "orbit", in: "thru", ph: "muscle" });
+  thru(T(55.75), { c: "#FFD0C0" });
+  dim(f, T(55.9), null, .35);
+  big("FITNESS FACTS", T(56.05), { y: H * .1, size: 13, c: K.ink, g: K.cy });
+  /* follow button: pops, a cursor taps it, it turns to FOLLOWING */
+  const btn = place(mk("div", "zf-tag", null, "FOLLOW"), 0, H * .56); Object.assign(btn.style, { left: "0", right: "0", margin: "0 auto", width: "max-content", fontSize: u * 7 + "px", padding: `${u * 1.2}px ${u * 6}px`, zIndex: 21 });
+  btn.style.setProperty("--c", K.co); btn.style.color = K.ink;
+  show(btn, T(57.2), { opacity: 0, scale: .3 }, .45, E.pop);
+  tl.to(btn, { scale: .9, duration: .1, yoyo: true, repeat: 1 }, T(57.8));
+  tl.call(() => { btn.textContent = T(57.95) <= tl.time() ? "FOLLOWING ✓" : "FOLLOW"; }, null, T(57.95));
+  tl.set(btn, { "--c": K.cy }, T(57.95));
+  motes({ n: 40 });
+  ZF.done();
+</script>
+</body></html>

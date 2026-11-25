@@ -1,0 +1,13 @@
+{
+ "name": "zf_v05_burn",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Zumba 01 Visceral_Fat_Workout; reuse only when the user asks",
+  "kit": "zumba_kit"
+ },
+ "description": "shots 15-17: WHO watches the waist more than weight; that's why WORKOUT; muscles burn the inner fat as fuel"
+}

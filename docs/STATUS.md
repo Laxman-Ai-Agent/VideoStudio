@@ -3,11 +3,11 @@
 Updated 2026-11-18. Phases 0-5 done, plus paper style, transitions, kinetic text, UI cards, free asset sources,
 per-video themes, quote template, timeline page (dashboard `/timeline.html`: live preview of the real templates, scene list, warnings, transport, Render button), visual-assets.json and the Visual Assets dashboard. History: `docs/CHANGELOG.md` and git log.
 
-## Zumba Fitness 01 Visceral_Fat_Workout (2026-11-25) - look samples waiting for the user's OK
+## Zumba Fitness 01 Visceral_Fat_Workout (2026-11-25) - 480p preview QA PASS, final pending
 - First Zumba Fitness short, 9:16 only: `projects/Zumba Fitness/01__25-NOV-2026__Visceral_Fat_Workout/`; audio 58.47 s, transcript from the aligned gemini.json; plan.md approved.
 - Channel direction: `scriprt writing/script-system/rules/zumba-fitness/ZUMBA_FITNESS_VISUAL_DIRECTION.md` (zero text in AI images, bold overlays, captions always on).
 - Theme "inner burn" (Anton + Timmana + Montserrat; navy / amber / cyan / coral; captions pop, dark pill, kit CSS 6.2u); kit `tools/templates/zumba_kit/zf.js`; prefix `zf_`.
-- Samples `9x16/work/samples/sample_zf_s07_visceral.mp4`, `sample_zf_s12_tower.mp4` (`scripts/sample.py`, procedural cell placeholders). Kaggle prompts `work/kaggle_zumba.json` (18, Z01-Z18 = plan shots). Next: user OK -> Kaggle -> image QC -> all sequences -> 480p -> QA -> final.
+- Samples `9x16/work/samples/sample_zf_s07_visceral.mp4`, `sample_zf_s12_tower.mp4` (`scripts/sample.py`, procedural cell placeholders). Kaggle prompts `work/kaggle_zumba.json` (18, Z01-Z18 = plan shots). Samples OK'd; 17 Kaggle stills used (Z18 unused); sequences zf_v01..v06 (`scripts/seq_v01_v06.py`, `rebuild.py 9x16`); preview `9x16/output/preview_9x16.mp4` QA PASS. Next: 1080p final + metadata. Lesson: "measuring tape" in a prompt brings numbers; use "plain glowing ribbon band".
 - No Zumba upload rules doc yet (metadata.json after the final needs one).
 
 ## 19 Cyclone_Akwan (2026-11-18) - finals done (new "eye of the storm" look, The Dark World)

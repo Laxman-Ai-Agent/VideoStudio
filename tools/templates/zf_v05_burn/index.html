@@ -1,0 +1,37 @@
+<!doctype html><html><head><meta charset="utf-8">
+<script src="gsap.min.js"></script><script src="scene.js"></script>
+<link rel="stylesheet" href="studio.css"><script src="studio.js"></script>
+<script src="zf.js"></script>
+<style>/* Zumba 01 zf_v05_burn: shots 15-17: WHO watches the waist more than weight; that's why WORKOUT; muscles burn the inner fat as fuel */</style></head><body>
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}">
+  <div id="stage"></div>
+</div>
+<script>
+  const { W, H, D, V, u, K, tl, E, R, $, mk, place, out, show, svg, run, canvas, cell, atmo, motes, shot, enter, dim, big, tag, callout, ripple, glow, thru, flash, cam } = ZF;
+  const T = (x) => Math.max(0, x - 38.8);
+  atmo();
+  const w = shot("Z15", { t: 0, d: 5.1, mv: "rise", in: "thru", ph: "flow", until: T(43.95) });
+  thru(T(38.8));
+  big("WHO", T(39.78), { y: H * .1, size: 22, c: K.sky, g: K.cy, until: T(42.0) });
+  ring(W * .5, H * .585, T(41.42));
+  tag("WAIST", T(41.42), { x: W * .1, y: H * .3, c: K.cy, until: T(43.95) });
+  tag("&gt; WEIGHT", T(41.0), { x: W * .48, y: H * .3, c: K.mute, until: T(43.95) });
+  big("BIG SIGNAL", T(42.33), { y: H * .1, size: 16, c: K.yl, until: T(43.95) });
+  const d = shot("Z16", { t: T(43.95), d: 3.6, mv: "push", in: "thru", ph: "muscle", until: T(47.6) });
+  thru(T(43.95), { c: "#FFD0C0" });
+  dim(d, T(45.1), T(47.0), .35);
+  big("WORKOUT", T(45.25), { y: H * .14, size: 24, c: K.yl, g: K.co, until: T(47.3) });
+  shot("Z17", { t: T(47.55), d: 3.5, mv: "dive", a: .5, in: "thru", ph: "muscle" });
+  thru(T(47.55));
+  glow(W * .5, H * .5, u * 36, T(48.0), { c: K.co, a: .45 });
+  callout(W * .4, H * .46, W * .12, -H * .15, "MUSCLES", T(47.81), { c: K.co, r: u * 11 });
+  callout(W * .6, H * .58, -W * .1, H * .1, "INNER FAT", T(48.9), { c: K.am, r: u * 9 });
+  big("= FUEL", T(49.55), { y: H * .08, size: 20, c: K.yl, g: K.am });
+  motes({ n: 50 });
+  function ring(x, y, t) { /* glowing waist ring: an ellipse that draws itself round the waist */
+    const rx = W * .36, ry = H * .045, e = place(mk("div", "zf-call"), x, y);
+    e.innerHTML = svg(1, 1, `<ellipse cx="0" cy="0" rx="${rx}" ry="${ry}" fill="none" stroke="${K.cy}" stroke-width="${u * .7}" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" style="filter:drop-shadow(0 0 ${u}px ${K.cy})"/>`);
+    tl.fromTo(e.querySelector("ellipse"), { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: .7, ease: E.io, immediateRender: true }, t); out(e, T(43.95)); }
+  ZF.done();
+</script>
+</body></html>
