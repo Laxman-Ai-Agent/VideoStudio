@@ -2,7 +2,7 @@ r"""kaggle\images.cmd NN [A010 A023 ...] [--out DIR] [--force]  |  kaggle\images
 Generate AI image assets of a project with Z-Image-Turbo (Apache-2.0) on Kaggle GPU -> projects/NN/work/generated/<id>.png (processed into assets/, then deleted),
 so `studio.cmd assets NN` picks them up unchanged. A topic with variations (03_Topic/16x9, /9x16): one run for all of them. Default ids: every asset with a prompt and method ai_generate
 that has no file yet (no `file` in visual-assets.json and nothing in work/generated/). --force regenerates anyway.
---out DIR writes DIR/<id>.png instead of work/generated/ (test runs). prompts.json = free test prompts
+--out DIR writes DIR/<id>.png instead of work/generated/ (test runs). prompts.json = free prompts; an item with "out" (+ "name") is written to that folder (one run for several projects)
 ([{"id", "prompt", "aspect_ratio"}]), images go to the folder next to it named like the file. Weights are downloaded inside the GPU run.
 A rerun with the same ids resumes the previous Kaggle run instead of starting a new GPU run.
 """
@@ -75,11 +75,14 @@ def main() -> int:
         p, items = Path(a.project), json.loads(Path(a.project).read_text("utf-8"))
         jobs = [{"id": i["id"], "prompt": i["prompt"], "width": SIZES[i.get("aspect_ratio", "16:9")][0],
                  "height": SIZES[i.get("aspect_ratio", "16:9")][1]} for i in items]
-        a.out = a.out or str(p.with_suffix(""))
-        dests = {}
+        # batch of several projects: an item's "out" (+ optional "name") routes its image to that project's folder
+        dests = {i["id"]: (Path(i["out"]), i.get("name", i["id"]) + ".png") for i in items if "out" in i}
+        if len(dests) < len(items):
+            a.out = a.out or str(p.with_suffix(""))
     else:
         p = find_project(a.project)  # a topic with variations (03_Topic/16x9, /9x16): ONE Kaggle run for all of them
         jobs, dests = topic_jobs(p, a.ids, a.force)
+        dests = {} if a.out else dests  # --out overrides the project folders
     if not jobs:
         print(f"{p.name}: nothing to generate")
         return 0
@@ -110,7 +113,7 @@ def main() -> int:
         got = next(out.rglob(f"{j['id']}.png"), None)
         if got:
             # work/generated: `studio.cmd assets` processes it into assets/A001.png, then deletes it
-            folder, name = (Path(a.out), got.name) if a.out else dests[j["id"]]
+            folder, name = dests[j["id"]] if j["id"] in dests else (Path(a.out), got.name)
             folder.mkdir(parents=True, exist_ok=True)
             shutil.copy(got, folder / name)
             n += 1
@@ -119,7 +122,7 @@ def main() -> int:
     print(f"  {n}/{len(jobs)} image(s) written to {a.out or sorted({str(f) for f, _ in dests.values()})}")
     if n == len(jobs):
         MARKER.unlink(missing_ok=True)
-        if not a.out:
+        if not a.out and not a.project.endswith(".json"):
             print(f"  next: studio.cmd assets {a.project}")
     return 0 if n == len(jobs) else 1
 

@@ -1,0 +1,13 @@
+{
+ "name": "zg_v03_jam",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Zumba 02; reuse only when the user asks",
+  "kit": "zumba_kit"
+ },
+ "description": "shots 7-9: glucose stuck in the blood; PANCREAS pumps MORE INSULIN; too much insulin makes FAT CELLS store fat"
+}

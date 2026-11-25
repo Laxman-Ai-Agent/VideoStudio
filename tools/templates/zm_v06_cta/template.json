@@ -1,0 +1,13 @@
+{
+ "name": "zm_v06_cta",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Zumba 03; reuse only when the user asks",
+  "kit": "zumba_kit"
+ },
+ "description": "shots 18-20: walking = less stress on the joints, easy for longer; calm walk or Zumba? vote in the comments; follow"
+}

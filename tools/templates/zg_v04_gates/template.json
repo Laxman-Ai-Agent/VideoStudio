@@ -1,0 +1,13 @@
+{
+ "name": "zg_v04_gates",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Zumba 02; reuse only when the user asks",
+  "kit": "zumba_kit"
+ },
+ "description": "shots 10-12: when MUSCLE moves, GLUT4 gates rise to the cell top and open; glucose goes in WITHOUT INSULIN"
+}

@@ -1,0 +1,13 @@
+{
+ "name": "zm_v04_fuel",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Zumba 03; reuse only when the user asks",
+  "kit": "zumba_kit"
+ },
+ "description": "shots 12-15: every muscle needs ATP; ATP needs more OXYGEN; the HEART beats fast; energy goes past 6 times"
+}

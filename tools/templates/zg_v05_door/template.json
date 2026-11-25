@@ -1,0 +1,13 @@
+{
+ "name": "zg_v05_door",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Zumba 02; reuse only when the user asks",
+  "kit": "zumba_kit"
+ },
+ "description": "shots 13-16: doorbell broken, back door opens (metaphor); ACSM: moving MUSCLES = key part of BLOOD SUGAR control"
+}

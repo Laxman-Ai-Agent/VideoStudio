@@ -60,6 +60,18 @@
         "projects/The Dark World/10__18-NOV-2026__Cyclone_Akwan"
       ],
       "port": 8797
+    },
+    {
+      "name": "zumba-check",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8796",
+        "--directory",
+        "projects/Zumba Fitness"
+      ],
+      "port": 8796
     }
   ]
 }

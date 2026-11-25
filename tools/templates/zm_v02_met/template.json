@@ -1,0 +1,13 @@
+{
+ "name": "zm_v02_met",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Zumba 03; reuse only when the user asks",
+  "kit": "zumba_kit"
+ },
+ "description": "shots 5-7: MET = how many times more energy than sitting still; brisk walk = 3 to 4 times"
+}

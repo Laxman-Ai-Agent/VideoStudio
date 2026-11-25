@@ -103,7 +103,9 @@ def memory_md(project: Path, brand_transitions=()) -> str:
 
 
 def identity_check(project: Path, theme: ThemeSpec, brand_transitions=(), final: bool = False) -> QACheck:
-    rows = [(name, *similarity(theme, t, brand_transitions)) for name, t in previous(project)]
+    brand = theme.direction.get("brand")  # one channel brand look on purpose (e.g. Zumba Fitness): not compared with itself
+    rows = [(name, *similarity(theme, t, brand_transitions)) for name, t in previous(project)
+            if not brand or t.direction.get("brand") != brand]
     worst = max(rows, key=lambda r: r[1], default=None)
     if worst is None or worst[1] <= MAX_SIMILAR:
         detail = f"max {worst[1]:.0%} alike {worst[0]}" if worst else "no earlier videos"

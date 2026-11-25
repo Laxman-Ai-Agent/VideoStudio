@@ -1,0 +1,32 @@
+<!doctype html><html><head><meta charset="utf-8">
+<script src="gsap.min.js"></script><script src="scene.js"></script>
+<link rel="stylesheet" href="studio.css"><script src="studio.js"></script>
+<script src="zf.js"></script>
+<style>/* Zumba 03 zm_v02_met: shots 5-7: MET = how many times more energy than sitting still; brisk walk = 3 to 4 times */</style></head><body>
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}">
+  <div id="stage"></div>
+</div>
+<script>
+  const { W, H, D, V, u, K, tl, E, R, $, mk, place, out, show, svg, run, canvas, cell, atmo, motes, shot, enter, dim, big, tag, callout, ripple, glow, thru, flash, cam } = ZF;
+  const T = (x) => Math.max(0, x - 10.1);
+  atmo();
+  const a = shot("M05", { t: 0, d: 3.2, mv: "push", in: "thru", ph: "flow", until: T(13.25) });
+  thru(T(10.1));
+  big("MET", T(10.29), { y: H * .1, size: 22, c: K.yl, g: K.am, until: T(11.6) });
+  callout(W * .5, H * .5, W * .14, -H * .16, "SITTING = 1", T(12.19), { c: K.cy, r: u * 12, until: T(13.25) });
+  const b = shot("M06", { t: T(13.2), d: 3.5, mv: "orbit", in: "thru", ph: "fat", until: T(16.65) });
+  thru(T(13.2), { c: "#FFE7A8" });
+  glow(W * .5, H * .5, u * 40, T(13.4), { a: .55, until: T(16.65) });
+  dim(b, T(14.0), null, .35);
+  big("HOW MANY<br>TIMES MORE?", T(14.11), { y: H * .13, size: 16, c: K.yl, g: K.am, until: T(16.6) });
+  const c = shot("M07", { t: T(16.6), d: 5.5, mv: "panR", in: "thru", ph: "muscle" });
+  thru(T(16.6), { c: "#FFD0C0" });
+  tag("BRISK WALK", T(17.13), { align: "center", y: H * .1, c: K.cy, until: T(19.1) });
+  callout(W * .5, H * .62, W * .14, -H * .14, "LEGS", T(18.39), { c: K.co, r: u * 11, until: T(19.2) });
+  cam(T(19.2), .6, { scale: 1.12, y: -H * .03 });
+  dim(c, T(19.2), null, .4);
+  big("3-4X", T(19.25), { y: H * .12, size: 36, c: K.sky, g: K.cy, kick: "ENERGY" });
+  motes();
+  ZF.done();
+</script>
+</body></html>

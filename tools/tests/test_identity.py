@@ -115,3 +115,13 @@ def test_title_style_is_validated_and_styled():
     assert t.text["title_style"] == "plain" and any("title_style" in i for i in t.issues)
     css = (TOOLS / "templates" / "_shared" / "studio.css").read_text("utf-8")
     assert all(f".ts-{s} " in css for s in th.TITLE_STYLES - {"plain"})  # every style has CSS
+
+
+def test_same_channel_brand_is_not_compared_with_itself(tmp_path):
+    Z = A.model_copy(update={"direction": {"brand": "zumba-fitness"}})
+    for name in ("01__10-NOV-2026__a", "02__10-NOV-2026__b"):
+        (tmp_path / name / "work").mkdir(parents=True)
+    (tmp_path / "01__10-NOV-2026__a" / "work" / "theme.json").write_text(Z.model_dump_json(), "utf-8")
+    me = tmp_path / "02__10-NOV-2026__b"
+    assert idt.identity_check(me, Z, BT, final=True).status == "ok"      # same brand look on purpose
+    assert idt.identity_check(me, A, BT, final=True).status == "fail"    # no brand: still a copy

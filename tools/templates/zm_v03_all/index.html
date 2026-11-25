@@ -1,0 +1,33 @@
+<!doctype html><html><head><meta charset="utf-8">
+<script src="gsap.min.js"></script><script src="scene.js"></script>
+<link rel="stylesheet" href="studio.css"><script src="studio.js"></script>
+<script src="zf.js"></script>
+<style>/* Zumba 03 zm_v03_all: shots 8-11: in Zumba arms, legs, waist move at once; more MUSCLE FIBERS work; one bulb vs ALL LIGHTS ON */</style></head><body>
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}">
+  <div id="stage"></div>
+</div>
+<script>
+  const { W, H, D, V, u, K, tl, E, R, $, mk, place, out, show, svg, run, canvas, cell, atmo, motes, shot, enter, dim, big, tag, callout, ripple, glow, thru, flash, cam } = ZF;
+  const T = (x) => Math.max(0, x - 22.0);
+  atmo();
+  const a = shot("M08", { t: 0, d: 4.8, mv: "orbit", in: "thru", ph: "muscle", until: T(26.85) });
+  thru(T(22.0), { c: "#FFD0C0" });
+  big("ZUMBA", T(22.82), { y: H * .08, size: 18, c: K.yl, g: K.co, until: T(23.6) });
+  callout(W * .3, H * .3, W * .12, -H * .1, "ARMS", T(23.66), { c: K.co, r: u * 9, until: T(26.85) });
+  callout(W * .55, H * .64, W * .12, -H * .08, "LEGS", T(24.28), { c: K.co, r: u * 9, until: T(26.85) });
+  callout(W * .5, H * .45, -W * .2, H * .06, "WAIST", T(24.86), { c: K.am, r: u * 9, until: T(26.85) });
+  tag("ALL AT ONCE", T(25.82), { align: "center", y: H * .1, c: K.yl, until: T(26.85) });
+  const b = shot("M09", { t: T(26.8), d: 3.8, mv: "dive", a: .55, in: "thru", ph: "muscle", until: T(30.6) });
+  thru(T(26.8));
+  dim(b, T(28.1), null, .4);
+  big("MUSCLE<br>FIBERS", T(28.28), { y: H * .13, size: 20, c: K.co, g: K.co, kick: "MORE", until: T(30.55) });
+  shot("M10", { t: T(30.55), d: 1.6, mv: "push", in: "fade", ph: "flow", until: T(32.1) });
+  tag("ONE BULB", T(31.26), { align: "center", y: H * .1, c: K.am, until: T(32.1) });
+  const d = shot("M11", { t: T(32.05), d: 2.2, mv: "pull", in: "fade", ph: "fat" });
+  flash(T(32.4), .35, "#FFE7A8");
+  dim(d, T(32.4), null, .3);
+  big("ALL LIGHTS<br>ON", T(32.48), { y: H * .13, size: 18, c: K.yl, g: K.am });
+  motes({ n: 50 });
+  ZF.done();
+</script>
+</body></html>

@@ -1,6 +1,7 @@
 # Changelog
 
 ## 2026-11-25
+- Zumba 02 Insulin_GLUT4_Walk + 03 Walking_vs_Zumba_MET: one combined Kaggle run with per-project routing (kaggle/zumba_batch.py, images.py `out`), identity QA brand exemption (`direction.brand`), finals QA PASS.
 - Zumba Fitness 01 Visceral_Fat_Workout: theme "inner burn", new kit `zumba_kit` (zf.js), two sample sequences zf_s07_visceral / zf_s12_tower (480p via scripts/sample.py), 18 Kaggle prompts work/kaggle_zumba.json.
 - Zumba 01: sequences zf_v01-v06, 17 Kaggle stills, 480p preview QA PASS; 1080p final QA PASS.
 

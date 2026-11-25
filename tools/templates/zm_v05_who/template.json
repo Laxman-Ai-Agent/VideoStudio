@@ -1,0 +1,13 @@
+{
+ "name": "zm_v05_who",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Zumba 03; reuse only when the user asks",
+  "kit": "zumba_kit"
+ },
+ "description": "shots 16-17: WHO: 1 minute vigorous = about 2 minutes of walking; so is walking useless? no, it works"
+}

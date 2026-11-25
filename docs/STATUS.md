@@ -3,6 +3,12 @@
 Updated 2026-11-18. Phases 0-5 done, plus paper style, transitions, kinetic text, UI cards, free asset sources,
 per-video themes, quote template, timeline page (dashboard `/timeline.html`: live preview of the real templates, scene list, warnings, transport, Render button), visual-assets.json and the Visual Assets dashboard. History: `docs/CHANGELOG.md` and git log.
 
+## Zumba Fitness 02 Insulin_GLUT4_Walk + 03 Walking_vs_Zumba_MET (2026-11-25) - FINALS DONE
+- Two independent 9:16 shorts from Desktop input / input - 2: `projects/Zumba Fitness/02__25-NOV-2026__Insulin_GLUT4_Walk` (68.0 s), `03__25-NOV-2026__Walking_vs_Zumba_MET` (70.8 s). No user JSON: `scripts/script_to_json.py` (script.txt words) -> align_mms -> `input/gemini.json` (= gemini_corrected.json).
+- ONE Kaggle run for both (38 stills, ~20 min): `kaggle/zumba_batch.py OUT.json <proj>/work/kaggle_*.json ...` -> ids `02_G01`, each item's `out` = that project's `assets/ai` (`kaggle/images.py` free-prompt mode routes per item; test `kaggle/test_batch.py`).
+- Channel brand theme "inner burn" reused (zumba_kit); themes carry `direction.brand: "zumba-fitness"` -> identity QA no longer fails same-brand videos against each other (`identity.py`, test in `test_identity.py`). Prefixes zg_ (02), zm_ (03).
+- FINALS `<proj>/9x16/output/final_9x16.mp4` QA PASS + frame QC; metadata.json written. Sheet has no Zumba tab yet (01-03 metadata not in the sheet). Female dancer stills (M02/M08/M15) have glowing chest highlights: watch on upload review.
+
 ## Zumba Fitness 01 Visceral_Fat_Workout (2026-11-25) - FINAL DONE (metadata pending)
 - First Zumba Fitness short, 9:16 only: `projects/Zumba Fitness/01__25-NOV-2026__Visceral_Fat_Workout/`; audio 58.47 s, transcript from the aligned gemini.json; plan.md approved.
 - Channel direction: `scriprt writing/script-system/rules/zumba-fitness/ZUMBA_FITNESS_VISUAL_DIRECTION.md` (zero text in AI images, bold overlays, captions always on).
