@@ -2,7 +2,7 @@
 
 ## 2026-11-25
 - Zumba Fitness 01 Visceral_Fat_Workout: theme "inner burn", new kit `zumba_kit` (zf.js), two sample sequences zf_s07_visceral / zf_s12_tower (480p via scripts/sample.py), 18 Kaggle prompts work/kaggle_zumba.json.
-- Zumba 01: sequences zf_v01-v06, 17 Kaggle stills, 480p preview QA PASS.
+- Zumba 01: sequences zf_v01-v06, 17 Kaggle stills, 480p preview QA PASS; 1080p final QA PASS.
 
 ## 2026-11-18
 - Sheet upload times for new videos: the day after the latest date in that column (not before today), oldest project first; the user's own dates stay. Picker script now bound to the sheet (menu shows). Test: `test_merge_fills_upload_times_but_keeps_the_users_own`.
