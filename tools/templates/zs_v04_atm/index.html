@@ -1,0 +1,44 @@
+<!doctype html><html><head><meta charset="utf-8">
+<script src="gsap.min.js"></script><script src="scene.js"></script>
+<link rel="stylesheet" href="studio.css"><script src="studio.js"></script>
+<script src="zf.js"></script>
+<style>/* Zumba 05 zs_v04_atm: shots 10-13: example: any ATM, the money comes from your one bank account; the body spends fat the same way, from all over */</style></head><body>
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}">
+  <div id="stage"></div>
+</div>
+<script>
+  const { W, H, D, V, u, K, tl, E, R, $, mk, place, out, show, svg, run, canvas, cell, atmo, motes, shot, enter, dim, big, tag, callout, ripple, glow, thru, flash, cam } = ZF;
+  const T = (x) => Math.max(0, x - 36.9);
+  atmo();
+  const a = shot("S10", { t: 0, d: 4.1, mv: "push", in: "thru", ph: "fat", until: T(41.0) });
+  thru(T(36.9));
+  tag("EXAMPLE", T(37.59), { align: "center", y: H * .08, c: K.ink, until: T(39.5) });
+  tag("ANY ATM", T(39.63), { align: "center", y: H * .08, c: K.am, until: T(41.0) });
+  callout(W * .45, H * .55, W * .2, -H * .1, "CARD", T(40.13), { c: K.am, r: u * 10, until: T(41.0) });
+  const b = shot("S11", { t: T(40.95), d: 2.2, mv: "dive", a: .4, in: "thru", ph: "fat", until: T(43.2) });
+  thru(T(40.95), { c: "#FDE68A" });
+  dim(b, T(41.4), null, .35);
+  big("ONE<br>ACCOUNT", T(41.61), { y: H * .14, size: 22, c: K.yl, g: K.am, kick: "BANK", until: T(43.15) });
+  const c = shot("S12", { t: T(43.15), d: 3.5, mv: "pull", in: "thru", ph: "fat", until: T(46.6) });
+  thru(T(43.15));
+  dim(c, T(45.2), null, .35);
+  big("BODY FAT<br>= SAME", T(45.39), { y: H * .14, size: 18, c: K.ink, g: K.am, until: T(46.55) });
+  /* fat account: gold balance bar drains a little from every body part while the legs work */
+  const d = shot("S13", { t: T(46.55), d: 6.4, mv: "orbit", in: "thru", ph: "fat" });
+  thru(T(46.55), { c: "#99F6E4" });
+  tag("ANY MUSCLE", T(46.74), { align: "center", y: H * .08, c: K.cy });
+  [["ARMS", .24, .36, 48.4], ["BELLY", .52, .46, 48.9], ["FACE", .5, .15, 49.4]].forEach(([n, x, y, s]) => {
+    const p = place(mk("div", "zf-fx"), 0, 0, W, H); p.style.zIndex = 16; const lx = W * .5, ly = H * .66, sx = W * x, sy = H * y, len = Math.hypot(lx - sx, ly - sy) * 1.2;
+    p.innerHTML = svg(W, H, `<path d="M${sx} ${sy} Q${(sx + lx) / 2 + u * 10} ${(sy + ly) / 2} ${lx} ${ly}" fill="none" stroke="${K.am}" stroke-width="${u * .8}" stroke-dasharray="${len}" stroke-dashoffset="${len}" style="filter:drop-shadow(0 0 ${u}px ${K.am})"/>`);
+    tl.to(p.querySelector("path"), { strokeDashoffset: 0, duration: .8, ease: E.io }, T(s)); out(p, T(50.0)); tag(n, T(s), { x: sx + u * 3, y: sy - u * 2, c: K.am, size: 3.4, until: T(50.0) }); });
+  const acct = place(mk("div", "zf-fx"), W * .14, H * .56, W * .72, u * 4); Object.assign(acct.style, { zIndex: 17, border: `${u * .4}px solid ${K.am}`, borderRadius: u * 2 + "px", overflow: "hidden" });
+  const fill = mk("div", "zf-fx", acct); Object.assign(fill.style, { left: "0", top: "0", width: "100%", height: "100%", background: K.am, transformOrigin: "0 50%" });
+  show(acct, T(47.7), { opacity: 0, y: u * 4 }, .4, E.snap);
+  tag("FAT ACCOUNT", T(47.7), { x: W * .14, y: H * .5, c: K.am, size: 3.4 });
+  tl.to(fill, { scaleX: .55, duration: 3.6, ease: "sine.inOut" }, T(48.4));
+  dim(d, T(50.0), null, .3);
+  big("FROM<br>EVERYWHERE", T(50.18), { y: H * .14, size: 18, c: K.yl, g: K.am });
+  motes({ n: 30 });
+  ZF.done();
+</script>
+</body></html>

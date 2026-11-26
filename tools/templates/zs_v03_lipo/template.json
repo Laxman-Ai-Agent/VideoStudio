@@ -1,0 +1,13 @@
+{
+ "name": "zs_v03_lipo",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Zumba 05; reuse only when the user asks",
+  "kit": "zumba_kit"
+ },
+ "description": "shots 7-9: LIPOLYSIS: stored fat splits into FATTY ACIDS into the blood -> working muscles use them as ENERGY"
+}

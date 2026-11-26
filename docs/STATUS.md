@@ -3,6 +3,12 @@
 Updated 2026-11-18. Phases 0-5 done, plus paper style, transitions, kinetic text, UI cards, free asset sources,
 per-video themes, quote template, timeline page (dashboard `/timeline.html`: live preview of the real templates, scene list, warnings, transport, Render button), visual-assets.json and the Visual Assets dashboard. History: `docs/CHANGELOG.md` and git log.
 
+## Zumba Fitness 04 Zumba_Interval_Lactate + 05 Spot_Reduction_Myth (2026-11-26) - FINALS DONE
+- Two independent 9:16 shorts from Desktop input / input - 2 (raw 01.mp3 -> voice chain 1.15x): `projects/Zumba Fitness/04__26-NOV-2026__Zumba_Interval_Lactate` (83.6 s), `05__26-NOV-2026__Spot_Reduction_Myth` (76.5 s). script.txt -> script_to_json -> align_mms -> transcript (no Whisper).
+- Own look per video (not the shared inner-burn theme): 04 "pulse wave" (violet #140A2E, magenta / lime / cyan; heart-rate line, equalizer, sine waves, 77% gauge, burst bars), 05 "fat bank" (teal-black #08191C, gold / mint / red; MYTH-FACT stamps, body-map dots, splitting triglyceride, flow lines, fat-account bar). `zumba_kit` now reads bg2 / deep / sky + glow colours from the theme (defaults = 01-03 look, unchanged). Prefixes zi_ (04), zs_ (05).
+- ONE Kaggle run (37 stills, ~20 min): `kaggle/zumba_batch.py kaggle/.work/zumba_04_05.json <04>/work/kaggle_pulse.json <05>/work/kaggle_bank.json` -> each image in its own project's assets/ai (I01-I19 / S01-S18).
+- 480p frame QC found overlaps (titles, equalizer over captions, gauge labels, body-map tags, ACSM tag) -> fixed, re-rendered; S14 framed on the belly (still also shows the chest). FINALS `<proj>/9x16/output/final_9x16.mp4`; metadata.json written.
+
 ## Zumba Fitness 02 Insulin_GLUT4_Walk + 03 Walking_vs_Zumba_MET (2026-11-25) - FINALS DONE
 - Two independent 9:16 shorts from Desktop input / input - 2: `projects/Zumba Fitness/02__25-NOV-2026__Insulin_GLUT4_Walk` (68.0 s), `03__25-NOV-2026__Walking_vs_Zumba_MET` (70.8 s). No user JSON: `scripts/script_to_json.py` (script.txt words) -> align_mms -> `input/gemini.json` (= gemini_corrected.json).
 - ONE Kaggle run for both (38 stills, ~20 min): `kaggle/zumba_batch.py OUT.json <proj>/work/kaggle_*.json ...` -> ids `02_G01`, each item's `out` = that project's `assets/ai` (`kaggle/images.py` free-prompt mode routes per item; test `kaggle/test_batch.py`).

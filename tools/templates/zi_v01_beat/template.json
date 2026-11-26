@@ -1,0 +1,13 @@
+{
+ "name": "zi_v01_beat",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Zumba 04; reuse only when the user asks",
+  "kit": "zumba_kit"
+ },
+ "description": "shots 1-4: chorus -> heart rate jumps; slow beat -> drops a little; this up-down hides Zumba's real science"
+}

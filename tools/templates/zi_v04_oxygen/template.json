@@ -1,0 +1,13 @@
+{
+ "name": "zi_v04_oxygen",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Zumba 04; reuse only when the user asks",
+  "kit": "zumba_kit"
+ },
+ "description": "shots 11-13: body uses OXYGEN to turn LACTATE back into ENERGY; intensity rises and falls like sea waves"
+}

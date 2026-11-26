@@ -1,0 +1,13 @@
+{
+ "name": "zs_v05_acsm",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Zumba 05; reuse only when the user asks",
+  "kit": "zumba_kit"
+ },
+ "description": "shots 14-16: ACSM: exercising one part cannot cut fat only there; crunches make ABS stronger; the fat on top needs WHOLE-BODY exercise"
+}

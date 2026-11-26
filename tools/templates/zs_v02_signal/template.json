@@ -1,0 +1,13 @@
+{
+ "name": "zs_v02_signal",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Zumba 05; reuse only when the user asks",
+  "kit": "zumba_kit"
+ },
+ "description": "shots 4-6: workout starts -> ADRENALINE hormones into the blood -> signals to fat cells of belly, arms, thighs, face (body map)"
+}

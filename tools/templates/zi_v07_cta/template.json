@@ -1,0 +1,13 @@
+{
+ "name": "zi_v07_cta",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Zumba 04; reuse only when the user asks",
+  "kit": "zumba_kit"
+ },
+ "description": "shots 21-22: ever tried Zumba dancing to songs? name your favourite Zumba song in the comments; follow for fitness science"
+}

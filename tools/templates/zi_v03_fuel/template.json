@@ -1,0 +1,13 @@
+{
+ "name": "zi_v03_fuel",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Zumba 04; reuse only when the user asks",
+  "kit": "zumba_kit"
+ },
+ "description": "shots 7-10: fast steps -> muscles need ENERGY -> burn GLYCOGEN fast -> LACTATE forms; slow beat -> intensity drops (equalizer)"
+}

@@ -1,0 +1,13 @@
+{
+ "name": "zs_v04_atm",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Zumba 05; reuse only when the user asks",
+  "kit": "zumba_kit"
+ },
+ "description": "shots 10-13: example: any ATM, the money comes from your one bank account; the body spends fat the same way, from all over"
+}

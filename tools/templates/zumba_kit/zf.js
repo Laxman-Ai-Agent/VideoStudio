@@ -8,21 +8,21 @@
   const S = window.SCENE, P = S.params || {}, W = S.w, H = S.h, D = S.duration, V = H > W, u = Math.min(W, H) / 100;
   const C = S.colors || {};
   const K = { bg: C.background || "#0B132B", cy: C.primary || "#06B6D4", co: C.secondary || "#F43F5E", am: C.accent || "#F59E0B", yl: C.highlight || "#FACC15",
-              sky: "#38BDF8", ink: C.text || "#F8FAFC", mute: C.text2 || "#94A3B8", deep: "#060B1C", panel: C.panel || "rgba(11,19,43,0.82)" };
+              sky: C.sky || "#38BDF8", bg2: C.bg2 || "#16224A", ink: C.text || "#F8FAFC", mute: C.text2 || "#94A3B8", deep: C.deep || "#060B1C", panel: C.panel || "rgba(11,19,43,0.82)" };
   const tl = gsap.timeline({ paused: true });
   const E = { in: "expo.out", snap: "power4.out", io: "power3.inOut", soft: "sine.inOut", out: "power2.in", pop: "back.out(2)" };
   const IMG = S.images || [];
   const css = document.createElement("style");
   css.textContent = `
   html, body { background: ${K.bg} !important; }
-  html body #root { overflow: hidden; background: radial-gradient(ellipse at 50% 38%, #16224A, ${K.bg} 70%) !important; }
+  html body #root { overflow: hidden; background: radial-gradient(ellipse at 50% 38%, ${K.bg2}, ${K.bg} 70%) !important; }
   #stage { position: absolute; inset: 0; overflow: hidden; transform-origin: 50% 50%; }
   .zf-fx { position: absolute; pointer-events: none; }
   .zf-shot { position: absolute; overflow: hidden; background: ${K.deep}; }
   .zf-shot .im { position: absolute; inset: -10%; background: ${K.deep} no-repeat center / cover; will-change: transform; }
   .zf-shot .sh { position: absolute; inset: 0; pointer-events: none;
-    background: radial-gradient(ellipse at 50% 45%, transparent 55%, #060B1Cb0 100%), linear-gradient(0deg, #060B1Cd0, transparent 30%, transparent 85%, #060B1C80); }
-  .zf-shot .dm { position: absolute; inset: 0; background: #060B1C; opacity: 0; pointer-events: none; }
+    background: radial-gradient(ellipse at 50% 45%, transparent 55%, ${K.deep}b0 100%), linear-gradient(0deg, ${K.deep}d0, transparent 30%, transparent 85%, ${K.deep}80); }
+  .zf-shot .dm { position: absolute; inset: 0; background: ${K.deep}; opacity: 0; pointer-events: none; }
   .zf-big { position: absolute; left: 0; width: ${W}px; text-align: center; font: 400 ${u * 17}px var(--font-head); line-height: .92; letter-spacing: .01em;
     text-transform: uppercase; color: var(--c, ${K.yl}); white-space: nowrap; z-index: 20;
     text-shadow: 0 0 ${u * 2.5}px var(--g, ${K.am}), 0 0 ${u * 7}px var(--g, ${K.am}), 0 ${u * .6}px ${u * 1.2}px #000c; }
@@ -55,7 +55,9 @@
   function cell(g, x, y, r, col, a = 1) { const gr = g.createRadialGradient(x - r * .3, y - r * .35, r * .05, x, y, r);
     gr.addColorStop(0, `rgba(255,248,225,${.95 * a})`); gr.addColorStop(.35, col.replace("A", .9 * a)); gr.addColorStop(.85, col.replace("A", .55 * a)); gr.addColorStop(1, col.replace("A", 0));
     g.fillStyle = gr; g.beginPath(); g.arc(x, y, r, 0, 6.283); g.fill(); }
-  const AM = "rgba(245,158,11,A)", CY = "rgba(6,182,212,A)", CO = "rgba(244,63,94,A)";
+  /* theme colors as "rgba(r,g,b,A)" templates (defaults = 01 inner burn) */
+  const rgba = (h) => `rgba(${[1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)).join(",")},A)`;
+  const AM = rgba(K.am), CY = rgba(K.cy), CO = rgba(K.co), YL = rgba(K.yl), SK = rgba(K.sky);
   /* atmo: navy depth with slow drifting out-of-focus cells. o.a opacity */
   function atmo(o = {}) { const cv = canvas([0, 0, W, H], 0, $("root"), .35); $("root").prepend(cv); const g = cv.getContext("2d"), cw = cv.width, ch = cv.height, a = o.a ?? 1;
     run((t) => { g.clearRect(0, 0, cw, ch);
@@ -66,7 +68,7 @@
     run((t) => { g.clearRect(0, 0, cw, ch);
       for (let i = 0; i < n; i++) { const sp = .02 + R(i, 7) * .05, x = (R(i, 8) + Math.sin(t * .6 + i) * .01) * cw, y = ((R(i, 9) - t * sp) % 1 + 1) % 1 * ch;
         const r = (1 + R(i, 10) * 3) * cw / 400, tw = .5 + .5 * Math.sin(t * 3 + i * 1.7);
-        g.fillStyle = i % 3 ? `rgba(250,204,21,${.55 * tw})` : `rgba(56,189,248,${.6 * tw})`; g.beginPath(); g.arc(x, y, r, 0, 6.283); g.fill(); } }); return cv; }
+        g.fillStyle = i % 3 ? YL.replace("A", .55 * tw) : SK.replace("A", .6 * tw); g.beginPath(); g.arc(x, y, r, 0, 6.283); g.fill(); } }); return cv; }
   const MOVES = {
     push: (a) => [{ scale: 1 }, { scale: 1 + .12 * a }], pull: (a) => [{ scale: 1 + .18 * a }, { scale: 1 }],
     orbit: (a) => [{ scale: 1.06, rotation: -2.5 * a, xPercent: -2 * a }, { scale: 1.14, rotation: 2.5 * a, xPercent: 2 * a }],

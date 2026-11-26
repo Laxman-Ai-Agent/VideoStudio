@@ -1,0 +1,13 @@
+{
+ "name": "zs_v06_cta",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Zumba 05; reuse only when the user asks",
+  "kit": "zumba_kit"
+ },
+ "description": "shots 17-18: how many crunches do you do daily for your belly? tell your count in the comments; follow for fitness myths"
+}
