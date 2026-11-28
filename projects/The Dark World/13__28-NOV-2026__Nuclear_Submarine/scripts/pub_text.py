@@ -1,4 +1,5 @@
 """13 Nuclear_Submarine: publishing text (Telugu + English) used by make_publishing.py. {CHAPTERS} is filled there."""
+from pathlib import Path
 
 CH_TITLES = ["3 నెలలు సముద్రం అడుగున 155 మంది", "ఇంధనం నింపాల్సిన పని లేదు: Nuclear Reactor", "రోజులను నిర్ణయించేది ఆహారం",
              "1955 USS Nautilus & North Pole", "Pressure Cooker లాగే: ఆవిరి, Turbines, Ohio Class", None,
@@ -6,7 +7,7 @@ CH_TITLES = ["3 నెలలు సముద్రం అడుగున 155 మ
              "Electrolysis: Oxygen, CO2 Scrubbers", "Oxygen Candles & ఒకదాని మీద ఒకటి", "Blue & Gold Crews",
              "USS Pennsylvania 140 రోజులు & లోతు", "రహస్య లోతులు, ఆహారమే లిమిట్", "మీకు ఏది గుర్తొస్తుంది?"]
 
-TITLES = ["Nuclear Submarine లో 3 నెలలు గాలి, నీళ్లు ఎలా? సముద్రపు నీటి నుంచి Oxygen in Telugu",
+TITLES = ["Nuclear Submarine లో Oxygen, మంచినీళ్లు ఎలా తయారవుతాయి? in Telugu",
           "ఇంధనం లేకుండా 40 ఏళ్లు! Nuclear Submarine ఎలా పనిచేస్తుంది in Telugu",
           "140 రోజులు సముద్రం అడుగున: Submarine లోపల జీవితం ఎలా? in Telugu"]
 REC = TITLES[0]
@@ -25,46 +26,7 @@ SOURCES_LINE = ("U.S. Navy fact files: Fleet Ballistic Missile Submarines (SSBN)
                 "USS Nautilus (SSN-571) · U.S. Energy Information Administration / World Nuclear Association: Nuclear-powered ships · "
                 "U.S. Navy news: USS Pennsylvania 140-day patrol (2014)")
 
-DESC_T = """Nuclear Submarine లో 3 నెలలు సూర్యుడు కనిపించకుండా 155 మంది ఎలా బతుకుతారు? How does a nuclear submarine make its own power, air and water under the sea?
-ఇంధనం నింపకుండా ఏళ్ల తరబడి నడిచే Reactor నుంచి, సముద్రపు ఉప్పునీటిని Oxygen గా మార్చే చిన్న మిషన్ల వరకు – Submarine లోపల జీవితం పూర్తి కథ.
-
-In this video, we go inside a nuclear submarine and follow how one reactor keeps the whole steel world alive, with simple diagrams for every step.
-
-🔍 WHAT YOU WILL DISCOVER
-• Nuclear Reactor లో Uranium వేడి → ఆవిరి → Turbines → Propeller + Generators (Pressure Cooker లాగే)
-• ఎన్ని రోజులు నీళ్ల కింద ఉండాలో నిర్ణయించేది ఇంధనం కాదు, ఆహారం
-• 1955 USS Nautilus, 1958 Arctic మంచు కింద North Pole
-• Pressurized Water Reactor: నీరు మరగకుండా ఒత్తిడి, అందుకే శబ్దం తక్కువ
-• Reverse Osmosis తో ఉప్పు తీసి, Electrolysis తో Hydrogen + Oxygen; ఉప్పు తీయకపోతే Chlorine gas
-• CO2 Scrubbers, Oxygen Candles, Blue & Gold crews
-• USS Pennsylvania 140 రోజులు (2014), 240 మీటర్ల లోతు, అసలు లోతులు ఎందుకు రహస్యం
-
-⏱️ CHAPTERS
-{CHAPTERS}
-
-📚 SOURCES
-""" + SOURCES_LINE + """
-
-🖼️ IMAGE CREDITS
-""" + CREDITS + """
-
-🌍 ABOUT THE DARK WORLD
-Welcome to The Dark World!
-The Dark World explores fascinating stories and discoveries from science, technology, history, geopolitics, mysteries, and the world around us.
-Our mission is to transform complex information into engaging, easy-to-understand stories through cinematic visuals, research-based explanations, and documentary-style storytelling.
-Every video is designed to encourage curiosity, expand knowledge, and help viewers understand the world from a different perspective.
-
-⚠️ CONTENT DISCLAIMER
-This video is created for educational and informational purposes only.
-The information presented is based on available research, publicly accessible sources, and relevant references. We aim to provide accurate and understandable information; however, certain facts, interpretations, and developments may change over time.
-Where topics involve ongoing events, scientific debates, or differing perspectives, the information should be understood in its appropriate context.
-This content is not intended to mislead, defame, or promote harmful activities.
-The submarine diagrams are simplified to explain the idea; real designs, depths and figures are classified or differ between classes. Some visuals in this video are AI-generated.
-
-📌 STAY CONNECTED
-Subscribe to The Dark World for more science and engineering stories in Telugu.
-
-#NuclearSubmarine #TeluguScience #TheDarkWorld #Submarine #Engineering"""
+DESC_T = (Path(__file__).with_name("desc.txt")).read_text("utf-8").strip()  # written fresh for this video (no shared blocks)
 
 TAGS = ["nuclear submarine in telugu", "how nuclear submarine works", "submarine telugu", "nuclear reactor telugu",
         "how submarine makes oxygen", "oxygen from sea water", "reverse osmosis telugu", "electrolysis telugu",
@@ -72,7 +34,7 @@ TAGS = ["nuclear submarine in telugu", "how nuclear submarine works", "submarine
         "pressurized water reactor", "life inside submarine", "submarine depth", "telugu science videos", "The Dark World"]
 HASHTAGS = ["#NuclearSubmarine", "#TeluguScience", "#Submarine", "#TheDarkWorld", "#సైన్స్"]
 
-THUMB = [{"main": "3 నెలలు నీళ్ల కింద", "sub": "గాలి ఎక్కడి నుంచి?", "highlight": "3 నెలలు", "visual": "huge black nuclear submarine deep underwater with a glowing blue reactor visible through a cutaway, sun rays far above"},
+THUMB = [{"main": "3 MONTHS UNDERWATER!", "sub": "(final, user's design: Dark_World_Channel/16X9/thumbnail_16x9.jpg)", "highlight": "3 MONTHS", "visual": "presenter right with a shocked face, overgrown submarine underwater, red arrow"},
          {"main": "ఉప్పునీరు → Oxygen", "sub": "Submarine రహస్యం", "highlight": "Oxygen", "visual": "seawater turning into bright oxygen bubbles inside a glass chamber in a submarine"},
          {"main": "40 ఏళ్లు ఇంధనం లేకుండా", "sub": "Nuclear Reactor", "highlight": "40", "visual": "glowing blue reactor core inside a dark steel submarine hull"}]
 THUMB_PROMPT = ("Photorealistic cinematic 16:9 image, deep navy ocean. Right two-thirds: a huge black nuclear submarine gliding deep underwater "
@@ -84,12 +46,30 @@ THUMB_PROMPT = ("Photorealistic cinematic 16:9 image, deep navy ocean. Right two
 PINNED = """140 రోజులు ఎండ తగలకుండా నీళ్ల లోపల ఉండాల్సి వస్తే మీకు ఏది ఎక్కువగా గుర్తొస్తుంది? 👇
 మీరు అయితే Submarine crew లో ఉండగలరా? Yes / No చెప్పండి.
 Next ఏ machine లోపల science కావాలి? Comments లో చెప్పండి.
-ℹ️ Educational only. Sources in the description."""
+ℹ️ Diagrams simple గా చేశా; facts కి sources description లో."""
 
 DISCLAIMER = ("This video is made for educational and informational purposes. It explains in simple terms how nuclear submarines make "
               "power, fresh water and oxygen. The diagrams are simplified illustrations; real designs, power figures and diving depths "
               "differ between classes and are often classified. Some visuals are AI-generated illustrations, not photos of real vessels; "
               "real submarine photos are public-domain U.S. Navy / DoD images.")
 
-PRODUCTS = ["submarine model kit", "reverse osmosis water purifier", "electrolysis science kit for students",
-            "nuclear energy science book", "kids science experiment kit"]
+PRODUCTS = ["submarine model kit for kids", "water electrolysis science experiment kit", "reverse osmosis water purifier for home",
+            "nuclear energy book for beginners", "ocean science book for kids"]
+
+FACEBOOK = """3 నెలలు సూర్యుడు కనిపించకుండా సముద్రం అడుగున 155 మంది! 🌊
+✅ ఇంధనం నింపకుండా ఏళ్ల తరబడి నడిచే Nuclear Reactor
+✅ సముద్రపు ఉప్పునీటి నుంచే Oxygen, మంచినీళ్లు
+👉 USS Pennsylvania ఏకంగా 140 రోజులు పైకి రాలేదు
+మీరు అయితే 140 రోజులు నీళ్ల కింద ఉండగలరా? అవును / కాదు 👇
+Full video link comments లో 👇
+#NuclearSubmarine #TheDarkWorld"""
+
+INSTAGRAM = """3 నెలలు నీళ్ల కింద, గాలి ఎక్కడి నుంచి? 🌊
+How a nuclear submarine makes oxygen from sea water, explained in Telugu.
+⚛️ Reactor వేడి → ఆవిరి → Turbines → కరెంట్
+💧 Reverse Osmosis తో ఉప్పు తీసి మంచినీళ్లు
+🫧 Electrolysis తో Oxygen, CO2 Scrubbers
+🕳️ 240 మీటర్ల లోతు, అసలు లోతు ఇప్పటికీ రహస్యం
+Submarine అంటే ఇష్టం ఉన్న friend కి send చేయండి 📩
+Full video link bio లో 🔗
+#nuclearsubmarine #submarine #telugusciencefacts #thedarkworld"""

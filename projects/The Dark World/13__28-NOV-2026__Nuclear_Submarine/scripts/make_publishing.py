@@ -9,7 +9,7 @@ PROJ = Path(__file__).resolve().parents[1]
 F = PROJ / "16x9"
 OUT = PROJ / "publishing" / "LONG"
 OUT.mkdir(parents=True, exist_ok=True)
-final = F / "output" / "final_16x9.mp4"
+final = next((f for f in (F / "output").glob("*.mp4") if not f.name.startswith("preview_")), F / "output" / "final_16x9.mp4")  # final renamed to the title
 dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(final)],
                            capture_output=True, text=True).stdout or 0) if final.exists() else 0.0
 scenes = json.loads((F / "work" / "scenes.json").read_text("utf-8"))["scenes"]
@@ -24,8 +24,7 @@ DESC = DESC_T.replace("{CHAPTERS}", chr(10).join(chapters))
 tag_len = sum(len(t) + (2 if " " in t else 0) for t in TAGS) + len(TAGS) - 1
 
 w = lambda name, text: (OUT / name).write_text(text.strip() + "\n", "utf-8")
-w("title_options.txt", "\n".join(f"{i}. {t}" for i, t in enumerate(TITLES, 1)) + f"\n\nRECOMMENDED: {REC}")
-w("recommended_title.txt", REC)
+w("youtube_title.txt", "\n".join(f"{i}. {t}" for i, t in enumerate(TITLES, 1)) + f"\n\nRECOMMENDED: {REC}")
 w("youtube_description.txt", DESC)
 w("disclaimer.txt", DISCLAIMER)
 w("tags.txt", ", ".join(TAGS) + f"\n\n# {len(TAGS)} tags, {tag_len} / 500 characters as YouTube counts them")
@@ -38,7 +37,21 @@ w("chapters.txt", "\n".join(chapters) + f"\n\n# from 16x9/work/scenes.json; fina
   + ("MATCH" if dur_ok else "NOT CHECKED / MISMATCH") + ("; every chapter >= 10 s" if gaps_ok else "; WARNING a chapter < 10 s"))
 meta = {"title": REC, "title_options": TITLES, "description": DESC, "tags": TAGS,
         "products": PRODUCTS,
-        "facebook": "", "instagram": "", "pinned_comment": PINNED, "product_links": [], "thumbnail_text": THUMB}
+        "facebook": FACEBOOK, "instagram": INSTAGRAM, "pinned_comment": PINNED, "product_links": [], "thumbnail_text": THUMB}
 (F / "output" / "credits.txt").write_text(CREDITS_FILE, "utf-8")  # pipeline writes "No third-party assets": re-run after any final
 (F / "output" / "metadata.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2), "utf-8")
+# one upload sheet next to the final: headings + lines (user 2026-11-28)
+LINE, NL = "=" * 70, "\n"
+sec = lambda h, body: f"{LINE}{NL}{h}{NL}{LINE}{NL}{body.strip()}{NL}"
+(F / "output" / "youtube_description.txt").write_text(NL.join([
+    sec("YOUTUBE TITLE (recommended)", REC),
+    sec("TITLE OPTIONS", NL.join(f"{i}. {t}" for i, t in enumerate(TITLES, 1))),
+    sec("YOUTUBE DESCRIPTION", DESC),
+    sec(f"TAGS ({tag_len} / 500 characters)", ", ".join(TAGS)),
+    sec("HASHTAGS", " ".join(HASHTAGS)),
+    sec("PRODUCTS (Amazon / Flipkart search names)", NL.join(PRODUCTS)),
+    sec("PINNED COMMENT", PINNED),
+    sec("FACEBOOK CAPTION", FACEBOOK),
+    sec("INSTAGRAM CAPTION", INSTAGRAM)]), "utf-8")
 print("written", OUT, "| tags", tag_len, "| final", round(dur, 2), "match" if dur_ok else "NO-MATCH", "| gaps ok" if gaps_ok else "| GAP<10s")
+

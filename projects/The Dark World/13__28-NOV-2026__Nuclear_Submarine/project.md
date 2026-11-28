@@ -29,3 +29,6 @@ From C:\Users\dprwe\OneDrive\Desktop\input (moved, not edited; md5 checked befor
 - FINAL 16x9/output/final_16x9.mp4 (1920x1080, 3:38) QA PASS + frame QC. Music clinical_calm. Tests 184 passed
 - Publishing publishing/LONG/ 15 files (scripts/make_publishing.py + pub_text.py; audits by hand); Ohio section merged into the steam chapter (6.7 s < 10 s). Checklist: 35,000 hp ISSUE, sources NEEDS REVIEW, synthetic-content box, thumbnail pending
 - Dark_World_Channel/README.txt (thumbnail pending); metadata.json; studio.cmd sheet synced
+- Thumbnail (user's text + presenter photo assets/originals/presenter.webp, rembg u2net_human_seg cut-out): scripts/thumbnail.html -> Dark_World_Channel/16X9/thumbnail_16x9.jpg
+- Thumbnail replaced by the user's own design (assets/originals/thumbnail_user.webp): visible generator sparkle on the neck removed (harmonic fill), 1920x1080 -> Dark_World_Channel/16X9/thumbnail_16x9.jpg; v1 kept in 16X9/old/
+- Final renamed to the recommended title: 16x9/output/Nuclear Submarine లో Oxygen, మంచినీళ్లు ఎలా తయారవుతాయి in Telugu.mp4 ('?' dropped: not allowed in Windows names); youtube_description.txt copied to 16x9/output; make_publishing / make_darkworld find the final by glob

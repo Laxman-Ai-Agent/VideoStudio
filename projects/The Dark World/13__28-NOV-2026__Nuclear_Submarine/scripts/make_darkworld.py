@@ -21,8 +21,8 @@ def thumb(sub: str, default: str) -> Path:
 
 def main() -> None:
     rows = [
-        ("LONG VIDEO (16:9)", [("Video", T / "16x9/output" / "final_16x9.mp4"), ("Script", T / "16x9/output/script.txt"),
-                               ("Thumbnail (YouTube long video)", thumb("16X9", "thumbnail_16x9.png"))]),
+        ("LONG VIDEO (16:9)", [("Video", next((f for f in (T / "16x9/output").glob("*.mp4") if not f.name.startswith("preview_")), T / "16x9/output/final_16x9.mp4")), ("Script", T / "16x9/output/script.txt"),
+                               ("Thumbnail (YouTube long video)", next(iter(sorted((T / "16x9/output").glob("*.jpg"))), thumb("16X9", "thumbnail_16x9.png")))]),
     ]
     out = []
     for head, items in rows:
