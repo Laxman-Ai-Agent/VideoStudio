@@ -24,8 +24,9 @@ File names (user update 2026-11-28, replaces title_options / recommended_title /
 - Also `<fmt>/output/youtube_description.txt` (user 2026-11-28): one upload sheet next to the final, every part under a
   heading between `====` lines: recommended title, title options, description, tags (+ count), hashtags, products
   (Amazon / Flipkart search names), pinned comment, Facebook caption, Instagram caption. The final video in output/ is
-  renamed to the recommended title (characters Windows forbids, e.g. `?` `:`, dropped); the thumbnail in
-  Dark_World_Channel/16X9/ gets the same name (.jpg, 1920x1080). One name everywhere: title = video = thumbnail.
+  renamed to the recommended title (characters Windows forbids, e.g. `?` `:`, dropped); the thumbnail (since
+  2026-11-28: in <fmt>/output/ next to the video, not Dark_World_Channel/16X9/) gets the same name (.jpg, 1920x1080).
+  One name everywhere: title = video = thumbnail; output/ holds video, thumbnail, script, upload sheet.
 
 ## Content rules
 1. Titles: 3 options + RECOMMENDED; SEO, Telugu + English, curiosity without clickbait or false claims.
