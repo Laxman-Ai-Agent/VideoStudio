@@ -7,7 +7,8 @@ per-video themes, quote template, timeline page (dashboard `/timeline.html`: liv
 - `projects/The Dark World/13__28-NOV-2026__Nuclear_Submarine/16x9`: 3 mp3s merged, 1.15x -> audio.mp3 (218.2 s); script.txt -> script_to_json -> align_mms (no Whisper).
 - Theme "sonar deep" (Big Shoulders Display + Ramabhadra + Space Mono; abyss navy / amber / teal / Cherenkov blue; max 27% alike 12); kit `tools/templates/sub_kit/{sk,sk2,sk3}.js` (marine snow + sonar atmo, ballast wipe, hull cutaway, PWR loop, Arctic route, RO membrane, electrolysis, depth column, Blue/Gold crews, day bar); prefix ns_; checks 16x9/work/{check,sheet}.html (launch ns-check).
 - 36 Kaggle images (30 used), 4 public-domain US Navy / DoD photos (assets/real). FINAL `16x9/output/final_16x9.mp4` QA PASS + frame QC; publishing/LONG (make_publishing.py + pub_text.py); metadata.json, sheet synced.
-- ISSUE: narration says Ohio class 35,000 hp (published ~60,000 shp): flagged in the checklist, not changed. Pending: thumbnail, synthetic-content box.
+- Thumbnail: user's own design (generator mark removed) -> Dark_World_Channel/16X9/thumbnail_16x9.jpg. Publishing switched to the 2026-11-28 file names (youtube_title.txt, sources.txt; docs/DARKWORLD_PUBLISHING.md); title shortened to 65 chars.
+- ISSUE: narration says Ohio class 35,000 hp (published ~60,000 shp): flagged in the checklist, not changed. Pending: synthetic-content box.
 
 ## 12 LED_TV_Inside (2026-11-28) - FINAL DONE (The Dark World, 16:9 only)
 - `projects/The Dark World/12__28-NOV-2026__LED_TV_Inside/16x9`: 3 mp3s merged, 1.15x -> audio.mp3 (274.2 s); script.txt -> script_to_json -> align_mms (Kaggle Whisper only cross-checked: whisper_kaggle.json).

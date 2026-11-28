@@ -10,11 +10,17 @@ video (transcript, scenes, assets, final render). Title / tag style rules stay i
 - Never upload to YouTube; only write the files.
 
 ## Where (inside the project folder, never shared)
-`<project>/publishing/LONG/` (long video) or `<project>/publishing/SHORT/` (short). Never mix.
-- LONG: title_options.txt, recommended_title.txt, youtube_description.txt, disclaimer.txt, tags.txt, hashtags.txt,
-  thumbnail_text.txt, thumbnail_prompt.txt, pinned_comment.txt, chapters.txt, sources_and_references.txt,
-  asset_attribution.txt, copyright_audit.txt, monetization_audit.txt, final_publishing_checklist.txt
-- SHORT: same without thumbnail_text, thumbnail_prompt, chapters.
+`<project>/publishing/LONG/` (long video) or `<project>/publishing/SHORT/` (short). Never mix. The format decides the
+package automatically (16x9 final -> LONG, 9x16 final -> SHORT). Never write into another project's folder.
+File names (user update 2026-11-28, replaces title_options / recommended_title / sources_and_references):
+- LONG: youtube_title.txt (3 options + RECOMMENDED), youtube_description.txt (the final recommended description, ready
+  to paste), disclaimer.txt, tags.txt, hashtags.txt, thumbnail_text.txt, thumbnail_prompt.txt, pinned_comment.txt,
+  chapters.txt (actual timestamps of the final), sources.txt, asset_attribution.txt, copyright_audit.txt,
+  monetization_audit.txt (+ final_publishing_checklist.txt, our own check list)
+- SHORT: youtube_title.txt, youtube_description.txt (short, SEO-friendly), disclaimer.txt, tags.txt, hashtags.txt,
+  pinned_comment.txt, sources.txt, asset_attribution.txt, copyright_audit.txt, monetization_audit.txt. No chapters,
+  no thumbnail files, no long-video metadata.
+- Runs inside the production workflow after the final; never interrupts or re-runs a render.
 
 ## Content rules
 1. Titles: 3 options + RECOMMENDED; SEO, Telugu + English, curiosity without clickbait or false claims.
@@ -27,7 +33,7 @@ video (transcript, scenes, assets, final render). Title / tag style rules stay i
    contrast, mobile-first), no text / logos / fake brands inside the AI image, matches the video.
 6. pinned_comment.txt: one question about this video, natural Telugu + English, no engagement bait.
 7. chapters.txt (LONG only): from the final narration timing, first 00:00, short titles; verify against the final render.
-8. sources_and_references.txt: per important claim: claim, source name, URL, publication detail. Official / academic /
+8. sources.txt: per important claim: claim, source name, URL, publication detail. Official / academic /
    government / company docs first. Never invent; unverifiable -> NEEDS REVIEW.
 9. asset_attribution.txt: every external asset: filename, source URL, creator, exact license + URL, commercial use,
    attribution needed, modifications. AI images: generation method + model licence (Z-Image-Turbo, Apache-2.0), never
