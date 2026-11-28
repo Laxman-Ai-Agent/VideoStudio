@@ -1,0 +1,13 @@
+{
+ "name": "ns_l06_ohio",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 13 Nuclear_Submarine; reuse only when the user asks",
+  "kit": "sub_kit"
+ },
+ "description": "L06 Ohio class (real US Navy photo): one reactor, two turbines, together 35,000 horsepower (as narrated)"
+}

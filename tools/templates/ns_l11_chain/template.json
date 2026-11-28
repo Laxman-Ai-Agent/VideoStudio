@@ -1,0 +1,13 @@
+{
+ "name": "ns_l11_chain",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 13 Nuclear_Submarine; reuse only when the user asks",
+  "kit": "sub_kit"
+ },
+ "description": "L11 oxygen candles for power cuts, drinking water from the same fresh water; everything depends on the next: reactor -> power -> seawater -> air + water"
+}

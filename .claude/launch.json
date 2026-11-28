@@ -96,6 +96,18 @@
         "E:/My-AI-Studio/VideoStudio/projects/The Dark World/12__28-NOV-2026__LED_TV_Inside/16x9/work"
       ],
       "port": 8799
+    },
+    {
+      "name": "ns-check",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8795",
+        "--directory",
+        "E:/My-AI-Studio/VideoStudio/projects/The Dark World/13__28-NOV-2026__Nuclear_Submarine/16x9/work"
+      ],
+      "port": 8795
     }
   ]
 }

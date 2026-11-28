@@ -1,0 +1,28 @@
+<!doctype html><html><head><meta charset="utf-8">
+<script src="gsap.min.js"></script><script src="scene.js"></script>
+<link rel="stylesheet" href="studio.css"><script src="studio.js"></script>
+<script src="sk.js"></script><script src="sk2.js"></script><script src="sk3.js"></script>
+<style>/* 13 Nuclear_Submarine ns_l10_air: L10 current splits fresh water into hydrogen + oxygen (salt first, else toxic chlorine gas); crew breathes the oxygen, scrubbers take the CO2 */</style></head><body>
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}">
+  <div id="stage"></div>
+</div>
+<script>
+  const { W, H, D, V, u, K, tl, E, R, at, $, mk, place, out, show, svg, key, run, canvas, atmo, shot, enter, morph, sigwipe, head, te, tag, num, callout, list, chips, stamp, doc, ring, flash, cam, lab, hull, loop, gauge, route, chain, ro, elec, cycle, depth, crews, days } = SK;
+  const T = (x) => Math.max(0, x - 126.8);
+  atmo({ a: .7 });
+  shot("A23", { t: 0, d: 4.4, mv: "push", in: "fade", z: 1, until: T(131.0) });
+  elec([W * .52, H * .14, W * .42, H * .66], T(126.9), { on: T(127.5), z: 10, until: T(131.0) });
+  head("<b>ELECTROLYSIS</b>", T(127.4), { x: W * .05, y: H * .14, size: 6.4, c: K.yl, until: T(131.0) });
+  te("కరెంట్ <b>తగిలిస్తే</b>", T(127.8), { x: W * .05, y: H * .32, until: T(131.0) });
+  shot("A24", { t: T(131.0), d: 4.8, mv: "push", in: "zoom", until: T(136.4) });
+  te("ఉప్పు <b>తీయకుండా</b>?", T(131.1), { x: W * .06, y: H * .1, c: K.yl, until: T(136.4) });
+  stamp("TOXIC CHLORINE", W * .08, H * .66, T(133.2), { c: K.red, size: 5.6, until: T(136.4) });
+  chips([["SALT OUT FIRST", T(134.8), K.tl]], W * .56, H * .12, W * .4, { size: 2.8, until: T(136.4) });
+  shot("A02", { t: T(136.4), d: 5.4, mv: "drift", in: "wipe", until: T(141.8) });
+  tag("O2 → CREW", T(136.6), { x: W * .06, y: H * .1, c: K.tl, until: T(141.8) });
+  shot("A26", { t: T(138.6), d: 3.4, mv: "push", in: "zoom", box: [W * .52, H * .3, W * .42, W * .42 * 9 / 16], fr: true, z: 12, until: T(141.8) });
+  head("CO₂ <b>SCRUBBERS</b>", T(139.9), { x: W * .06, y: H * .7, size: 5.6, c: K.tl, until: T(141.8) });
+  te("CO₂ ని <b>పీల్చేస్తాయి</b>", T(140.4), { x: W * .52, y: H * .82, size: 3.8, until: T(141.8) });
+  SK.done();
+</script>
+</body></html>

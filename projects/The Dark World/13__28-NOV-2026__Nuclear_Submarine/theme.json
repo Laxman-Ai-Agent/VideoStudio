@@ -1,0 +1,22 @@
+{
+  "preset": "dark",
+  "style": "documentary",
+  "look": "sonar-deep-cinematic",
+  "fonts": {"heading": "Big Shoulders Display", "hero": "Big Shoulders Display", "body": "Ramabhadra", "script": "Space Mono"},
+  "colors": {
+    "primary": "#FFA53A", "secondary": "#3FD8C8", "background": "#03101A", "text": "#EEF4F6", "text2": "#7F97A3",
+    "accent": "#4FA8FF", "highlight": "#FFD27A", "warning": "#FF4A3D", "panel": "rgba(3,16,26,0.86)", "capbg": "rgba(255,165,58,0.92)"
+  },
+  "background": {"type": "linear", "colors": ["#06202E", "#020A10"], "pattern": "none", "pattern_opacity": 0, "texture": "grain", "texture_opacity": 0.22},
+  "text": {"heading_weight": 800, "shadow": "soft", "tracking": 0.03, "scale": 1.0, "title_style": "caps"},
+  "motion": {"text_in": "rise", "camera": "push", "transitions": ["dip", "slide"]},
+  "captions": {"style": "off", "font": "body"},
+  "direction": {
+    "topic": "How a nuclear submarine keeps ~155 crew alive under the sea for 3 months: no refuelling, small nuclear power plant, uranium fission heat; endurance set by food, 70-90 days submerged; 1955 USS Nautilus first nuclear sub, 1958 under the Arctic ice to the North Pole; pressure cooker analogy: reactor heat -> water -> steam -> turbines -> propeller + generators; Ohio class 1 reactor, 2 turbines, 35,000 hp; silence: pressurized water reactor keeps water from boiling, no noise; fuel 30-40 years, Columbia class life-of-ship core; air: seawater -> reverse osmosis -> fresh water -> electrolysis -> hydrogen + oxygen (salt first, else chlorine gas), CO2 scrubbers, oxygen candles, drinking water; dependency chain; Blue and Gold crews; 2014 USS Pennsylvania 140 days; depth ~240 m (~80 floors), Typhoon ~400 m, real depths classified; only food brings them back; subscribe + comment question",
+    "tone": "tense, wondering deep-sea documentary; claustrophobic steel world that is quietly self-sufficient",
+    "look": "sonar deep: abyss navy water with drifting marine snow and a slow sonar sweep (concentric pings), photoreal Kaggle shots of hull / reactor / crew / machinery with 2.5D camera, and clear 2D cutaway diagrams (hull cross-section with reactor -> steam -> turbine -> propeller / generator, PWR loop under pressure, RO membrane, electrolysis, life-support cycle, depth column). Colours mean energy: amber = heat / reactor / steam, teal = water / air / life support, blue = Cherenkov / fuel, red = danger. Big Shoulders caps headings with an amber sonar ping underline, Space Mono readouts, Ramabhadra Telugu",
+    "elements": "sonar sweep atmo, marine snow, ballast-tank water-rise wipe, hull cutaway, reactor glow, steam loop + turbine spin, pressure cooker whistle, Arctic route map under ice, mission day counter (70-90, 140 days), 35,000 HP counter, pressure gauge, RO filter with salt grains blocked, electrolysis bubbles H2/O2, chlorine hazard, CO2 scrubber, life-support chain, blue/gold crew rotation, depth column with 80-floor building and Typhoon 400 m, CLASSIFIED stamp, food crate countdown",
+    "avoid": "LED TV RGB subpixels, Voyager gold Cinzel, cyclone isobars, Health Decode clinical white, AI images with text, fake insignia, small images, static frames",
+    "notes": "16:9 only; kit tools/templates/sub_kit; sequence prefix ns_; user: no questions, 480p -> QC -> final automatically"
+  }
+}

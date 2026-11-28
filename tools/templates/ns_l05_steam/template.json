@@ -1,0 +1,13 @@
+{
+ "name": "ns_l05_steam",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 13 Nuclear_Submarine; reuse only when the user asks",
+  "kit": "sub_kit"
+ },
+ "description": "L05 pressure cooker steam lifts the whistle; same here: reactor heat boils water, steam spins turbines -> propeller + generators"
+}

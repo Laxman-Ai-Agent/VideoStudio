@@ -1,0 +1,30 @@
+<!doctype html><html><head><meta charset="utf-8">
+<script src="gsap.min.js"></script><script src="scene.js"></script>
+<link rel="stylesheet" href="studio.css"><script src="studio.js"></script>
+<script src="sk.js"></script><script src="sk2.js"></script><script src="sk3.js"></script>
+<style>/* 13 Nuclear_Submarine ns_l13_depth: L13 2014 USS Pennsylvania (real US Navy photo) stayed 140 days (~5 months) submerged; usual depth ~240 m = an 80-floor building; Typhoon (real photo) said to reach 400 m */</style></head><body>
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}">
+  <div id="stage"></div>
+</div>
+<script>
+  const { W, H, D, V, u, K, tl, E, R, at, $, mk, place, out, show, svg, key, run, canvas, atmo, shot, enter, morph, sigwipe, head, te, tag, num, callout, list, chips, stamp, doc, ring, flash, cam, lab, hull, loop, gauge, route, chain, ro, elec, cycle, depth, crews, days } = SK;
+  const T = (x) => Math.max(0, x - 172.1);
+  atmo({ a: .7 });
+  sigwipe(0, { part: "out" });
+  shot("R03", { t: 0, d: 4, mv: "pull", a: .25, crop: -8, in: "cut", box: [W * .04, H * .12, W * .5, W * .5 * 1230 / 1920], fr: true,
+    cat: ["USS PENNSYLVANIA (SSBN-735)", "U.S. NAVY PHOTO · PUBLIC DOMAIN"], until: T(181.0) });
+  num(2000, 2014, T(172.2), { x: W * .58, y: H * .1, size: 10, fmt: (v) => String(Math.round(v)), d: .9, c: K.tl, until: T(181.0) });
+  num(0, 140, T(175.6), { x: W * .58, y: H * .3, size: 16, unit: "DAYS", d: 1.2, c: K.gd, until: T(181.0) });
+  te("దాదాపు <b>5 నెలలు</b>", T(177.4), { x: W * .58, y: H * .56, c: K.gd, until: T(181.0) });
+  days([W * .06, H * .8, W * .88, H * .045], 140, T(176.0), { max: 150, d: 2.4, until: T(181.0), marks: [[90, "90", K.ink, T(177.0)], [140, "<b>140</b>", K.gd, T(178.4)]] });
+  const DP = depth([W * .04, H * .04, W * .5, H * .92], T(181.1), { max: 450, tower: [240, T(187.0)], sub: [240, T(184.6), 2.2],
+    marks: [[240, "<b>240</b> M", K.gd, T(185.2)], [400, "<b>400</b> M · TYPHOON", K.red, T(191.8)]] });
+  te("ఎంత <b>లోతుకు</b>?", T(181.4), { x: W * .58, y: H * .1, c: K.tl, until: T(189.3) });
+  head("<b>80</b> FLOORS DEEP", T(187.2), { x: W * .58, y: H * .3, size: 5.4, c: K.yl, until: T(189.3) });
+  shot("R04", { t: T(189.3), d: 4.6, mv: "pull", a: .25, crop: -8, in: "wipeL", box: [W * .58, H * .14, W * .38, W * .38 * 1447 / 1920], fr: true,
+    cat: ["TYPHOON CLASS", "U.S. DoD PHOTO · PUBLIC DOMAIN"] });
+  tag("RUSSIA", T(189.4), { x: W * .58, y: H * .62, c: K.red });
+  te("<b>400</b> మీటర్లు అంటారు", T(192.0), { x: W * .58, y: H * .72, c: K.red, size: 4.2 });
+  SK.done();
+</script>
+</body></html>

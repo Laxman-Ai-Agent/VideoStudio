@@ -1,0 +1,13 @@
+{
+ "name": "ns_l13_depth",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 13 Nuclear_Submarine; reuse only when the user asks",
+  "kit": "sub_kit"
+ },
+ "description": "L13 2014 USS Pennsylvania (real US Navy photo) stayed 140 days (~5 months) submerged; usual depth ~240 m = an 80-floor building; Typhoon (real photo) said to reach 400 m"
+}

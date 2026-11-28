@@ -1,0 +1,13 @@
+{
+ "name": "ns_l14_secret",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 13 Nuclear_Submarine; reuse only when the user asks",
+  "kit": "sub_kit"
+ },
+ "description": "L14 the real depths are a secret no country tells; no fear of fuel or air running out; only when the food runs out do they come back"
+}

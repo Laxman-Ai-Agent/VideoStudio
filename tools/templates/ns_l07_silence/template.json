@@ -1,0 +1,13 @@
+{
+ "name": "ns_l07_silence",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 13 Nuclear_Submarine; reuse only when the user asks",
+  "kit": "sub_kit"
+ },
+ "description": "L07 to stay hidden it must be silent: pressurized water reactor keeps the water under huge pressure so it never boils -> no noise"
+}

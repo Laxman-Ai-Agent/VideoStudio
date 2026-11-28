@@ -1,0 +1,13 @@
+{
+ "name": "ns_l03_food",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 13 Nuclear_Submarine; reuse only when the user asks",
+  "kit": "sub_kit"
+ },
+ "description": "L03 so fuel does not decide the days under water, food for the people does; 70 to 90 days without surfacing"
+}

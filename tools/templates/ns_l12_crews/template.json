@@ -1,0 +1,13 @@
+{
+ "name": "ns_l12_crews",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 13 Nuclear_Submarine; reuse only when the user asks",
+  "kit": "sub_kit"
+ },
+ "description": "L12 Ohio class runs Blue and Gold crews: one at sea 3 months, the other rests ashore; the small air machines matter more than the reactor"
+}
