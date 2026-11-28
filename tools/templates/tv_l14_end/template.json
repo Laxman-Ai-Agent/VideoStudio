@@ -1,0 +1,13 @@
+{
+ "name": "tv_l14_end",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 12 LED_TV_Inside; reuse only when the user asks",
+  "kit": "pixel_kit"
+ },
+ "description": "L14 end: subscribe for everyday science; LED or OLED at your home? comment"
+}

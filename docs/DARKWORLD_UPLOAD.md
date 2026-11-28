@@ -1,6 +1,7 @@
 # The Dark World: upload rules (titles, descriptions, tags, products, captions)
 
 Only for The Dark World projects (Health Decode has its own: `docs/HEALTHDECODE_UPLOAD.md`).
+Full publishing package (publishing/LONG|SHORT files, audits, sources, chapters): `docs/DARKWORLD_PUBLISHING.md`.
 Process and file shape: `docs/UPLOAD_METADATA.md`. Approved example: Aging_150 (2026-11-17).
 Sheet only, never posted to the channel by Claude.
 

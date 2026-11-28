@@ -1,0 +1,42 @@
+# Dark World 7221: publishing package (user brief 2026-11-28)
+
+Only for The Dark World channel (Telugu science, tech, space, facts, mysteries, discoveries, trending, documentaries).
+Never for Health Decode or other channels. Long 16:9 and Shorts 9:16. Every package is written fresh from the current
+video (transcript, scenes, assets, final render). Title / tag style rules stay in `docs/DARKWORLD_UPLOAD.md`
+(e.g. tags: English + Tenglish only, no Telugu letters, <= 500 chars). `metadata.json` + sheet still as before.
+
+## When
+- After the final render passes QA (chapters need the final timeline). Do not re-run Whisper, Kaggle or renders for it.
+- Never upload to YouTube; only write the files.
+
+## Where (inside the project folder, never shared)
+`<project>/publishing/LONG/` (long video) or `<project>/publishing/SHORT/` (short). Never mix.
+- LONG: title_options.txt, recommended_title.txt, youtube_description.txt, disclaimer.txt, tags.txt, hashtags.txt,
+  thumbnail_text.txt, thumbnail_prompt.txt, pinned_comment.txt, chapters.txt, sources_and_references.txt,
+  asset_attribution.txt, copyright_audit.txt, monetization_audit.txt, final_publishing_checklist.txt
+- SHORT: same without thumbnail_text, thumbnail_prompt, chapters.
+
+## Content rules
+1. Titles: 3 options + RECOMMENDED; SEO, Telugu + English, curiosity without clickbait or false claims.
+2. youtube_description.txt: ready to paste. Opening on the topic, what the viewer learns, key concepts, natural keywords
+   (no stuffing), subscribe CTA, hashtags, sources, required attributions. No sentence reused from other videos.
+3. disclaimer.txt: fits the topic (science / tech = educational and informational). Never claim it protects copyright
+   or monetization.
+4. tags.txt <= 500 chars as YouTube counts; hashtags.txt 3-5 relevant (Telugu + English).
+5. Thumbnail (LONG only): 3 short texts + recommended, a detailed AI image prompt (subject placement, hierarchy, high
+   contrast, mobile-first), no text / logos / fake brands inside the AI image, matches the video.
+6. pinned_comment.txt: one question about this video, natural Telugu + English, no engagement bait.
+7. chapters.txt (LONG only): from the final narration timing, first 00:00, short titles; verify against the final render.
+8. sources_and_references.txt: per important claim: claim, source name, URL, publication detail. Official / academic /
+   government / company docs first. Never invent; unverifiable -> NEEDS REVIEW.
+9. asset_attribution.txt: every external asset: filename, source URL, creator, exact license + URL, commercial use,
+   attribution needed, modifications. AI images: generation method + model licence (Z-Image-Turbo, Apache-2.0), never
+   "CC BY". Music / SFX checked separately ("no copyright" is not proof).
+10. copyright_audit.txt: AI images, downloaded images, photos, footage, logos, music, SFX, other. Flag doubts.
+11. monetization_audit.txt: originality, repetition (sentences, intros, outros, visual sequences, template feel),
+    copyright, factual accuracy (report corrections separately, never silently change narration), YouTube policies
+    (community, advertiser-friendly, monetization, reused / inauthentic content, copyright). Passing != approval.
+12. final_publishing_checklist.txt: every check with VERIFIED / NEEDS REVIEW / NOT VERIFIED / ISSUE FOUND; never mark
+    an incomplete check VERIFIED; list what needs a human.
+
+Never promise 100% copyright safety or guaranteed monetization.

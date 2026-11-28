@@ -1,0 +1,13 @@
+{
+ "name": "tv_l12_oled",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 12 LED_TV_Inside; reuse only when the user asks",
+  "kit": "pixel_kit"
+ },
+ "description": "L12 LED vs OLED: LED-LCD backlight controlled by the LCD; OLED pixels make their own light, switch fully off for black -> deeper blacks; LED backlight leaks some light"
+}

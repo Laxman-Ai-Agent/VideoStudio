@@ -1,0 +1,13 @@
+{
+ "name": "tv_l09_bits",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 12 LED_TV_Inside; reuse only when the user asks",
+  "kit": "pixel_kit"
+ },
+ "description": "L09 bit depth: 8-bit 256 levels per colour -> ~1.67 crore colours; 10-bit 1024 shades -> ~107 crore; 10-bit = smoother gradients"
+}

@@ -1,0 +1,13 @@
+{
+ "name": "tv_l04_backlight",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 12 LED_TV_Inside; reuse only when the user asks",
+  "kit": "pixel_kit"
+ },
+ "description": "L04 backlight makes the light first: edge-lit (LEDs at the edges) vs full-array (LEDs across the back); not seen directly"
+}

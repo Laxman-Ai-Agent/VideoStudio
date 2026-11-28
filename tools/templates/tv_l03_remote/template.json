@@ -1,0 +1,13 @@
+{
+ "name": "tv_l03_remote",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 12 LED_TV_Inside; reuse only when the user asks",
+  "kit": "pixel_kit"
+ },
+ "description": "L03 remote: button -> infrared LED sends invisible light pulses, ~38,000 changes per second -> TV sensor decodes the button -> command"
+}

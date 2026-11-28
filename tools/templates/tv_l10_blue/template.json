@@ -1,0 +1,13 @@
+{
+ "name": "tv_l10_blue",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 12 LED_TV_Inside; reuse only when the user asks",
+  "kit": "pixel_kit"
+ },
+ "description": "L10 blue LED was a long challenge; red + green existed first; 2014 Physics Nobel to Akasaki, Amano, Nakamura; blue LED made white LED lighting possible"
+}

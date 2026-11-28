@@ -84,6 +84,18 @@
         "E:/My-AI-Studio/VideoStudio/projects/The Dark World/11__28-NOV-2026__Voyager_Journey/16x9/work"
       ],
       "port": 8798
+    },
+    {
+      "name": "tv-check",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8799",
+        "--directory",
+        "E:/My-AI-Studio/VideoStudio/projects/The Dark World/12__28-NOV-2026__LED_TV_Inside/16x9/work"
+      ],
+      "port": 8799
     }
   ]
 }

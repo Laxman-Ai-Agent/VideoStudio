@@ -3,6 +3,13 @@
 Updated 2026-11-28. Phases 0-5 done, plus paper style, transitions, kinetic text, UI cards, free asset sources,
 per-video themes, quote template, timeline page (dashboard `/timeline.html`: live preview of the real templates, scene list, warnings, transport, Render button), visual-assets.json and the Visual Assets dashboard. History: `docs/CHANGELOG.md` and git log.
 
+## 12 LED_TV_Inside (2026-11-28) - FINAL DONE (The Dark World, 16:9 only)
+- `projects/The Dark World/12__28-NOV-2026__LED_TV_Inside/16x9`: 3 mp3s merged, 1.15x -> audio.mp3 (274.2 s); script.txt -> script_to_json -> align_mms (Kaggle Whisper only cross-checked: whisper_kaggle.json).
+- Theme "subpixel glow" (Kanit + Gurajada + Exo 2; graphite / RGB); kit `tools/templates/pixel_kit/{px,px2,px3}.js` (layer stack, IR pulses, backlight maps, LC light gate, subpixels, TFT, pixel zoom, gradients, frames, LED vs OLED); prefix tv_; sequences scripts/seq_a/b/c.py, rebuild.py; checks 16x9/work/{check,sheet}.html (launch tv-check).
+- 20 Kaggle images (assets/ai), 3 CC BY photos (assets/real, Nobel laureates). FINAL `16x9/output/final_16x9.mp4` QA PASS + frame QC; metadata.json, sheet synced.
+- NEW: Dark World publishing package (docs/DARKWORLD_PUBLISHING.md) -> publishing/LONG/ (scripts/make_publishing.py; re-run after any final, it also rewrites credits.txt). Pending: thumbnail, synthetic-content box, 3 sources NEEDS REVIEW.
+- Lessons: Kaggle runs one GPU job at a time (Whisper + images pushed together waited ~2 h); kaggle run.cmd needs the full path for channel subfolders; preview seek needs seek(t, false) for onUpdate-driven parts.
+
 ## 11 Voyager_Journey (2026-11-28) - FINAL DONE (The Dark World, 16:9 only)
 - `projects/The Dark World/11__28-NOV-2026__Voyager_Journey/16x9`: 4 mp3s merged, voice chain 1.10x (user asked 1.10, not 1.15) -> audio.mp3 (342.6 s). Kaggle Whisper failed (no words 185.7-199.2 s) -> script.txt -> script_to_json -> align_mms. User's later Gemini JSON not used (463 s timings, wrong audio).
 - User brief (Desktop input/readme.txt): real NASA public-domain images first, AI only as fallback, asset register + attribution. 42 images via images-api.nasa.gov -> assets/real (register 16x9/work/asset_register.csv); 27 used, no AI images.

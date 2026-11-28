@@ -1,0 +1,13 @@
+{
+ "name": "tv_l06_colour",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 12 LED_TV_Inside; reuse only when the user asks",
+  "kit": "pixel_kit"
+ },
+ "description": "L06 every pixel = red, green, blue subpixels; mixing levels makes colours; red + green = yellow; all three = white"
+}

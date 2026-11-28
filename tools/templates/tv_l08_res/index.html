@@ -1,0 +1,25 @@
+<!doctype html><html><head><meta charset="utf-8">
+<script src="gsap.min.js"></script><script src="scene.js"></script>
+<link rel="stylesheet" href="studio.css"><script src="studio.js"></script>
+<script src="px.js"></script><script src="px2.js"></script><script src="px3.js"></script>
+<style>/* 12 LED_TV_Inside tv_l08_res: L08 resolution: 4K = 3840 across x 2160 down = about 83 lakh pixels -> fine detail in a small area */</style></head><body>
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}">
+  <div id="stage"></div>
+</div>
+<script>
+  const { W, H, D, V, u, K, tl, E, R, at, $, mk, place, out, show, svg, key, run, canvas, atmo, shot, enter, morph, sigwipe, head, te, tag, num, callout, list, chips, stamp, doc, ring, flash, cam, tv, ir, wave, stack, blight, lcgate, mosaic, subpix, additive, tft, pixgrid, grad, frames, oled, chain } = PX;
+  const T = (x) => Math.max(0, x - 126.4);
+  atmo({ a: .7 });
+  head("<b>RESOLUTION</b>", T(127.1), { align: "center", y: H * .4, size: 9, until: T(128.8) });
+  tv([W * .22, H * .18, W * .56, H * .56], T(128.9), { k: "A10", until: T(139.0) });
+  chips([["4K", T(129.9), K.bl]], W * .06, H * .2, W * .2, { size: 5, until: T(139.0) });
+  num(0, 3840, T(130.8), { align: "center", y: H * .03, size: 8, unit: "PIXELS ACROSS", d: 1.6, until: T(139.0) });
+  num(0, 2160, T(133.4), { x: W * .8, y: H * .36, size: 6.4, unit: "DOWN", d: 1.4, until: T(139.0) });
+  head("3840 × 2160", T(136.4), { align: "center", y: H * .8, size: 5, c: K.yl, until: T(137.3) });
+  num(0, 8294400, T(137.4), { align: "center", y: H * .77, size: 8, unit: "PIXELS", d: 1.2, c: K.yl, until: T(139.0) });
+  tag("≈ 83 LAKH", T(138.2), { x: W * .06, y: H * .32, c: K.yl, size: 3.4, until: T(139.0) });
+  pixgrid([0, 0, W, H], T(139.0), "A10", { dive: T(139.6), z2: 9, d: 3, fx: .45, fy: .45 });
+  te("చిన్న ప్రాంతంలో <b>సూక్ష్మ వివరాలు</b>", T(140.5), { y: H * .78, z: 20 });
+  PX.done();
+</script>
+</body></html>

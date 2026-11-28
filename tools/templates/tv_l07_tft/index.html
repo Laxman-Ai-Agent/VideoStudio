@@ -1,0 +1,29 @@
+<!doctype html><html><head><meta charset="utf-8">
+<script src="gsap.min.js"></script><script src="scene.js"></script>
+<link rel="stylesheet" href="studio.css"><script src="studio.js"></script>
+<script src="px.js"></script><script src="px2.js"></script><script src="px3.js"></script>
+<style>/* 12 LED_TV_Inside tv_l07_tft: L07 TFT thin-film transistors decide each pixel's light and colour; lakhs of pixels change together -> smooth video */</style></head><body>
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}">
+  <div id="stage"></div>
+</div>
+<script>
+  const { W, H, D, V, u, K, tl, E, R, at, $, mk, place, out, show, svg, key, run, canvas, atmo, shot, enter, morph, sigwipe, head, te, tag, num, callout, list, chips, stamp, doc, ring, flash, cam, tv, ir, wave, stack, blight, lcgate, mosaic, subpix, additive, tft, pixgrid, grad, frames, oled, chain } = PX;
+  const T = (x) => Math.max(0, x - 109.0);
+  atmo({ a: .6 });
+  head("WHO CONTROLS <b>EACH PIXEL</b>?", T(109.4), { align: "center", y: H * .08, size: 4.6, until: T(113.6) });
+  const s = subpix([W * .38, H * .26, W * .24, H * .42], T(109.3), { cols: 1, rows: 1, until: T(113.6) });
+  s.all(T(109.6), [.5, .5, .5]); s.all(T(110.2), [1, 1, 1]); s.all(T(110.6), [.2, .2, .2]); s.all(T(111.2), [1, .3, .9]); s.all(T(111.8), [.2, 1, .8]);
+  te("ఎంత <b>వెలుతురు</b>?", T(110.0), { x: W * .05, y: H * .74, until: T(113.6) });
+  te("ఏ <b>రంగు</b>?", T(111.2), { x: W * .64, y: H * .74, until: T(113.6) });
+  tft([W * .05, H * .14, W * .56, H * .62], T(113.6), { cols: 11, rows: 6, scan: T(114.8), per: 1.5, loops: 6, until: T(122.4) });
+  head("<b>TFT</b>", T(113.7), { x: W * .66, y: H * .12, size: 11, c: K.yl, until: T(122.4) });
+  tag("THIN-FILM TRANSISTOR", T(114.7), { x: W * .66, y: H * .34, until: T(122.4) });
+  tag("GATE LINES · ROWS", T(115.6), { x: W * .66, y: H * .44, c: "#ffb84d", until: T(122.4) });
+  tag("DATA LINES · COLUMNS", T(116.2), { x: W * .66, y: H * .52, c: "#6fc3ff", until: T(122.4) });
+  te("<b>లక్షలాది</b> Pixels", T(118.5), { x: W * .66, y: H * .62, size: 4.8, until: T(122.4) });
+  te("<b>ఒకేసారి</b> మారుతూ", T(119.5), { x: W * .66, y: H * .74, size: 4.8, c: K.gr, until: T(122.4) });
+  shot("A02", { t: T(122.4), d: 4.2, mv: "push", in: "zoom" });
+  te("కదలికలు, రంగులు <b>నిరంతరంగా</b>", T(124.0), { y: H * .78 });
+  PX.done();
+</script>
+</body></html>

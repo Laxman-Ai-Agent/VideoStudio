@@ -1,0 +1,20 @@
+<!doctype html><html><head><meta charset="utf-8">
+<script src="gsap.min.js"></script><script src="scene.js"></script>
+<link rel="stylesheet" href="studio.css"><script src="studio.js"></script>
+<script src="px.js"></script><script src="px2.js"></script><script src="px3.js"></script>
+<style>/* 12 LED_TV_Inside tv_l14_end: L14 end: subscribe for everyday science; LED or OLED at your home? comment */</style></head><body>
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}">
+  <div id="stage"></div>
+</div>
+<script>
+  const { W, H, D, V, u, K, tl, E, R, at, $, mk, place, out, show, svg, key, run, canvas, atmo, shot, enter, morph, sigwipe, head, te, tag, num, callout, list, chips, stamp, doc, ring, flash, cam, tv, ir, wave, stack, blight, lcgate, mosaic, subpix, additive, tft, pixgrid, grad, frames, oled, chain } = PX;
+  const T = (x) => Math.max(0, x - 264.9);
+  atmo({ a: .6 });
+  shot("A19", { t: 0, d: 9.4, mv: "drift", in: "fade" });
+  te("రోజువారీ వస్తువుల వెనుక <b>Science</b>", T(265.9), { y: H * .78, until: T(270.5) });
+  chips([["SUBSCRIBE", T(269.3), K.rd]], W * .06, H * .1, W * .4, { size: 3.4 });
+  head("LED <b>or</b> OLED?", T(271.0), { align: "center", y: H * .36, size: 7 });
+  te("<b>Comment</b>లో చెప్పండి", T(273.2), { align: "center", y: H * .62 });
+  PX.done();
+</script>
+</body></html>

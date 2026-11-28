@@ -1,0 +1,13 @@
+{
+ "name": "tv_l08_res",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 12 LED_TV_Inside; reuse only when the user asks",
+  "kit": "pixel_kit"
+ },
+ "description": "L08 resolution: 4K = 3840 across x 2160 down = about 83 lakh pixels -> fine detail in a small area"
+}

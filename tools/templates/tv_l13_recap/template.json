@@ -1,0 +1,13 @@
+{
+ "name": "tv_l13_recap",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 12 LED_TV_Inside; reuse only when the user asks",
+  "kit": "pixel_kit"
+ },
+ "description": "L13 recap: one picture, many parts: backlight gives light, LCD controls it, pixels make colours, fast frames make motion"
+}
