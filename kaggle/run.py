@@ -110,7 +110,7 @@ def main(refs: list[str]) -> int:
     jobs, projects = {}, {}
     for ref in refs:
         p = find_project(ref)
-        audio = _one(p / "input", "audio")
+        audio = _one(p, "audio") or _one(p / "input", "audio")  # <fmt>/audio.mp3 is the final voice
         if not audio:
             print(f"{p.name}: no input/audio.*, skipped")
         elif is_done(p, audio):

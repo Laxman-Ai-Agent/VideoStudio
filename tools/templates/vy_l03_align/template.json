@@ -1,0 +1,13 @@
+{
+ "name": "vy_l03_align",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 11 Voyager_Journey; reuse only when the user asks",
+  "kit": "voyager_kit"
+ },
+ "description": "L03 orbits -> rare line-up every ~175 years -> one craft, four planets -> Grand Tour -> 1972 cut to Jupiter-Saturn -> V2 path kept open"
+}

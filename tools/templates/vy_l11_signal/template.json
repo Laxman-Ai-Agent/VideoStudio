@@ -1,0 +1,13 @@
+{
+ "name": "vy_l11_signal",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 11 Voyager_Journey; reuse only when the user asks",
+  "kit": "voyager_kit"
+ },
+ "description": "L11 how far: radio at light speed takes ~24 h to reach Voyager 1; send this morning -> arrives tomorrow; reply needs another day"
+}
