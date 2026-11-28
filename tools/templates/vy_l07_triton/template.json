@@ -1,0 +1,13 @@
+{
+ "name": "vy_l07_triton",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 11 Voyager_Journey; reuse only when the user asks",
+  "kit": "voyager_kit"
+ },
+ "description": "L07 Triton (Neptune's moon): nitrogen gas shoots up like a fountain from the surface = nitrogen geysers"
+}

@@ -1,0 +1,13 @@
+{
+ "name": "vy_l05_uranus",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 11 Voyager_Journey; reuse only when the user asks",
+  "kit": "voyager_kit"
+ },
+ "description": "L05 after Saturn V2 went farther; 1986 flew by Uranus: 11 new moons, 2 new rings"
+}

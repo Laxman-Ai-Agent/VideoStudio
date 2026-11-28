@@ -1,0 +1,13 @@
+{
+ "name": "vy_l09_distance",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 11 Voyager_Journey; reuse only when the user asks",
+  "kit": "voyager_kit"
+ },
+ "description": "L09 today V1 is about 25,900 crore km away, moving about 17 km/s; the farthest object humans have made"
+}

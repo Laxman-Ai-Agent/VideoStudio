@@ -1,0 +1,13 @@
+{
+ "name": "vy_l06_neptune",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 11 Voyager_Journey; reuse only when the user asks",
+  "kit": "voyager_kit"
+ },
+ "description": "L06 1989 Neptune: 6 new moons, new rings; the Great Dark Spot photographed; later it vanished"
+}

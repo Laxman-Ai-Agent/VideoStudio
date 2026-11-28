@@ -1,0 +1,13 @@
+{
+ "name": "vy_l12_power",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 11 Voyager_Journey; reuse only when the user asks",
+  "kit": "voyager_kit"
+ },
+ "description": "L12 power is the other big problem: no ordinary battery; an RTG turns heat from decaying plutonium into electricity"
+}

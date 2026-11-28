@@ -1,0 +1,13 @@
+{
+ "name": "vy_l19_summary",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 11 Voyager_Journey; reuse only when the user asks",
+  "kit": "voyager_kit"
+ },
+ "description": "L19 in all: using the planet alignment that comes about once in 175 years, two small probes reached the edge of the solar system; data may come until ~2036"
+}

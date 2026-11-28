@@ -1,0 +1,13 @@
+{
+ "name": "vy_l01_hook",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 11 Voyager_Journey; reuse only when the user asks",
+  "kit": "voyager_kit"
+ },
+ "description": "L01 hook: how do machines like Voyager reach space; built on Earth and sent; no crew, reach far planets, photos + data sent back"
+}

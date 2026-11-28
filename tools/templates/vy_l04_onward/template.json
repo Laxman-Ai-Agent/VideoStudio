@@ -1,0 +1,13 @@
+{
+ "name": "vy_l04_onward",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 11 Voyager_Journey; reuse only when the user asks",
+  "kit": "voyager_kit"
+ },
+ "description": "L04 Jupiter + Saturn findings were new to science; V2 did not stop: after Saturn, two far planets Uranus, Neptune, never visited before"
+}

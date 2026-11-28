@@ -1,0 +1,39 @@
+<!doctype html><html><head><meta charset="utf-8">
+<script src="gsap.min.js"></script><script src="scene.js"></script>
+<link rel="stylesheet" href="studio.css"><script src="studio.js"></script>
+<script src="vy.js"></script><script src="vy2.js"></script><script src="vy3.js"></script>
+<style>/* 11 Voyager_Journey vy_l15_memory: L15 more trouble: Nov 2023 V1 sent unreadable data; memory chip fault; key code moved to another memory part; useful data again by Apr 2024 */</style></head><body>
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}">
+  <div id="stage"></div>
+</div>
+<script>
+  const { W, H, D, V, u, K, tl, E, R, at, $, mk, place, out, show, svg, key, run, canvas, atmo, shot, enter, morph, sigwipe, head, te, tag, num, callout, list, chips, stamp, doc, ring, flash, cam, solar, pulse, dial24, helio, graph, switches, stream, tline, plume } = VY;
+  const T = (x) => Math.max(0, x - 237.8);
+  atmo();
+  sigwipe(0, { part: "out" });
+  shot("R36", { t: 0, d: 3.4, mv: "push", cat: ["ARTIST CONCEPT"], until: T(241.15) });
+  head("MORE <b>TROUBLE</b>", T(239.6), { y: H * .64, until: T(241.1) });
+  stream([W * .05, H * .2, W * .5, H * .56], T(241.2), { fix: T(254.4), rows: 13, cols: 30 });
+  tag("NOV 2023 · VOYAGER 1", T(241.9), { x: W * .05, y: H * .1, c: K.red, until: T(253.4) });
+  te("భూమికి <b>అర్థం కాని</b> Data", T(243.5), { y: H * .82, until: T(248.7) });
+  /* memory chip: 4x4 cells, one faulty (red), code blocks move to a spare area (green) */
+  const cx = W * .63, cy = H * .2, cs = W * .3, chip = place(mk("div", "", $("stage")), cx, cy, cs, cs); chip.style.zIndex = 9; chip.style.position = "absolute";
+  let g = `<rect x="${cs * .08}" y="${cs * .08}" width="${cs * .84}" height="${cs * .84}" rx="${u}" fill="#0d1220" stroke="${K.gd}" stroke-width="${u * .25}"/>`;
+  for (let i = 0; i < 10; i++) { const p = cs * (.14 + i * .08); g += `<rect x="${p}" y="0" width="${u * .8}" height="${cs * .08}" fill="${K.mute}"/><rect x="${p}" y="${cs * .92}" width="${u * .8}" height="${cs * .08}" fill="${K.mute}"/>` +
+    `<rect y="${p}" x="0" height="${u * .8}" width="${cs * .08}" fill="${K.mute}"/><rect y="${p}" x="${cs * .92}" height="${u * .8}" width="${cs * .08}" fill="${K.mute}"/>`; }
+  for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++) g += `<rect class="c${r}${c}" x="${cs * (.17 + c * .17)}" y="${cs * (.17 + r * .17)}" width="${cs * .14}" height="${cs * .14}" fill="#1c2742"/>`;
+  chip.innerHTML = svg(cs, cs, g);
+  show(chip, T(245.5), { opacity: 0, scale: .8 }, .6, E.pop);
+  tag("MEMORY CHIP · FAULT", T(246.6), { x: cx, y: cy + cs + u * 1.5, c: K.red, until: T(248.7) });
+  tl.to(chip.querySelector(".c11"), { attr: { fill: K.red }, duration: .2, repeat: 5, yoyo: true }, T(247.3));
+  tl.set(chip.querySelector(".c11"), { attr: { fill: K.red } }, T(248.6));
+  ["c32", "c33"].forEach((k, i) => tl.to(chip.querySelector("." + k), { attr: { fill: K.ok }, duration: .4 }, T(251.0) + i * .3));
+  const blk = place(mk("div", "", chip), cs * .34, cs * .34, cs * .14, cs * .14); Object.assign(blk.style, { position: "absolute", background: K.gd, boxShadow: `0 0 ${u}px ${K.gd}`, zIndex: 3, opacity: 0 });
+  tl.set(blk, { opacity: 1 }, T(250.2)); tl.to(blk, { left: cs * .51 + cs * .085, top: cs * .68, duration: 1.4, ease: E.io }, T(250.3)); tl.to(blk, { opacity: 0, duration: .3 }, T(251.9));
+  tag("CODE MOVED", T(250.2), { x: cx, y: cy + cs + u * 1.5, c: K.gd, until: T(253.4) });
+  te("ముఖ్యమైన <b>Code</b> మరో Memory భాగంలోకి", T(249.3), { y: H * .82, until: T(252.4) });
+  tag("APR 2024 · DATA BACK", T(253.5), { x: W * .05, y: H * .1, c: K.ok });
+  te("మళ్లీ <b>ఉపయోగకరమైన Data</b>", T(254.7), { y: H * .82, c: K.ok });
+  VY.done();
+</script>
+</body></html>

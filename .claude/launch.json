@@ -72,6 +72,18 @@
         "projects/Zumba Fitness"
       ],
       "port": 8796
+    },
+    {
+      "name": "vy-check",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8798",
+        "--directory",
+        "E:/My-AI-Studio/VideoStudio/projects/The Dark World/11__28-NOV-2026__Voyager_Journey/16x9/work"
+      ],
+      "port": 8798
     }
   ]
 }

@@ -1,0 +1,13 @@
+{
+ "name": "vy_l21_end",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 11 Voyager_Journey; reuse only when the user asks",
+  "kit": "voyager_kit"
+ },
+ "description": "L21 subscribe to The Dark World; last question: if you could send one sound on the Golden Record, which one? tell in the comments"
+}

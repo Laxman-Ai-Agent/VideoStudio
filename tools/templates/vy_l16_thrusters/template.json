@@ -1,0 +1,13 @@
+{
+ "name": "vy_l16_thrusters",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 11 Voyager_Journey; reuse only when the user asks",
+  "kit": "voyager_kit"
+ },
+ "description": "L16 in 2017 scientists fixed an old problem: thrusters unused since 1980 made to work again; behind it is constant effort"
+}

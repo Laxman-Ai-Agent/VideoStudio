@@ -1,0 +1,13 @@
+{
+ "name": "vy_l17_awe",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 11 Voyager_Journey; reuse only when the user asks",
+  "kit": "voyager_kit"
+ },
+ "description": "L17 I was amazed: fixing decades-old code on a machine a day's travel away by sending new commands is no ordinary thing"
+}

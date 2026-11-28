@@ -84,3 +84,5 @@ Older entries (2026-11-11 and earlier): docs/CHANGELOG_2026-11a.md.
 - 2026-11-20: Upload sheet: a row with Upload = DONE shows "Thumbnail uploaded" in its thumbnail cells (the thumbnail went up with the video).
 - 2026-11-20: the old sheet watcher (started before the layout change) still ran old code and wrote date-times into the time columns; time cells now keep only the time of day, watcher restarted. After a code change to the sheet: restart sheet_watch.vbs.
 - 2026-11-20: Health Decode: Date and YouTube times set from actual publish times (Y long, Z short; published 01-04). Scheduled 05/06 keep default times; Instagram/Facebook times are not on YouTube and were left as they were.
+
+- 2026-11-28: 11 Voyager_Journey (The Dark World, 16:9): voyager_kit, 20 written sequences vy_l01..l21, real NASA archive images with asset register + credits, final QA PASS; kaggle/run.py reads <fmt>/audio.mp3.

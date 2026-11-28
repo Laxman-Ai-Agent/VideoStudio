@@ -1,0 +1,29 @@
+<!doctype html><html><head><meta charset="utf-8">
+<script src="gsap.min.js"></script><script src="scene.js"></script>
+<link rel="stylesheet" href="studio.css"><script src="studio.js"></script>
+<script src="vy.js"></script><script src="vy2.js"></script><script src="vy3.js"></script>
+<style>/* 11 Voyager_Journey vy_l08_edge: L08 after Uranus/Neptune the trip went on; both probes headed to the edge; heliopause = where the solar wind fades and interstellar space begins; V1 crossed Aug 25 2012, V2 Nov 2018 */</style></head><body>
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}">
+  <div id="stage"></div>
+</div>
+<script>
+  const { W, H, D, V, u, K, tl, E, R, at, $, mk, place, out, show, svg, key, run, canvas, atmo, shot, enter, morph, sigwipe, head, te, tag, num, callout, list, chips, stamp, doc, ring, flash, cam, solar, pulse, dial24, helio, graph, switches, stream, tline, plume } = VY;
+  const T = (x) => Math.max(0, x - 130.2);
+  atmo();
+  sigwipe(0, { part: "out" });
+  shot("R42", { t: 0, d: 4.3, mv: "drift", cat: ["ARTIST CONCEPT"], until: T(134.35) });
+  head("STILL <b>GOING</b>", T(132.7), { y: H * .64, until: T(134.3) });
+  const h = helio([W * .03, H * .12, W * .94, H * .76], T(134.4), { pause: T(139.3), wind: T(142.8) });
+  te("సౌర కుటుంబం <b>అంచుల</b> వైపు", T(135.6), { y: H * .88, until: T(138.7) });
+  h.lab("SUN", h.cx - u * 2.5, h.cy + u * 6, T(134.8));
+  head("THE <b>HELIOPAUSE</b>", T(139.3), { y: H * .03, size: 5.4 });
+  h.lab("<b>HELIOPAUSE</b>", h.cx - h.rx - u * 1, h.cy - h.ry * .62 - u * 3, T(140.4), K.cy);
+  tag("SOLAR WIND", T(143.8), { x: W * .5, y: H * .2, c: K.yl, until: T(149.0) });
+  h.lab("INTERSTELLAR SPACE", u * 2, H * .05, T(145.7), K.cy);
+  te("సూర్యుడి ప్రభావం <b>ముగిసే</b> చోటు", T(146.5), { y: H * .88, until: T(149.1) });
+  tag("MISSION RECORDS", T(149.2), { x: W * .5, y: H * .2 });
+  h.cross("VOYAGER 1 · AUG 25 2012", 205, T(152.3), K.gd, { dx: -u * 22, dy: -u * 4 });
+  h.cross("VOYAGER 2 · NOV 2018", 155, T(155.5), K.cy, { dx: -u * 20, dy: u * 1 });
+  VY.done();
+</script>
+</body></html>

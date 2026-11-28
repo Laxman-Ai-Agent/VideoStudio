@@ -1,0 +1,13 @@
+{
+ "name": "vy_l15_memory",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 11 Voyager_Journey; reuse only when the user asks",
+  "kit": "voyager_kit"
+ },
+ "description": "L15 more trouble: Nov 2023 V1 sent unreadable data; memory chip fault; key code moved to another memory part; useful data again by Apr 2024"
+}

@@ -23,7 +23,7 @@
   .vy-shot .vy-miss { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: ${K.mute}; font: 600 ${u * 2.4}px var(--font-script);
     letter-spacing: .3em; background: radial-gradient(circle at 50% 45%, #1a2240, ${K.deep} 70%); }
   .vy-shot .vy-sh { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 50% 45%, transparent 52%, #020308c0 100%),
-    linear-gradient(0deg, #020308b8, transparent 32%, transparent 84%, #02030860); }
+    linear-gradient(0deg, #020308e0, #02030860 30%, transparent 45%, transparent 82%, #02030870); }
   .vy-shot .vy-tint { position: absolute; inset: 0; background: #1b2a55; mix-blend-mode: soft-light; opacity: .35; pointer-events: none; }
   .vy-shot.fr { border-radius: ${u * .4}px; box-shadow: 0 ${u * 1.8}px ${u * 6}px #000000c8, 0 0 0 ${Math.max(1, u * .15)}px #E8B04B66; }
   .vy-shot.fr .vy-sh { background: linear-gradient(0deg, #02030890, transparent 35%); }
@@ -42,7 +42,7 @@
   .vy-en b { font-weight: 700; color: var(--c, ${K.gd}); }
   .vy-en .scan { position: absolute; bottom: -.12em; height: ${Math.max(2, u * .22)}px; width: 0; background: var(--c, ${K.gd}); box-shadow: 0 0 ${u * 1.6}px var(--c, ${K.gd}); }
   .vy-te { position: absolute; font: 400 ${u * (V ? 6.4 : 5.6)}px var(--font); color: ${K.ink}; line-height: 1.45; text-shadow: 0 ${u * .3}px ${u * 2}px #000; white-space: nowrap;
-    padding-left: ${u * 2}px; }
+    padding: 0 ${u * 3}px 0 ${u * 2}px; background: linear-gradient(90deg, #020308c8, #02030890 70%, transparent); }
   .vy-te::before { content: ""; position: absolute; left: 0; top: .3em; bottom: .35em; width: ${u * .45}px; background: var(--c, ${K.gd}); box-shadow: 0 0 ${u}px var(--c, ${K.gd}); }
   .vy-te b { color: var(--c, ${K.gd}); font-weight: 400; }
   .vy-tag { position: absolute; display: flex; align-items: center; gap: ${u * .8}px; font: 700 ${u * (V ? 3.4 : 2.6)}px var(--font-script); letter-spacing: .18em;
@@ -124,6 +124,7 @@
     const e = place(mk("div", "vy-shot" + (o.fr ? " fr" : ""), o.parent), ...b), im = mk("div", "vy-im", e); if (o.tint !== false) mk("div", "vy-tint", e); mk("div", "vy-sh", e);
     if (o.tint === undefined && /^R/.test(k)) o.tint = false; /* real archive photos: no colour change */
     const s = src(k); if (s) im.style.backgroundImage = `url("${s}")`; else mk("div", "vy-miss", e, "IMAGE " + k);
+    if (o.crop) im.style.inset = -(8 + o.crop) + "%";
     im.style.transformOrigin = `${(o.fx ?? .5) * 100}% ${(o.fy ?? .5) * 100}%`;
     if (o.c) e.style.setProperty("--c", o.c);
     if (o.fr) { const m = u * 1, bw = Math.max(2, u * .22) + "px";

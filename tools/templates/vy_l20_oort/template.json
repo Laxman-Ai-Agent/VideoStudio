@@ -1,0 +1,13 @@
+{
+ "name": "vy_l20_oort",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 11 Voyager_Journey; reuse only when the user asks",
+  "kit": "voyager_kit"
+ },
+ "description": "L20 reaching the Oort Cloud beyond the solar system may still take about 300 years"
+}

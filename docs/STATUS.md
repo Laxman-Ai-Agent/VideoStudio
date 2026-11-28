@@ -1,7 +1,14 @@
 # Status
 
-Updated 2026-11-18. Phases 0-5 done, plus paper style, transitions, kinetic text, UI cards, free asset sources,
+Updated 2026-11-28. Phases 0-5 done, plus paper style, transitions, kinetic text, UI cards, free asset sources,
 per-video themes, quote template, timeline page (dashboard `/timeline.html`: live preview of the real templates, scene list, warnings, transport, Render button), visual-assets.json and the Visual Assets dashboard. History: `docs/CHANGELOG.md` and git log.
+
+## 11 Voyager_Journey (2026-11-28) - FINAL DONE (The Dark World, 16:9 only)
+- `projects/The Dark World/11__28-NOV-2026__Voyager_Journey/16x9`: 4 mp3s merged, voice chain 1.10x (user asked 1.10, not 1.15) -> audio.mp3 (342.6 s). Kaggle Whisper failed (no words 185.7-199.2 s) -> script.txt -> script_to_json -> align_mms. User's later Gemini JSON not used (463 s timings, wrong audio).
+- User brief (Desktop input/readme.txt): real NASA public-domain images first, AI only as fallback, asset register + attribution. 42 images via images-api.nasa.gov -> assets/real (register 16x9/work/asset_register.csv); 27 used, no AI images.
+- Theme "deep record" (Cinzel + Suranna + Share Tech; near-black navy / gold / cyan; max 21% alike); kit `tools/templates/voyager_kit/{vy,vy2,vy3}.js`; prefix vy_.
+- FINAL `16x9/output/final_16x9.mp4` QA PASS + frame QC; metadata.json; credits via `scripts/make_credits.py` (pipeline overwrites credits.txt: re-run it after a final); sheet synced; thumbnail pending.
+- kaggle/run.py now reads `<fmt>/audio.mp3` first.
 
 ## Zumba Fitness 04 Zumba_Interval_Lactate + 05 Spot_Reduction_Myth (2026-11-26) - FINALS DONE
 - Two independent 9:16 shorts from Desktop input / input - 2 (raw 01.mp3 -> voice chain 1.15x): `projects/Zumba Fitness/04__26-NOV-2026__Zumba_Interval_Lactate` (83.6 s), `05__26-NOV-2026__Spot_Reduction_Myth` (76.5 s). script.txt -> script_to_json -> align_mms -> transcript (no Whisper).

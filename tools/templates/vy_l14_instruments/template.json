@@ -1,0 +1,13 @@
+{
+ "name": "vy_l14_instruments",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 11 Voyager_Journey; reuse only when the user asks",
+  "kit": "voyager_kit"
+ },
+ "description": "L14 less power -> instruments switched off one by one; 10 per probe at first, only a few now; LECP off on V2 Mar 2025, on V1 Apr 2026"
+}

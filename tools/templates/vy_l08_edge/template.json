@@ -1,0 +1,13 @@
+{
+ "name": "vy_l08_edge",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 11 Voyager_Journey; reuse only when the user asks",
+  "kit": "voyager_kit"
+ },
+ "description": "L08 after Uranus/Neptune the trip went on; both probes headed to the edge; heliopause = where the solar wind fades and interstellar space begins; V1 crossed Aug 25 2012, V2 Nov 2018"
+}
