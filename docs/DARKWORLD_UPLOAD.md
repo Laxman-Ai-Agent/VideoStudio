@@ -88,7 +88,7 @@ Sheet only, never posted to the channel by Claude.
   4. One "Next ఏ topic కావాలి? Comments లో చెప్పండి" line (ideas for the next videos).
   5. Long video: one key-moment timestamp ("... 1:10 దగ్గర చూడండి"); timestamps in comments are clickable.
   6. Later changes go in as a "📌 Update: ..." line (the user edits the pinned comment on YouTube).
-  7. Ends with "ℹ️ Educational only. Sources in the description." (+ "not medical advice" on health-related topics).
+  7. Ends with a short educational / sources note in fresh words each video (2026-11-28; was the fixed "ℹ️ Educational only. Sources in the description.") (+ "not medical advice" on health-related topics).
   8. 3-4 lines, no links (spam filter), no subscribe link.
   9. Shorts pinned comment: the question + "Full video: Short పైన ఉన్న related video link నొక్కండి 🔗" (remind the
      user to set the Short's Related video in YouTube Studio) + the short disclaimer.
@@ -103,11 +103,26 @@ The templates below are a base, not a form to copy. Every video gets its own wri
 - Claude may change the structure when the content needs it: add a section (e.g. a timeline for a history topic,
   "key numbers" for a data-heavy one, a comparison for "X vs Y"), drop one that does not fit, reorder, pick other
   emojis and hashtags.
-- Kept word for word: the About block and the disclaimer text the user wrote (plus the safety lines these rules add).
 - The safety rules above never change with the content.
 
+## No repeated text, no "AI-written" feel (user, 2026-11-28; replaces "About block / disclaimer kept word for word")
+YouTube's repetitious / inauthentic-content policy looks at sameness across a channel. Every description, caption and
+pinned comment is written fresh for its video:
+- No paragraph or line copied from another video: the channel intro ("about") and the disclaimer are 1-2 short lines
+  written for THIS topic (what is simplified here, which visuals are AI, why the topic matters), never the old blocks.
+  Legal meaning stays (educational purpose, AI visuals, affiliate disclosure when links exist), the wording changes.
+- Vary the shape: section names, order, emoji or none, bullets vs short paragraphs, where the chapters sit. Never the
+  same skeleton (hook -> "In this video, we explore" -> "WHAT YOU WILL DISCOVER" -> ...) video after video.
+- Sound like the channel's own voice, not a generator: first person ("నేను", "మనం"), concrete details from the
+  script (numbers, names, one surprising moment), the creator's own opinion where the script has one. Avoid filler
+  ("fascinating", "delve", "journey", "in today's video", "unlock", "dive deep", "Welcome to ...!", "cinematic
+  documentary storytelling", "expand knowledge", "from a different perspective").
+- Check before saving: `tools\.venv\Scripts\python.exe tools\desc_check.py <fmt>/output/metadata.json` -> PASS = no line
+  shared with another video and < 10 % of its 6-word phrases used elsewhere. Fix and re-check on FAIL.
+
 ## Description templates
-Long video (16x9) and Shorts (9x16) `metadata.json` "description". Fill the [brackets]; keep the fixed lines.
+Long video (16x9) and Shorts (9x16) `metadata.json` "description". Old base only (2026-11-18): since 2026-11-28 nothing in it
+is fixed text; see "No repeated text" above, every line is written fresh.
 Rules the user approved: the first ~150 characters (shown in search) = curiosity question + main keyword, one Telugu
 line first; keywords inside natural sentences (no comma keyword lists: YouTube can treat them as spam); no markdown
 `#` / `###` (YouTube shows them as plain text); topic hashtags first (the first 3 show above the title).

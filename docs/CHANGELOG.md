@@ -85,6 +85,7 @@ Older entries (2026-11-11 and earlier): docs/CHANGELOG_2026-11a.md.
 - 2026-11-20: the old sheet watcher (started before the layout change) still ran old code and wrote date-times into the time columns; time cells now keep only the time of day, watcher restarted. After a code change to the sheet: restart sheet_watch.vbs.
 - 2026-11-20: Health Decode: Date and YouTube times set from actual publish times (Y long, Z short; published 01-04). Scheduled 05/06 keep default times; Instagram/Facebook times are not on YouTube and were left as they were.
 
+- 2026-11-28: tools/desc_check.py (description repetition check); Dark World rule: no fixed About / disclaimer blocks, every description fresh; 11-13 packages rewritten.
 - 2026-11-28: 13 Nuclear_Submarine (The Dark World, 16:9): sub_kit, 15 written sequences ns_l01..l15, 30 Kaggle images + 4 public-domain US Navy photos, final QA PASS, publishing package.
 - 2026-11-28: 12 LED_TV_Inside (The Dark World, 16:9): pixel_kit, 14 written sequences tv_l01..l14, 20 Kaggle images + 3 CC BY photos, final QA PASS; Dark World publishing package (docs/DARKWORLD_PUBLISHING.md, publishing/LONG).
 - 2026-11-28: 11 Voyager_Journey (The Dark World, 16:9): voyager_kit, 20 written sequences vy_l01..l21, real NASA archive images with asset register + credits, final QA PASS; kaggle/run.py reads <fmt>/audio.mp3.
