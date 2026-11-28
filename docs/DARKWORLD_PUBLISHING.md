@@ -21,6 +21,10 @@ File names (user update 2026-11-28, replaces title_options / recommended_title /
   pinned_comment.txt, sources.txt, asset_attribution.txt, copyright_audit.txt, monetization_audit.txt. No chapters,
   no thumbnail files, no long-video metadata.
 - Runs inside the production workflow after the final; never interrupts or re-runs a render.
+- Also `<fmt>/output/youtube_description.txt` (user 2026-11-28): one upload sheet next to the final, every part under a
+  heading between `====` lines: recommended title, title options, description, tags (+ count), hashtags, products
+  (Amazon / Flipkart search names), pinned comment, Facebook caption, Instagram caption. The final video in output/ is
+  renamed to the recommended title (characters Windows forbids, e.g. `?`, dropped).
 
 ## Content rules
 1. Titles: 3 options + RECOMMENDED; SEO, Telugu + English, curiosity without clickbait or false claims.
