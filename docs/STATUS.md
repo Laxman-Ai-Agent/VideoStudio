@@ -16,6 +16,7 @@ per-video themes, quote template, timeline page (dashboard `/timeline.html`: liv
 - Theme "deep record" (Cinzel + Suranna + Share Tech; near-black navy / gold / cyan; max 21% alike); kit `tools/templates/voyager_kit/{vy,vy2,vy3}.js`; prefix vy_.
 - FINAL `16x9/output/final_16x9.mp4` QA PASS + frame QC; metadata.json; credits via `scripts/make_credits.py` (pipeline overwrites credits.txt: re-run it after a final); sheet synced; thumbnail pending.
 - kaggle/run.py now reads `<fmt>/audio.mp3` first.
+- Publishing package publishing/LONG written 2026-11-28 (scripts/make_publishing.py). ISSUE: narration + 2 counters say 25,900 crore km, correct ~2,590 crore km (NASA >16 billion miles): correction in description / pinned comment; fixing the video needs a re-recorded line + re-render of scenes 9-10. Sheet still has the old title (fills empty cells only).
 
 ## Zumba Fitness 04 Zumba_Interval_Lactate + 05 Spot_Reduction_Myth (2026-11-26) - FINALS DONE
 - Two independent 9:16 shorts from Desktop input / input - 2 (raw 01.mp3 -> voice chain 1.15x): `projects/Zumba Fitness/04__26-NOV-2026__Zumba_Interval_Lactate` (83.6 s), `05__26-NOV-2026__Spot_Reduction_Myth` (76.5 s). script.txt -> script_to_json -> align_mms -> transcript (no Whisper).
