@@ -1,0 +1,13 @@
+{
+ "name": "pn_l05_who",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Pneumonia 09; reuse only when the user asks",
+  "kit": "zumba_kit"
+ },
+ "description": "WHO: the biggest infection killer of children under five; WHO and CDC reports; let's watch the battle inside the air sacs"
+}

@@ -1,0 +1,13 @@
+{
+ "name": "pn_l13_alert",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Pneumonia 09; reuse only when the user asks",
+  "kit": "zumba_kit"
+ },
+ "description": "the toxin damages the alveoli wall cells; the alveolar macrophages on guard go on ALERT"
+}

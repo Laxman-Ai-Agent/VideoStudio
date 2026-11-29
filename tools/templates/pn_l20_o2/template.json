@@ -1,0 +1,13 @@
+{
+ "name": "pn_l20_o2",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Pneumonia 09; reuse only when the user asks",
+  "kit": "zumba_kit"
+ },
+ "description": "behind the signs: oxygen cannot pass from pus-filled sacs into the blood; blood oxygen drops, the brain speeds up breathing: breathless, fast breathing"
+}

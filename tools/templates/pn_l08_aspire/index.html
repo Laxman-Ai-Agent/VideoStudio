@@ -1,0 +1,30 @@
+<!doctype html><html><head><meta charset="utf-8">
+<script src="gsap.min.js"></script><script src="scene.js"></script>
+<link rel="stylesheet" href="studio.css"><script src="studio.js"></script>
+<script src="zf.js"></script>
+<style>/* Pneumonia 09 pn_l08_aspire: sometimes food or water slips into the windpipe by mistake and starts the infection */</style></head><body>
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}">
+  <div id="stage"></div>
+</div>
+<script>
+  const { W, H, D, V, u, K, tl, E, R, $, mk, place, out, show, svg, run, canvas, cell, atmo, motes, shot, enter, dim, big, tag, callout, ripple, glow, thru, flash, cam } = ZF;
+  const T = (x) => Math.max(0, x - 76.4);
+  function chips(items, y0, tm, o = {}) { const es = items.map(([txt, t, c], i) => { const e = tag(txt, t, { x: W * .08, y: y0 + i * u * 8, c });
+      tl.fromTo(e, { x: -u * 20 }, { x: 0, duration: .45, ease: E.snap, immediateRender: false }, t); return e; });
+    if (tm != null) es.forEach((e, i) => tl.to(e, { x: W * .3, y: (1 - i) * u * 8, scale: .4, autoAlpha: 0, duration: .45, ease: E.out }, tm + i * .04)); return es; }
+
+  const drop = (es, t) => es.forEach((e, i) => out(e, t + i * .05));
+
+  atmo();
+  const a = shot("L15", { t: 0, d: 7.2, mv: "push", in: "thru", ph: "flow" });
+  thru(T(76.4));
+  tag("SOMETIMES", T(76.69), { align: "center", y: H * .07, c: K.cy, until: T(79.6) });
+  const ch = chips([["FOOD", T(77.95), K.am], ["WATER", T(79.16), K.sky]], H * .18, null);
+  dim(a, T(79.6), T(81.5), .3);
+  big("WRONG PIPE", T(79.7), { y: H * .14, size: 15, c: K.co, g: K.co, until: T(81.5) });
+  callout(W * .52, H * .5, W * .16, H * .06, "WINDPIPE", T(80.3), { c: K.cy, r: u * 8, until: T(83.5) });
+  tag("INFECTION", T(82.34), { x: W * .08, y: H * .4, c: K.am, until: T(83.5) });
+  drop(ch, T(81.5));
+  ZF.done();
+</script>
+</body></html>

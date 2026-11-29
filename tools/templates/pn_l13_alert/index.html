@@ -1,0 +1,26 @@
+<!doctype html><html><head><meta charset="utf-8">
+<script src="gsap.min.js"></script><script src="scene.js"></script>
+<link rel="stylesheet" href="studio.css"><script src="studio.js"></script>
+<script src="zf.js"></script>
+<style>/* Pneumonia 09 pn_l13_alert: the toxin damages the alveoli wall cells; the alveolar macrophages on guard go on ALERT */</style></head><body>
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}">
+  <div id="stage"></div>
+</div>
+<script>
+  const { W, H, D, V, u, K, tl, E, R, $, mk, place, out, show, svg, run, canvas, cell, atmo, motes, shot, enter, dim, big, tag, callout, ripple, glow, thru, flash, cam } = ZF;
+  const T = (x) => Math.max(0, x - 116.9);
+  atmo();
+  const a = shot("L24", { t: 0, d: 3.3, mv: "push", in: "thru", ph: "fat", until: T(120.25) });
+  thru(T(116.9), { c: "#D9F99D" });
+  tag("ALVEOLI WALL CELLS", T(117.8), { align: "center", y: H * .07, c: K.cy, until: T(120.2) });
+  dim(a, T(119.0), null, .3);
+  big("DAMAGED", T(119.14), { y: H * .2, size: 16, c: K.co, g: K.co, until: T(120.2) });
+  cam(T(119.2), .07, { x: u }); cam(T(119.27), .2, { x: 0 });
+  const b = shot("L25", { t: T(120.2), d: 4.4, mv: "dive", a: .35, in: "thru", ph: "muscle" });
+  thru(T(120.2), { c: "#FECDD3" });
+  callout(W * .5, H * .48, W * .16, -H * .22, "ALVEOLAR MACROPHAGE", T(121.77), { c: K.co, r: u * 13 });
+  ripple(W * .5, H * .48, T(123.6), { c: K.co, r: u * 45, every: .35 });
+  big("ALERT!", T(123.77), { y: H * .5, size: 13, c: K.yl, g: K.co });
+  ZF.done();
+</script>
+</body></html>

@@ -1,0 +1,13 @@
+{
+ "name": "pn_l03_define",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Pneumonia 09; reuse only when the user asks",
+  "kit": "zumba_kit"
+ },
+ "description": "a cold-like infection travels deep into the lungs; PNEUMONIA = infection in the air sacs, filled with fluid and pus"
+}

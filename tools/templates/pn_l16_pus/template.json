@@ -1,0 +1,13 @@
+{
+ "name": "pn_l16_pus",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Pneumonia 09; reuse only when the user asks",
+  "kit": "zumba_kit"
+ },
+ "description": "plasma fluid and proteins leak in too; bacteria + dead neutrophils + fluid = yellow PUS; the air sacs fill with pus"
+}

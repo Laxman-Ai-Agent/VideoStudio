@@ -1,0 +1,13 @@
+{
+ "name": "pn_l14_eat",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Pneumonia 09; reuse only when the user asks",
+  "kit": "zumba_kit"
+ },
+ "description": "MACROPHAGES swallow and kill invaders, big immune soldiers; while eating bacteria they send CYTOKINES, emergency signals, into the blood"
+}

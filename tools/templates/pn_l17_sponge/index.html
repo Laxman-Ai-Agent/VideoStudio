@@ -1,0 +1,26 @@
+<!doctype html><html><head><meta charset="utf-8">
+<script src="gsap.min.js"></script><script src="scene.js"></script>
+<link rel="stylesheet" href="studio.css"><script src="studio.js"></script>
+<script src="zf.js"></script>
+<style>/* Pneumonia 09 pn_l17_sponge: like a soaked sponge, that part of the lung turns HEAVY and STIFF, unable to take in air */</style></head><body>
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}">
+  <div id="stage"></div>
+</div>
+<script>
+  const { W, H, D, V, u, K, tl, E, R, $, mk, place, out, show, svg, run, canvas, cell, atmo, motes, shot, enter, dim, big, tag, callout, ripple, glow, thru, flash, cam } = ZF;
+  const T = (x) => Math.max(0, x - 164.6);
+  atmo();
+  const a = shot("L32", { t: 0, d: 2.7, mv: "pull", in: "thru", ph: "fat", until: T(167.25) });
+  thru(T(164.6));
+  tag("SOAKED SPONGE", T(166.14), { align: "center", y: H * .08, c: K.yl, until: T(167.2) });
+  tl.fromTo(a.im, { y: -u * 4 }, { y: u * 6, duration: .5, ease: "bounce.out", immediateRender: false }, T(166.2));
+  const b = shot("L33", { t: T(167.2), d: 4.5, mv: "push", in: "thru", ph: "fat" });
+  thru(T(167.2), { c: "#FDE68A" });
+  tag("LUNG", T(167.24), { align: "center", y: H * .07, c: K.cy, until: T(169.3) });
+  dim(b, T(169.3), null, .3);
+  big("HEAVY", T(169.4), { y: H * .14, size: 20, c: K.am, g: K.am });
+  tag("STIFF", T(170.2), { align: "center", y: H * .4, c: K.co, size: 5 });
+  cam(T(169.45), .07, { y: u * 1.4 }); cam(T(169.52), .2, { y: 0 });
+  ZF.done();
+</script>
+</body></html>

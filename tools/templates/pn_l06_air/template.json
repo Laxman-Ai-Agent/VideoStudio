@@ -1,0 +1,13 @@
+{
+ "name": "pn_l06_air",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Pneumonia 09; reuse only when the user asks",
+  "kit": "zumba_kit"
+ },
+ "description": "it starts with the air we breathe; coughs and sneezes spray droplets full of germs"
+}

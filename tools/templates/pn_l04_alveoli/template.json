@@ -1,0 +1,13 @@
+{
+ "name": "pn_l04_alveoli",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Pneumonia 09; reuse only when the user asks",
+  "kit": "zumba_kit"
+ },
+ "description": "the air sacs are ALVEOLI, like bunches of grapes at the ends of the lungs, with very thin walls; oxygen passes into the blood from here"
+}

@@ -1,0 +1,13 @@
+{
+ "name": "pn_l09_guard",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Pneumonia 09; reuse only when the user asks",
+  "kit": "zumba_kit"
+ },
+ "description": "a guard system always works in the airways from throat to lungs; CILIA, fine hairs on the inner walls"
+}

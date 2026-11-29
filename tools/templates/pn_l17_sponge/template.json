@@ -1,0 +1,13 @@
+{
+ "name": "pn_l17_sponge",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Pneumonia 09; reuse only when the user asks",
+  "kit": "zumba_kit"
+ },
+ "description": "like a soaked sponge, that part of the lung turns HEAVY and STIFF, unable to take in air"
+}

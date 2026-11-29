@@ -1,0 +1,13 @@
+{
+ "name": "pn_l08_aspire",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Pneumonia 09; reuse only when the user asks",
+  "kit": "zumba_kit"
+ },
+ "description": "sometimes food or water slips into the windpipe by mistake and starts the infection"
+}

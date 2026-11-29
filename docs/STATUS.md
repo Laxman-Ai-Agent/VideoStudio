@@ -3,11 +3,11 @@
 Updated 2026-11-29. Phases 0-5 done, plus paper style, transitions, kinetic text, UI cards, free asset sources,
 per-video themes, quote template, timeline page (dashboard `/timeline.html`: live preview of the real templates, scene list, warnings, transport, Render button), visual-assets.json and the Visual Assets dashboard. History: `docs/CHANGELOG.md` and git log.
 
-## Healthdecode 09 Pneumonia (2026-11-29) - 9:16 FINAL DONE, 16:9 waiting for the user's JSON
+## Healthdecode 09 Pneumonia (2026-11-29) - BOTH FINALS DONE (9:16 + 16:9)
 - `projects/Healthdecode/09__29-NOV-2026__Pneumonia/{16x9,9x16}` from Desktop input (readme master prompt): originals in `<fmt>/input/`, 16x9 3 mp3s merged, pro_bass 1.15x -> `<fmt>/converted/audio_1.15x.mp3` -> `<fmt>/audio.mp3`; `input/gemini.json` per format (16x9 still `{}`).
 - 9x16: user's gemini.json -> align_mms -> transcript; theme "flooded breath" (readme Health Decode dark cellular look, zumba_kit, prefix pn_); 21 Kaggle stills P01-P21; sequences pn_v01..v09 (`scripts/seq_v01_v05.py`, `seq_v06_v09.py`, `rebuild.py 9x16`). FINAL `9x16/output/final_9x16.mp4` (1080x1920, 85.7 s) QA PASS + frame QC; metadata.json; sheet synced.
 - Lesson: never name a top-level sequence const `top` (window.top clash freezes the scene).
-- Next: 16x9 when the user fills `16x9/input/gemini.json` (then 16x9 metadata with title options, FB / IG captions, products).
+- 16x9: gemini.json -> align_mms (547 words, old timings off 4.6 s avg); same theme; 45 landscape Kaggle stills L01-L45 (`scripts/make_prompts_long.py`); 27 sequences pn_l01..l27 (`scripts/jsl.py` helpers: journey route strip, gauge, x2 doubling counter + the short's tide / chips / O2; `seq_l01_l07.py` .. `seq_l22_l27.py`, `rebuild.py 16x9`). 480p QA PASS + frame QC (3 overlap fixes), FINAL `16x9/output/final_16x9.mp4` (1920x1080, 258.0 s) QA PASS; metadata.json (`scripts/make_meta_long.py`: 5 titles, chapters, products, FB / IG Reel captions); sheet synced.
 
 ## 13 Nuclear_Submarine (2026-11-28) - FINAL DONE (The Dark World, 16:9 only)
 - `projects/The Dark World/13__28-NOV-2026__Nuclear_Submarine/16x9`: 3 mp3s merged, 1.15x -> audio.mp3 (218.2 s); script.txt -> script_to_json -> align_mms (no Whisper).

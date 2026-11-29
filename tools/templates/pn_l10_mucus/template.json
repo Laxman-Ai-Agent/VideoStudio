@@ -1,0 +1,13 @@
+{
+ "name": "pn_l10_mucus",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Pneumonia 09; reuse only when the user asks",
+  "kit": "zumba_kit"
+ },
+ "description": "germs trapped in sticky MUCUS are swept upward by the hairs all the time"
+}
