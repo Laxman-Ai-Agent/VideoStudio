@@ -1,0 +1,26 @@
+<!doctype html><html><head><meta charset="utf-8">
+<script src="gsap.min.js"></script><script src="scene.js"></script>
+<link rel="stylesheet" href="studio.css"><script src="studio.js"></script>
+<script>window.VK_AR = {"R10": 0.75, "R11": 0.7585, "L17": 1.75, "R12": 0.832, "R13": 0.7467};</script>
+<script src="vk.js"></script><script src="vk2.js"></script>
+<style>/* 15 Voynich_Manuscript vm_l05_pools: L05 green and blue pools with groups of people; last part medicine-jar drawings beside long text */</style></head><body>
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}">
+  <div id="stage"></div>
+</div>
+<script>
+  const { W, H, D, V, u, K, tl, E, R, $, mk, place, out, show, svg, run, canvas, atmo, shot, enter, morph, sigwipe, head, te, tag, num, callout, list, chips, stamp, doc, ring, flash, cam,
+          lab, folio, glyphs, decoder, ruler, stack, zipf, seals, letter, trail, slivers } = VK;
+  const T = (x) => Math.max(0, x - 56.1);
+  atmo({ a: .7 });
+  folio("R10", [W * .04, H * .05, W * .32, H * .78], T(56.1), { lab: "BALNEOLOGICAL", c: K.tl, rot: -2, until: T(61.1) });
+  folio("R11", [W * .38, H * .05, W * .32, H * .78], T(57.2), { c: K.tl, z: 12, until: T(61.1) });
+  head("GREEN & <b>BLUE</b> POOLS", T(57.4), { x: W * .72, y: H * .2, size: 3.8, c: K.tl, until: T(61.1) });
+  callout(W * .55, H * .62, W * .2, H * .06, "GROUPS OF PEOPLE", T(59.6), { c: K.gd, z: 20, until: T(61.1) });
+  shot("L17", { t: T(61.1), d: 4.6, mv: "drift", a: .6, in: "fade" });
+  folio("R12", [W * .05, H * .06, W * .36, H * .8], T(61.2), { lab: "PHARMACEUTICAL", c: K.gd, rot: -2, z: 12 });
+  head("MEDICINE <b>JARS</b>", T(62.0), { x: W * .3, y: H * .86, size: 4.6, z: 22, until: T(64.1) });
+  folio("R13", [W * .6, H * .06, W * .36, H * .8], T(63.6), { lab: "LONG TEXT", c: K.gd, rot: 2, z: 13 });
+  te("పక్కనే <b>పొడవైన రాతలు</b>", T(64.2), { x: W * .3, y: H * .84, z: 22 });
+  VK.done();
+</script>
+</body></html>

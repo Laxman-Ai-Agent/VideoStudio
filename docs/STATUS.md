@@ -9,6 +9,14 @@ per-video themes, quote template, timeline page (dashboard `/timeline.html`: liv
 - Kaggle D01-D40 photoreal; 15 redone (the prompt word IMAX drew a logo -> never put brand words in prompts); D17 suit patches blurred. Sequences cd_c01..c18 (scripts/seq_a/b/c.py).
 - FINAL `16x9/output/Challenger Deep 11 కి.మీ లోతులో అసలు ఏముంది in Telugu.mp4` (1920x1080, 5:19) QA PASS + frame QC; publishing/LONG (13 files + checklist), metadata, desc_check PASS, sheet synced. Pending: thumbnail (user), sources NEEDS REVIEW.
 
+## 15 Voynich_Manuscript (2026-11-29) - BOTH FINALS DONE (The Dark World, 16:9 + 9:16)
+- `projects/The Dark World/15__29-NOV-2026__Voynich_Manuscript/{16x9,9x16}` from Desktop input (readme master prompt): originals moved (md5), 16x9 3 mp3s merged, pro_bass 1.15x -> `<fmt>/audio.mp3` (202.0 s / 60.4 s); user's Gemini JSONs -> `input/gemini.json` -> align_mms -> transcripts.
+- Theme "cipher vellum" (Cormorant Garamond + Sree Krushnadevaraya + Special Elite; ink-brown / ochre / verdigris / lapis / crimson; max 25% alike 13); kit `tools/templates/cipher_kit/{vk,vk2}.js`; prefix vm_; sequences `scripts/seq_v.py`, `seq_l1.py`, `seq_l2.py`, `rebuild.py <fmt>`.
+- Images: 14 Beinecke MS 408 folios + Voynich, Friedman, Rudolf II (public domain) + 2 Beinecke photos (CC BY-SA 4.0 / CC BY 3.0, credited) in assets/real (sources.json); 50 Kaggle stills (L01-L38, S01-S12) generated in ONE run merged with Challenger Deep's queued batch (user's word; kaggle/.work/cd14b_vm15.json).
+- Browser checks headless: `scripts/qa_frames.mjs <fmt> [scene:t,...]` (puppeteer-core from the hyperframes engine, file://, no server; the preview_start server was denied).
+- FINALS QA PASS + frame QC, renamed to their titles in `<fmt>/output/`; publishing/LONG + SHORT (`scripts/make_publishing.py <fmt>`, desc_check PASS), metadata.json, sheet synced, Dark_World_Channel/README.txt. Pending: thumbnail, 3 sources NEEDS REVIEW, synthetic-content box.
+- Lesson: a class named `tx` inside a kit clashes with studio.css (top set) -> use unique class names.
+
 ## Healthdecode 09 Pneumonia (2026-11-29) - BOTH FINALS DONE (9:16 + 16:9)
 - `projects/Healthdecode/09__29-NOV-2026__Pneumonia/{16x9,9x16}` from Desktop input (readme master prompt): originals in `<fmt>/input/`, 16x9 3 mp3s merged, pro_bass 1.15x -> `<fmt>/converted/audio_1.15x.mp3` -> `<fmt>/audio.mp3`; `input/gemini.json` per format (16x9 still `{}`).
 - 9x16: user's gemini.json -> align_mms -> transcript; theme "flooded breath" (readme Health Decode dark cellular look, zumba_kit, prefix pn_); 21 Kaggle stills P01-P21; sequences pn_v01..v09 (`scripts/seq_v01_v05.py`, `seq_v06_v09.py`, `rebuild.py 9x16`). FINAL `9x16/output/final_9x16.mp4` (1080x1920, 85.7 s) QA PASS + frame QC; metadata.json; sheet synced.

@@ -1,0 +1,13 @@
+{
+ "name": "vm_l07_journey",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 15 Voynich_Manuscript; reuse only when the user asks",
+  "kit": "cipher_kit"
+ },
+ "description": "L07 its journey: Jacobus de Tepenec on the first page, apothecary of Emperor Rudolf II in Prague; belief the emperor bought it, no record"
+}

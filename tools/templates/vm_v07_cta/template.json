@@ -1,0 +1,13 @@
+{
+ "name": "vm_v07_cta",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 15 Voynich_Manuscript; reuse only when the user asks",
+  "kit": "cipher_kit"
+ },
+ "description": "V07 the real truth behind it is still not found; follow for more interesting things"
+}

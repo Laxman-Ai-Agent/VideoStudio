@@ -1,0 +1,13 @@
+{
+ "name": "vm_l04_herbal",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 15 Voynich_Manuscript; reuse only when the user asks",
+  "kit": "cipher_kit"
+ },
+ "description": "L04 colourful plant drawings: big roots, twisted stems, strange leaves; most match no plant on earth; then circular star charts"
+}

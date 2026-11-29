@@ -1,0 +1,13 @@
+{
+ "name": "vm_l10_zipf",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 15 Voynich_Manuscript; reuse only when the user asks",
+  "kit": "cipher_kit"
+ },
+ "description": "L10 in any language a few words come very often, most rarely (like 'ani' in Telugu) = Zipf's law; Voynich text follows it; some traits fit no known language"
+}

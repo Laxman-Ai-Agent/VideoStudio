@@ -1,0 +1,29 @@
+<!doctype html><html><head><meta charset="utf-8">
+<script src="gsap.min.js"></script><script src="scene.js"></script>
+<link rel="stylesheet" href="studio.css"><script src="studio.js"></script>
+<script>window.VK_AR = {};</script>
+<script src="vk.js"></script><script src="vk2.js"></script>
+<style>/* 15 Voynich_Manuscript vm_l10_zipf: L10 in any language a few words come very often, most rarely (like 'ani' in Telugu) = Zipf's law; Voynich text follows it; some traits fit no known language */</style></head><body>
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}">
+  <div id="stage"></div>
+</div>
+<script>
+  const { W, H, D, V, u, K, tl, E, R, $, mk, place, out, show, svg, run, canvas, atmo, shot, enter, morph, sigwipe, head, te, tag, num, callout, list, chips, stamp, doc, ring, flash, cam,
+          lab, folio, glyphs, decoder, ruler, stack, zipf, seals, letter, trail, slivers } = VK;
+  const T = (x) => Math.max(0, x - 135.83);
+  atmo({ a: .7, cx: .3 });
+  zipf([W * .05, H * .16, W * .5, H * .64], T(136.0), { n: 10, words: ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10"], vt: T(150.6) });
+  tag("WORD RANK", T(136.2), { x: W * .05, y: H * .07 });
+  head("A FEW WORDS: <b>OFTEN</b>", T(136.7), { x: W * .6, y: H * .14, size: 4, until: T(138.5) });
+  head("MOST WORDS: <b>RARELY</b>", T(138.6), { x: W * .6, y: H * .14, size: 4, c: K.tl, until: T(140.5) });
+  te("తెలుగులో <b>‘అని’</b> లాగా", T(140.6), { x: W * .6, y: H * .3, until: T(143.9) });
+  te("మళ్లీ <b>మళ్లీ</b>", T(142.4), { x: W * .6, y: H * .46, c: K.yl, until: T(143.9) });
+  head("ZIPF'S <b>LAW</b>", T(144.4), { x: W * .6, y: H * .2, size: 6.4, until: T(149.8) });
+  te("నిజమైన భాషల <b>లెక్క</b>", T(146.4), { x: W * .6, y: H * .42, until: T(149.8) });
+  tag("VOYNICH TEXT", T(150.5), { x: W * .3, y: H * .2, c: K.bl });
+  stamp("SAME PATTERN", W * .6, H * .24, T(152.6), { c: K.gr, size: 6, until: T(154.05) });
+  decoder(W * .77, H * .48, H * .3, T(154.1), { fail: T(155.5) });
+  te("కొన్ని లక్షణాలు <b>సరిపోవు</b>", T(154.6), { x: W * .58, y: H * .86 });
+  VK.done();
+</script>
+</body></html>

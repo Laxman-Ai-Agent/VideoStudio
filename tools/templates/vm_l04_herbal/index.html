@@ -1,0 +1,31 @@
+<!doctype html><html><head><meta charset="utf-8">
+<script src="gsap.min.js"></script><script src="scene.js"></script>
+<link rel="stylesheet" href="studio.css"><script src="studio.js"></script>
+<script>window.VK_AR = {"R03": 0.7122, "R06": 0.7819, "R05": 0.7682, "L13": 1.75, "R07": 0.75, "R08": 1.2621};</script>
+<script src="vk.js"></script><script src="vk2.js"></script>
+<style>/* 15 Voynich_Manuscript vm_l04_herbal: L04 colourful plant drawings: big roots, twisted stems, strange leaves; most match no plant on earth; then circular star charts */</style></head><body>
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}">
+  <div id="stage"></div>
+</div>
+<script>
+  const { W, H, D, V, u, K, tl, E, R, $, mk, place, out, show, svg, run, canvas, atmo, shot, enter, morph, sigwipe, head, te, tag, num, callout, list, chips, stamp, doc, ring, flash, cam,
+          lab, folio, glyphs, decoder, ruler, stack, zipf, seals, letter, trail, slivers } = VK;
+  const T = (x) => Math.max(0, x - 40.07);
+  atmo({ a: .7 });
+  const f1 = folio("R03", [W * .04, H * .05, W * .3, H * .76], T(40.1), { lab: "HERBAL", c: K.gr, rot: -2, until: T(47.8) });
+  const f2 = folio("R06", [W * .35, H * .05, W * .3, H * .76], T(40.9), { c: K.gr, z: 12, until: T(47.8) });
+  const f3 = folio("R05", [W * .66, H * .05, W * .3, H * .76], T(41.7), { c: K.gr, rot: 2, until: T(47.8) });
+  head("COLOURFUL <b>PLANTS</b>", T(42.0), { align: "center", y: H * .85, size: 5, c: K.gr, until: T(47.8) });
+  tl.to([f1, f3], { opacity: .35, duration: .5 }, T(43.4));
+  callout(W * .5, H * .7, -W * .1, H * .02, "BIG ROOTS", T(43.6), { c: K.gd, z: 20, until: T(47.8) });
+  callout(W * .52, H * .48, W * .1, 0, "TWISTED STEMS", T(44.7), { c: K.gd, z: 20, until: T(47.8) });
+  callout(W * .48, H * .2, -W * .1, -H * .02, "STRANGE LEAVES", T(46.2), { c: K.gd, z: 20, until: T(47.8) });
+  shot("L13", { t: T(47.8), d: 5.4, mv: "push", in: "wipe", until: T(53.1) });
+  te("భూమ్మీద ఏ <b>మొక్కతోనూ</b> సరిపోవు", T(49.9), { y: H * .76, until: T(53.0) });
+  stamp("NO MATCH", W * .62, H * .14, T(51.8), { c: K.red, size: 7.4, until: T(53.0) });
+  folio("R07", [W * .06, H * .05, W * .34, H * .78], T(53.1), { lab: "ASTRONOMICAL", c: K.bl, rot: -2 });
+  folio("R08", [W * .44, H * .1, W * .52, H * .68], T(54.3), { c: K.bl, z: 12, rot: 1.5 });
+  head("STAR <b>CHARTS</b>", T(54.7), { align: "center", y: H * .85, size: 5, c: K.bl });
+  VK.done();
+</script>
+</body></html>

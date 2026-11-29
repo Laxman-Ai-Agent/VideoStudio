@@ -1,0 +1,13 @@
+{
+ "name": "vm_l05_pools",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 15 Voynich_Manuscript; reuse only when the user asks",
+  "kit": "cipher_kit"
+ },
+ "description": "L05 green and blue pools with groups of people; last part medicine-jar drawings beside long text"
+}

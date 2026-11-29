@@ -1,0 +1,13 @@
+{
+ "name": "vm_v03_dating",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 15 Voynich_Manuscript; reuse only when the user asks",
+  "kit": "cipher_kit"
+ },
+ "description": "V03 University of Arizona carbon dating: the paper was made between 1404 and 1438; inside strange plants and star charts"
+}

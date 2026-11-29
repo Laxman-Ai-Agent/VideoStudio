@@ -1,0 +1,13 @@
+{
+ "name": "vm_l12_why",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 15 Voynich_Manuscript; reuse only when the user asks",
+  "kit": "cipher_kit"
+ },
+ "description": "L12 even if it is fake: why would one person ~600 years ago write such a big book with so many drawings? the intent is the bigger puzzle"
+}

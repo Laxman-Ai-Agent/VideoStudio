@@ -1,0 +1,13 @@
+{
+ "name": "vm_l06_dating",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 15 Voynich_Manuscript; reuse only when the user asks",
+  "kit": "cipher_kit"
+ },
+ "description": "L06 how old? 2009, University of Arizona carbon-dated slivers from 4 pages: paper made 1404-1438; writing likely same period"
+}

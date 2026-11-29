@@ -1,0 +1,13 @@
+{
+ "name": "vm_l03_vellum",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 15 Voynich_Manuscript; reuse only when the user asks",
+  "kit": "cipher_kit"
+ },
+ "description": "L03 thin vellum from animal skin, about 240 pages, some missing; now safe in the Beinecke Library of Yale University, America"
+}

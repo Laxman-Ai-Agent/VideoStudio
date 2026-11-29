@@ -1,0 +1,13 @@
+{
+ "name": "vm_v04_nomatch",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 15 Voynich_Manuscript; reuse only when the user asks",
+  "kit": "cipher_kit"
+ },
+ "description": "V04 most plants match no plant on earth; the letters fit no language; the book is kept at Yale University Library"
+}

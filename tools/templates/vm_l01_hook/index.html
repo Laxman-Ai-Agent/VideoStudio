@@ -1,0 +1,30 @@
+<!doctype html><html><head><meta charset="utf-8">
+<script src="gsap.min.js"></script><script src="scene.js"></script>
+<link rel="stylesheet" href="studio.css"><script src="studio.js"></script>
+<script>window.VK_AR = {"R16": 1.3812, "L01": 1.75, "R14": 0.8197};</script>
+<script src="vk.js"></script><script src="vk2.js"></script>
+<style>/* 15 Voynich_Manuscript vm_l01_hook: L01 1912: bookseller Wilfrid Voynich buys an old book near Rome; its letters fit no language; 100+ years, not one sentence read */</style></head><body>
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}">
+  <div id="stage"></div>
+</div>
+<script>
+  const { W, H, D, V, u, K, tl, E, R, $, mk, place, out, show, svg, run, canvas, atmo, shot, enter, morph, sigwipe, head, te, tag, num, callout, list, chips, stamp, doc, ring, flash, cam,
+          lab, folio, glyphs, decoder, ruler, stack, zipf, seals, letter, trail, slivers } = VK;
+  const T = (x) => Math.max(0, x - 0.0);
+  atmo({ a: .9, cx: .7 });
+  folio("R16", [W * .42, H * .08, W * .54, H * .76], T(0.0), { ph: true, in: "fade", lab: "WILFRID VOYNICH · BOOKSELLER", until: T(4.7) });
+  num(1890, 1912, T(0.0), { x: W * .06, y: H * .14, d: 1, fmt: (v) => String(Math.round(v)), until: T(4.7) });
+  head("WILFRID <b>VOYNICH</b>", T(1.5), { y: H * .44, size: 4.4, until: T(4.7) });
+  tag("NEAR ROME", T(3.5), { y: H * .6, c: K.tl, until: T(4.7) });
+  shot("L01", { t: T(4.6), d: 11, mv: "push", a: .5, in: "wipeL" });
+  glyphs(W * .06, H * .62, W * .46, T(5.9), { n: 8, h: u * 7, q: T(7.7), until: T(9.0) });
+  head("NO <b>LANGUAGE</b> MATCHES", T(6.9), { y: H * .1, size: 5.4, until: T(9.0) });
+  num(0, 100, T(9.0), { x: W * .06, y: H * .12, unit: "YEARS +", d: 1, until: T(10.85) });
+  folio("R14", [W * .56, H * .05, W * .38, H * .88], T(10.9), { lab: "MS 408", z: 12 });
+  head("NOT ONE <b>SENTENCE</b>", T(11.6), { y: H * .2, size: 5.2 });
+  te("ఇప్పటివరకు <b>ఎవరూ</b> చదవలేదు", T(12.8), { y: H * .5 });
+  stamp("UNREAD", W * .62, H * .6, T(14.3), { c: K.red, size: 7 });
+  sigwipe(D, { part: "in", x: .7 });
+  VK.done();
+</script>
+</body></html>

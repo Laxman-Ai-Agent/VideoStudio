@@ -1,0 +1,13 @@
+{
+ "name": "vm_l13_recap",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 15 Voynich_Manuscript; reuse only when the user asks",
+  "kit": "cipher_kit"
+ },
+ "description": "L13 so: the paper's age is known; the writing behaves like a language; but not one word's meaning is found"
+}

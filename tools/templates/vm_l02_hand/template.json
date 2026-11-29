@@ -1,0 +1,13 @@
+{
+ "name": "vm_l02_hand",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 15 Voynich_Manuscript; reuse only when the user asks",
+  "kit": "cipher_kit"
+ },
+ "description": "L02 before printing, books were written by hand = manuscript; every letter from a human pen; named after the dealer: Voynich Manuscript"
+}

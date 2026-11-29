@@ -1,0 +1,30 @@
+<!doctype html><html><head><meta charset="utf-8">
+<script src="gsap.min.js"></script><script src="scene.js"></script>
+<link rel="stylesheet" href="studio.css"><script src="studio.js"></script>
+<script>window.VK_AR = {"L06": 1.75, "L05": 1.75, "R15": 0.8971, "R01": 0.7214};</script>
+<script src="vk.js"></script><script src="vk2.js"></script>
+<style>/* 15 Voynich_Manuscript vm_l02_hand: L02 before printing, books were written by hand = manuscript; every letter from a human pen; named after the dealer: Voynich Manuscript */</style></head><body>
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}">
+  <div id="stage"></div>
+</div>
+<script>
+  const { W, H, D, V, u, K, tl, E, R, $, mk, place, out, show, svg, run, canvas, atmo, shot, enter, morph, sigwipe, head, te, tag, num, callout, list, chips, stamp, doc, ring, flash, cam,
+          lab, folio, glyphs, decoder, ruler, stack, zipf, seals, letter, trail, slivers } = VK;
+  const T = (x) => Math.max(0, x - 15.43);
+  atmo({ a: .8 });
+  sigwipe(0, { part: "out", x: .7 });
+  shot("L06", { t: 0, d: 3.2, mv: "drift", in: "cut", until: T(18.35) });
+  tag("NO PRINTING PRESS", T(15.5), { c: K.red, until: T(18.3) });
+  head("WRITTEN BY <b>HAND</b>", T(16.6), { y: H * .64, size: 6, until: T(18.3) });
+  shot("L05", { t: T(18.3), d: 6.4, mv: "push", in: "iris", fx: .5, fy: .6, until: T(24.45) });
+  te("చేతిరాత <b>పుస్తకం</b>", T(18.8), { y: H * .62, until: T(21.1) });
+  head("<b>MANUSCRIPT</b>", T(19.8), { y: H * .1, size: 8.4, until: T(21.1) });
+  glyphs(W * .06, H * .12, W * .52, T(21.3), { n: 9, h: u * 8, dt: .2, until: T(24.4) });
+  te("ప్రతి అక్షరం <b>కలంతో</b>", T(22.6), { y: H * .62, until: T(24.4) });
+  folio("R15", [W * .05, H * .1, W * .26, H * .62], T(24.5), { ph: true, in: "rise", lab: "WILFRID VOYNICH" });
+  folio("R01", [W * .62, H * .05, W * .33, H * .7], T(25.6), { lab: "THE BOOK" });
+  callout(W * .33, H * .4, W * .25, 0, "HIS NAME", T(26.0), { c: K.gd });
+  head("VOYNICH <b>MANUSCRIPT</b>", T(26.3), { align: "center", y: H * .84, size: 5.6 });
+  VK.done();
+</script>
+</body></html>

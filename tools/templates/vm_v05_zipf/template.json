@@ -1,0 +1,13 @@
+{
+ "name": "vm_v05_zipf",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 15 Voynich_Manuscript; reuse only when the user asks",
+  "kit": "cipher_kit"
+ },
+ "description": "V05 surprise: researchers counted the words; like real languages a few come very often, the rest rarely; not random scribbles"
+}

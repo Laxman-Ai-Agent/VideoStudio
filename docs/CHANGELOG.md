@@ -2,6 +2,7 @@
 
 
 ## 2026-11-29
+- Voynich Manuscript 15 (Dark World) 16:9 + 9:16 finals: new kit cipher_kit (glyph-field candle atmo, ink-bleed wipe, page-turn folios shown whole, decoder ring, century ruler, leaf stack, Zipf ladder, wax-seal cards), sequences vm_l01-l14 / vm_v01-v07, 14 public-domain Beinecke folios + 6 Commons photos, 50 Kaggle stills in the same run as Challenger Deep, publishing LONG + SHORT.
 - Challenger Deep 14 (Dark World) 16:9 final: sequences cd_c01-c18 (falling depth readout, depth ruler, dive timeline, fish limit line, depth pins, coverage bar), publishing package.
 - Pneumonia 09 16:9 final: 27 written sequences pn_l01-l27 (journey route, gauge, doubling counter), 45 landscape stills, long metadata.
 - Healthdecode 09 Pneumonia: project from the Desktop readme master prompt (both formats, 16x9 3 parts merged, pro_bass 1.15x). 9x16: align_mms on the user's JSON, theme "flooded breath", 21 Kaggle stills, sequences pn_v01-v09, 480p QC (scene 9 `const top` freeze fixed), 1080p final QA PASS, metadata + sheet.
