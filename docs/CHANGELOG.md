@@ -1,5 +1,8 @@
 # Changelog
 
+
+## 2026-11-29
+- Healthdecode 09 Pneumonia: project from the Desktop readme master prompt (both formats, 16x9 3 parts merged, pro_bass 1.15x). 9x16: align_mms on the user's JSON, theme "flooded breath", 21 Kaggle stills, sequences pn_v01-v09, 480p QC (scene 9 `const top` freeze fixed), 1080p final QA PASS, metadata + sheet.
 ## 2026-11-25
 - Zumba 04 Zumba_Interval_Lactate + 05 Spot_Reduction_Myth: own themes per video (pulse wave / fat bank), zumba_kit colours from the theme, one combined Kaggle batch (37), 480p QC fixes, 1080p finals.
 - Zumba 02 Insulin_GLUT4_Walk + 03 Walking_vs_Zumba_MET: one combined Kaggle run with per-project routing (kaggle/zumba_batch.py, images.py `out`), identity QA brand exemption (`direction.brand`), finals QA PASS.

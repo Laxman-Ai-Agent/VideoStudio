@@ -1,0 +1,13 @@
+{
+ "name": "pn_v01_hook",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Pneumonia 09; reuse only when the user asks",
+  "kit": "zumba_kit"
+ },
+ "description": "shots 1-4: lungs, 40 crore air sacs, sacs filling with fluid and pus instead of air, can't breathe"
+}

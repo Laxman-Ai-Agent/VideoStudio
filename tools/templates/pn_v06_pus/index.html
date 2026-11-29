@@ -1,0 +1,47 @@
+<!doctype html><html><head><meta charset="utf-8">
+<script src="gsap.min.js"></script><script src="scene.js"></script>
+<link rel="stylesheet" href="studio.css"><script src="studio.js"></script>
+<script src="zf.js"></script>
+<style>/* Pneumonia 09 pn_v06_pus: shots 17-19: bacteria + dead soldiers + fluid = yellow PUS; like a soaked sponge, that lung part turns HEAVY and STIFF */</style></head><body>
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}">
+  <div id="stage"></div>
+</div>
+<script>
+  const { W, H, D, V, u, K, tl, E, R, $, mk, place, out, show, svg, run, canvas, cell, atmo, motes, shot, enter, dim, big, tag, callout, ripple, glow, thru, flash, cam } = ZF;
+  const T = (x) => Math.max(0, x - 52.1);
+  function tide(l0, l1, t, d, o = {}) { const x = W * .885, y = H * .2, w = u * 5.4, h = H * .4, e = place(mk("div", "zf-fx"), x, y, w, h); e.style.zIndex = 21;
+    Object.assign(e.style, { border: `${u * .45}px solid ${K.cy}`, borderRadius: u * 3 + "px", overflow: "hidden", background: `${K.cy}22`, boxShadow: `0 0 ${u * 2}px ${K.cy}88` });
+    const f = mk("div", "zf-fx", e); Object.assign(f.style, { left: 0, right: 0, bottom: 0, height: "100%", transformOrigin: "50% 100%",
+      background: `linear-gradient(0deg, ${K.am}, ${K.yl})`, boxShadow: `0 0 ${u * 3}px ${K.am}` });
+    const lb = place(mk("div", "zf-tag", null, "FLUID"), x - u * 4.5, y + h + u * 1.5); lb.style.setProperty("--c", K.am); lb.style.fontSize = u * 3.2 + "px";
+    const la = place(mk("div", "zf-tag", null, "AIR"), x - u * 1.2, y - u * 6.5); la.style.fontSize = u * 3.2 + "px";
+    [e, lb, la].forEach((k, i) => show(k, t + i * .08, { opacity: 0, x: u * 8 }, .4, E.snap));
+    tl.fromTo(f, { scaleY: l0 }, { scaleY: l1, duration: d, ease: E.io, immediateRender: true }, t + .2);
+    if (o.until) [e, lb, la].forEach((k) => out(k, o.until)); return e; }
+
+  function chips(items, y0, tm, o = {}) { const es = items.map(([txt, t, c], i) => { const e = tag(txt, t, { x: W * .08, y: y0 + i * u * 8, c });
+      tl.fromTo(e, { x: -u * 20 }, { x: 0, duration: .45, ease: E.snap, immediateRender: false }, t); return e; });
+    if (tm != null) es.forEach((e, i) => tl.to(e, { x: W * .3, y: (1 - i) * u * 8, scale: .4, autoAlpha: 0, duration: .45, ease: E.out }, tm + i * .04)); return es; }
+
+  atmo();
+  const a = shot("P17", { t: 0, d: 6.1, mv: "dive", a: .4, in: "thru", ph: "fat", until: T(58.15) });
+  thru(T(52.1), { c: "#FDE68A" });
+  dim(a, T(52.2), null, .3);
+  chips([["BACTERIA", T(52.22), K.am], ["DEAD SOLDIERS", T(52.98), K.co], ["FLUID", T(54.36), K.sky]], H * .1, T(56.6));
+  big("PUS", T(56.84), { y: H * .14, size: 30, c: K.yl, g: K.am, kick: "ALL TOGETHER =", until: T(58.1) });
+  tide(.65, .85, T(56.84), 1.0, { until: T(58.1) });
+  const b = shot("P18", { t: T(58.1), d: 2.6, mv: "pull", in: "thru", ph: "fat", until: T(60.65) });
+  thru(T(58.1));
+  tag("SOAKED SPONGE", T(59.44), { align: "center", y: H * .08, c: K.yl, until: T(60.6) });
+  tl.fromTo(b.im, { y: -u * 4 }, { y: u * 6, duration: .5, ease: "bounce.out", immediateRender: false }, T(59.5));
+  const c = shot("P19", { t: T(60.6), d: 5.1, mv: "push", in: "thru", ph: "fat" });
+  thru(T(60.6), { c: "#FDE68A" });
+  tag("LUNG", T(60.62), { align: "center", y: H * .08, c: K.cy, until: T(62.8) });
+  dim(c, T(62.8), null, .3);
+  big("HEAVY", T(62.93), { y: H * .12, size: 22, c: K.am, g: K.am });
+  tag("STIFF", T(63.59), { align: "center", y: H * .27, c: K.co });
+  cam(T(63.0), .07, { y: u * 1.4 }); cam(T(63.07), .2, { y: 0 });
+  tide(.85, .95, T(62.93), .8);
+  ZF.done();
+</script>
+</body></html>

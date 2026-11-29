@@ -1,0 +1,13 @@
+{
+ "name": "pn_v05_immune",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Pneumonia 09; reuse only when the user asks",
+  "kit": "zumba_kit"
+ },
+ "description": "shots 14-16: immune soldiers MACROPHAGES + NEUTROPHILS come from the blood into the sacs; blood fluid leaks in too"
+}

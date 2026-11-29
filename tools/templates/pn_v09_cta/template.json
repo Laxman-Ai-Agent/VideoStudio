@@ -1,0 +1,13 @@
+{
+ "name": "pn_v09_cta",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Pneumonia 09; reuse only when the user asks",
+  "kit": "zumba_kit"
+ },
+ "description": "split 6 + 19: common cold vs pneumonia, where does the difference start? comment; subscribe Health Decode"
+}

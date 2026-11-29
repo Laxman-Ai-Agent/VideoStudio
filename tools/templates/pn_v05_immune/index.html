@@ -1,0 +1,39 @@
+<!doctype html><html><head><meta charset="utf-8">
+<script src="gsap.min.js"></script><script src="scene.js"></script>
+<link rel="stylesheet" href="studio.css"><script src="studio.js"></script>
+<script src="zf.js"></script>
+<style>/* Pneumonia 09 pn_v05_immune: shots 14-16: immune soldiers MACROPHAGES + NEUTROPHILS come from the blood into the sacs; blood fluid leaks in too */</style></head><body>
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}">
+  <div id="stage"></div>
+</div>
+<script>
+  const { W, H, D, V, u, K, tl, E, R, $, mk, place, out, show, svg, run, canvas, cell, atmo, motes, shot, enter, dim, big, tag, callout, ripple, glow, thru, flash, cam } = ZF;
+  const T = (x) => Math.max(0, x - 43.0);
+  function tide(l0, l1, t, d, o = {}) { const x = W * .885, y = H * .2, w = u * 5.4, h = H * .4, e = place(mk("div", "zf-fx"), x, y, w, h); e.style.zIndex = 21;
+    Object.assign(e.style, { border: `${u * .45}px solid ${K.cy}`, borderRadius: u * 3 + "px", overflow: "hidden", background: `${K.cy}22`, boxShadow: `0 0 ${u * 2}px ${K.cy}88` });
+    const f = mk("div", "zf-fx", e); Object.assign(f.style, { left: 0, right: 0, bottom: 0, height: "100%", transformOrigin: "50% 100%",
+      background: `linear-gradient(0deg, ${K.am}, ${K.yl})`, boxShadow: `0 0 ${u * 3}px ${K.am}` });
+    const lb = place(mk("div", "zf-tag", null, "FLUID"), x - u * 4.5, y + h + u * 1.5); lb.style.setProperty("--c", K.am); lb.style.fontSize = u * 3.2 + "px";
+    const la = place(mk("div", "zf-tag", null, "AIR"), x - u * 1.2, y - u * 6.5); la.style.fontSize = u * 3.2 + "px";
+    [e, lb, la].forEach((k, i) => show(k, t + i * .08, { opacity: 0, x: u * 8 }, .4, E.snap));
+    tl.fromTo(f, { scaleY: l0 }, { scaleY: l1, duration: d, ease: E.io, immediateRender: true }, t + .2);
+    if (o.until) [e, lb, la].forEach((k) => out(k, o.until)); return e; }
+
+  atmo();
+  const a = shot("P14", { t: 0, d: 2.7, mv: "push", in: "thru", ph: "muscle", until: T(45.6) });
+  thru(T(43.0), { c: "#FECDD3" });
+  dim(a, T(43.7), null, .3);
+  big("IMMUNE<br>SOLDIERS", T(43.83), { y: H * .12, size: 15, c: K.co, g: K.co, until: T(45.55) });
+  tag("MACROPHAGES", T(44.73), { align: "center", y: H * .33, c: K.co, until: T(45.55) });
+  const b = shot("P15", { t: T(45.55), d: 3.2, mv: "panL", in: "thru", ph: "muscle", until: T(48.65) });
+  thru(T(45.55), { c: "#FECDD3" });
+  tag("NEUTROPHILS", T(45.63), { align: "center", y: H * .08, c: K.co, until: T(48.6) });
+  tag("FROM THE BLOOD", T(46.57), { align: "center", y: H * .15, c: K.ink, until: T(48.6) });
+  ripple(W * .5, H * .45, T(46.6), { c: K.co, r: u * 40, every: .6, until: T(48.6) });
+  const c = shot("P16", { t: T(48.6), d: 3.5, mv: "rise", in: "fade", ph: "flow" });
+  dim(c, T(50.1), null, .25);
+  big("FLUID<br>LEAKS IN", T(50.28), { y: H * .13, size: 14, c: K.sky, g: K.cy });
+  tide(.5, .65, T(50.28), 1.2);
+  ZF.done();
+</script>
+</body></html>

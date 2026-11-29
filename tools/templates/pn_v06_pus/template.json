@@ -1,0 +1,13 @@
+{
+ "name": "pn_v06_pus",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Pneumonia 09; reuse only when the user asks",
+  "kit": "zumba_kit"
+ },
+ "description": "shots 17-19: bacteria + dead soldiers + fluid = yellow PUS; like a soaked sponge, that lung part turns HEAVY and STIFF"
+}
