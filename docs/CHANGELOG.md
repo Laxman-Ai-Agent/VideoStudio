@@ -2,6 +2,7 @@
 
 
 ## 2026-11-29
+- Challenger Deep 14 (Dark World) 16:9 final: sequences cd_c01-c18 (falling depth readout, depth ruler, dive timeline, fish limit line, depth pins, coverage bar), publishing package.
 - Pneumonia 09 16:9 final: 27 written sequences pn_l01-l27 (journey route, gauge, doubling counter), 45 landscape stills, long metadata.
 - Healthdecode 09 Pneumonia: project from the Desktop readme master prompt (both formats, 16x9 3 parts merged, pro_bass 1.15x). 9x16: align_mms on the user's JSON, theme "flooded breath", 21 Kaggle stills, sequences pn_v01-v09, 480p QC (scene 9 `const top` freeze fixed), 1080p final QA PASS, metadata + sheet.
 ## 2026-11-25

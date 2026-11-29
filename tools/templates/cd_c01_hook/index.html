@@ -1,0 +1,51 @@
+<!doctype html><html><head><meta charset="utf-8">
+<script src="gsap.min.js"></script><script src="scene.js"></script>
+<link rel="stylesheet" href="studio.css"><script src="studio.js"></script>
+<script src="zf.js"></script>
+<style>/* Challenger Deep 14 cd_c01_hook: 11 km down: a car's weight on a fingernail; only 27 people 1960-2022; why go, what is there? */</style></head><body>
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}">
+  <div id="stage"></div>
+</div>
+<script>
+  const { W, H, D, V, u, K, tl, E, R, $, mk, place, out, show, svg, run, canvas, cell, atmo, motes, shot, enter, dim, big, tag, callout, ripple, glow, thru, flash, cam } = ZF;
+  const T = (x) => Math.max(0, x - 0.0);
+  const dz = (m) => m < 200 ? "SUNLIGHT ZONE" : m < 1000 ? "TWILIGHT ZONE" : m < 4000 ? "MIDNIGHT ZONE" : m < 6000 ? "ABYSS" : "HADAL ZONE";
+  const df = (t) => Math.round(10935 * Math.pow(Math.min(1, Math.max(0, t) / 290), 1.5));
+  function depth(t0, t1, o = {}) { const x = W * .022, y0 = H * .1, h = H * .58, m0 = o.m0 ?? df(t0), m1 = o.m1 ?? df(t1);
+    const rail = place(mk("div", "zf-fx"), x, y0, u * .35, h); Object.assign(rail.style, { zIndex: 24, opacity: .6, borderRadius: u + "px",
+      background: `linear-gradient(180deg, ${K.cy}, ${K.am} 60%, #FF3B5C)` });
+    const dot = place(mk("div", "zf-fx"), x - u * .8, y0 - u * .8, u * 1.9, u * 1.9); Object.assign(dot.style, { zIndex: 25, borderRadius: "50%", background: K.yl, boxShadow: `0 0 ${u * 1.6}px ${K.yl}` });
+    const rd = place(mk("div", "zf-fx"), x + u * 1.8, y0 - u * 1.7); Object.assign(rd.style, { zIndex: 25, font: `700 ${u * 2.7}px var(--font-script)`, color: K.ink,
+      letterSpacing: ".08em", whiteSpace: "nowrap", lineHeight: 1.15, textShadow: "0 0 8px #000, 0 0 3px #000" });
+    const v = { m: m0 }, draw = () => { const m = Math.round(v.m); rd.innerHTML = `-${m.toLocaleString("en-US")} m<br><span style="color:${K.am};font-size:.72em">${o.label || dz(m)}</span>`;
+      const dy = h * Math.min(1, m / 10935); gsap.set(dot, { y: dy }); gsap.set(rd, { y: dy }); };
+    draw(); [rail, dot, rd].forEach((k) => show(k, 0, { opacity: 0 }, .4, E.soft));
+    tl.to(v, { m: m1, duration: Math.max(.1, t1 - t0), ease: o.ease || "none", onUpdate: draw }, T(t0)); }
+
+  function num(a, b, unit, t, d, o = {}) { const y = o.y ?? H * .16, e = place(mk("div", "zf-big"), 0, y); e.style.setProperty("--c", o.c || K.yl); e.style.setProperty("--g", o.g || K.cy);
+    e.style.fontSize = u * (o.size || 20) + "px"; const v = { n: a }, fm = () => (o.pre || "") + Math.round(v.n).toLocaleString("en-US") + (o.suf || ""); e.textContent = fm();
+    show(e, t, { opacity: 0, scale: .6, filter: "blur(8px)" }, .4, E.pop); tl.to(v, { n: b, duration: d, ease: "power2.out", onUpdate: () => { e.textContent = fm(); } }, t);
+    const k = place(mk("div", "zf-kick", null, unit), 0, y + u * (o.size || 20) * .98); show(k, t + .2, { opacity: 0, y: u * 2 }, .4, E.snap);
+    if (o.until) { out(e, o.until); out(k, o.until); } return e; }
+
+  atmo();
+  depth(0, 23.3);
+  const a = shot("D03", { t: 0, d: 5.4, mv: "dive", a: .5, in: "fade", ph: "flow", until: T(5.35) });
+  dim(a, T(1.0), null, .3);
+  num(0, 11, "KILOMETRES DOWN", T(1.16), 1.0, { y: H * .18, suf: " KM", size: 18, until: T(5.3) });
+  tag("THE PRESSURE ON YOU?", T(3.72), { align: "center", y: H * .55, c: K.am, until: T(5.3) });
+  const b = shot("D02", { t: T(5.3), d: 4.9, mv: "push", in: "iris", ph: "fat", until: T(10.25) });
+  tag("ONE FINGERNAIL", T(5.88), { x: W * .11, y: H * .12, c: K.cy, until: T(10.2) });
+  tag("= ONE CAR", T(8.05), { x: W * .11, y: H * .24, c: K.co, until: T(10.2) });
+  big("PRESSURE", T(8.89), { y: H * .48, size: 13, c: "#FF3B5C", g: "#FF3B5C", until: T(10.2) });
+  const c = shot("D01", { t: T(10.2), d: 8.1, mv: "pull", in: "fade", ph: "flow", until: T(18.35) });
+  dim(c, T(12.6), null, .35);
+  big("1960 → 2022", T(12.81), { y: H * .1, size: 12, c: K.ink, g: K.cy, until: T(18.3) });
+  num(0, 27, "PEOPLE EVER REACHED IT", T(16.93), .9, { y: H * .3, size: 22, c: K.yl, until: T(18.3) });
+  const d = shot("D04", { t: T(18.3), d: 5.0, mv: "dive", a: .5, in: "fade", ph: "flow" });
+  dim(d, T(20.3), null, .3);
+  big("WHY GO?", T(20.51), { y: H * .18, size: 18, c: K.cy, g: K.cy });
+  tag("WHAT IS DOWN THERE?", T(22.06), { align: "center", y: H * .5, c: K.am, size: 5 });
+  ZF.done();
+</script>
+</body></html>

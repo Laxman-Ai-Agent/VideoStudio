@@ -1,0 +1,13 @@
+{
+ "name": "cd_c16_map",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Challenger Deep 14; reuse only when the user asks",
+  "kit": "zumba_kit"
+ },
+ "description": "we still don't fully know the seafloor: Seabed 2030 project, only 6% mapped in 2017, now about 27-29%, goal the whole seafloor by 2030; much still to discover"
+}

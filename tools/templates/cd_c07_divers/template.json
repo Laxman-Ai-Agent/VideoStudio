@@ -1,0 +1,13 @@
+{
+ "name": "cd_c07_divers",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Challenger Deep 14; reuse only when the user asks",
+  "kit": "zumba_kit"
+ },
+ "description": "2012 James Cameron solo in Deepsea Challenger; 2019 Victor Vescovo, Limiting Factor, 10,928 m; 2020 Kathryn Sullivan; China's Fendouzhe with three people"
+}

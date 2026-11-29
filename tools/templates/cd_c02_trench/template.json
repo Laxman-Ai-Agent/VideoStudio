@@ -1,0 +1,13 @@
+{
+ "name": "cd_c02_trench",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Challenger Deep 14; reuse only when the user asks",
+  "kit": "zumba_kit"
+ },
+ "description": "Pacific Ocean, Mariana Trench, Challenger Deep at its south end; trench = long deep seafloor valley; average ocean 3,700 m vs ~11 km"
+}

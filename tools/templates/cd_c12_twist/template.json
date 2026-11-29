@@ -1,0 +1,13 @@
+{
+ "name": "cd_c12_twist",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Challenger Deep 14; reuse only when the user asks",
+  "kit": "zumba_kit"
+ },
+ "description": "one more surprise: people tried for years to get there, but the plastic we throw away already reached the bottom"
+}

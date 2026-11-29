@@ -1,0 +1,13 @@
+{
+ "name": "cd_c10_fish",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Challenger Deep 14; reuse only when the user asks",
+  "kit": "zumba_kit"
+ },
+ "description": "but fish struggle below a certain depth: below ~8,200-8,400 m their body chemistry fails, so no fish confirmed at Challenger Deep"
+}

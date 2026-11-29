@@ -1,0 +1,13 @@
+{
+ "name": "cd_c11_snail",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Challenger Deep 14; reuse only when the user asks",
+  "kit": "zumba_kit"
+ },
+ "description": "2017: Mariana snailfish at about 7,966 m; 2023 Japan, Izu-Ogasawara Trench: a snailfish on camera at 8,336 m, one of the deepest fish records"
+}

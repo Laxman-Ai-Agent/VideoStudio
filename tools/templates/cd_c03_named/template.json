@@ -1,0 +1,13 @@
+{
+ "name": "cd_c03_named",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Challenger Deep 14; reuse only when the user asks",
+  "kit": "zumba_kit"
+ },
+ "description": "about 3x deeper than the average ocean; 1875 HMS Challenger first measured it; the name comes from the ship"
+}

@@ -1,0 +1,13 @@
+{
+ "name": "cd_c15_think",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Challenger Deep 14; reuse only when the user asks",
+  "kit": "zumba_kit"
+ },
+ "description": "think: humans need special vehicles, preparation and years of research; the plastic we threw away went down with none of it; pollution where we cannot see"
+}
