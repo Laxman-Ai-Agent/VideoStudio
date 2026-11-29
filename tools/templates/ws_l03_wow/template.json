@@ -1,0 +1,13 @@
+{
+ "name": "ws_l03_wow",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 18 Wow_Signal; reuse only when the user asks",
+  "kit": "radio_kit"
+ },
+ "description": "L03 among pages of tiny numbers one place showed a run of letters; he circled them in red pen and wrote Wow! beside it - the Wow! Signal; ~50 years on, its source is still unknown"
+}

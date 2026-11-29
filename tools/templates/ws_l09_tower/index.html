@@ -1,0 +1,23 @@
+<!doctype html><html><head><meta charset="utf-8">
+<script src="gsap.min.js"></script><script src="scene.js"></script>
+<link rel="stylesheet" href="studio.css"><script src="studio.js"></script>
+<script>window.WK_AR = {"L12": 1.75, "L13": 1.75};</script>
+<script src="wk.js"></script><script src="wk2.js"></script>
+<style>/* 18 Wow_Signal ws_l09_tower: L09 picture two friends in a big city without phones who never agreed where to meet - both head to the clock tower everyone knows; in space, that clock tower is the Hydrogen Line */</style></head><body>
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}">
+  <div id="stage"></div>
+</div>
+<script>
+  const { W, H, D, V, u, K, tl, E, R, $, mk, place, out, show, svg, run, canvas, atmo, shot, enter, morph, sigwipe, head, te, tag, num, callout, list, chips, stamp, doc, ring, flash, cam,
+          layer, part, glow, printout, scope, skysweep, ladder, dial, band, horns, searchlog, flare, bars, plate } = WK;
+  const T = (x) => Math.max(0, x - 101.8);
+  atmo({ a: .7 });
+  shot("L12", { t: 0, d: 7.4, mv: "push", in: "fade", until: T(109.2) });
+  chips([["NO PHONES", T(102.8), K.red], ["NO PLAN", T(105.3), K.red]], W * .06, H * .08, W * .6, { size: 3.4, until: T(109.1) });
+  te("ఇద్దరూ <b>ఎక్కడికి</b> వెళ్తారు?", T(107.3), { y: H * .78, until: T(109.1) });
+  shot("L13", { t: T(109.1), d: 4.7, mv: "rise", in: "iris", fx: .5, fy: .3 });
+  head("THE <b>CLOCK TOWER</b>", T(109.2), { y: H * .74, size: 5.6, c: K.gd, until: T(111.6) });
+  head("= HYDROGEN <b>LINE</b>", T(111.7), { y: H * .74, size: 5.6, c: K.cy });
+  WK.done();
+</script>
+</body></html>

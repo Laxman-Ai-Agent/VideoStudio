@@ -1,0 +1,13 @@
+{
+ "name": "tt_v01_gps",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 17 Time_Travel; reuse only when the user asks",
+  "kit": "chrono_kit"
+ },
+ "description": "V01 your phone's GPS fixes a small time travel every day; satellites circle about 20,000 km up where Earth's gravity is weaker"
+}

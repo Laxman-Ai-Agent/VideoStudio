@@ -1,0 +1,13 @@
+{
+ "name": "tt_l12_kelly",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 17 Time_Travel; reuse only when the user asks",
+  "kit": "chrono_kit"
+ },
+ "description": "L12 not pure imagination: NASA Twins Study - Scott Kelly spent 340 days on the Space Station while twin Mark stayed on Earth; Scott aged a few milliseconds less - future travel, in tiny doses"
+}

@@ -1,0 +1,13 @@
+{
+ "name": "ws_l07_hline",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 18 Wow_Signal; reuse only when the user asks",
+  "kit": "radio_kit"
+ },
+ "description": "L07 the real surprise is the frequency: hydrogen, the most common thing in the universe, naturally gives off one exact radio wave - the Hydrogen Line, about 1420 MHz, the voice of hydrogen"
+}

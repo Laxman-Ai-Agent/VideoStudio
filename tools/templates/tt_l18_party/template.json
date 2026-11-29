@@ -1,0 +1,13 @@
+{
+ "name": "tt_l18_party",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 17 Time_Travel; reuse only when the user asks",
+  "kit": "chrono_kit"
+ },
+ "description": "L18 on 28 June 2009, per the University of Cambridge, Hawking threw a party for time travellers - balloons, food ready - and sent the invitations only after it ended; nobody came; an empty room is also an answer"
+}

@@ -1,0 +1,13 @@
+{
+ "name": "ws_l18_2025",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 18 Wow_Signal; reuse only when the user asks",
+  "kit": "radio_kit"
+ },
+ "description": "L18 in 2025 the same team re-analysed the old Ohio data: the signal was about four times stronger than thought and its direction is now sharper - still only a hypothesis, no clear proof"
+}

@@ -1,0 +1,13 @@
+{
+ "name": "ws_l09_tower",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 18 Wow_Signal; reuse only when the user asks",
+  "kit": "radio_kit"
+ },
+ "description": "L09 picture two friends in a big city without phones who never agreed where to meet - both head to the clock tower everyone knows; in space, that clock tower is the Hydrogen Line"
+}

@@ -1,0 +1,13 @@
+{
+ "name": "tt_v02_dilation",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 17 Time_Travel; reuse only when the user asks",
+  "kit": "chrono_kit"
+ },
+ "description": "V02 Einstein: where gravity is weaker a clock runs a little faster - Time Dilation: time's speed changes with place"
+}

@@ -1,0 +1,13 @@
+{
+ "name": "tt_l10_pocket",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 17 Time_Travel; reuse only when the user asks",
+  "kit": "chrono_kit"
+ },
+ "description": "L10 what amazes me: no big time machine, yet the phone in our pocket counts the difference in time every day"
+}

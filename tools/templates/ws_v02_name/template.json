@@ -1,0 +1,13 @@
+{
+ "name": "ws_v02_name",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 18 Wow_Signal; reuse only when the user asks",
+  "kit": "radio_kit"
+ },
+ "description": "V02 this is the Wow! Signal - caught by the Ohio State University telescope and still unexplained"
+}

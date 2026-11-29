@@ -1,0 +1,13 @@
+{
+ "name": "tt_l01_hook",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 17 Time_Travel; reuse only when the user asks",
+  "kit": "chrono_kit"
+ },
+ "description": "L01 is time travel possible? half yes, half no: travel to the future is measured with clocks, travel back has no evidence"
+}

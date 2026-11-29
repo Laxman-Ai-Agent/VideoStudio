@@ -1,0 +1,13 @@
+{
+ "name": "ws_l08_1959",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 18 Wow_Signal; reuse only when the user asks",
+  "kit": "radio_kit"
+ },
+ "description": "L08 the Wow! signal arrived close to it; back in 1959 two scientists proposed that intelligent beings calling us would pick exactly this frequency"
+}

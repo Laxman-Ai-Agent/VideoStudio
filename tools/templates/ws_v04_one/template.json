@@ -1,0 +1,13 @@
+{
+ "name": "ws_v04_one",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 18 Wow_Signal; reuse only when the user asks",
+  "kit": "radio_kit"
+ },
+ "description": "V04 but the Wow! signal was heard in one ear only - by the time the second ear arrived it had vanished"
+}

@@ -1,0 +1,13 @@
+{
+ "name": "tt_l08_gps",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 17 Time_Travel; reuse only when the user asks",
+  "kit": "chrono_kit"
+ },
+ "description": "L08 this is not only lab science - your phone's GPS depends on it; satellites 20,000 km up feel less gravity so their clocks run ahead; net +38 microseconds a day"
+}

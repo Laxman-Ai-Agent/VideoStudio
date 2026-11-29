@@ -1,0 +1,13 @@
+{
+ "name": "tt_l13_past",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 17 Time_Travel; reuse only when the user asks",
+  "kit": "chrono_kit"
+ },
+ "description": "L13 and going back? Einstein's equations do not fully close that road: fold a paper so two far dots touch, pierce with a pencil - the distance suddenly shrinks"
+}

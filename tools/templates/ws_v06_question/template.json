@@ -1,0 +1,13 @@
+{
+ "name": "ws_v06_question",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 18 Wow_Signal; reuse only when the user asks",
+  "kit": "radio_kit"
+ },
+ "description": "V06 scientists searched the same direction for years with many telescopes - it was never heard again; where did it go in those three minutes?"
+}

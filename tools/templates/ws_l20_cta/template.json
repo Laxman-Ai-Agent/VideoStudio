@@ -1,0 +1,13 @@
+{
+ "name": "ws_l20_cta",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 18 Wow_Signal; reuse only when the user asks",
+  "kit": "radio_kit"
+ },
+ "description": "L20 two things remain: it really seems to come from space, but since it never returned its source is still unknown; subscribe; a hydrogen cloud flash or a call from someone?"
+}

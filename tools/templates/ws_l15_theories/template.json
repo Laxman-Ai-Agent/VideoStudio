@@ -1,0 +1,13 @@
+{
+ "name": "ws_l15_theories",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 18 Wow_Signal; reuse only when the user asks",
+  "kit": "radio_kit"
+ },
+ "description": "L15 many explanations came over the years; in 2017 one researcher said two comets caused it, but most astronomers did not accept that"
+}

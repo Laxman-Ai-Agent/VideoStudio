@@ -1,0 +1,13 @@
+{
+ "name": "ws_l10_band",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 18 Wow_Signal; reuse only when the user asks",
+  "kit": "radio_kit"
+ },
+ "description": "L10 one more thing: by international rule no transmitter on Earth may use this frequency, so it cannot simply be dismissed as phones or radars"
+}

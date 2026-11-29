@@ -1,0 +1,13 @@
+{
+ "name": "tt_l14_wormhole",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 17 Time_Travel; reuse only when the user asks",
+  "kit": "chrono_kit"
+ },
+ "description": "L14 the equations allow such a shortcut in space - a Wormhole: a tunnel joining two far places"
+}

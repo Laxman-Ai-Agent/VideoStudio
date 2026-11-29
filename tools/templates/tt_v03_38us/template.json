@@ -1,0 +1,13 @@
+{
+ "name": "tt_v03_38us",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 17 Time_Travel; reuse only when the user asks",
+  "kit": "chrono_kit"
+ },
+ "description": "V03 by physicist Neil Ashby's numbers, satellite clocks gain 38 microseconds a day - a gap too small to see"
+}

@@ -1,0 +1,13 @@
+{
+ "name": "ws_l02_catch",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 18 Wow_Signal; reuse only when the user asks",
+  "kit": "radio_kit"
+ },
+ "description": "L02 suddenly, for 72 seconds, it caught a very strong radio signal; days later astronomer Jerry Ehman was reading the computer printouts"
+}

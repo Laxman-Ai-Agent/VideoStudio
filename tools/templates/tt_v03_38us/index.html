@@ -1,0 +1,21 @@
+<!doctype html><html><head><meta charset="utf-8">
+<script src="gsap.min.js"></script><script src="scene.js"></script>
+<link rel="stylesheet" href="studio.css"><script src="studio.js"></script>
+<script>window.TK_AR = {};</script>
+<script src="tk.js"></script><script src="tk2.js"></script>
+<style>/* 17 Time_Travel tt_v03_38us: V03 by physicist Neil Ashby's numbers, satellite clocks gain 38 microseconds a day - a gap too small to see */</style></head><body>
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}">
+  <div id="stage"></div>
+</div>
+<script>
+  const { W, H, D, V, u, K, tl, E, R, $, mk, place, out, show, svg, run, canvas, atmo, shot, enter, morph, sigwipe, head, te, tag, num, callout, list, chips, stamp, doc, ring, flash, cam,
+          layer, part, glow, clock, dials, well, globe, slicer, lift, gps, mapdrift, twinbars, fold, loop, doors, plate } = TK;
+  const T = (x) => Math.max(0, x - 20.5);
+  atmo({ a: .8, cx: .5, cy: .4 });
+  doc(`<h3>Neil Ashby</h3><div class="rule"></div>physicist · GPS relativity`, W * .08, H * .1, W * .84, H * .14, T(20.5), {});
+  dials([W * .02, H * .3, W * .96, H * .32], T(22.4), { rates: [1, 1.04], labels: ["EARTH", "SATELLITE"], speed: 8 });
+  num(0, 38, T(24.0), { align: "center", y: H * .66, size: 18, pre: "+", unit: "μs / DAY", c: K.gd, d: 1.4 });
+  te("కంటికి <b>కనిపించనంత</b> తేడా", T(26.2), { align: "center", y: H * .86, size: 5 });
+  TK.done();
+</script>
+</body></html>

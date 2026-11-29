@@ -1,0 +1,13 @@
+{
+ "name": "ws_l16_mendez",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 18 Wow_Signal; reuse only when the user asks",
+  "kit": "radio_kit"
+ },
+ "description": "L16 then a twist: Abel Mendez's team at the Planetary Habitability Laboratory in Puerto Rico searched old Arecibo telescope data and found small Wow-like hydrogen flashes"
+}

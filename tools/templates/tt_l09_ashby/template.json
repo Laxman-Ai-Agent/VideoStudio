@@ -1,0 +1,13 @@
+{
+ "name": "tt_l09_ashby",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 17 Time_Travel; reuse only when the user asks",
+  "kit": "chrono_kit"
+ },
+ "description": "L09 by physicist Neil Ashby's numbers, without the correction your map location would drift about 10 km a day - so engineers set the clocks slow before launch"
+}

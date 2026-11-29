@@ -1,0 +1,13 @@
+{
+ "name": "ws_l19_gift",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 18 Wow_Signal; reuse only when the user asks",
+  "kit": "radio_kit"
+ },
+ "description": "L19 to me the real gift of this signal is not an answer - one 72-second sound has kept scientists listening to the sky more carefully for fifty years"
+}

@@ -1,0 +1,13 @@
+{
+ "name": "ws_l04_bigear",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 18 Wow_Signal; reuse only when the user asks",
+  "kit": "radio_kit"
+ },
+ "description": "L04 Big Ear was not a turning dish like in films - a flat metal ground as big as three football fields; it never moved: the Earth turned and the sky slid past it"
+}

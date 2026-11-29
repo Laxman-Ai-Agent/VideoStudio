@@ -1,0 +1,13 @@
+{
+ "name": "tt_l19_cta",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 17 Time_Travel; reuse only when the user asks",
+  "kit": "chrono_kit"
+ },
+ "description": "L19 in two lines: travel to the future is real but in nanoseconds and milliseconds; travel to the past lives only in equations, with no evidence; subscribe; past or future?"
+}

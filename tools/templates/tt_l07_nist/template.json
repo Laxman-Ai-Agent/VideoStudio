@@ -1,0 +1,13 @@
+{
+ "name": "tt_l07_nist",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 17 Time_Travel; reuse only when the user asks",
+  "kit": "chrono_kit"
+ },
+ "description": "L07 in 2010 NIST scientists caught an even smaller change: a clock raised just 33 cm - a little above knee height - ran faster than the one below"
+}

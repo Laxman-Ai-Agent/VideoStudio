@@ -1,0 +1,13 @@
+{
+ "name": "ws_l01_night",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 18 Wow_Signal; reuse only when the user asks",
+  "kit": "radio_kit"
+ },
+ "description": "L01 the night of 15 August 1977: Ohio State University's Big Ear radio telescope was listening to the sky as usual"
+}

@@ -1,0 +1,13 @@
+{
+ "name": "tt_l03_dilation",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 17 Time_Travel; reuse only when the user asks",
+  "kit": "chrono_kit"
+ },
+ "description": "L03 this is called Time Dilation: for fast movers time passes slowly; ten years later Einstein took one more step"
+}

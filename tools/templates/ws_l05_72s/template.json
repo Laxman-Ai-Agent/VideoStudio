@@ -1,0 +1,13 @@
+{
+ "name": "ws_l05_72s",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 18 Wow_Signal; reuse only when the user asks",
+  "kit": "radio_kit"
+ },
+ "description": "L05 so any point in space is seen by Big Ear for exactly 72 seconds - and the Wow! signal lasted just that long, rising, peaking, falling, exactly like a signal from space"
+}

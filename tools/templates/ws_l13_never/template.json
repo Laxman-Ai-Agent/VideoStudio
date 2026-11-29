@@ -1,0 +1,13 @@
+{
+ "name": "ws_l13_never",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 18 Wow_Signal; reuse only when the user asks",
+  "kit": "radio_kit"
+ },
+ "description": "L13 then a bigger question: the signal never came back; Ehman and many others searched the same direction for months; Robert Gray tried later with much bigger telescopes - not once"
+}

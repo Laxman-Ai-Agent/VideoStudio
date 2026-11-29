@@ -1,0 +1,13 @@
+{
+ "name": "ws_v05_hline",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 18 Wow_Signal; reuse only when the user asks",
+  "kit": "radio_kit"
+ },
+ "description": "V05 and it came near the Hydrogen Line - a frequency no transmitter on Earth is allowed to use"
+}

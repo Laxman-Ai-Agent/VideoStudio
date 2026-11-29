@@ -1,0 +1,13 @@
+{
+ "name": "tt_l11_twins",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 17 Time_Travel; reuse only when the user asks",
+  "kit": "chrono_kit"
+ },
+ "description": "L11 twin thought experiment: one stays on Earth, one rides a rocket at 99.5% of light speed - 1 year aboard, about 10 years on Earth; he returns nine years younger than his twin"
+}

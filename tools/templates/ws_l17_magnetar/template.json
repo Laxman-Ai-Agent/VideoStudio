@@ -1,0 +1,13 @@
+{
+ "name": "ws_l17_magnetar",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 18 Wow_Signal; reuse only when the user asks",
+  "kit": "radio_kit"
+ },
+ "description": "L17 the idea: cold hydrogen clouds float in space; a collapsed big star can leave a tiny ultra-magnetic core, a Magnetar; a sudden burst from it hits the cloud and the cloud flares - like a torch on a mirror in a dark room"
+}

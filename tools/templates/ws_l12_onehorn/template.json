@@ -1,0 +1,13 @@
+{
+ "name": "ws_l12_onehorn",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 18 Wow_Signal; reuse only when the user asks",
+  "kit": "radio_kit"
+ },
+ "description": "L12 but the Wow! signal was heard in one horn only - the second heard nothing; so the signal must have stopped within those three minutes"
+}

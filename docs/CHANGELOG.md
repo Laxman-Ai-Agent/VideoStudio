@@ -2,6 +2,7 @@
 
 
 ## 2026-11-29
+- Time Travel 17 + Wow Signal 18 (Dark World) 16:9 + 9:16 finals: new kits chrono_kit (clock rings, dials, gravity well, flight globe, nanosecond slicer, GPS drift, twin bars, paper fold wormhole, paradox loop) and radio_kit (live printout red-pen circle, beam curve, sky sweep, intensity ladder, 1420 MHz dial, feed horns, search log, magnetar flare), sequences tt_* / ws_*, one Kaggle image run for both, original music per video, publishing packages.
 - Rogue Planets 16 (Dark World) 16:9 + 9:16 finals: new kit drift_kit (parallax starfield + rogue discs atmo, gravity-lens wipe, orbit snap, 1:20 swarm, debate balance, sling, cloud collapse, accretion, Jupiter row, 620 ly ruler, planet cutaway, microlensing light curve, whole-image plates), sequences rp_l01-l16 / rp_v01-v06, 46 Kaggle stills, NASA / ESO images, original synthesized music (make_music.py), publishing LONG + SHORT.
 - Identity limit 30% -> 10% (identity.py MAX_SIMILAR, test updated). Own music: assemble.pick_music(own=) prefers <fmt>/music.mp3 or the topic music.mp3 (test_own_music_beats_the_mood_folder).
 - Voynich Manuscript 15 (Dark World) 16:9 + 9:16 finals: new kit cipher_kit (glyph-field candle atmo, ink-bleed wipe, page-turn folios shown whole, decoder ring, century ruler, leaf stack, Zipf ladder, wax-seal cards), sequences vm_l01-l14 / vm_v01-v07, 14 public-domain Beinecke folios + 6 Commons photos, 50 Kaggle stills in the same run as Challenger Deep, publishing LONG + SHORT.

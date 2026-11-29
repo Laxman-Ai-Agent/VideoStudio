@@ -1,0 +1,13 @@
+{
+ "name": "tt_l17_hawking",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 17 Time_Travel; reuse only when the user asks",
+  "kit": "chrono_kit"
+ },
+ "description": "L17 in 1992 Stephen Hawking suggested the laws of physics themselves block travel to the past - and he even tested it with a playful experiment"
+}

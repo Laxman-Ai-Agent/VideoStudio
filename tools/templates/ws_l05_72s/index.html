@@ -1,0 +1,23 @@
+<!doctype html><html><head><meta charset="utf-8">
+<script src="gsap.min.js"></script><script src="scene.js"></script>
+<link rel="stylesheet" href="studio.css"><script src="studio.js"></script>
+<script>window.WK_AR = {};</script>
+<script src="wk.js"></script><script src="wk2.js"></script>
+<style>/* 18 Wow_Signal ws_l05_72s: L05 so any point in space is seen by Big Ear for exactly 72 seconds - and the Wow! signal lasted just that long, rising, peaking, falling, exactly like a signal from space */</style></head><body>
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}">
+  <div id="stage"></div>
+</div>
+<script>
+  const { W, H, D, V, u, K, tl, E, R, $, mk, place, out, show, svg, run, canvas, atmo, shot, enter, morph, sigwipe, head, te, tag, num, callout, list, chips, stamp, doc, ring, flash, cam,
+          layer, part, glow, printout, scope, skysweep, ladder, dial, band, horns, searchlog, flare, bars, plate } = WK;
+  const T = (x) => Math.max(0, x - 46.2);
+  atmo({ a: .7 });
+  skysweep([W * .04, H * .04, W * .5, H * .62], T(46.2), { din: .01, s0: 1, until: T(53.4) });
+  num(0, 72, T(48.9), { x: W * .58, y: H * .1, size: 16, unit: "SECONDS", c: K.cy, d: 1.4 });
+  tag("WOW! = EXACTLY 72 s", T(51.3), { x: W * .58, y: H * .38, c: K.or, until: T(53.4) });
+  scope([W * .04, H * .5, W * .92, H * .46], T(53.4), { t0: T(53.5), t1: T(57.2), sec: 72 });
+  chips([["RISE", T(53.8), K.cy], ["PEAK", T(55.2), K.or], ["FALL", T(56.6), K.cy]], W * .58, H * .38, W * .4, { size: 3 });
+  head("LIKE A SIGNAL <b>FROM SPACE</b>", T(58.0), { x: W * .04, y: H * .06, size: 4.4, c: K.gd });
+  WK.done();
+</script>
+</body></html>
