@@ -1,0 +1,13 @@
+{
+ "name": "rp_l05_roads",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 16 Rogue_Planets; reuse only when the user asks",
+  "kit": "drift_kit"
+ },
+ "description": "L05 how did they leave their stars? two roads; first: a young crowded solar system where a big planet's gravity pulls a small one off its path"
+}

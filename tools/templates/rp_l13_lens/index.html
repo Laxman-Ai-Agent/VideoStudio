@@ -1,0 +1,28 @@
+<!doctype html><html><head><meta charset="utf-8">
+<script src="gsap.min.js"></script><script src="scene.js"></script>
+<link rel="stylesheet" href="studio.css"><script src="studio.js"></script>
+<script>window.RK_AR = {"L25": 1.75, "L24": 1.75};</script>
+<script src="rk.js"></script><script src="rk2.js"></script>
+<style>/* 16 Rogue_Planets rp_l13_lens: L13 gravitational microlensing: as a rogue planet passes in front of a star its gravity acts like a magnifying glass - the star briefly brightens, then fades */</style></head><body>
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}">
+  <div id="stage"></div>
+</div>
+<script>
+  const { W, H, D, V, u, K, tl, E, R, $, mk, place, out, show, svg, run, canvas, atmo, shot, enter, morph, sigwipe, head, te, tag, num, callout, list, chips, stamp, doc, ring, flash, cam,
+          layer, part, orbit, swarm, balance, sling, collapse, accrete, jupiters, ruler, cutaway, lensing, plate, sizes, star, planet, glow } = RK;
+  const T = (x) => Math.max(0, x - 143.7);
+  atmo({ a: .6 });
+  lensing([W * .3, H * .02, W * .68, H * .96], T(143.7), { t0: T(144.0), t1: T(157.0), until: T(155.5) });
+  tag("ROGUE PLANET", T(144.0), { x: W * .03, y: H * .14, c: K.cy, until: T(155.5) });
+  tag("DISTANT STAR", T(144.9), { x: W * .03, y: H * .22, c: K.yl, until: T(155.5) });
+  te("<b>Gravity</b> = భూతద్దం", T(147.4), { x: W * .02, y: H * .32, size: 4.4, until: T(155.5) });
+  shot("L25", { t: T(148.0), d: 3, box: [W * .03, H * .46, W * .25, H * .28], fr: true, in: "wipe", mv: "push", until: T(150.9) });
+  chips([["BRIGHTER ↑", T(151.2), K.yl], ["FADES ↓", T(152.3), K.cy]], W * .03, H * .5, W * .26, { size: 3, until: T(155.5) });
+  head("GRAVITATIONAL <b>MICROLENSING</b>", T(154.4), { align: "center", y: H * .04, size: 4.2, c: K.yl, z: 30, until: T(158.0) });
+  shot("L24", { t: T(155.6), d: 6.4, mv: "push", a: .6, in: "iris" });
+  te("కనిపించకపోయినా <b>తెలుస్తుంది</b>", T(157.0), { align: "center", y: H * .8 });
+  tag("UNSEEN PLANET", T(158.2), { x: W * .06, y: H * .18, c: K.cy });
+  tag("BRIGHTER STAR", T(159.4), { x: W * .06, y: H * .26, c: K.yl });
+  RK.done();
+</script>
+</body></html>

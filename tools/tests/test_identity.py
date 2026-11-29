@@ -41,7 +41,8 @@ def test_previous_videos_are_the_style_memory(tmp_path):
     assert idt.identity_check(me, A, BT).status == "warn"           # same as 01__10-NOV-2026__a
     assert idt.identity_check(me, A, BT, final=True).status == "fail"
     new = B.model_copy(update={"fonts": {"heading": "Oswald", "body": "Mallanna"}, "colors": {"background": "#2A0E0E",
-                       "accent": "#9BE15D"}, "motion": {"text_in": "rise", "camera": "tilt", "transitions": ["circle"]}})
+                       "accent": "#9BE15D"}, "motion": {"text_in": "rise", "camera": "tilt", "transitions": ["circle"]},
+                       "background": {"type": "solid", "pattern": "lines", "texture": "smoke"}, "captions": {"style": "pill"}, "text": {"title_style": "italic"}})  # limit 10% (2026-11-29)
     assert idt.identity_check(me, new, BT).status == "ok"
 
 

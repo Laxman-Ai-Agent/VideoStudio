@@ -1,0 +1,13 @@
+{
+ "name": "rp_l13_lens",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 16 Rogue_Planets; reuse only when the user asks",
+  "kit": "drift_kit"
+ },
+ "description": "L13 gravitational microlensing: as a rogue planet passes in front of a star its gravity acts like a magnifying glass - the star briefly brightens, then fades"
+}

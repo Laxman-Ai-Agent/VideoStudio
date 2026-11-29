@@ -48,8 +48,12 @@ def loudnorm_filter(m: dict) -> str:
             ":linear=true")
 
 
-def pick_music(library: Path, mood: str) -> Path | None:
-    """First audio file (by name) in _library/music/<mood>/. No mood/folder/file = no music."""
+def pick_music(library: Path, mood: str, own=()) -> Path | None:
+    """A video's own track (first existing path in `own`), else the first audio file (by name) in
+    _library/music/<mood>/. No mood/folder/file = no music."""
+    for f in own:
+        if Path(f).is_file():
+            return Path(f)
     d = library / "music" / mood
     if not mood or not d.is_dir():
         return None

@@ -13,7 +13,7 @@ from .contracts import QACheck, ScenePlan, ThemeSpec
 from .project import project_dirs, project_order
 from .theme import MOTION_DEFAULT, _rgb
 
-MAX_SIMILAR = 0.30  # max share of look features in common with any of the previous videos
+MAX_SIMILAR = 0.10  # max share of look features in common with any previous video (user 2026-11-29: 30% -> 10%)
 LOOKBACK = 3        # previous videos compared (project folder order)
 RUN = 3             # same transition this many cuts in a row = repetitive
 

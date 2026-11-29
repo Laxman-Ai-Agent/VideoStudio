@@ -3,6 +3,19 @@
 Updated 2026-11-29. Phases 0-5 done, plus paper style, transitions, kinetic text, UI cards, free asset sources,
 per-video themes, quote template, timeline page (dashboard `/timeline.html`: live preview of the real templates, scene list, warnings, transport, Render button), visual-assets.json and the Visual Assets dashboard. History: `docs/CHANGELOG.md` and git log.
 
+## PENDING (user 2026-11-29): 2 new projects, start automatically after 16 Rogue_Planets is fully done
+- `C:/Users/dprwe/OneDrive/Desktop/input` = Time Travel (16x9 001-004.mp3 + script.txt, 9x16 00.mp3 + script.txt) -> The Dark World 17.
+- `C:/Users/dprwe/OneDrive/Desktop/input - 2` = Wow! Signal 1977 (16x9 001-003.mp3 + script.txt, 9x16 000.mp3 + script.txt) -> The Dark World 18.
+- Both readme.txt = same master prompt as 16 (stage 1-3: project, moved originals with md5 log, gemini.json {}, pro_bass 1.15x -> <fmt>/audio.mp3; then the cinematic visual direction). Keep the two projects fully separate.
+- User rules for these: no questions / confirmations at any stage; run both together; ONE Kaggle push for both projects' images (all formats, images split per project); text step (transcription) also on Kaggle in the same workflow (kaggle run.cmd takes several projects in one GPU run; words from script.txt, timings align_mms); full QC, then finals without asking; no duplicate processing / extra tests.
+
+## 16 Rogue_Planets (2026-11-29) - BOTH FINALS DONE (The Dark World, 16:9 + 9:16)
+- `projects/The Dark World/16__29-NOV-2026__Rogue_Planets/{16x9,9x16}` from Desktop input (readme master prompt): originals moved (md5), 16x9 3 mp3s merged, pro_bass 1.15x -> audio.mp3 (204.1 s / 53.4 s); user's gemini.json -> align_mms -> transcripts.
+- Theme "unbound drift" (Unbounded + Suravaram + Archivo Narrow; void / ember / ice lavender / starlight gold; max 9% alike, new limit 10%); kit `tools/templates/drift_kit/{rk,rk2}.js`; prefix rp_; sequences `scripts/seq_l1.py`, `seq_l2.py`, `seq_v.py`, `rebuild.py <fmt>`, checks `qa_frames.mjs`.
+- Images: 46 Kaggle stills (L01-L36, S01-S10, one run), NASA (Roman, Dr Nancy Grace Roman, insignia) + ESO CC BY (VLT, Carina) in assets/real. Stevenson: name card (no verified free photo).
+- Music: original track `music.mp3` from `scripts/make_music.py` (user rule: own music per video).
+- FINALS QA PASS + frame QC (16x9 scene 15 hit ERR_NETWORK_CHANGED once, re-run rendered only it), renamed to titles; publishing LONG + SHORT (desc_check PASS), metadata.json, sheet synced, Dark_World_Channel/README.txt. Pending: thumbnail, sources NEEDS REVIEW (confirm Roman launch date: narration says 2026), synthetic-content box.
+
 ## 14 Challenger_Deep (2026-11-29) - FINAL DONE (The Dark World, 16:9 only)
 - `projects/The Dark World/14__29-NOV-2026__Challenger_Deep/16x9`: 5 mp3s merged, pro_bass 1.15x -> audio.mp3 (319.4 s); user's gemini.json -> align_mms (772 words).
 - Theme "hadal glow" (Chakra Petch + Mandali + Share Tech; green-cyan life, violet pressure, orange plastic; max 17% alike); prefix cd_; through-line = falling DEPTH readout (scripts/cdlib.py: depth, num, ruler, squeeze, tline, limit, pin, specks, cover).

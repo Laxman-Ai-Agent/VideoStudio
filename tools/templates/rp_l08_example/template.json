@@ -1,0 +1,13 @@
+{
+ "name": "rp_l08_example",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 16 Rogue_Planets; reuse only when the user asks",
+  "kit": "drift_kit"
+ },
+ "description": "L08 a 2025 example: a rogue planet 620 light years away, 5 to 10 times Jupiter's mass, watched by ESO's Very Large Telescope - something strange"
+}

@@ -2,6 +2,8 @@
 
 
 ## 2026-11-29
+- Rogue Planets 16 (Dark World) 16:9 + 9:16 finals: new kit drift_kit (parallax starfield + rogue discs atmo, gravity-lens wipe, orbit snap, 1:20 swarm, debate balance, sling, cloud collapse, accretion, Jupiter row, 620 ly ruler, planet cutaway, microlensing light curve, whole-image plates), sequences rp_l01-l16 / rp_v01-v06, 46 Kaggle stills, NASA / ESO images, original synthesized music (make_music.py), publishing LONG + SHORT.
+- Identity limit 30% -> 10% (identity.py MAX_SIMILAR, test updated). Own music: assemble.pick_music(own=) prefers <fmt>/music.mp3 or the topic music.mp3 (test_own_music_beats_the_mood_folder).
 - Voynich Manuscript 15 (Dark World) 16:9 + 9:16 finals: new kit cipher_kit (glyph-field candle atmo, ink-bleed wipe, page-turn folios shown whole, decoder ring, century ruler, leaf stack, Zipf ladder, wax-seal cards), sequences vm_l01-l14 / vm_v01-v07, 14 public-domain Beinecke folios + 6 Commons photos, 50 Kaggle stills in the same run as Challenger Deep, publishing LONG + SHORT.
 - Challenger Deep 14 (Dark World) 16:9 final: sequences cd_c01-c18 (falling depth readout, depth ruler, dive timeline, fish limit line, depth pins, coverage bar), publishing package.
 - Pneumonia 09 16:9 final: 27 written sequences pn_l01-l27 (journey route, gauge, doubling counter), 45 landscape stills, long metadata.

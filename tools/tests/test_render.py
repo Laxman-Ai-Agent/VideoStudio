@@ -285,3 +285,14 @@ def test_grade_false_copies_picture_as_is(tmp_path, monkeypatch):
     job = rnd.plan_jobs(plan, RESOLVED, BRAND, "16:9", tmp_path, tmp_path / "o", False)[0]
     rnd.build(job, tmp_path / "b", job.template)
     assert (tmp_path / "b" / "img0.png").read_bytes() == (tmp_path / "w.png").read_bytes()
+
+
+def test_own_music_beats_the_mood_folder(tmp_path):
+    from pipeline.assemble import pick_music
+    """2026-11-29: a video's own original track (project music.mp3) is used instead of the brand mood folder."""
+    (tmp_path / "music" / "calm").mkdir(parents=True)
+    (tmp_path / "music" / "calm" / "a.mp3").write_bytes(b"x")
+    own = tmp_path / "music.mp3"
+    assert pick_music(tmp_path, "calm", own=(own,)).name == "a.mp3"   # no own file yet
+    own.write_bytes(b"x")
+    assert pick_music(tmp_path, "calm", own=(tmp_path / "none.mp3", own)) == own

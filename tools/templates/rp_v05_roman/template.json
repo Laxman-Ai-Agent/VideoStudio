@@ -1,0 +1,13 @@
+{
+ "name": "rp_v05_roman",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 16 Rogue_Planets; reuse only when the user asks",
+  "kit": "drift_kit"
+ },
+ "description": "V05 NASA has now sent the Nancy Grace Roman Space Telescope; it may find hundreds of rogue planets, some as small as Mars"
+}

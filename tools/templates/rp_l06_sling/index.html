@@ -1,0 +1,26 @@
+<!doctype html><html><head><meta charset="utf-8">
+<script src="gsap.min.js"></script><script src="scene.js"></script>
+<link rel="stylesheet" href="studio.css"><script src="studio.js"></script>
+<script>window.RK_AR = {"L12": 1.75, "L14": 1.75};</script>
+<script src="rk.js"></script><script src="rk2.js"></script>
+<style>/* 16 Rogue_Planets rp_l06_sling: L06 like a stone whirled on a rope: the rope snaps and it flies straight off; the star's gravity is the rope - when it breaks the planet shoots into space forever */</style></head><body>
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}">
+  <div id="stage"></div>
+</div>
+<script>
+  const { W, H, D, V, u, K, tl, E, R, $, mk, place, out, show, svg, run, canvas, atmo, shot, enter, morph, sigwipe, head, te, tag, num, callout, list, chips, stamp, doc, ring, flash, cam,
+          layer, part, orbit, swarm, balance, sling, collapse, accrete, jupiters, ruler, cutaway, lensing, plate, sizes, star, planet, glow } = RK;
+  const T = (x) => Math.max(0, x - 56.6);
+  atmo({ a: .7 });
+  sling([W * .04, H * .08, W * .92, H * .84], T(56.6), { snap: T(59.6), cx: .36, until: T(62.5) });
+  shot("L12", { t: T(56.8), d: 2.8, box: [W * .66, H * .08, W * .3, H * .36], fr: true, in: "wipe", mv: "push", until: T(59.4) });
+  te("తాడుకు కట్టిన <b>రాయి</b>", T(57.2), { x: W * .06, y: H * .82, until: T(59.1) });
+  head("SNAP", T(59.5), { x: W * .62, y: H * .3, size: 8, c: K.red, until: T(61.2) });
+  head("STRAIGHT <b>OUT</b>", T(60.7), { y: H * .06, size: 5, c: K.gd, until: T(62.5) });
+  sling([W * .04, H * .08, W * .92, H * .84], T(62.6), { planet: true, snap: T(65.7), cx: .36, a0: 1, until: T(66.9) });
+  tag("STAR'S GRAVITY = THE ROPE", T(64.2), { x: W * .06, y: H * .06, c: K.yl, until: T(66.9) });
+  shot("L14", { t: T(66.7), d: 2.2, mv: "dive", a: .6, in: "cloud" });
+  head("<b>FOREVER</b> GONE", T(67.0), { align: "center", y: H * .38, size: 7.6, c: K.gd });
+  RK.done();
+</script>
+</body></html>

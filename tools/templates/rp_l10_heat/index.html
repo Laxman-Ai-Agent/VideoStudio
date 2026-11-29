@@ -1,0 +1,27 @@
+<!doctype html><html><head><meta charset="utf-8">
+<script src="gsap.min.js"></script><script src="scene.js"></script>
+<link rel="stylesheet" href="studio.css"><script src="studio.js"></script>
+<script>window.RK_AR = {"L04": 1.75};</script>
+<script src="rk.js"></script><script src="rk2.js"></script>
+<style>/* 16 Rogue_Planets rp_l10_heat: L10 we assume dark planets are frozen solid - but radioactive material inside keeps releasing heat, and a thick hydrogen layer holds it in like a blanket */</style></head><body>
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}">
+  <div id="stage"></div>
+</div>
+<script>
+  const { W, H, D, V, u, K, tl, E, R, $, mk, place, out, show, svg, run, canvas, atmo, shot, enter, morph, sigwipe, head, te, tag, num, callout, list, chips, stamp, doc, ring, flash, cam,
+          layer, part, orbit, swarm, balance, sling, collapse, accrete, jupiters, ruler, cutaway, lensing, plate, sizes, star, planet, glow } = RK;
+  const T = (x) => Math.max(0, x - 108.5);
+  atmo({ a: .7 });
+  shot("L04", { t: 0, d: 4.6, mv: "pull", in: "fade", until: T(113.0) });
+  tag("NO STARLIGHT", T(109.5), { c: K.cy, until: T(112.9) });
+  head("FROZEN <b>SOLID</b>?", T(110.7), { y: H * .7, size: 7, c: K.cy, until: T(112.9) });
+  cutaway([W * .02, H * .04, W * .56, H * .92], T(113.0), { blanket: T(119.0) });
+  tag("RADIOACTIVE CORE", T(114.6), { x: W * .6, y: H * .22, c: K.gd });
+  te("లోపల <b>వేడి</b> విడుదల", T(116.4), { x: W * .6, y: H * .32 });
+  tag("HYDROGEN BLANKET", T(119.1), { x: W * .6, y: H * .5, c: K.or });
+  te("<b>దుప్పటి</b>లా కప్పుతుంది", T(120.3), { x: W * .6, y: H * .6 });
+  stamp("HEAT TRAPPED", W * .62, H * .78, T(121.8), { c: K.gd, size: 4.6 });
+  cam(T(113.0), 10, { scale: 1.04 });
+  RK.done();
+</script>
+</body></html>

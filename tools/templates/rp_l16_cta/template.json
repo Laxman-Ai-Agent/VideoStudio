@@ -1,0 +1,13 @@
+{
+ "name": "rp_l16_cta",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 16 Rogue_Planets; reuse only when the user asks",
+  "kit": "drift_kit"
+ },
+ "description": "L16 in one line: lonely planets are not rare - some left their stars, some were born alone; subscribe; what if one passed our Solar System?"
+}

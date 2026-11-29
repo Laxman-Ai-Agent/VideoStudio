@@ -1,0 +1,13 @@
+{
+ "name": "rp_l07_cloud",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 16 Rogue_Planets; reuse only when the user asks",
+  "kit": "drift_kit"
+ },
+ "description": "L07 road two: some planets never had a star - a gas and dust cloud collapses into stars, but a cloud too small leaves a planet"
+}

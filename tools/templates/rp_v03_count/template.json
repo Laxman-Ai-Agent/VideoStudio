@@ -1,0 +1,13 @@
+{
+ "name": "rp_v03_count",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 16 Rogue_Planets; reuse only when the user asks",
+  "kit": "drift_kit"
+ },
+ "description": "V03 a 2023 team working with NASA estimates about 20 times more of them than stars"
+}

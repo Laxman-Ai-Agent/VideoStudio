@@ -255,7 +255,8 @@ def run_project(p: Path, final: bool = False, workers: int = 4, review: bool = F
         out = w / "assembled" / f"{mode}_{d.removesuffix('_final')}.mp4"  # exported to output/ after QA
         out.parent.mkdir(exist_ok=True)
         total = round(plan.scenes[-1].end * brand.fps)
-        music = pick_music(LIBRARY, brand.music_mood)  # missing folder/file = no music
+        # a video's own original track (format folder, then topic folder) beats the brand mood folder (user 2026-11-29)
+        music = pick_music(LIBRARY, brand.music_mood, own=(p / "music.mp3", p.parent / "music.mp3"))
         cues = sfx_cues([(j.scene.id, j.scene.start, j.template, {**j.scene.params, "transition": j.trans[0]})
                          for j in jobs], LIBRARY)
         ran = run_stage(p, f"assemble_{d}", clips + [audio] + ([music] if music else []) + [f for _, f in cues],
