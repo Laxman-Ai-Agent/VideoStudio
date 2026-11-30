@@ -2,7 +2,7 @@ r"""kaggle\indicf5.cmd REF_AUDIO "exact transcript of REF_AUDIO" [--ref-text-fil
 Test: clone the reference voice with ai4bharat/IndicF5 on a Kaggle T4 and speak the script
 (default kernels/indicf5/test_script.txt) -> DIR/scene_NN.wav + full_test_output.wav + report.json
 (default kaggle/output/indicf5_test/). The reference is sent inside the script as 24 kHz mono FLAC.
-Needs a Kaggle secret HF_TOKEN attached to the kernel if the model is gated."""
+Gated model: Kaggle secret HF_TOKEN attached to the kernel, or a read token in kaggle/hf_token."""
 import argparse
 import base64
 import json
@@ -33,6 +33,9 @@ def main() -> int:
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", a.ref, "-ac", "1", "-ar", "24000", str(flac)], check=True)
     job = {"ref_b64": base64.b64encode(flac.read_bytes()).decode(), "ref_ext": ".flac", "ref_text": ref_text,
            "script": Path(a.script).read_text("utf-8").strip()}
+    tok = HERE / "hf_token"  # read-only HF token (git-ignored); used when the Kaggle secret is not attached
+    if tok.exists() and tok.read_text("utf-8-sig").strip():
+        job["hf_token"] = tok.read_text("utf-8-sig").strip()
     code = (HERE / "kernels" / "indicf5" / "runner.py").read_text("utf-8").replace("JOB = {}", "JOB = " + repr(job), 1)
     k = WORK / "indicf5-kernel"
     shutil.rmtree(k, ignore_errors=True)

@@ -22,8 +22,13 @@ def step(msg):
     print(f"[{time.time() - t0:6.0f}s] {msg}", flush=True)
 
 
-subprocess.run([sys.executable, "-m", "pip", "install", "-q", "git+https://github.com/ai4bharat/IndicF5.git",
-                "transformers<4.50", "numpy==1.26.4", "soundfile", "librosa", "accelerate"], check=True)
+# IndicF5's setup.py pins numpy<=1.26.4, which breaks the Python 3.13 Kaggle image (its libs need numpy 2):
+# install it --no-deps, then its deps without that pin
+PIP = [sys.executable, "-m", "pip", "install", "-q"]
+subprocess.run(PIP + ["--no-deps", "git+https://github.com/ai4bharat/IndicF5.git"], check=True)
+subprocess.run(PIP + ["transformers<4.50", "soundfile", "librosa", "accelerate>=0.33.0", "cached_path", "ema_pytorch>=0.5.2",
+                      "hydra-core>=1.3.0", "pydub", "torchdiffeq", "vocos", "x_transformers>=1.31.14", "jieba",
+                      "pypinyin", "transformers_stream_generator", "tomli"], check=True)
 # fairseq-based, often fails to build: the override dict below covers the test script without it
 xlit_ok = subprocess.run([sys.executable, "-m", "pip", "install", "-q", "ai4bharat-transliteration"]).returncode == 0
 subprocess.run(["nvidia-smi", "--query-gpu=name,memory.total", "--format=csv"])
@@ -38,9 +43,12 @@ report = {"xlit_installed": xlit_ok, "chunks": []}
 try:
     from kaggle_secrets import UserSecretsClient
     login(token=UserSecretsClient().get_secret("HF_TOKEN"))
-    report["hf_login"] = True
-except Exception as e:  # secret not attached to this kernel: public download may still work
-    report["hf_login"] = f"failed: {e}"
+    report["hf_login"] = "secret"
+except Exception as e:  # secret not attached: use the token indicf5.py read from kaggle/hf_token
+    report["hf_login"] = f"secret failed: {e}"
+    if JOB.get("hf_token"):
+        login(token=JOB["hf_token"])
+        report["hf_login"] = "hf_token file"
 step(f"hf login: {report['hf_login']}")
 
 OVERRIDES = {  # tech / YouTube words + every English word of the test script
