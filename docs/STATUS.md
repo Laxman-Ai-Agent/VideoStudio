@@ -3,6 +3,11 @@
 Updated 2026-11-29. Phases 0-5 done, plus paper style, transitions, kinetic text, UI cards, free asset sources,
 per-video themes, quote template, timeline page (dashboard `/timeline.html`: live preview of the real templates, scene list, warnings, transport, Render button), visual-assets.json and the Visual Assets dashboard. History: `docs/CHANGELOG.md` and git log.
 
+## 19 Earth_Interior + 20 Point_Nemo (2026-11-30) - ALL FOUR FINALS (The Dark World, 16:9 + 9:16)
+- From Desktop input / input - 2 (readme master prompt), run by a side session with no questions. Originals moved (md5), pro_bass 1.15x, script words + align_mms, ONE Kaggle run for both (72 stills, kaggle/.work/ei19_ne20.json), real photos from Commons (sources.json).
+- 19 "core sample" (core_kit ek.js / ek2.js / ekgeo.js, prefix ei_), 20 "loneliest water" (nemo_kit nk.js / nk2.js / nkgeo.js, prefix ne_). Kit cores forked from radio_kit by 19's scripts/fork_kit.py (palette, atmo, transition snippets in each project's scripts/_src_*.js). Own music per video.
+- 480p QC + fixes in each project.md; finals `<fmt>/output/final_<fmt>.mp4`. 2026-11-30: publishing LONG + SHORT (desc_check PASS 7.6% / 0% / 5.3% / 3.7%), metadata.json, finals renamed to titles, Dark_World_Channel/README.txt, sheet synced. Pending: thumbnails, sources NEEDS REVIEW.
+- Lessons: theme metadata feeds the identity QA (accent / background / camera / title style) - score with pipeline.identity before the final; a tween fromTo at t = 0 hides frame 0 (kits now skip it for hard cuts); freezedetect flags still diagram holds over 2.5 s.
 ## 17 Time_Travel + 18 Wow_Signal (2026-11-29) - ALL FOUR FINALS DONE (The Dark World, 16:9 + 9:16)
 - From Desktop input / input - 2 (readme master prompt), started automatically after 16 (user's queue; no questions). Originals moved (md5), pro_bass 1.15x, script words + align_mms (Kaggle Whisper only as a cross-check, one GPU run for 4 audios), ONE Kaggle image run for both projects (92 stills).
 - 17 "chronometer" (chrono_kit, tt_), 18 "printout 1977" (radio_kit, ws_); own music per video; 480p QC then finals (all PASS first try); publishing LONG + SHORT, desc_check PASS, sheet synced.
