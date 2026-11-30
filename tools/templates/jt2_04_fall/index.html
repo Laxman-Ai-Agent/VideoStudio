@@ -1,9 +1,9 @@
 <!doctype html><html><head><meta charset="utf-8">
 <script src="gsap.min.js"></script><script src="scene.js"></script>
 <link rel="stylesheet" href="studio.css"><script src="studio.js"></script>
-<script>window.WK_AR = {"J09": 1.75, "J10": 1.75};</script>
+<script>window.WK_AR = {"J08": 1.75, "K04": 1.75, "J10": 1.75};</script>
 <script src="jk.js"></script><script src="jk2.js"></script><script src="jkgeo.js"></script>
-<style>/* Mythology 01 Jatayu_Sacrifice jt2_04_fall: v2: J09 the fall full, gold feathers -> depth J10 feathers on the ground */</style></head><body>
+<style>/* Mythology 01 Jatayu_Sacrifice jt2_04_fall: v2: J08 sword full -> K04 the wing is cut, gold feathers -> depth K05 the crash into the forest */</style></head><body>
 <div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}">
   <div id="stage"></div>
 </div>
@@ -12,8 +12,10 @@
           bharat, foliage, feathers, sparks, breath, virtue, memory, depth, leaf, C } = WK;
   const T = (x) => Math.max(0, x - 14.0);
   atmo({ a: .8, e: 2 });
-  shot("J09", { t: 0, d: 2.9, mv: "sink", a: 1.4, in: "cut", until: T(16.8) });
-  te("రావణుడి చేతిలో <b>తీవ్రంగా</b> గాయపడి…", T(14.4), { x: W * .05, y: H * .8, size: 5, until: T(16.6) });
+  shot("J08", { t: 0, d: 1.5, mv: "rise", a: 1.2, in: "cut", until: T(15.45) });
+  te("రావణుడి <b>చేతిలో</b>…", T(14.4), { x: W * .05, y: H * .8, size: 5, until: T(15.4) });
+  shot("K04", { t: T(15.43), d: 1.4, mv: "push", a: 1.5, in: "cut", until: T(16.8) });
+  te("<b>తీవ్రంగా</b> గాయపడి…", T(15.5), { x: W * .05, y: H * .8, size: 5, until: T(16.6) });
   feathers(T(15.4), { n: 12, v: 1.4, size: 1, d: 1.6, gold: true });
   flash(T(15.43), .25, "#ffe2b0");
   depth("J10", T(16.73), { d: 1.5, box: [W * .17, H * .2, W * .66] });

@@ -1,9 +1,9 @@
 <!doctype html><html><head><meta charset="utf-8">
 <script src="gsap.min.js"></script><script src="scene.js"></script>
 <link rel="stylesheet" href="studio.css"><script src="studio.js"></script>
-<script>window.WK_AR = {"J07": 1.75, "J04": 1.75};</script>
+<script>window.WK_AR = {"J07": 1.75, "K07": 1.75};</script>
 <script src="jk.js"></script><script src="jk2.js"></script><script src="jkgeo.js"></script>
-<style>/* Mythology 01 Jatayu_Sacrifice jt2_02_eye: v2: J07 the eye opens in an iris -> depth J04 Jatayu on the rocks, big Telugu name */</style></head><body>
+<style>/* Mythology 01 Jatayu_Sacrifice jt2_02_eye: v2: J07 the eye opens in an iris -> depth K07 Rama and Lakshmana find Jatayu, big Telugu name */</style></head><body>
 <div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}">
   <div id="stage"></div>
 </div>
@@ -14,7 +14,7 @@
   atmo({ a: .8, e: .8 });
   shot("J07", { t: 0, d: 1.6, mv: "push", a: 1.8, in: "iris", fx: .5, fy: .45, until: T(6.5) });
   te("ఆ సమయంలో…", T(5.2), { x: W * .05, y: H * .8, size: 5.4, until: T(6.4) });
-  depth("J04", T(6.52), { d: 1.6, box: [W * .3, H * .3, W * .62], dir: -1 });
+  depth("K07", T(6.52), { d: 1.6, box: [W * .3, H * .3, W * .62], dir: -1 });
   te("<b>జటాయువు</b>", T(6.6), { x: W * .04, y: H * .1, size: 9 });
   tag("THE VULTURE KING", T(6.9), { x: W * .05, y: H * .34, c: K.gd });
   WK.done();

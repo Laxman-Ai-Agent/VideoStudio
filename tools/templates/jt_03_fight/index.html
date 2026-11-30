@@ -1,9 +1,9 @@
 <!doctype html><html><head><meta charset="utf-8">
 <script src="gsap.min.js"></script><script src="scene.js"></script>
 <link rel="stylesheet" href="studio.css"><script src="studio.js"></script>
-<script>window.WK_AR = {"J05": 1.75, "J06": 1.75, "J07": 1.75};</script>
+<script>window.WK_AR = {"K01": 1.75, "K02": 1.75, "J07": 1.75, "K03": 1.75};</script>
 <script src="jk.js"></script><script src="jk2.js"></script><script src="jkgeo.js"></script>
-<style>/* Mythology 01 Jatayu_Sacrifice jt_03_fight: FLASHBACK: J05 golden chariot carries Sita away -> J06 Jatayu dives -> J07 eye card -> HE FOUGHT */</style></head><body>
+<style>/* Mythology 01 Jatayu_Sacrifice jt_03_fight: FLASHBACK: K01 Ravana carries Sita away -> K02 Jatayu blocks the chariot + J07 eye card -> K03 the battle: HE FOUGHT */</style></head><body>
 <div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}">
   <div id="stage"></div>
 </div>
@@ -13,15 +13,18 @@
   const T = (x) => Math.max(0, x - 8.0);
   atmo({ a: .7, e: 1.6, rays: false });
   memory(0, T(14.0), { label: "FLASHBACK" });
-  shot("J05", { t: 0, d: 3.2, mv: "panL", a: 1.4, in: "cut", until: T(11.1) });
-  head("RAVANA TAKES <b>SITA</b>", T(8.3), { x: W * .05, y: H * .66, size: 5.6, c: K.red, until: T(10.9) });
-  te("రావణుడు సీతమ్మను <b>అపహరించి</b>…", T(9.27), { x: W * .05, y: H * .8, size: 5.4, until: T(10.9) });
-  shot("J06", { t: T(11.07), d: 3, mv: "push", a: 1.6, in: "zoom" });
-  flash(T(11.07), .35, "#ffd9a8");
-  shot("J07", { t: T(11.8), d: 2.2, mv: "push", a: 1.2, in: "wipe", fr: true, box: [W * .56, H * .16, W * .38, W * .38 * 9 / 16], z: 16, until: T(13.9) });
-  tag("HE BLOCKS THE WAY", T(11.85), { x: W * .05, y: H * .66, c: K.gd, until: T(12.6) });
-  head("HE <b>FOUGHT</b>", T(12.63), { x: W * .05, y: H * .6, size: 9, until: T(14.0) });
-  te("<b>ధైర్యంగా</b> పోరాడాడు", T(12.9), { x: W * .05, y: H * .78, size: 5.4, until: T(14.0) });
+  shot("K01", { t: 0, d: 3.1, mv: "panL", a: 1.2, in: "cut", until: T(11.1) });
+  tag("RAVANA", T(8.3), { x: W * .05, y: H * .56, c: K.red, until: T(10.9) });
+  head("TAKES <b>SITA</b>", T(8.85), { x: W * .05, y: H * .63, size: 6, c: K.red, until: T(10.9) });
+  te("రావణుడు సీతమ్మను <b>అపహరించి</b>…", T(9.27), { x: W * .05, y: H * .8, size: 5, until: T(10.9) });
+  shot("K02", { t: T(11.07), d: 1.6, mv: "push", a: 1.5, in: "zoom", until: T(12.7) });
+  flash(T(11.07), .3, "#ffd9a8");
+  shot("J07", { t: T(11.6), d: 1.2, mv: "push", a: 1.2, in: "wipe", fr: true, box: [W * .6, H * .16, W * .34, W * .34 * 9 / 16], z: 16, until: T(12.6) });
+  tag("HE BLOCKS THE WAY", T(11.8), { x: W * .05, y: H * .7, c: K.gd, until: T(12.6) });
+  shot("K03", { t: T(12.63), d: 1.4, mv: "spin", a: 1, in: "cut" });
+  flash(T(12.63), .25, "#ffe2b0");
+  head("HE <b>FOUGHT</b>", T(12.7), { x: W * .05, y: H * .6, size: 9, until: T(14.0) });
+  te("<b>ధైర్యంగా</b> పోరాడాడు", T(12.95), { x: W * .05, y: H * .78, size: 5.4, until: T(14.0) });
   WK.done();
 </script>
 </body></html>

@@ -1,9 +1,9 @@
 <!doctype html><html><head><meta charset="utf-8">
 <script src="gsap.min.js"></script><script src="scene.js"></script>
 <link rel="stylesheet" href="studio.css"><script src="studio.js"></script>
-<script>window.WK_AR = {"J14": 1.75, "J15": 1.75};</script>
+<script>window.WK_AR = {"J06": 1.75, "J14": 1.75, "J15": 1.75};</script>
 <script src="jk.js"></script><script src="jk2.js"></script><script src="jkgeo.js"></script>
-<style>/* Mythology 01 Jatayu_Sacrifice jt_08_legacy: J14 sunrise wings: HE GAVE HIS LIFE -> DHARMA card -> J15 lamp tribute: COURAGE + SACRIFICE cards -> SYMBOL OF DHARMA */</style></head><body>
+<style>/* Mythology 01 Jatayu_Sacrifice jt_08_legacy: K12 Jatayu's spirit over the battle: HE GAVE HIS LIFE -> DHARMA card -> J14 sunrise wings: COURAGE + SACRIFICE -> J15 lamp: SYMBOL OF DHARMA */</style></head><body>
 <div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}">
   <div id="stage"></div>
 </div>
@@ -12,15 +12,16 @@
           bharat, foliage, feathers, sparks, breath, virtue, memory, depth, leaf, C } = WK;
   const T = (x) => Math.max(0, x - 32.6);
   atmo({ a: 1, e: 1.2 });
-  shot("J14", { t: 0, d: 4.4, mv: "pull", a: 1.3, in: "fade", until: T(37.0) });
+  shot("J06", { t: 0, d: 4.4, mv: "pull", a: 1.3, in: "fade", until: T(37.0) });
   head("HE GAVE HIS <b>LIFE</b>", T(33.14), { align: "center", y: H * .1, size: 7, until: T(34.8) });
   te("ప్రాణాలను సైతం <b>లెక్కచేయకుండా</b>", T(33.5), { align: "center", y: H * .78, size: 5.4, until: T(34.8) });
   virtue("DHARMA", "ధర్మం కోసం", 0, H * .3, T(34.94), { align: "center", size: 1.2, until: T(36.8) });
-  shot("J15", { t: T(36.92), d: 4, mv: "push", a: .8, in: "fade" });
+  shot("J14", { t: T(36.92), d: 2.5, mv: "push", a: .8, in: "fade", until: T(39.4) });
   tag("THE RAMAYANA", T(36.95), { align: "center", y: H * .08, c: K.gd, until: T(39.2) });
-  virtue("COURAGE", "ధైర్యం", 0, H * .28, T(37.66), { cx: W * .3, size: .9 });
-  virtue("SACRIFICE", "త్యాగం", 0, H * .28, T(38.66), { cx: W * .7, size: .9 });
-  head("A SYMBOL OF <b>DHARMA</b>", T(39.34), { align: "center", y: H * .76, size: 5.6 });
+  virtue("COURAGE", "ధైర్యం", 0, H * .28, T(37.66), { cx: W * .3, size: .9, until: T(39.3) });
+  virtue("SACRIFICE", "త్యాగం", 0, H * .28, T(38.66), { cx: W * .7, size: .9, until: T(39.3) });
+  shot("J15", { t: T(39.34), d: 1.6, mv: "push", a: .8, in: "fade" });
+  head("A SYMBOL OF <b>DHARMA</b>", T(39.4), { align: "center", y: H * .12, size: 6 });
   WK.done();
 </script>
 </body></html>

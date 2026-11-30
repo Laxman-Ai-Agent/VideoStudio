@@ -1,9 +1,9 @@
 <!doctype html><html><head><meta charset="utf-8">
 <script src="gsap.min.js"></script><script src="scene.js"></script>
 <link rel="stylesheet" href="studio.css"><script src="studio.js"></script>
-<script>window.WK_AR = {"J12": 1.75};</script>
+<script>window.WK_AR = {"J12": 1.75, "K08": 1.75, "K06": 1.75};</script>
 <script src="jk.js"></script><script src="jk2.js"></script><script src="jkgeo.js"></script>
-<style>/* Mythology 01 Jatayu_Sacrifice jt2_06_south: v2: J12 full with the fading glow -> split: J12 framed left + India map right, route south to Lanka */</style></head><body>
+<style>/* Mythology 01 Jatayu_Sacrifice jt2_06_south: v2: J12 last breath -> depth K08 last words -> split: K06 chariot flying south framed left + India map right */</style></head><body>
 <div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}">
   <div id="stage"></div>
 </div>
@@ -12,13 +12,15 @@
           bharat, foliage, feathers, sparks, breath, virtue, memory, depth, leaf, C } = WK;
   const T = (x) => Math.max(0, x - 21.3);
   atmo({ a: .6, e: .3 });
-  shot("J12", { t: 0, d: 2.4, mv: "pull", a: 1, in: "fade", until: T(23.5) });
-  breath(W * .6, H * .5, [T(21.5), T(22.5), T(23.3)], { r: u * 8, until: T(23.5) });
-  leaf("చివరి <b>శ్వాసలో</b>…", 0, H * .08, T(21.7), { align: "center", size: 5.4, until: T(23.4) });
-  shot("J12", { t: T(23.5), d: 3.4, mv: "push", a: .6, in: "slide", fr: true, dir: -1, box: [W * .03, H * .25, W * .42, W * .42 * 9 / 16] });
-  bharat([W * .48, 0, W * .52, H], T(23.5), { from: { c: [80, 22], span: 40 }, to: { c: [79, 14.5], span: 27 }, fly: [T(23.6), T(24.6)], glow: T(23.8),
-    pins: [{ n: "PANCHAVATI", lon: 73.79, lat: 20.0, t: T(24.0) }, { n: "LANKA", lon: 80.7, lat: 7.6, t: T(25.4), c: "#E0442F" }],
-    route: { a: [73.79, 20.0], b: [80.7, 7.6], t: T(24.3), d: 1.5 }, south: T(24.64), fade: .4 });
+  shot("J12", { t: 0, d: 1.4, mv: "pull", a: 1, in: "fade", until: T(22.7) });
+  breath(W * .6, H * .5, [T(21.5), T(22.2)], { r: u * 8, until: T(22.7) });
+  leaf("చివరి <b>శ్వాసలో</b>…", 0, H * .08, T(21.7), { align: "center", size: 5.4, until: T(22.6) });
+  depth("K08", T(22.63), { d: 1.7, box: [W * .2, H * .1, W * .6], until: T(24.4) });
+  leaf("<b>సీతమ్మను</b> రావణుడు…", 0, H * .82, T(23.0), { align: "center", size: 5.2, until: T(24.3) });
+  shot("K06", { t: T(24.4), d: 2.5, mv: "panR", a: .8, in: "slide", fr: true, dir: -1, box: [W * .03, H * .25, W * .42, W * .42 * 9 / 16] });
+  bharat([W * .48, 0, W * .52, H], T(24.4), { from: { c: [80, 22], span: 40 }, to: { c: [79, 14.5], span: 27 }, fly: [T(24.4), T(25.2)], glow: T(24.5),
+    pins: [{ n: "PANCHAVATI", lon: 73.79, lat: 20.0, t: T(24.6) }, { n: "LANKA", lon: 80.7, lat: 7.6, t: T(25.6), c: "#E0442F" }],
+    route: { a: [73.79, 20.0], b: [80.7, 7.6], t: T(24.64), d: 1.4 }, south: T(24.64), fade: .4 });
   te("<b>దక్షిణ</b> దిశగా తీసుకెళ్లాడు", T(24.9), { x: W * .03, y: H * .8, size: 5 });
   WK.done();
 </script>

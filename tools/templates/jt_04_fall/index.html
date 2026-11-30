@@ -1,9 +1,9 @@
 <!doctype html><html><head><meta charset="utf-8">
 <script src="gsap.min.js"></script><script src="scene.js"></script>
 <link rel="stylesheet" href="studio.css"><script src="studio.js"></script>
-<script>window.WK_AR = {"J08": 1.75, "J09": 1.75, "J10": 1.75};</script>
+<script>window.WK_AR = {"J08": 1.75, "K04": 1.75, "J10": 1.75};</script>
 <script src="jk.js"></script><script src="jk2.js"></script><script src="jkgeo.js"></script>
-<style>/* Mythology 01 Jatayu_Sacrifice jt_04_fall: J08 Ravana's blade -> J09 Jatayu falls, feathers burst -> J10 feathers settle on the ground: FALLEN */</style></head><body>
+<style>/* Mythology 01 Jatayu_Sacrifice jt_04_fall: J08 Ravana's sword -> K04 the blade cuts the wing -> K05 Jatayu crashes into the forest: FALLEN */</style></head><body>
 <div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}">
   <div id="stage"></div>
 </div>
@@ -12,15 +12,15 @@
           bharat, foliage, feathers, sparks, breath, virtue, memory, depth, leaf, C } = WK;
   const T = (x) => Math.max(0, x - 14.0);
   atmo({ a: .8, e: 2 });
-  shot("J08", { t: 0, d: 2, mv: "spin", a: 1, in: "cut", until: T(16.0) });
-  head("RAVANA'S <b>BLADE</b>", T(14.6), { x: W * .05, y: H * .12, size: 6, c: K.red, until: T(15.9) });
+  shot("J08", { t: 0, d: 1.5, mv: "spin", a: 1, in: "cut", until: T(15.45) });
+  head("RAVANA'S <b>BLADE</b>", T(14.5), { x: W * .05, y: H * .12, size: 6, c: K.red, until: T(15.4) });
+  shot("K04", { t: T(15.43), d: 1.4, mv: "push", a: 1.6, in: "cut", until: T(16.8) });
   flash(T(15.43), .3, "#ffe2b0");
-  te("<b>తీవ్రంగా</b> గాయపడి…", T(15.45), { x: W * .05, y: H * .78, size: 5.4, until: T(16.6) });
-  shot("J09", { t: T(15.95), d: 1.6, mv: "sink", a: 1.6, in: "cut", until: T(16.95) });
-  feathers(T(15.95), { n: 16, v: 1.7, size: 1.1, d: 1.4 });
-  shot("J10", { t: T(16.73), d: 1.6, mv: "rise", a: .8, in: "fade" });
-  head("<b>FALLEN</b>", T(16.85), { align: "center", y: H * .38, size: 10 });
-  te("నేలపై <b>పడిపోయాడు</b>", T(17.1), { align: "center", y: H * .62, size: 5.4 });
+  te("<b>తీవ్రంగా</b> గాయపడి…", T(15.5), { x: W * .05, y: H * .8, size: 5.4, until: T(16.7) });
+  feathers(T(15.5), { n: 16, v: 1.7, size: 1.1, d: 1.4 });
+  shot("J10", { t: T(16.73), d: 1.6, mv: "sink", a: 1.2, in: "cut" });
+  head("<b>FALLEN</b>", T(16.85), { align: "center", y: H * .1, size: 10 });
+  te("నేలపై <b>పడిపోయాడు</b>", T(17.1), { align: "center", y: H * .78, size: 5.4 });
   WK.done();
 </script>
 </body></html>
