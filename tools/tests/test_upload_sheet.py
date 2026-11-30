@@ -26,6 +26,15 @@ def test_scan_takes_output_finals_and_input_thumbnail(tmp_path):
     assert got == {V16: str(v16), S16: str(s16), T16: str(t16), V9: str(v9)}
 
 
+def test_scan_finds_a_final_named_by_its_title(tmp_path):
+    """Bug 2026-11-30: finals renamed to the YouTube title (no 16x9 in the name) were missed, so metadata.json was never read."""
+    p = tmp_path / "The Dark World" / "18__29-NOV-2026__Wow"
+    v16 = touch(p / "16x9" / "output" / "Wow! Signal in Telugu.mp4")
+    (p / "16x9" / "output" / "metadata.json").write_text('{"title": "T", "description": "D"}', "utf-8")
+    got = scan(p)
+    assert got[V16] == str(v16) and got[TI16] == "T" and got[DE16] == "D"
+
+
 def test_merge_keeps_user_columns_and_paths_sorts_by_date():
     b_row = [""] * WIDTH
     b_row[:2] = ["1", "03__11-NOV-2026__B"]

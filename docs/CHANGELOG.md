@@ -98,3 +98,4 @@ Older entries (2026-11-11 and earlier): docs/CHANGELOG_2026-11a.md.
 - 2026-11-28: 13 Nuclear_Submarine (The Dark World, 16:9): sub_kit, 15 written sequences ns_l01..l15, 30 Kaggle images + 4 public-domain US Navy photos, final QA PASS, publishing package.
 - 2026-11-28: 12 LED_TV_Inside (The Dark World, 16:9): pixel_kit, 14 written sequences tv_l01..l14, 20 Kaggle images + 3 CC BY photos, final QA PASS; Dark World publishing package (docs/DARKWORLD_PUBLISHING.md, publishing/LONG).
 - 2026-11-28: 11 Voyager_Journey (The Dark World, 16:9): voyager_kit, 20 written sequences vy_l01..l21, real NASA archive images with asset register + credits, final QA PASS; kaggle/run.py reads <fmt>/audio.mp3.
+- 2026-11-30: upload sheet: finals named by their YouTube title (no 16x9/9x16 in the file name) were missed, so title/description never reached the sheet (16-18). scan() now takes any final inside a 16x9/ or 9x16/ output folder; test added.

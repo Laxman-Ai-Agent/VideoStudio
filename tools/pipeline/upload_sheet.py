@@ -59,7 +59,7 @@ def scan(project: Path) -> dict[int, str]:
         videos = sorted((f for f in out.glob("*.mp4") if not f.name.startswith("preview_")),
                         key=lambda f: f.stat().st_mtime)
         for fmt, (cv, cs, ct) in COLS.items():
-            mine = [f for f in videos if fmt in f.name.lower()]
+            mine = [f for f in videos if fmt in f.name.lower() or out.parent.name.lower() == fmt]  # titled finals live in 16x9/output
             if not mine:
                 continue
             found[cv] = str(mine[-1])
