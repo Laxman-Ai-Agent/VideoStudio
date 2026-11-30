@@ -13,7 +13,7 @@
   const T = (x) => Math.max(0, x - 21.3);
   atmo({ a: .6, e: .3 });
   shot("J12", { t: 0, d: 2.4, mv: "pull", a: 1, in: "fade", until: T(23.5) });
-  breath(W * .6, H * .36, [T(21.5), T(22.5), T(23.3)], { r: u * 8, until: T(23.5) });
+  breath(W * .6, H * .5, [T(21.5), T(22.5), T(23.3)], { r: u * 8, until: T(23.5) });
   leaf("చివరి <b>శ్వాసలో</b>…", 0, H * .08, T(21.7), { align: "center", size: 5.4, until: T(23.4) });
   shot("J12", { t: T(23.5), d: 3.4, mv: "push", a: .6, in: "slide", fr: true, dir: -1, box: [W * .03, H * .25, W * .42, W * .42 * 9 / 16] });
   bharat([W * .48, 0, W * .52, H], T(23.5), { from: { c: [80, 22], span: 40 }, to: { c: [79, 14.5], span: 27 }, fly: [T(23.6), T(24.6)], glow: T(23.8),

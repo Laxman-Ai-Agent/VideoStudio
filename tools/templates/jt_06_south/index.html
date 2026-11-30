@@ -13,7 +13,7 @@
   const T = (x) => Math.max(0, x - 21.3);
   atmo({ a: .6, e: .4 });
   shot("J12", { t: 0, d: 2.4, mv: "push", a: .9, in: "cut", fx: .5, fy: .5, until: T(23.6) });
-  breath(W * .6, H * .36, [T(21.5), T(22.4), T(23.4)], { r: u * 9, until: T(23.6) });
+  breath(W * .6, H * .5, [T(21.5), T(22.4), T(23.4)], { r: u * 9, until: T(23.6) });
   head("THE LAST <b>BREATH</b>", T(21.6), { x: W * .05, y: H * .1, size: 5.6, until: T(23.5) });
   te("తన <b>చివరి శ్వాసలో</b>…", T(21.9), { x: W * .05, y: H * .78, size: 5.4, until: T(23.5) });
   bharat([0, 0, W, H], T(23.55), { from: { c: [80, 24], span: 46 }, to: { c: [79, 15], span: 26 }, fly: [T(23.6), T(24.7)], glow: T(23.7),
