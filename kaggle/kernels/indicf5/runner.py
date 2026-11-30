@@ -61,6 +61,11 @@ OVERRIDES = {  # tech / YouTube words + every English word of the test script
     "maze": "మేజ్", "impossible": "ఇంపాజిబుల్", "sixteen": "సిక్స్‌టీన్", "years": "ఇయర్స్",
     "strategy": "స్ట్రాటజీ", "enter": "ఎంటర్", "exit": "ఎగ్జిట్", "path": "పాత్", "biggest": "బిగ్గెస్ట్",
     "turning": "టర్నింగ్", "point": "పాయింట్",
+    "chess": "చెస్", "noland": "నోలాండ్", "arbaugh": "ఆర్బా", "neuralink": "న్యూరాలింక్", "coin": "కాయిన్",
+    "chip": "చిప్", "brain": "బ్రెయిన్", "interface": "ఇంటర్‌ఫేస్", "signals": "సిగ్నల్స్", "threads": "థ్రెడ్స్",
+    "neurons": "న్యూరాన్స్", "electric": "ఎలక్ట్రిక్", "screen": "స్క్రీన్", "cursor": "కర్సర్",
+    "engineers": "ఇంజనీర్స్", "electrodes": "ఎలక్ట్రోడ్స్", "tech": "టెక్", "the": "ద",
+    "dark": "డార్క్", "world": "వరల్డ్", "follow": "ఫాలో",
 }
 _xlit = None
 
