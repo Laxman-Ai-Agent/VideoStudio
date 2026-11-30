@@ -12,6 +12,7 @@ from pathlib import Path
 
 JOB = {}  # {"ref_b64": "...", "ref_ext": ".flac", "ref_text": "...", "script": "..."}
 SR = 24000
+SPEED = JOB.get("speed", 1.0)  # F5 copies the reference pace; <1 slows it
 
 t0 = time.time()
 if not JOB:
@@ -89,11 +90,11 @@ def phonetic(text: str) -> str:
     return re.sub(r"[A-Za-z]+", lambda m: to_telugu(m.group(0)), text)
 
 
-def chunks(text: str, limit: int = 160) -> list:
+def chunks(text: str, limit: int = 250, most: int = 3) -> list:
     sents = [s.strip() for s in re.split(r"(?<=[.!?।])\s+", text.strip()) if s.strip()]
     out = []
-    for s in sents:  # pair short sentences, never more than 2 per chunk
-        if out and len(out[-1][1]) < 2 and len(" ".join(out[-1][1] + [s])) <= limit:
+    for s in sents:  # group sentences so prosody flows across them
+        if out and len(out[-1][1]) < most and len(" ".join(out[-1][1] + [s])) <= limit:
             out[-1][1].append(s)
         else:
             out.append((None, [s]))
@@ -114,7 +115,8 @@ try:
     model = model.to(dev)
 except Exception as e:
     report["to_device"] = f"failed: {e}"
-step(f"model on {dev}")
+model.config.speed = SPEED
+step(f"model on {dev}, speed {SPEED}")
 
 parts = []
 for i, raw in enumerate(chunks(JOB["script"]), 1):
@@ -126,7 +128,8 @@ for i, raw in enumerate(chunks(JOB["script"]), 1):
         audio = audio.astype(np.float32) / 32768.0
     audio = audio.astype(np.float32).reshape(-1)
     sf.write(out / f"scene_{i:02d}.wav", audio, SR)
-    parts += [audio, np.zeros(int(SR * 0.35), np.float32)]
+    gap = 0.55 if raw.endswith(("...", "…")) else 0.4 if raw.endswith(("!", "?")) else 0.3  # pause by punctuation
+    parts += [audio, np.zeros(int(SR * gap), np.float32)]
     report["chunks"].append({"file": f"scene_{i:02d}.wav", "input": raw, "phonetic": text,
                              "seconds_audio": round(len(audio) / SR, 2), "seconds_gen": round(time.time() - s, 1)})
     step(f"scene {i}: {len(audio) / SR:.1f} s audio")
