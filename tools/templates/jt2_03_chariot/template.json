@@ -1,0 +1,13 @@
+{
+ "name": "jt2_03_chariot",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Mythology 01 Jatayu_Sacrifice; reuse only when the user asks",
+  "kit": "jatayu_kit"
+ },
+ "description": "v2: depth J05 chariot -> J06 dive full with flash -> J08 blade card + palm-leaf 'he fought bravely'"
+}

@@ -1,0 +1,13 @@
+{
+ "name": "jt2_01_forest",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Mythology 01 Jatayu_Sacrifice; reuse only when the user asks",
+  "kit": "jatayu_kit"
+ },
+ "description": "v2: J01 forest full -> depth J02 (princes) with palm-leaf names -> J03 bow full"
+}

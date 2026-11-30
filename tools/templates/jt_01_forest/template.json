@@ -1,0 +1,13 @@
+{
+ "name": "jt_01_forest",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Mythology 01 Jatayu_Sacrifice; reuse only when the user asks",
+  "kit": "jatayu_kit"
+ },
+ "description": "J01 forest search -> J02 Rama and Lakshmana walking -> J03 bow close-up card; foreground leaves parallax"
+}

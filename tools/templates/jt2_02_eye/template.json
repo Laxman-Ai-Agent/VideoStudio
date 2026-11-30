@@ -1,0 +1,13 @@
+{
+ "name": "jt2_02_eye",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Mythology 01 Jatayu_Sacrifice; reuse only when the user asks",
+  "kit": "jatayu_kit"
+ },
+ "description": "v2: J07 the eye opens in an iris -> depth J04 Jatayu on the rocks, big Telugu name"
+}

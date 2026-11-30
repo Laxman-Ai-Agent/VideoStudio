@@ -1,0 +1,13 @@
+{
+ "name": "jt_07_rites",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Mythology 01 Jatayu_Sacrifice; reuse only when the user asks",
+  "kit": "jatayu_kit"
+ },
+ "description": "J11 again (closer) -> LIKE A FATHER card -> J13 pyre opens in an iris, embers rise: FINAL RITES"
+}

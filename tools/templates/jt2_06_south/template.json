@@ -1,0 +1,13 @@
+{
+ "name": "jt2_06_south",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Mythology 01 Jatayu_Sacrifice; reuse only when the user asks",
+  "kit": "jatayu_kit"
+ },
+ "description": "v2: J12 full with the fading glow -> split: J12 framed left + India map right, route south to Lanka"
+}

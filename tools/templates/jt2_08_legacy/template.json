@@ -1,0 +1,13 @@
+{
+ "name": "jt2_08_legacy",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Mythology 01 Jatayu_Sacrifice; reuse only when the user asks",
+  "kit": "jatayu_kit"
+ },
+ "description": "v2: depth J14 sunrise wings -> DHARMA leaf -> J14 full: COURAGE + SACRIFICE side by side, closing line"
+}

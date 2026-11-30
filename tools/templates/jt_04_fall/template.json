@@ -1,0 +1,13 @@
+{
+ "name": "jt_04_fall",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Mythology 01 Jatayu_Sacrifice; reuse only when the user asks",
+  "kit": "jatayu_kit"
+ },
+ "description": "J08 Ravana's blade -> J09 Jatayu falls, feathers burst -> J10 feathers settle on the ground: FALLEN"
+}
