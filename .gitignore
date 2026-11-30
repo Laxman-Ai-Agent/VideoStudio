@@ -32,3 +32,4 @@ tools/.secrets/
 # third-party media (screenshots, downloaded clips): never in the public repo
 captures/
 clips/
+kaggle/output/
