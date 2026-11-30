@@ -116,19 +116,29 @@ try:
 except Exception as e:
     report["to_device"] = f"failed: {e}"
 model.config.speed = SPEED
+CHAIN = JOB.get("chain", False)  # ref = voice clip + previous sentence: emotion/pace carry over
+if CHAIN:
+    model.config.remove_sil = False  # keep natural pauses; no added gaps
 step(f"model on {dev}, speed {SPEED}")
 
 parts = []
-for i, raw in enumerate(chunks(JOB["script"]), 1):
+prev = None  # (audio, phonetic text) of the previous sentence
+for i, raw in enumerate(chunks(JOB["script"], most=1 if CHAIN else 3), 1):
     text = phonetic(raw)
     s = time.time()
-    audio = model(text, ref_audio_path=str(ref), ref_text=ref_text)
+    r_path, r_text = ref, ref_text
+    if CHAIN and prev is not None and len(prev[0]) / SR <= 7.5:  # F5 clips refs past ~15 s
+        base, _ = sf.read(ref, dtype="float32")
+        sf.write("/tmp/chain_ref.wav", np.concatenate([base, np.zeros(int(SR * 0.25), np.float32), prev[0]]), SR)
+        r_path, r_text = "/tmp/chain_ref.wav", ref_text + " " + prev[1]
+    audio = model(text, ref_audio_path=str(r_path), ref_text=r_text)
     audio = np.asarray(audio)
     if audio.dtype == np.int16:
         audio = audio.astype(np.float32) / 32768.0
     audio = audio.astype(np.float32).reshape(-1)
     sf.write(out / f"scene_{i:02d}.wav", audio, SR)
-    gap = 0.55 if raw.endswith(("...", "…")) else 0.4 if raw.endswith(("!", "?")) else 0.3  # pause by punctuation
+    prev = (audio, text)
+    gap = 0.0 if CHAIN else 0.55 if raw.endswith(("...", "…")) else 0.4 if raw.endswith(("!", "?")) else 0.3  # pause by punctuation
     parts += [audio, np.zeros(int(SR * gap), np.float32)]
     report["chunks"].append({"file": f"scene_{i:02d}.wav", "input": raw, "phonetic": text,
                              "seconds_audio": round(len(audio) / SR, 2), "seconds_gen": round(time.time() - s, 1)})
