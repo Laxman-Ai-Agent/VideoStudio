@@ -3,6 +3,9 @@
 Updated 2026-11-29. Phases 0-5 done, plus paper style, transitions, kinetic text, UI cards, free asset sources,
 per-video themes, quote template, timeline page (dashboard `/timeline.html`: live preview of the real templates, scene list, warnings, transport, Render button), visual-assets.json and the Visual Assets dashboard. History: `docs/CHANGELOG.md` and git log.
 
+## Remotion Studio (2026-12-01)
+- `remotion.cmd` opens Remotion Studio (port 3000) for templates with a Composition.jsx (only `headline` today; every template currently renders with HyperFrames). Sample props, edit them in the props panel.
+
 ## 19 Earth_Interior + 20 Point_Nemo (2026-11-30) - ALL FOUR FINALS (The Dark World, 16:9 + 9:16)
 - From Desktop input / input - 2 (readme master prompt), run by a side session with no questions. Originals moved (md5), pro_bass 1.15x, script words + align_mms, ONE Kaggle run for both (72 stills, kaggle/.work/ei19_ne20.json), real photos from Commons (sources.json).
 - 19 "core sample" (core_kit ek.js / ek2.js / ekgeo.js, prefix ei_), 20 "loneliest water" (nemo_kit nk.js / nk2.js / nkgeo.js, prefix ne_). Kit cores forked from radio_kit by 19's scripts/fork_kit.py (palette, atmo, transition snippets in each project's scripts/_src_*.js). Own music per video.

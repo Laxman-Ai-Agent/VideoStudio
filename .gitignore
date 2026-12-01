@@ -10,6 +10,7 @@ tools/.venv/
 tools/node_modules/
 tools/engines/*/node_modules/
 tools/engines/remotion/.bundles/
+tools/engines/remotion/.studio/
 tools/models/
 tools/.cache/
 tools/tests/fixtures/**/*.wav
