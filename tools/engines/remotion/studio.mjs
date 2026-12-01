@@ -6,7 +6,7 @@
 // sample scene props (edit them in Studio's props panel). Rendering still goes through render.mjs.
 import { execFileSync, spawn } from "node:child_process";
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
-import { basename, dirname, join, relative } from "node:path";
+import { basename, dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -40,7 +40,7 @@ function newestProject(root) {
   walk(root, 1);
   return best;
 }
-const project = pi >= 0 ? argv[pi + 1] : newestProject(join(here, "..", "..", "..", "projects"));
+const project = pi >= 0 ? resolve(argv[pi + 1]) : newestProject(join(here, "..", "..", "..", "projects"));
 
 const id = (s) => s.replace(/[^a-zA-Z0-9-]+/g, "-").replace(/^-|-$/g, "");
 const videos = [];

@@ -117,6 +117,17 @@
         "3000"
       ],
       "port": 3000
+    },
+    {
+      "name": "remotion-point-nemo",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "tools/engines/remotion/studio.mjs",
+        "3001",
+        "--project",
+        "projects/The Dark World/20__29-NOV-2026__Point_Nemo"
+      ],
+      "port": 3001
     }
   ]
 }
