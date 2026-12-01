@@ -2,6 +2,7 @@
 
 
 ## 2026-12-01
+- Remotion Studio shows the newest project's output videos (folder "project", public dir = project folder, scene blocks from scenes.json; `--project` picks another).
 - Remotion Studio: `@remotion/cli` 4.0.541 added; `remotion.cmd` -> `tools/engines/remotion/studio.mjs` copies src/ + every template Composition.jsx into .studio/ (gitignored) and opens Studio with sample props. It never opened before because the CLI was missing and Root.jsx needs the render-time Template.jsx.
 ## 2026-11-29
 - Time Travel 17 + Wow Signal 18 (Dark World) 16:9 + 9:16 finals: new kits chrono_kit (clock rings, dials, gravity well, flight globe, nanosecond slicer, GPS drift, twin bars, paper fold wormhole, paradox loop) and radio_kit (live printout red-pen circle, beam curve, sky sweep, intensity ladder, 1420 MHz dial, feed horns, search log, magnetar flare), sequences tt_* / ws_*, one Kaggle image run for both, original music per video, publishing packages.

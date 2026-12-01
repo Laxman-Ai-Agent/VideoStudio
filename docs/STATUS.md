@@ -5,6 +5,7 @@ per-video themes, quote template, timeline page (dashboard `/timeline.html`: liv
 
 ## Remotion Studio (2026-12-01)
 - `remotion.cmd` opens Remotion Studio (port 3000) for templates with a Composition.jsx (only `headline` today; every template currently renders with HyperFrames). Sample props, edit them in the props panel.
+- It also shows the newest project's `<fmt>/output/final*.mp4` (else all mp4s), one "Scene N" block per scenes.json scene (`--project <folder>` for another one). HyperFrames scenes are shown as the rendered MP4, not live code.
 
 ## 19 Earth_Interior + 20 Point_Nemo (2026-11-30) - ALL FOUR FINALS (The Dark World, 16:9 + 9:16)
 - From Desktop input / input - 2 (readme master prompt), run by a side session with no questions. Originals moved (md5), pro_bass 1.15x, script words + align_mms, ONE Kaggle run for both (72 stills, kaggle/.work/ei19_ne20.json), real photos from Commons (sources.json).
