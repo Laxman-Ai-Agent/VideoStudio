@@ -1,6 +1,6 @@
 """Health Decode ONLY: animated educational-disclaimer intro prepended to every final (user, 2026-12-02).
 
-Long 16:9: the video's title (part before "|" big, the rest smaller), HEALTH DECODE mark, EDUCATIONAL PURPOSE ONLY and
+Long 16:9 (3 s, user): the video's title (part before "|" big, the rest smaller), HEALTH DECODE mark, EDUCATIONAL PURPOSE ONLY and
 the full disclaimer paragraph. Shorts 9:16: title, mark, EDUCATIONAL PURPOSE ONLY + "For Health Awareness" only.
 Title from `<fmt>/output/metadata.json` (write it BEFORE `run --final`; without it the intro is skipped with a note).
 Background = a blurred frame of the video itself (topic relevant). The narration is not touched: it starts after
@@ -28,7 +28,7 @@ DISCLAIMER = ("This video is created for general health education and awareness.
               "medical advice, diagnosis, or treatment. For personal health concerns, consult a qualified "
               "healthcare professional.")
 # independently configurable per format
-CONFIG = {"16x9": {"seconds": 2.0, "note": DISCLAIMER, "subtitle": True},
+CONFIG = {"16x9": {"seconds": 3.0, "note": DISCLAIMER, "subtitle": True},
           "9x16": {"seconds": 1.6, "note": "For Health Awareness", "subtitle": False}}
 FONTS = ("Noto Sans Telugu", "Inter")
 XFADE = 0.25  # seconds the intro cross-fades into the video (the narration starts when the fade ends)

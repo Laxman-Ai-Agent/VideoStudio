@@ -22,30 +22,31 @@ html, body { width: {{W}}px; height: {{H}}px; overflow: hidden; background: #061
 #mark::before { width: 46%; height: 14%; } #mark::after { width: 14%; height: 46%; }
 #ring { position: absolute; inset: -18%; border-radius: 50%; border: calc(var(--u) * .2) solid rgba(95,211,195,.6); }
 #mid { position: absolute; left: 50%; transform: translateX(-50%); text-align: center; display: flex; flex-direction: column; align-items: center; }
-#title { font-weight: 700; line-height: 1.32; text-shadow: 0 calc(var(--u) * .4) calc(var(--u) * 2) rgba(0,0,0,.45); }
+#title { font-weight: 800; line-height: 1.32; text-shadow: 0 calc(var(--u) * .4) calc(var(--u) * 2) rgba(0,0,0,.45); }
 #title .w { display: inline-block; }
-#sub { margin-top: calc(var(--u) * 1); font-weight: 500; color: #BFE9E2; line-height: 1.4; }
+#sub { margin-top: calc(var(--u) * 1); font-weight: 700; color: #BFE9E2; line-height: 1.4; }
 #line { height: calc(var(--u) * .3); background: linear-gradient(90deg, #5FD3C3, #E9C46A); border-radius: 9px;
         margin: calc(var(--u) * 2.4) 0 calc(var(--u) * 2.2); transform-origin: 50% 50%; }
 #badge { font-family: "Inter", sans-serif; font-weight: 800; letter-spacing: .16em; color: #062A2B; background: #7FE3D6;
-         border-radius: 999px; padding: calc(var(--u) * .9) calc(var(--u) * 2.4); }
-#note { margin-top: calc(var(--u) * 1.6); font-family: "Inter", sans-serif; font-weight: 500; color: #DDEFEC; line-height: 1.5; }
+         border-radius: 999px; white-space: nowrap; padding: calc(var(--u) * .9) calc(var(--u) * 2.4); }
+#note { margin-top: calc(var(--u) * 1.6); font-family: "Inter", sans-serif; font-weight: 700; color: #F2FBF9; line-height: 1.45;
+        text-shadow: 0 calc(var(--u) * .2) calc(var(--u) * 1) rgba(0,0,0,.5); }
 /* long 16:9: title is the hero, full disclaimer paragraph under the badge */
 .landscape #logo { left: 5%; top: 7%; }
-.landscape #mid { top: 22%; width: 80%; }
-.landscape #title { font-size: calc(var(--u) * 8.6); }
-.landscape #sub { font-size: calc(var(--u) * 3.6); }
+.landscape #mid { top: 53%; transform: translate(-50%, -50%); width: 86%; }
+.landscape #title { font-size: calc(var(--u) * 10); }
+.landscape #sub { font-size: calc(var(--u) * 4.4); }
 .landscape #line { width: 30%; }
-.landscape #badge { font-size: calc(var(--u) * 2.6); }
-.landscape #note { font-size: calc(var(--u) * 2.5); width: 82%; }
+.landscape #badge { font-size: calc(var(--u) * 3.3); }
+.landscape #note { font-size: calc(var(--u) * 3.6); width: 92%; }
 /* Shorts 9:16: compact, middle band only (top bar and Shorts UI at the bottom stay clear) */
 .portrait #logo { left: 50%; transform: translateX(-50%); top: 22%; font-size: calc(var(--u) * 3.4); }
 .portrait #mark { width: calc(var(--u) * 6.4); height: calc(var(--u) * 6.4); }
 .portrait #mid { top: 33%; width: 88%; }
-.portrait #title { font-size: calc(var(--u) * 9.4); }
+.portrait #title { font-size: calc(var(--u) * 10.5); }
 .portrait #line { width: 40%; }
-.portrait #badge { font-size: calc(var(--u) * 3.9); }
-.portrait #note { font-size: calc(var(--u) * 4.4); letter-spacing: .04em; }
+.portrait #badge { font-size: calc(var(--u) * 4.3); letter-spacing: .1em; }
+.portrait #note { font-size: calc(var(--u) * 5.4); letter-spacing: .04em; }
 </style></head><body>
 <div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}">
   <img id="bg" src="bg.jpg"><div id="shade"></div><div id="grid"></div><div id="scan"></div>
@@ -61,7 +62,7 @@ html, body { width: {{W}}px; height: {{H}}px; overflow: hidden; background: #061
   document.getElementById("sub").textContent = S.sub || "";
   document.getElementById("badge").textContent = S.badge;
   document.getElementById("note").textContent = S.note;
-  const k = d / 2;  // every beat scales with the configured length (16:9 and 9:16 have their own)
+  const k = Math.min(d, 2) / 2;  // reveal beats on a <= 2 s scale; longer intros give the extra time to reading
   const tl = gsap.timeline({ paused: true });
   tl.fromTo("#bg", { scale: 1.08 }, { scale: 1, duration: d, ease: "none" }, 0)
     .fromTo("#bg", { opacity: 0 }, { opacity: 1, duration: .25 * k }, 0)

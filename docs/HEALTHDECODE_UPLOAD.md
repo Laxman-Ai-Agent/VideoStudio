@@ -121,7 +121,7 @@ Process and file shape: `docs/UPLOAD_METADATA.md`. Sheet only, never posted to t
 
 ## Disclaimer intro (user, 2026-12-02)
 Every Health Decode final gets an animated educational-disclaimer intro in front (`pipeline/hd_intro.py`, template
-`tools/templates/hd_intro`; 16:9 2.0 s with the full paragraph, 9:16 1.6 s "For Health Awareness"; lengths in
+`tools/templates/hd_intro`; 16:9 3.0 s with the full paragraph (big bold text), 9:16 1.6 s "For Health Awareness"; lengths in
 `CONFIG`). Its title is read from `<fmt>/output/metadata.json`, so for Health Decode write metadata.json (both
 formats) BEFORE `run --final`; without it the intro is skipped with a note. Write chapter / pinned-comment times
 from scenes.json as usual: adding the intro moves every m:ss (not 0:00) by its length and rewrites description.txt.

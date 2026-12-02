@@ -17,7 +17,7 @@ def test_title_from_metadata_shape():
 def test_formats_configured_apart():
     long, short = hd_intro.CONFIG["16x9"], hd_intro.CONFIG["9x16"]
     assert long["note"] == hd_intro.DISCLAIMER and short["note"] == "For Health Awareness"  # no paragraph in Shorts
-    assert 1 <= long["seconds"] <= 2 and 1.5 <= short["seconds"] <= 2
+    assert long["seconds"] == 3 and 1.5 <= short["seconds"] <= 2
 
 
 def test_chapters_move_by_the_intro():
