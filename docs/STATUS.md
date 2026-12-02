@@ -7,6 +7,7 @@ per-video themes, quote template, timeline page (dashboard `/timeline.html`: liv
 - Health Decode descriptions were 35-49 % word-for-word alike (About block, long disclaimer, "In this video we explore"). New rules (docs/HEALTHDECODE_UPLOAD.md "Fresh every video"; new docs/ZUMBA_UPLOAD.md): structure same, words fresh, short fixed footer from the first warning-sign line, symptom note + one treatment line, 3 title options (long and Shorts).
 - tools/desc_check.py ignores that footer and keeps Telugu words whole (vowel signs split them before); HD 10-15 rewritten, all 12 PASS.
 - Every sheet sync writes `<fmt>/output/description.txt` (3 titles / description / tags / Facebook / Instagram), pipeline/desc_txt.py; written for all HD and Zumba projects.
+- Zumba 01-05 metadata rewritten with docs/ZUMBA_UPLOAD.md (01 had none): 3 titles, footer, 10 tags, FB / IG / pinned in the 9x16 file; all PASS. Note: 04's output mp4 carries 03's title (Walking vs Zumba) - rename before upload.
 - Pending: the sheet keeps the old HD 10-15 text (sync fills empty cells only); on-screen "Educational video" text in the first 3 s for the next renders.
 
 ## Health Decode 10 TB + 11 COPD + 12 Bronchitis (2026-12-02) - SIX FINALS (16:9 + 9:16)

@@ -17,6 +17,7 @@ User, 2026-12-02. Process and file shape: `docs/UPLOAD_METADATA.md`. Same base a
   ```
   ⚠️ ఈ వీడియో అవగాహన కోసం మాత్రమే. Heart / BP problem ఉన్నా, pregnancy లో ఉన్నా, కొత్తగా exercise మొదలుపెడుతున్నా ముందు doctor ని అడగండి.
   Some visuals are AI-generated illustrations.
+  🔔 ఇలాంటి fitness science కోసం Zumba Fitness ని Follow అవ్వండి.
 
   #[Topic] #ZumbaFitness #FatLoss #shorts
   ```
