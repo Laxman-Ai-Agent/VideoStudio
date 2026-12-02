@@ -2,6 +2,7 @@
 
 
 ## 2026-12-02
+- Health Decode watermark (own handles, faint pill for light backgrounds) on future HD finals; watermark.py per channel (CHANNELS).
 - Dark World watermark (handles + icons, bottom centre, both formats) burned into DW finals only: pipeline/watermark.py, studio.py hook, test_watermark.py.
 - Upload text: Health Decode fresh-words rules (short fixed footer, symptom note, treatment line, 3 titles), docs/ZUMBA_UPLOAD.md, desc_check ignores the footer and keeps Telugu words whole, output/description.txt from every sheet sync (pipeline/desc_txt.py, test_desc_txt.py); HD 10-15 metadata rewritten, all PASS.
 - Health Decode 10 Tuberculosis, 11 COPD, 12 Bronchitis 16:9 + 9:16 finals: light kits granule_kit (granuloma jail, clocks, droplets, cavity), airflow_kit (airway collapse, cilia broom, elastase scissors, merging sacs, trapped air), mucosa_kit (bronchial tree, lining peel / heal, virus factory, neutrophil march, phlegm colour meter, nerve-cough path, healing timeline); sequences tb_* / co_* / bx_*; one Kaggle run (111 stills); own music per video; upload metadata.
