@@ -18,7 +18,7 @@ Evaluation checklist for a new library: license (MIT/Apache/BSD ok; AGPL/custom 
 | GSAP (bundled by hyperframes) | 3.15.0 | GSAP standard license (free, incl. commercial) | templates | template animation timelines | ships inside hyperframes (`dist/vendor/npm/gsap@3.15.0`), copied into each scene build; no CDN, no extra install |
 | esbuild (via hyperframes) | 0.28.2 | MIT | engines/hyperframes | bundler HyperFrames needs | install script approved in package.json `allowScripts` |
 | rembg | 2.0.87 | MIT | prepare | subject cut-out for fake parallax (CPU) | standard, CPU-only works; model `silueta` (43 MB) in `tools/models/rembg` via `U2NET_HOME`, override with env `STUDIO_REMBG_MODEL` |
-| Pillow (via rembg) | 13.0.0 | MIT-CMU | prepare | mask math, blur, PNG write for the layers (never text) | already pulled by rembg |
+| Pillow (via rembg) | 13.0.0 | MIT-CMU | prepare | mask math, blur, PNG write for the layers (never Telugu text; ASCII handles of the Dark World watermark, pipeline/watermark.py) | already pulled by rembg |
 | numpy (via rembg / onnxruntime) | 2.5.4 | BSD-3 | grade | colour correction maths of stills (exposure, S-curve, split toning) with Pillow; clips graded by ffmpeg `eq` + `colorbalance` | already installed; no new library (2026-11-11) |
 | scipy, scikit-image, pymatting, numba, pooch (via rembg) | locked in uv.lock | BSD/MIT | prepare | rembg internals | not used directly |
 | scipy (via rembg) | locked in uv.lock | BSD-3 | project music scripts | Butterworth filters for the per-video original music (projects/.../scripts/make_music.py, numpy synth) | already installed; no new library (2026-11-29) |

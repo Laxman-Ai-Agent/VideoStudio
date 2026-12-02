@@ -3,6 +3,9 @@
 Updated 2026-11-29. Phases 0-5 done, plus paper style, transitions, kinetic text, UI cards, free asset sources,
 per-video themes, quote template, timeline page (dashboard `/timeline.html`: live preview of the real templates, scene list, warnings, transport, Render button), visual-assets.json and the Visual Assets dashboard. History: `docs/CHANGELOG.md` and git log.
 
+## Dark World watermark (2026-12-02)
+- pipeline/watermark.py: YouTube @thedarkworld7221 + Instagram the_dark_world_7221 with icons, light grey ~75 %, bottom centre (16:9 34 px above the edge; 9:16 at y ~1600 under captions). Burned into every Dark World final by `run --final` (studio.py after export); never other channels. User: future videos only, finals already made stay as they are.
+
 ## Upload text: fresh-words rules + description.txt (2026-12-02)
 - Health Decode descriptions were 35-49 % word-for-word alike (About block, long disclaimer, "In this video we explore"). New rules (docs/HEALTHDECODE_UPLOAD.md "Fresh every video"; new docs/ZUMBA_UPLOAD.md): structure same, words fresh, short fixed footer from the first warning-sign line, symptom note + one treatment line, 3 title options (long and Shorts).
 - tools/desc_check.py ignores that footer and keeps Telugu words whole (vowel signs split them before); HD 10-15 rewritten, all 12 PASS.

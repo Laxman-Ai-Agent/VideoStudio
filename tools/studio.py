@@ -292,6 +292,9 @@ def run_project(p: Path, final: bool = False, workers: int = 4, review: bool = F
         bad = [f"{c.name}: {c.detail}" for c in f.checks if c.status != "ok"]
         if final and f.passed:
             export_final(src, dest)  # moved, not copied: work/ keeps no second copy of a final
+            from pipeline import watermark
+            if watermark.applies_to(dest):  # The Dark World only: handles burned in (user, 2026-12-02)
+                watermark.apply(dest)
             remove_previews_after_final(p, src.name)  # the final of this format is out: its previews go
             mark_final(p)  # starts the 24 h clock for prune_scene_cache
             exported = True
