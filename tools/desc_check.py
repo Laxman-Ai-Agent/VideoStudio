@@ -25,15 +25,23 @@ def norm_lines(text: str) -> list[str]:
 
 
 def shingles(text: str) -> set[tuple[str, ...]]:
-    w = re.findall(r"\w+", re.sub(r"https?://\S+", "", text.lower()))
+    w = re.findall(r"[\wఀ-౿]+", re.sub(r"https?://\S+", "", text.lower()))
     return {tuple(w[i:i + N]) for i in range(len(w) - N + 1)}
 
 
+def body(text: str) -> str:
+    """The description without its fixed footer: everything from the first line starting with the warning sign
+    (disclaimer, 108, AI line, subscribe) is the same in every video by design and is not counted."""
+    lines = text.splitlines()
+    cut = next((i for i, l in enumerate(lines) if l.lstrip().startswith("⚠")), len(lines))
+    return "\n".join(lines[:cut])
+
+
 def check(target: Path, others: list[Path]) -> tuple[list[str], float]:
-    desc = json.loads(target.read_text("utf-8")).get("description", "")
+    desc = body(json.loads(target.read_text("utf-8")).get("description", ""))
     seen_lines, seen_sh = set(), set()
     for o in others:
-        d = json.loads(o.read_text("utf-8")).get("description", "")
+        d = body(json.loads(o.read_text("utf-8")).get("description", ""))
         seen_lines.update(norm_lines(d))
         seen_sh |= shingles(d)
     shared = [l for l in norm_lines(desc) if l in seen_lines]
@@ -64,6 +72,8 @@ def main() -> int:
 def _demo() -> None:
     a, b = "Welcome to The Dark World channel for science stories\nUnique line about submarines and oxygen here", \
            "Welcome to The Dark World channel for science stories\nTotally different words about TV screens"
+    assert len(shingles("కఫం a b c d e")) == 1  # one Telugu word, not split at its vowel sign
+    assert body("fresh words\n⚠️ Educational only\nsame footer") == "fresh words"
     assert norm_lines(a)[0] in set(norm_lines(b)) and len(shingles(a) & shingles(b)) > 0
 
 

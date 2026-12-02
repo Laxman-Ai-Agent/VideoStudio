@@ -8,6 +8,7 @@ import json
 from pathlib import Path
 from urllib.parse import quote
 
+from . import desc_txt
 from .config import PROJECTS, SHEET_ID, SHEET_KEY, SHEET_SKIP, SHEET_TABS
 from .project import PROJECT, project_dirs, project_order, variations
 
@@ -73,6 +74,7 @@ def scan(project: Path) -> dict[int, str]:
                     found[ct] = str(pics[0])
                     break
             found.update(_metadata(out / METADATA, fmt))
+            desc_txt.write(out)
     return found
 
 

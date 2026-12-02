@@ -25,7 +25,7 @@ Process and file shape: `docs/UPLOAD_METADATA.md`. Sheet only, never posted to t
   4. Curiosity only when the video's content supports it; never invent a medical fact for a hook.
   5. Never generic (the health topic must be clear); concise, readable, SEO-friendly.
   6. Kept from before: no "cure", no fear words, no ALL CAPS / "!!!"; never repeat the thumbnail text.
-  7. Five options: `title_options` (5 titles, the first = the recommended one = `title`) in the 16x9
+  7. Three options (user, 2026-12-02): `title_options` (3 titles, the first = the recommended one = `title`) in the 16x9
      metadata.json -> sheet column G; tell the user which one is recommended and why in one line.
   8. Shorts title: same identity (topic first), under 40 characters + " #shorts".
 - Description: the templates below (long and Shorts).
@@ -119,93 +119,77 @@ Process and file shape: `docs/UPLOAD_METADATA.md`. Sheet only, never posted to t
 - The Telugu disclaimer line and 108 (India emergency number) are always in the long description.
 - Realistic AI images: the AI-visuals line, and remind the user to tick YouTube's "Altered or synthetic content".
 
-## Not a routine template (user, 2026-11-18)
-The templates below are a base, not a form to copy. Every video gets its own writing, shaped by its content:
-- Write the hook, questions, bullets, myths, chapters titles, captions and pinned comment fresh for each video;
-  never reuse the same sentences or the same hook pattern video after video.
-- Claude may change the structure when the content needs it: add a section (e.g. a timeline for a history topic,
-  "key numbers" for a data-heavy one, a comparison for "X vs Y"), drop one that does not fit, reorder, pick other
-  emojis and hashtags.
-- Kept word for word: the About block and the disclaimer text the user wrote (plus the safety lines these rules add).
-- The safety rules above never change with the content.
+## Fresh every video, structure the same (user, 2026-12-02; replaces the 2026-11-18 "About block word for word")
+YouTube "repetitious / inauthentic content": the section order and emoji headings stay (channel identity), the words
+inside are written fresh from each video's script. Only the short footer (from the first line starting with ⚠️) is
+the same in every video.
+- Never: "In this video, we explore the science behind ...", the long About block, the 6-line English disclaimer
+  (the channel About page holds the long text). No sentence shape repeated video after video (hooks, line 2,
+  chapter labels, the "explained in Telugu" endings: vary them).
+- Explain, never treat or diagnose: line 2 says what the video explains; symptoms are "may appear in X, other
+  causes too, tests confirm"; treatment is one line ("doctor decides which / how long; do not stop midway", free
+  government care where true, e.g. NTEP for TB); never a medicine name, dose or home remedy as a treatment.
+- "When to see a doctor" = specific signs (2 weeks of cough, blood in phlegm), never a bare "doctor ni kalavandi".
+- Pinned comment: always "మీ symptoms comments లో చెప్పకండి, doctor ని కలవండి".
+- Check: `tools\.venv\Scripts\python.exe tools\desc_check.py <fmt>/output/metadata.json` must PASS (no shared line,
+  overlap < 10 %, footer not counted) for both formats before the sheet sync.
+- `output/description.txt` (3 titles, description, tags, Facebook, Instagram, each block under a line) is written
+  from metadata.json by every sheet sync (`pipeline/desc_txt.py`); by hand: `python -m pipeline.desc_txt <folder>`.
+- Video itself (next renders): a small "Educational video · doctor సలహా తీసుకోండి" text in the first 3 s and on
+  the end card.
 
 ## Description templates
-Fill the [brackets]; keep the fixed lines.
+Fill the [brackets] in fresh words; the footer lines are the only fixed text.
 
 ### Long video (16x9)
 ```
-[Telugu curiosity question]? [Same curiosity question in English, with the main health keyword]?
-[One natural sentence with the main search keywords: what the condition is, its symptoms / causes / care] – explained simply.
-
-In this video, we explore the science behind [TOPIC] through simple explanations, educational visuals, and cinematic storytelling.
+[Telugu curiosity question]? [Same question in English, with the main health keyword]?
+[Line 2, fresh per video: what this video explains, in its own words]
 
 🔬 WHAT YOU WILL LEARN
-• [Important point 1]
-• [Important point 2]
-• [Important point 3]
-• [Important point 4]
+• [point 1-4 from the script]
+
+🩺 గుర్తుంచుకోండి
+[These symptoms may appear in X, other causes too; which test confirms it]
 
 🚨 WHEN TO SEE A DOCTOR
-• [Warning sign 1]
-• [Warning sign 2]
-• [Warning sign 3]
+• [specific warning sign 1-3]
+
+💊 TREATMENT గురించి
+[One line: treatment exists / doctor decides / do not stop or self-start; free government care where true]
 
 ❌ MYTHS vs ✅ FACTS
-❌ [Common belief 1] → ✅ [Fact 1]
-❌ [Common belief 2] → ✅ [Fact 2]
-[❌ belief 3 → ✅ fact 3, optional]
+❌ [belief] → ✅ [fact] (2-3)
 
 ⏱️ CHAPTERS
-0:00 [chapter]
-[m:ss chapter ... from work/scenes.json; first 0:00, each >= 10 s, at least 3]
+0:00 [chapter]   (from work/scenes.json; each >= 10 s; labels never copied from another video)
 
 📚 SOURCES
-[Only the sources the script really used (WHO, ICMR, NIH, journals), one line, separated by " · "]
+[only sources the script used, " · "]
 
-🩺 ABOUT HEALTH DECODE
-Welcome to Health Decode!
-Health Decode explores the fascinating world of human health, medical science, diseases, symptoms, nutrition, human anatomy, and the science behind the human body.
-Our mission is to make complex medical and scientific information easy to understand through educational storytelling, cinematic visuals, and research-based explanations.
-From understanding how your organs function to exploring the science behind everyday health conditions, we bring you informative content that encourages scientific curiosity and health awareness.
-
-⚠️ MEDICAL DISCLAIMER
-This video is created for educational and informational purposes only. It is not intended to provide medical advice, diagnosis, or treatment.
-The information presented is based on available scientific research and publicly accessible medical information. Medical knowledge and recommendations may change over time.
-Always consult a qualified healthcare professional for personal medical concerns. Never ignore professional medical advice, delay medical treatment, or change prescribed medications based on information presented in this video.
-Individual health conditions and medical needs may vary. This content does not guarantee any specific health outcome.
-In a medical emergency, call 108 immediately.
-[Sensitive topics only: Need someone to talk to? Call Tele-MANAS 14416 (free, 24x7, Government of India).]
-ఈ వీడియో అవగాహన కోసం మాత్రమే, ఇది వైద్య సలహా కాదు. మందులు మొదలుపెట్టే / ఆపే ముందు మీ డాక్టర్‌ను సంప్రదించండి.
-[AI-visuals line when it applies]
+⚠️ Educational only: ఈ video science ని అర్థం చేయించడానికి మాత్రమే, diagnosis లేదా treatment కోసం కాదు. మందులు మొదలుపెట్టే / ఆపే ముందు doctor ని సంప్రదించండి.
+This video is for education only, not medical advice. Emergency: 108.[ Tele-MANAS (free mental health helpline): 14416]
+Some visuals are AI-generated illustrations. Last reviewed: [Mon YYYY]
 [Affiliate links only: Some links in this description may be affiliate links; we may earn a small commission at no extra cost to you.]
-Last reviewed: [Mon YYYY]
+Health Decode: మన శరీరం వెనుక ఉన్న science, simple Telugu లో. Subscribe చేయండి.
 
-📌 STAY CONNECTED
-Subscribe to Health Decode for more educational videos about health, medical science, diseases, nutrition, and the mysteries of the human body.
-🔔 Subscribe: [channel link]?sub_confirmation=1   (if known)
-▶️ Watch next: [related video or playlist link]   (if known)
-
-#[TopicKeyword] #HealthAwareness #HealthDecode #HealthScience #MedicalScience
+#[Topic] #[Topic2] #HealthAwareness #HealthDecode
 ```
 
 ### Shorts (9x16)
-User (2026-11-20): too short before; now in the Facebook / Instagram caption style, a bit longer (~600-800 characters):
-emoji bullets, one question for comments, facts only from that Short's own script. Topic name in the first line.
+~600-800 characters, Facebook / Instagram caption style, facts only from that Short's script, topic in line 1.
+`title_options` = 3 Shorts titles (topic first, under 40 characters + " #shorts"), `tags` 8-10.
 ```
 [Telugu hook question with the topic] [emoji] [English sentence with the main search keyword].
-✅ [fact from the script]
-✅ [fact]
-❌ [the myth / the mistake the Short corrects]
+✅ [fact] ✅ [fact] ✅ [fact]
+❌ [the myth the Short corrects]
 📊 [number from the script, if any]
-🚨 [warning sign / when to see a doctor]
+🚨 [specific warning sign]
 [one question for the comments]? Comment చేయండి 👇
 
-👉 Full video: Comment "[keyword the Short says]" చేయండి, full video link వస్తుంది.
-🔔 Health Decode ని Subscribe చేయండి.
-
 ⚠️ Educational only, not medical advice. Consult your doctor. Emergency: 108.[ Tele-MANAS: 14416.][ Some visuals are AI-generated.]
+👉 Full video: Comment "[keyword]" చేయండి, full video link వస్తుంది.
+🔔 Health Decode ని Subscribe చేయండి.
 
 #shorts #[Topic] #[Topic]Telugu #HealthDecode
 ```
-
-
