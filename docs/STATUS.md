@@ -20,6 +20,13 @@ per-video themes, quote template, timeline page (dashboard `/timeline.html`: liv
 - Zumba 01-05 metadata rewritten with docs/ZUMBA_UPLOAD.md (01 had none): 3 titles, footer, 10 tags, FB / IG / pinned in the 9x16 file; all PASS. 04's output mp4 + jpg (had 03's title) renamed to its own title.
 - Pending: the sheet keeps the old HD 10-15 text (sync fills empty cells only); on-screen "Educational video" text in the first 3 s for the next renders.
 
+## Health Decode 13 Migraine + 14 Brain Tumor + 15 Meningitis (2026-12-02) - SIX FINALS (16:9 + 9:16)
+- From Desktop input / input - 2 / input - 3 (same readme master prompt as 10-12), no questions. Originals moved (md5), pro_bass 1.15x, script words + align_mms (no local Whisper), empty visual-assets.json per format.
+- Light looks, different per video (identity 7 / 9 / 0 %): 13 peach "aura spark" (aura_kit, mg_: phases, ions, cortex pond wave, zigzag aura, nerve + CGRP, volume knob), 14 bone "pressure box" (mass_kit, bt_: skull squeeze, divide, VEGF sprout, BBB leak, skull slots + gauge, night/morning curve, eye, regions), 15 lilac "three membranes" (meninx_kit, mn_: layers, cover, bugs, carrier, choroid gate, guards, neck lock, swell, glass test, clock). Own music.mp3 per project (13/scripts/make_music.py mg|bt|mn).
+- User mid-run: "more images" -> image-led sequences; TWO Kaggle runs (98 + 48 stills, kaggle/.work/hd13_15.json, hd13_15b.json). 9:16 small plates turned into framed shots. Two stills with fake text / doubled brain swapped (15 L37, S08).
+- 480p QC: fixed 2 cut-off / overlapping 9:16 headings, 2 empty scene starts, 1 small opening plate, 1 network-failed scene (re-run). Finals with the HD intro + watermark; metadata from the fresh-words session (desc_check all PASS); sheet synced.
+- Pending: thumbnails (user).
+
 ## Health Decode 10 TB + 11 COPD + 12 Bronchitis (2026-12-02) - SIX FINALS (16:9 + 9:16)
 - From Desktop input / input - 2 / input - 3 (readme master prompt), no JSON given, no questions. Originals moved (md5), pro_bass 1.15x, script words + align_mms, ONE Kaggle run for all three (111 stills, kaggle/.work/hd10_12.json; the fetch hit network drops, finished with a retry script).
 - Light looks, different per video: 10 ivory graph-paper (granule_kit, tb_), 11 pale-sky airflow (airflow_kit, co_), 12 mint honeycomb (mucosa_kit, bx_). Kits forked light by 10's scripts/fork_light.py; one shared make_music.py (tb|co|bx) -> own music.mp3 per project.

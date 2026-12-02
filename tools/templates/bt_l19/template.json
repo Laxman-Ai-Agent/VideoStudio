@@ -1,0 +1,14 @@
+{
+ "name": "bt_l19",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 14 Brain Tumor; reuse only when the user asks",
+  "kit": "mass_kit",
+  "s0": "208.7"
+ },
+ "description": "L19 the story in two pieces: DNA-changed cells form a lump and raise pressure in a closed skull; symptoms come from the pressure and the place; growing headache, vomiting or fits - see a doctor"
+}

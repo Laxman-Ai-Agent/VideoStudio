@@ -1,0 +1,14 @@
+{
+ "name": "bt_l09",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 14 Brain Tumor; reuse only when the user asks",
+  "kit": "mass_kit",
+  "s0": "94.8"
+ },
+ "description": "L09 every cell's DNA says when to divide and when to stop; when changes pile up in a glial cell's DNA, the stop order fails"
+}

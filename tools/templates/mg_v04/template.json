@@ -1,0 +1,14 @@
+{
+ "name": "mg_v04",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 13 Migraine; reuse only when the user asks",
+  "kit": "aura_kit",
+  "s0": "32.0"
+ },
+ "description": "V04 when this electrical wave crosses the part that understands what we see, some see flashing zigzag lines before the headache: aura"
+}

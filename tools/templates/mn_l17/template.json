@@ -1,0 +1,14 @@
+{
+ "name": "mn_l17",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 15 Meningitis; reuse only when the user asks",
+  "kit": "meninx_kit",
+  "s0": "173.9"
+ },
+ "description": "L17 recap: harmless bacteria in nose and throat, once in the fluid, swell the membranes and the pressure falls on the brain"
+}

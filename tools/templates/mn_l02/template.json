@@ -1,0 +1,14 @@
+{
+ "name": "mn_l02",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 15 Meningitis; reuse only when the user asks",
+  "kit": "meninx_kit",
+  "s0": "9.6"
+ },
+ "description": "L02 three thin layers stretch like one cover from the brain to the end of the spinal cord: the meninges"
+}

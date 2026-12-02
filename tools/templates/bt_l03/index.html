@@ -1,0 +1,24 @@
+<!doctype html><html><head><meta charset="utf-8">
+<script src="gsap.min.js"></script><script src="scene.js"></script>
+<link rel="stylesheet" href="studio.css"><script src="studio.js"></script>
+<script>window.WK_AR = {"L05": 1.75};</script>
+<script src="ma.js"></script><script src="ma2.js"></script>
+<style>/* 14 Brain Tumor bt_l03: L03 some brain cells lose count, divide without stopping and pile into a lump: a brain tumour, extra cells inside the brain or in its membranes */</style></head><body>
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}">
+  <div id="stage"></div>
+</div>
+<script>
+  const { W, H, D, V, u, K, tl, E, R, $, mk, place, out, show, svg, run, canvas, key, atmo, shot, enter, morph, sigwipe, head, te, tag, num, callout, list, chips, stamp, doc, ring, flash, cam,
+          plate, squeeze, divide, spread, staff, skull, dna, sprout, slots, night, eye, regions } = WK;
+  const T = (x) => Math.max(0, x - 22.0);
+  atmo({ a: .8 });
+  divide([W * .04, H * .06, W * .44, H * .66], 0, { steps: [T(23.0), T(23.9), T(24.8), T(25.7)], until: T(28.6) });
+  plate("L05", [W * .54, H * .08, W * .42, H * .5], T(22.4), { label: "CELLS PILE UP", until: T(28.6) });
+  head("BRAIN <b>TUMOUR</b>", T(27.3), { x: W * .54, y: H * .62, size: 6.4, until: T(28.6) });
+  skull([W * .04, H * .05, W * .44, H * .68], T(28.8), { mass: T(29.0), at: [.6, .42], r: .08 });
+  skull([W * .52, H * .05, W * .44, H * .68], T(28.8), { mass: T(31.2), men: true, r: .08 });
+  tag("INSIDE", T(29.4), { x: W * .06, y: H * .74 - u * 4, c: K.or });
+  tag("IN THE MEMBRANES", T(31.4), { x: W * .54, y: H * .74 - u * 4, c: K.yl });
+  WK.done();
+</script>
+</body></html>

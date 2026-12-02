@@ -1,0 +1,14 @@
+{
+ "name": "mg_l20",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 13 Migraine; reuse only when the user asks",
+  "kit": "aura_kit",
+  "s0": "202.9"
+ },
+ "description": "L20 the same signals reach the vomiting centre in the brainstem: nausea and vomiting"
+}

@@ -1,0 +1,14 @@
+{
+ "name": "mn_l01",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 15 Meningitis; reuse only when the user asks",
+  "kit": "meninx_kit",
+  "s0": "0.0"
+ },
+ "description": "L01 fever, headache, stiff neck together: doctors suspect meningitis; all three start in one place"
+}

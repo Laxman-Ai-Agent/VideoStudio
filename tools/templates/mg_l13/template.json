@@ -1,0 +1,14 @@
+{
+ "name": "mg_l13",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 13 Migraine; reuse only when the user asks",
+  "kit": "aura_kit",
+  "s0": "119.8"
+ },
+ "description": "L13 the aura grows over 5 to 60 minutes and usually fades within an hour"
+}

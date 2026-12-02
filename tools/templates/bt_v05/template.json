@@ -1,0 +1,14 @@
+{
+ "name": "bt_v05",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 14 Brain Tumor; reuse only when the user asks",
+  "kit": "mass_kit",
+  "s0": "39.9"
+ },
+ "description": "V05 after getting up blood drains and the pain eases; NIH: morning headache with vomiting is a pressure sign"
+}

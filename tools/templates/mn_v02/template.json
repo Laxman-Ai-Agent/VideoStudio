@@ -1,0 +1,14 @@
+{
+ "name": "mn_v02",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 15 Meningitis; reuse only when the user asks",
+  "kit": "meninx_kit",
+  "s0": "10.6"
+ },
+ "description": "V02 three thin layers cover the brain and spinal cord like one sheet: the meninges; WHO: bacteria in the fluid between them turn serious within hours"
+}

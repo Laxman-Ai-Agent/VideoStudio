@@ -2,6 +2,7 @@
 
 
 ## 2026-12-02
+- Health Decode 13 Migraine, 14 Brain Tumor, 15 Meningitis 16:9 + 9:16 finals: light kits aura_kit (four phases, ion charge, spreading-depression pond, zigzag aura, trigeminal nerve + CGRP, volume knob), mass_kit (skull squeeze, cell division, VEGF sprout, leaky barrier, skull slots + pressure gauge, night/morning curve, optic nerve, brain regions), meninx_kit (three layers, cover, bug types, nose-throat carrier, choroid gate, missing guards, neck lock, swelling, glass test, hours clock); sequences mg_* / bt_* / mn_*; two Kaggle runs (146 stills, image-led on user request); own music per video.
 - Health Decode educational-disclaimer intro on future finals (hd_intro.py, templates/hd_intro, studio.py hook before the watermark, chapter shift, test_hd_intro.py).
 - Zumba (Blaze Beats) watermark on future Zumba finals (CHANNELS entry, pill look).
 - Health Decode watermark (own handles, faint pill for light backgrounds) on future HD finals; watermark.py per channel (CHANNELS).

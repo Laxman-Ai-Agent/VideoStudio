@@ -1,0 +1,20 @@
+<!doctype html><html><head><meta charset="utf-8">
+<script src="gsap.min.js"></script><script src="scene.js"></script>
+<link rel="stylesheet" href="studio.css"><script src="studio.js"></script>
+<script>window.WK_AR = {};</script>
+<script src="ma.js"></script><script src="ma2.js"></script>
+<style>/* 14 Brain Tumor bt_v02: V02 only brain, blood and a fluid inside, no spare room; a lump raises the pressure: intracranial pressure */</style></head><body>
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}">
+  <div id="stage"></div>
+</div>
+<script>
+  const { W, H, D, V, u, K, tl, E, R, $, mk, place, out, show, svg, run, canvas, key, atmo, shot, enter, morph, sigwipe, head, te, tag, num, callout, list, chips, stamp, doc, ring, flash, cam,
+          plate, squeeze, divide, spread, staff, skull, dna, sprout, slots, night, eye, regions } = WK;
+  const T = (x) => Math.max(0, x - 9.3);
+  atmo({ a: .8, scan: false });
+  slots([W * .04, H * .13, W * .92, H * .57], 0, { mass: T(14.0), gauge: T(15.2) });
+  stamp("NO ROOM", W * .3, H * .22, T(12.7), { c: K.or, size: 7, until: T(16.6) });
+  head("INTRACRANIAL<br><b>PRESSURE</b>", T(17.3), { align: "center", y: H * .03, size: 4.6 });
+  WK.done();
+</script>
+</body></html>

@@ -1,0 +1,14 @@
+{
+ "name": "mn_v06",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 15 Meningitis; reuse only when the user asks",
+  "kit": "meninx_kit",
+  "s0": "49.1"
+ },
+ "description": "V06 how the bacteria reach the layers is in the full video; follow and comment whether you knew this reason"
+}

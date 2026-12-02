@@ -1,0 +1,14 @@
+{
+ "name": "bt_l12",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 14 Brain Tumor; reuse only when the user asks",
+  "kit": "mass_kit",
+  "s0": "123.8"
+ },
+ "description": "L12 normal brain vessels have a tight wall, the blood-brain barrier, a filter that keeps unwanted things out; near the lump it weakens, water leaks and the brain swells"
+}

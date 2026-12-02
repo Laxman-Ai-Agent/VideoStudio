@@ -1,0 +1,14 @@
+{
+ "name": "bt_l18",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 14 Brain Tumor; reuse only when the user asks",
+  "kit": "mass_kit",
+  "s0": "190.1"
+ },
+ "description": "L18 other symptoms depend on where the lump is: fits from irritated neurons, one-side weakness near movement areas, speech stumbles, mood changes behind the forehead"
+}

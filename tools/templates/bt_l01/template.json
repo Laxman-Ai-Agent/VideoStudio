@@ -1,0 +1,14 @@
+{
+ "name": "bt_l01",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 14 Brain Tumor; reuse only when the user asks",
+  "kit": "mass_kit",
+  "s0": "0.0"
+ },
+ "description": "L01 any swelling in the body finds room - belly bulges, skin stretches - but the brain sits in a hard bone wall, so a small lump shows in the whole body"
+}

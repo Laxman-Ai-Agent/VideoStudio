@@ -1,0 +1,14 @@
+{
+ "name": "mn_l08",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 15 Meningitis; reuse only when the user asks",
+  "kit": "meninx_kit",
+  "s0": "69.8"
+ },
+ "description": "L08 sometimes they cross the throat lining into blood; a slippery coat lets them escape immune cells and they ride the blood to the brain"
+}

@@ -1,0 +1,14 @@
+{
+ "name": "bt_v06",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 14 Brain Tumor; reuse only when the user asks",
+  "kit": "mass_kit",
+  "s0": "49.1"
+ },
+ "description": "V06 not every morning headache is a tumour, but if it grows day by day, see a doctor; full story in the full video, follow and comment"
+}

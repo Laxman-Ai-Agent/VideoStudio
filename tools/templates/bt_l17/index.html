@@ -1,0 +1,22 @@
+<!doctype html><html><head><meta charset="utf-8">
+<script src="gsap.min.js"></script><script src="scene.js"></script>
+<link rel="stylesheet" href="studio.css"><script src="studio.js"></script>
+<script>window.WK_AR = {"L23": 1.75, "L38": 1.75};</script>
+<script src="ma.js"></script><script src="ma2.js"></script>
+<style>/* 14 Brain Tumor bt_l17: L17 pressure stirs the vomiting centre - nausea, vomiting; pressure on the nerve behind the eye blurs vision */</style></head><body>
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}">
+  <div id="stage"></div>
+</div>
+<script>
+  const { W, H, D, V, u, K, tl, E, R, $, mk, place, out, show, svg, run, canvas, key, atmo, shot, enter, morph, sigwipe, head, te, tag, num, callout, list, chips, stamp, doc, ring, flash, cam,
+          plate, squeeze, divide, spread, staff, skull, dna, sprout, slots, night, eye, regions } = WK;
+  const T = (x) => Math.max(0, x - 182.1);
+  atmo({ a: .8 });
+  plate("L23", [W * .04, H * .08, W * .4, H * .58], 0, { label: "<b>BLURRED</b> VISION", until: T(190.0) });
+  chips([["NAUSEA", T(184.4), K.cy], ["VOMITING", T(185.6), K.red]], W * .5, H * .1, W * .46, { size: 3.4, until: T(186.7) });
+  eye([W * .48, H * .06, W * .5, H * .62], T(186.8), { press: T(187.6) });
+  plate("L38", [W * .04, H * .08, W * .4, H * .58], T(188.0), { label: "EYE CHECK" });
+  te("చూపు <b>మసక</b>", T(188.6), { x: W * .5, y: H * .74 - u * 4 });
+  WK.done();
+</script>
+</body></html>

@@ -1,0 +1,14 @@
+{
+ "name": "bt_l16",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 14 Brain Tumor; reuse only when the user asks",
+  "kit": "mass_kit",
+  "s0": "169.9"
+ },
+ "description": "L16 the pain is often worse right after waking: lying all night slows blood draining from the head, slow breathing raises carbon dioxide and vessels widen"
+}

@@ -1,0 +1,14 @@
+{
+ "name": "mn_v01",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 15 Meningitis; reuse only when the user asks",
+  "kit": "meninx_kit",
+  "s0": "0.0"
+ },
+ "description": "V01 in meningitis the neck goes stiff like a stick with fever and headache; even bending the chin down is hard; the cause is not the neck but the brain's layers"
+}

@@ -1,0 +1,14 @@
+{
+ "name": "mg_l09",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 13 Migraine; reuse only when the user asks",
+  "kit": "aura_kit",
+  "s0": "76.1"
+ },
+ "description": "L09 sodium outside, potassium inside gives the charge; in aura neurons lose it at once, potassium leaks out and pushes the neighbours into the same state"
+}

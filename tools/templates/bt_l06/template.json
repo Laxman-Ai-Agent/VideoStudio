@@ -1,0 +1,14 @@
+{
+ "name": "bt_l06",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 14 Brain Tumor; reuse only when the user asks",
+  "kit": "mass_kit",
+  "s0": "61.5"
+ },
+ "description": "L06 the surprise: neurons that run thoughts and movement almost never divide in adults, so brain tumours mostly start in the helper cells that feed and protect them"
+}

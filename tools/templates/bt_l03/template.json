@@ -1,0 +1,14 @@
+{
+ "name": "bt_l03",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 14 Brain Tumor; reuse only when the user asks",
+  "kit": "mass_kit",
+  "s0": "22.0"
+ },
+ "description": "L03 some brain cells lose count, divide without stopping and pile into a lump: a brain tumour, extra cells inside the brain or in its membranes"
+}

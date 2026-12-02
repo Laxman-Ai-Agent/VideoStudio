@@ -1,0 +1,14 @@
+{
+ "name": "mn_l03",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 15 Meningitis; reuse only when the user asks",
+  "kit": "meninx_kit",
+  "s0": "16.3"
+ },
+ "description": "L03 outer tough dura mater, middle web-like arachnoid, thin pia mater stuck to the brain; clear cerebrospinal fluid circulates between arachnoid and pia - a water cushion"
+}

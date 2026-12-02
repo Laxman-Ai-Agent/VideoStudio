@@ -1,0 +1,14 @@
+{
+ "name": "bt_l11",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 14 Brain Tumor; reuse only when the user asks",
+  "kit": "mass_kit",
+  "s0": "115.7"
+ },
+ "description": "L11 where the signal arrives new blood vessels sprout and carry food to the lump; but their walls are not tightly joined"
+}

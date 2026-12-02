@@ -1,0 +1,14 @@
+{
+ "name": "mn_l04",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 15 Meningitis; reuse only when the user asks",
+  "kit": "meninx_kit",
+  "s0": "33.0"
+ },
+ "description": "L04 infection makes these layers swell: meningitis; every detail checked with WHO and CDC"
+}

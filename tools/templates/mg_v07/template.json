@@ -1,0 +1,14 @@
+{
+ "name": "mg_v07",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 13 Migraine; reuse only when the user asks",
+  "kit": "aura_kit",
+  "s0": "63.8"
+ },
+ "description": "V07 that is why light or a small sound makes it worse; comment the next health topic and follow Health Decode"
+}

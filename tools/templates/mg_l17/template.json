@@ -1,0 +1,14 @@
+{
+ "name": "mg_l17",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 13 Migraine; reuse only when the user asks",
+  "kit": "aura_kit",
+  "s0": "164.0"
+ },
+ "description": "L17 every heartbeat swells the vessels a little; sensitised nerves feel each beat as a blow, so migraine pain throbs"
+}

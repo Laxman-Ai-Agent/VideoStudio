@@ -1,0 +1,14 @@
+{
+ "name": "bt_l15",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 14 Brain Tumor; reuse only when the user asks",
+  "kit": "mass_kit",
+  "s0": "158.5"
+ },
+ "description": "L15 how does this pressure show? the brain has no pain nerves, but the membranes and big vessels do; when pressure stretches them, headache starts"
+}

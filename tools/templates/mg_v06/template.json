@@ -1,0 +1,14 @@
+{
+ "name": "mg_v06",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 13 Migraine; reuse only when the user asks",
+  "kit": "aura_kit",
+  "s0": "51.8"
+ },
+ "description": "V06 it widens the vessels and brings inflammation; nerve endings become sensitive and with every heartbeat send pain signals"
+}

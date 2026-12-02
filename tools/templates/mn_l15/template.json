@@ -1,0 +1,14 @@
+{
+ "name": "mn_l15",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 15 Meningitis; reuse only when the user asks",
+  "kit": "meninx_kit",
+  "s0": "152.2"
+ },
+ "description": "L15 cytokines reach the hypothalamus: fever; alert pain nerves: light worsens headache; pressure: vomiting; less blood: confusion and sleepiness"
+}

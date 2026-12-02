@@ -1,0 +1,14 @@
+{
+ "name": "mn_l18",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 15 Meningitis; reuse only when the user asks",
+  "kit": "meninx_kit",
+  "s0": "181.4"
+ },
+ "description": "L18 fever plus stiff neck plus light intolerance together: hours count, go to a doctor immediately"
+}

@@ -1,0 +1,14 @@
+{
+ "name": "mn_l13",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 15 Meningitis; reuse only when the user asks",
+  "kit": "meninx_kit",
+  "s0": "133.9"
+ },
+ "description": "L13 the stiff neck: swollen membranes and nerve roots hurt when stretched; bending the head forward pulls them up inside the spine"
+}
