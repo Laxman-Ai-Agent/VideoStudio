@@ -2,6 +2,7 @@
 
 
 ## 2026-12-02
+- Health Decode 10 Tuberculosis, 11 COPD, 12 Bronchitis 16:9 + 9:16 finals: light kits granule_kit (granuloma jail, clocks, droplets, cavity), airflow_kit (airway collapse, cilia broom, elastase scissors, merging sacs, trapped air), mucosa_kit (bronchial tree, lining peel / heal, virus factory, neutrophil march, phlegm colour meter, nerve-cough path, healing timeline); sequences tb_* / co_* / bx_*; one Kaggle run (111 stills); own music per video; upload metadata.
 - Epic motion-graphics mode for the Mythology series (isolated, nothing else reads it): tools/epic/manifest.py (VideoProjectManifest / SceneItem, DNA anchors, prompt() + check_prompt()), tools/epic/scenes.py (epic.json -> scenes.json), tools/epic/sfx.py (six synthesised cues), tools/epic/make_geo.py; kit epic_kit (parallax, particles, split, focus card, three cards, map callout, chapter + lower third, synced captions, transitions); template epic_scene; kaggle/faceswap.py + kernels/faceswap (InsightFace on Kaggle CPU); tests test_epic.py. Sample project Mythology 02 Jatayu_Epic.
 ## 2026-12-01
 - Remotion Studio shows the newest project's output videos (folder "project", public dir = project folder, scene blocks from scenes.json; `--project` picks another).

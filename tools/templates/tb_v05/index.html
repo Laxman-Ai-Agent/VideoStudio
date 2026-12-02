@@ -1,7 +1,7 @@
 <!doctype html><html><head><meta charset="utf-8">
 <script src="gsap.min.js"></script><script src="scene.js"></script>
 <link rel="stylesheet" href="studio.css"><script src="studio.js"></script>
-<script>window.WK_AR = {"S05": 0.5625, "S06": 0.5625};</script>
+<script>window.WK_AR = {"S05": 0.5714, "S06": 0.5714};</script>
 <script src="gk.js"></script><script src="gk2.js"></script>
 <style>/* 10 Tuberculosis tb_v05: V05 WHO: 1 in 4 people in the world carry such sleeping bacteria; if immunity weakens and the wall breaks, it wakes again */</style></head><body>
 <div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}">
@@ -12,9 +12,9 @@
           plate, people, coat, droplets, route, engulf, clocks, granuloma, gauge, body, fever, split } = WK;
   const T = (x) => Math.max(0, x - 38.7);
   atmo({ a: .8 });
-  plate("S05", [W * .06, H * .05, W * .88, H * .3], 0, { until: T(43.8) });
+  plate("S05", [W * .06, H * .05, W * .88, H * .22], 0, { until: T(43.8) });
   people([W * .06, H * .4, W * .88, H * .3], T(39.2), { cols: 8, rows: 6, mark: T(40.4), until: T(43.8) });
-  head("1 IN <b>4</b>", T(39.6), { align: "center", y: H * .3, size: 8, until: T(43.8) });
+  head("1 IN <b>4</b>", T(39.6), { align: "center", y: H * .285, size: 8, until: T(43.8) });
   granuloma([W * .05, H * .2, W * .9, W * .9], T(43.9), { build: T(30), bd: 1, cheese: T(30), sleep: T(30), melt: T(44.4), burst: T(45.6), wake: T(46.0) });
   head("WALL <b>BREAKS</b>", T(44.2), { align: "center", y: H * .08, size: 8, c: K.or });
   shot("S06", { t: T(46.4), d: 2.2, mv: "push", in: "fade" });

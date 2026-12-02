@@ -3,6 +3,12 @@
 Updated 2026-11-29. Phases 0-5 done, plus paper style, transitions, kinetic text, UI cards, free asset sources,
 per-video themes, quote template, timeline page (dashboard `/timeline.html`: live preview of the real templates, scene list, warnings, transport, Render button), visual-assets.json and the Visual Assets dashboard. History: `docs/CHANGELOG.md` and git log.
 
+## Health Decode 10 TB + 11 COPD + 12 Bronchitis (2026-12-02) - SIX FINALS (16:9 + 9:16)
+- From Desktop input / input - 2 / input - 3 (readme master prompt), no JSON given, no questions. Originals moved (md5), pro_bass 1.15x, script words + align_mms, ONE Kaggle run for all three (111 stills, kaggle/.work/hd10_12.json; the fetch hit network drops, finished with a retry script).
+- Light looks, different per video: 10 ivory graph-paper (granule_kit, tb_), 11 pale-sky airflow (airflow_kit, co_), 12 mint honeycomb (mucosa_kit, bx_). Kits forked light by 10's scripts/fork_light.py; one shared make_music.py (tb|co|bx) -> own music.mp3 per project.
+- 480p QC fixed 5 layout overlaps + 1 network-failed scene; finals QA PASS; metadata.json in every output/. Sheet synced. Pending: thumbnails (user).
+- Lessons: theme.json "preset" must be a real preset (health) or the base theme differs between formats; written-sequence projects need an empty visual-assets.json before `run`.
+
 ## Mythology 02 Jatayu_Epic + epic mode (2026-12-02)
 - User spec (ramayana-visuvals.txt) built as an ISOLATED extension: tools/epic (manifest schema + 6-part prompt rules, scenes, sfx), kit
   tools/templates/epic_kit (9 components), data-driven template epic_scene, Kaggle CPU face swap kaggle/faceswap.cmd. Doc docs/EPIC_STYLE.md.
