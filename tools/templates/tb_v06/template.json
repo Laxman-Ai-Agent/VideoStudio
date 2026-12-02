@@ -1,0 +1,14 @@
+{
+ "name": "tb_v06",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 10 Tuberculosis; reuse only when the user asks",
+  "kit": "granule_kit",
+  "s0": "48.3"
+ },
+ "description": "V06 what happens next in the lungs is in the full video; follow; comment if this jail surprised you"
+}

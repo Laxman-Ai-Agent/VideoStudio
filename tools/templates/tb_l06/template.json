@@ -1,0 +1,14 @@
+{
+ "name": "tb_l06",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 10 Tuberculosis; reuse only when the user asks",
+  "kit": "granule_kit",
+  "s0": "51.4"
+ },
+ "description": "L06 a person with lung TB coughs out tiny droplets that float in the air for hours"
+}

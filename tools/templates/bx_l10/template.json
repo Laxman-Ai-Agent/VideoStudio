@@ -1,0 +1,14 @@
+{
+ "name": "bx_l10",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 12 Bronchitis; reuse only when the user asks",
+  "kit": "mucosa_kit",
+  "s0": "197.3"
+ },
+ "description": "L10 the immune system drives the virus out in days, but the shed layer takes weeks to regrow; like a scraped knee hurting at every touch until new skin grows, the nerve endings stay sensitive - why the cough stays ~3 weeks; once healed the lungs work normally"
+}

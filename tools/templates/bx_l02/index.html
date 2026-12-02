@@ -1,0 +1,25 @@
+<!doctype html><html><head><meta charset="utf-8">
+<script src="gsap.min.js"></script><script src="scene.js"></script>
+<link rel="stylesheet" href="studio.css"><script src="studio.js"></script>
+<script>window.WK_AR = {"L04": 1.75, "L05": 1.75};</script>
+<script src="mk.js"></script><script src="mk2.js"></script>
+<style>/* 12 Bronchitis bx_l02: L02 air goes from the throat into the windpipe, which splits into two big tubes into the right and left lungs; the walls of these and the medium tubes can swell: bronchitis = airway inflammation; NIH sources, step by step on Health Decode */</style></head><body>
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}">
+  <div id="stage"></div>
+</div>
+<script>
+  const { W, H, D, V, u, K, tl, E, R, $, mk, place, out, show, svg, run, canvas, key, atmo, shot, enter, morph, sigwipe, head, te, tag, num, callout, list, chips, stamp, doc, ring, flash, cam,
+          plate, tree, lining, factory, march, swell, meter, nerve, timeline, split } = WK;
+  const T = (x) => Math.max(0, x - 18.6);
+  atmo({ a: .8 });
+  tree([W * .3, H * .04, W * .4, H * .74], 0, { flow: T(18.8), hot: T(26.0) });
+  tag("WINDPIPE", T(20.3), { x: W * .54, y: H * .1, c: K.gd });
+  tag("2 BRONCHI → 2 LUNGS", T(22.4), { x: W * .62, y: H * .4, c: K.gd });
+  plate("L04", [W * .03, H * .1, W * .27, H * .3], T(21.6), { zoom: 1.1 });
+  plate("L05", [W * .03, H * .46, W * .27, H * .3], T(26.0), { label: "SWOLLEN WALL", c: K.red });
+  head("<b>BRONCHITIS</b>", T(30.6), { x: W * .68, y: H * .58, size: 4.8, until: T(35.0) });
+  tag("= AIRWAY INFLAMMATION", T(33.6), { x: W * .68, y: H * .7, c: K.red, until: T(35.0) });
+  doc("<h3>HEALTH DECODE</h3><div class='rule'></div><span class='hl'>N-I-H</span> medical info<br>step by step", W * .68, H * .5, W * .29, H * .28, T(35.2), { rot: 4, rest: 1 });
+  WK.done();
+</script>
+</body></html>

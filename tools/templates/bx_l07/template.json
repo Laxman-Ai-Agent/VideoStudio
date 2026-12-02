@@ -1,0 +1,14 @@
+{
+ "name": "bx_l07",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 12 Bronchitis; reuse only when the user asks",
+  "kit": "mucosa_kit",
+  "s0": "129.8"
+ },
+ "description": "L07 interesting: yellow or green phlegm is not from bacteria; neutrophils carry a green enzyme; dead neutrophils mixing into mucus give the colour; so colour cannot tell virus from bacteria"
+}

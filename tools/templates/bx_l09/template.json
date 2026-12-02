@@ -1,0 +1,14 @@
+{
+ "name": "bx_l09",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 12 Bronchitis; reuse only when the user asks",
+  "kit": "mucosa_kit",
+  "s0": "168.6"
+ },
+ "description": "L09 the cough has two parts: nerve endings in the wall normally sit safe under the cell layer; after it peels they are exposed, cold air or dust sends a signal to the brain, which orders a forceful blast of air - the cough; second, mucus: cilia do not move, so cough is the only way out"
+}

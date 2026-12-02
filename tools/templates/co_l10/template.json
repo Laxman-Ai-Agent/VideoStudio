@@ -1,0 +1,14 @@
+{
+ "name": "co_l10",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 11 COPD; reuse only when the user asks",
+  "kit": "airflow_kit",
+  "s0": "154.6"
+ },
+ "description": "L10 over years the thin walls between air sacs collapse; small sacs merge into big empty ones: emphysema, like walls between small rooms falling into one big hall"
+}

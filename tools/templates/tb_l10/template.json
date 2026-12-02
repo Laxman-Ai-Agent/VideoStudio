@@ -1,0 +1,14 @@
+{
+ "name": "tb_l10",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 10 Tuberculosis; reuse only when the user asks",
+  "kit": "granule_kit",
+  "s0": "100.3"
+ },
+ "description": "L10 how does the immune system catch this hidden enemy? after weeks T cells arrive, release interferon gamma; macrophages get new strength"
+}

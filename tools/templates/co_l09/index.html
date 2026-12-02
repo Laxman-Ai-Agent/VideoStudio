@@ -1,0 +1,23 @@
+<!doctype html><html><head><meta charset="utf-8">
+<script src="gsap.min.js"></script><script src="scene.js"></script>
+<link rel="stylesheet" href="studio.css"><script src="studio.js"></script>
+<script>window.WK_AR = {"L18": 1.75};</script>
+<script src="ak.js"></script><script src="ak2.js"></script>
+<style>/* 11 COPD co_l09: L09 a lid so elastase does not over-cut; oxidants in smoke weaken the lid; people born with less of it get hit faster; more cutting, less stopping */</style></head><body>
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}">
+  <div id="stage"></div>
+</div>
+<script>
+  const { W, H, D, V, u, K, tl, E, R, $, mk, place, out, show, svg, run, canvas, key, atmo, shot, enter, morph, sigwipe, head, te, tag, num, callout, list, chips, stamp, doc, ring, flash, cam,
+          plate, rank, airway, cilia, swarm, scissors, sacs, band, trapped, heart, split } = WK;
+  const T = (x) => Math.max(0, x - 139.4);
+  atmo({ a: .8 });
+  scissors([W * .05, H * .14, W * .5, H * .58], 0, { lid: T(139.6), cut: T(144.6), weak: T(145.5), balance: T(151.9) });
+  head("THE <b>LID</b>", T(139.6), { x: W * .6, y: H * .1, size: 6, c: K.cy, until: T(144.0) });
+  plate("L18", [W * .6, H * .28, W * .36, H * .3], T(140.2), { label: "SAFETY LAYER", c: K.cy, until: T(147.8) });
+  tag("SMOKE OXIDANTS WEAKEN IT", T(145.5), { x: W * .6, y: H * .64, c: K.or, until: T(147.8) });
+  te("పుట్టుకతోనే ఈ Protein <b>తక్కువ</b> ఉంటే", T(148.0), { x: W * .58, y: H * .2, size: 3.8 });
+  list([["కోసే పని పెరుగుతుంది", T(151.9), false], ["ఆపే పని తగ్గుతుంది", T(153.1), false]], W * .58, H * .4, { size: 3.8 });
+  WK.done();
+</script>
+</body></html>

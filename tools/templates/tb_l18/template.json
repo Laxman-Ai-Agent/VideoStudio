@@ -1,0 +1,14 @@
+{
+ "name": "tb_l18",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 10 Tuberculosis; reuse only when the user asks",
+  "kit": "granule_kit",
+  "s0": "191.8"
+ },
+ "description": "L18 why the cough will not stop in two weeks: nerves at the cavity wall irritated, fluid and pus in the airway, body keeps coughing; not like a cold; vessels break, blood streaks"
+}

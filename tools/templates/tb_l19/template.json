@@ -1,0 +1,14 @@
+{
+ "name": "tb_l19",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 10 Tuberculosis; reuse only when the user asks",
+  "kit": "granule_kit",
+  "s0": "212.9"
+ },
+ "description": "L19 macrophages release a lot of TNF alpha: signal to the hypothalamus -> evening fever, night sweats; it melts fat and muscle, appetite drops, weight and strength go"
+}

@@ -1,0 +1,14 @@
+{
+ "name": "bx_l03",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 12 Bronchitis; reuse only when the user asks",
+  "kit": "mucosa_kit",
+  "s0": "41.6"
+ },
+ "description": "L03 inside the tubes a thin layer of cells with hair-like cilia; between them goblet cells make thick mucus; dust and germs stick to it; cilia beat one way and push the mucus up to the throat"
+}

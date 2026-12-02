@@ -1,0 +1,14 @@
+{
+ "name": "co_l16",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 11 COPD; reuse only when the user asks",
+  "kit": "airflow_kit",
+  "s0": "234.5"
+ },
+ "description": "L16 years of trapped air make some chests barrel-round; muscles short of oxygen tire with small work; right heart strain can swell the legs; a cold-like infection makes the swelling flare and breathing harder"
+}

@@ -1,0 +1,14 @@
+{
+ "name": "co_v02",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 11 COPD; reuse only when the user asks",
+  "kit": "airflow_kit",
+  "s0": "10.9"
+ },
+ "description": "V02 with every puff of smoke neutrophils (white blood cells) crowd to the air sacs and release chemical scissors: elastase, an enzyme that cuts proteins"
+}

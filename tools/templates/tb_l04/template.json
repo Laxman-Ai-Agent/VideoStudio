@@ -1,0 +1,14 @@
+{
+ "name": "tb_l04",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 10 Tuberculosis; reuse only when the user asks",
+  "kit": "granule_kit",
+  "s0": "38.8"
+ },
+ "description": "L04 every change shown is from WHO and CDC science, on Health Decode"
+}

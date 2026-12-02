@@ -1,0 +1,14 @@
+{
+ "name": "bx_l04",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 12 Bronchitis; reuse only when the user asks",
+  "kit": "mucosa_kit",
+  "s0": "61.3"
+ },
+ "description": "L04 mostly cold and flu viruses start it: over 90 in 100 cases viral, under 10% bacterial; smoke and dust irritants too; droplets from coughs land in nose or throat, slide down into the bronchi cells"
+}

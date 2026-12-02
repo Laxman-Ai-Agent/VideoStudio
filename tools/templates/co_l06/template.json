@@ -1,0 +1,14 @@
+{
+ "name": "co_l06",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 11 COPD; reuse only when the user asks",
+  "kit": "airflow_kit",
+  "s0": "67.0"
+ },
+ "description": "L06 hair-like cilia on the airway walls wrap dust in sticky mucus and sweep it to the throat like a broom; smoke makes them stop; goblet cells multiply and pour thick mucus; broom stopped, trash keeps piling"
+}

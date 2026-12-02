@@ -1,0 +1,14 @@
+{
+ "name": "tb_l03",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 10 Tuberculosis; reuse only when the user asks",
+  "kit": "granule_kit",
+  "s0": "21.5"
+ },
+ "description": "L03 Mycobacterium tuberculosis: a waxy fat coat; like a raincoat it resists chemicals; mycolic acid layer = built-in safety layer"
+}

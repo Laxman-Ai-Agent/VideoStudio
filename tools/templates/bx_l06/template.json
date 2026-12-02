@@ -1,0 +1,14 @@
+{
+ "name": "bx_l06",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 12 Bronchitis; reuse only when the user asks",
+  "kit": "mucosa_kit",
+  "s0": "103.3"
+ },
+ "description": "L06 how does the body notice? damaged cells release cytokines; white blood cells (mostly neutrophils) come in numbers; vessels widen and leak fluid; the wall swells and narrows the tube; goblet cells make much more mucus"
+}

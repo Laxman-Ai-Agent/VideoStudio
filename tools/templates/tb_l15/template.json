@@ -1,0 +1,14 @@
+{
+ "name": "tb_l15",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 10 Tuberculosis; reuse only when the user asks",
+  "kit": "granule_kit",
+  "s0": "156.0"
+ },
+ "description": "L15 the granuloma core melts like water, bursts into the nearby airway; an empty hole is left in the lung: cavity"
+}

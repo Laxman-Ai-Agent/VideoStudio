@@ -1,0 +1,26 @@
+<!doctype html><html><head><meta charset="utf-8">
+<script src="gsap.min.js"></script><script src="scene.js"></script>
+<link rel="stylesheet" href="studio.css"><script src="studio.js"></script>
+<script>window.WK_AR = {"L05": 1.75, "L06": 1.75, "L07": 1.75, "L08": 1.75};</script>
+<script src="ak.js"></script><script src="ak2.js"></script>
+<style>/* 11 COPD co_l05: L05 the first step is in the air we breathe: tobacco smoke most often, also wood-stove smoke and factory dust; ICMR: kitchen smoke is a big cause in India; thousands of chemicals and tiny particles hit the airway cells first */</style></head><body>
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}">
+  <div id="stage"></div>
+</div>
+<script>
+  const { W, H, D, V, u, K, tl, E, R, $, mk, place, out, show, svg, run, canvas, key, atmo, shot, enter, morph, sigwipe, head, te, tag, num, callout, list, chips, stamp, doc, ring, flash, cam,
+          plate, rank, airway, cilia, swarm, scissors, sacs, band, trapped, heart, split } = WK;
+  const T = (x) => Math.max(0, x - 48.0);
+  atmo({ a: .8 });
+  head("IT STARTS IN THE <b>AIR</b>", T(48.1), { align: "center", y: H * .36, size: 6, until: T(51.1) });
+  shot("L05", { t: T(51.2), d: 2.4, mv: "rise", in: "fade", until: T(53.4) });
+  tag("TOBACCO SMOKE", T(51.5), { x: W * .06, y: H * .1, c: K.or, until: T(53.3) });
+  plate("L06", [W * .04, H * .08, W * .44, H * .44], T(53.4), { label: "WOOD STOVE", c: K.yl, until: T(62.2) });
+  plate("L07", [W * .52, H * .08, W * .44, H * .44], T(55.4), { label: "FACTORY DUST", c: "#64748B", until: T(62.2) });
+  te("వంటింటి పొగ కూడా <b>పెద్ద కారణం</b> · I-C-M-R", T(57.8), { align: "center", y: H * .6, size: 4.2, until: T(62.2) });
+  plate("L08", [W * .4, H * .08, W * .56, H * .68], T(62.3), { label: "TINY PARTICLES", c: K.or });
+  num(0, 1000, T(63.0), { x: W * .05, y: H * .16, size: 13, unit: "S OF CHEMICALS", c: K.or, d: 1.6 });
+  callout(W * .55, H * .5, -W * .2, H * .12, "HIT AIRWAY CELLS FIRST", T(65.0), { c: K.gd });
+  WK.done();
+</script>
+</body></html>

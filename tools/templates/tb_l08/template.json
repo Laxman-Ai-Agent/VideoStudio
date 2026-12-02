@@ -1,0 +1,14 @@
+{
+ "name": "tb_l08",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 10 Tuberculosis; reuse only when the user asks",
+  "kit": "granule_kit",
+  "s0": "67.3"
+ },
+ "description": "L08 guard macrophages swallow the bacteria; normally the germ is locked in a bubble and an acid bubble melts it; TB blocks the two from joining and hides inside the cell meant to kill it"
+}

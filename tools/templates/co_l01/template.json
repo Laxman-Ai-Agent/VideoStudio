@@ -1,0 +1,14 @@
+{
+ "name": "co_l01",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 11 COPD; reuse only when the user asks",
+  "kit": "airflow_kit",
+  "s0": "0.0"
+ },
+ "description": "L01 stopping halfway up the stairs, morning phlegm cough; people blame age; sometimes they are outer signs of a slow change in the lungs"
+}

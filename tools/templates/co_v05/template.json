@@ -1,0 +1,14 @@
+{
+ "name": "co_v05",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 11 COPD; reuse only when the user asks",
+  "kit": "airflow_kit",
+  "s0": "43.9"
+ },
+ "description": "V05 WHO: COPD is 4th among the world's leading causes of death"
+}

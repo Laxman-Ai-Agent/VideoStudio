@@ -1,0 +1,27 @@
+<!doctype html><html><head><meta charset="utf-8">
+<script src="gsap.min.js"></script><script src="scene.js"></script>
+<link rel="stylesheet" href="studio.css"><script src="studio.js"></script>
+<script>window.WK_AR = {"L22": 1.75, "L24": 1.75};</script>
+<script src="mk.js"></script><script src="mk2.js"></script>
+<style>/* 12 Bronchitis bx_l08: L08 narrowed tubes whistle on breathing out; chest feels tight and heavy; the swelling stops at the big tubes, not down to the alveoli - the key difference from pneumonia; cytokines reach the brain: fever, body aches, tiredness */</style></head><body>
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}">
+  <div id="stage"></div>
+</div>
+<script>
+  const { W, H, D, V, u, K, tl, E, R, $, mk, place, out, show, svg, run, canvas, key, atmo, shot, enter, morph, sigwipe, head, te, tag, num, callout, list, chips, stamp, doc, ring, flash, cam,
+          plate, tree, lining, factory, march, swell, meter, nerve, timeline, split } = WK;
+  const T = (x) => Math.max(0, x - 148.7);
+  atmo({ a: .8 });
+  swell([W * .06, H * .08, W * .36, H * .6], 0, { wall: [[0, .85]], mucus: [[0, .4]], until: T(155.6) });
+  ring(W * .24, H * .38, T(149.4), { r: u * 16, c: K.gd, n: 4 });
+  head("<b>WHEEZE</b>", T(149.0), { x: W * .46, y: H * .14, size: 5, until: T(155.6) });
+  plate("L22", [W * .46, H * .3, W * .5, H * .44], T(153.0), { label: "TIGHT · HEAVY CHEST", c: K.red, until: T(155.6) });
+  tree([W * .04, H * .04, W * .44, H * .74], T(155.8), { hot: T(156.0), clear: T(158.6), until: T(163.2) });
+  tag("BIG TUBES ONLY", T(156.2), { x: W * .52, y: H * .14, c: K.red, until: T(163.2) });
+  tag("ALVEOLI CLEAR", T(158.7), { x: W * .52, y: H * .26, c: K.gd, until: T(163.2) });
+  head("≠ <b>PNEUMONIA</b>", T(160.7), { x: W * .52, y: H * .4, size: 5.4, until: T(163.2) });
+  plate("L24", [W * .04, H * .08, W * .46, H * .66], T(163.4), { label: "FEVER", c: K.red });
+  chips([["FEVER", T(165.2), K.red], ["BODY ACHES", T(166.2), K.cy], ["TIRED", T(167.2), "#5B7468"]], W * .56, H * .3, W * .4, { size: 3.4 });
+  WK.done();
+</script>
+</body></html>

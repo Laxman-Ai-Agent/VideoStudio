@@ -1,0 +1,14 @@
+{
+ "name": "co_l05",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 11 COPD; reuse only when the user asks",
+  "kit": "airflow_kit",
+  "s0": "48.0"
+ },
+ "description": "L05 the first step is in the air we breathe: tobacco smoke most often, also wood-stove smoke and factory dust; ICMR: kitchen smoke is a big cause in India; thousands of chemicals and tiny particles hit the airway cells first"
+}

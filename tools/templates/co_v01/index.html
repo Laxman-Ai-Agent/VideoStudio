@@ -1,0 +1,21 @@
+<!doctype html><html><head><meta charset="utf-8">
+<script src="gsap.min.js"></script><script src="scene.js"></script>
+<link rel="stylesheet" href="studio.css"><script src="studio.js"></script>
+<script>window.WK_AR = {"S01": 0.5625};</script>
+<script src="ak.js"></script><script src="ak2.js"></script>
+<style>/* 11 COPD co_v01: V01 in COPD our own cells that come to protect the lungs slowly cut the lung walls */</style></head><body>
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}">
+  <div id="stage"></div>
+</div>
+<script>
+  const { W, H, D, V, u, K, tl, E, R, $, mk, place, out, show, svg, run, canvas, key, atmo, shot, enter, morph, sigwipe, head, te, tag, num, callout, list, chips, stamp, doc, ring, flash, cam,
+          plate, rank, airway, cilia, swarm, scissors, sacs, band, trapped, heart, split } = WK;
+  const T = (x) => Math.max(0, x - 0.0);
+  atmo({ a: .9 });
+  shot("S01", { t: 0, d: 8.2, mv: "push" });
+  head("OUR OWN <b>CELLS</b>", T(1.0), { align: "center", y: H * .1, size: 8.4 });
+  tag("C-O-P-D", T(1.4), { align: "center", y: H * .24, c: K.gd });
+  stamp("CUT THE LUNGS", W * .14, H * .56, T(8.2), { c: K.or, size: 7 });
+  WK.done();
+</script>
+</body></html>

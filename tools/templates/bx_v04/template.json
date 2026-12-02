@@ -1,0 +1,14 @@
+{
+ "name": "bx_v04",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 12 Bronchitis; reuse only when the user asks",
+  "kit": "mucosa_kit",
+  "s0": "39.3"
+ },
+ "description": "V04 the full story is in the full video on the channel; comment your doubts"
+}

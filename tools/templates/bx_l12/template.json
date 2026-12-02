@@ -1,0 +1,14 @@
+{
+ "name": "bx_l12",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 12 Bronchitis; reuse only when the user asks",
+  "kit": "mucosa_kit",
+  "s0": "232.5"
+ },
+ "description": "L12 CTA: what did you think caused a cough that will not stop? say it in comments; subscribe to Health Decode for more stories of this cell war in the airways"
+}

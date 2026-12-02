@@ -1,0 +1,14 @@
+{
+ "name": "co_v04",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 11 COPD; reuse only when the user asks",
+  "kit": "airflow_kit",
+  "s0": "33.4"
+ },
+ "description": "V04 breathing out, thin airways close midway; stale air is trapped; no room for new air, breathless after a few stairs"
+}

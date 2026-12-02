@@ -1,0 +1,14 @@
+{
+ "name": "co_v03",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 11 COPD; reuse only when the user asks",
+  "kit": "airflow_kit",
+  "s0": "24.2"
+ },
+ "description": "V03 over years the walls between small sacs collapse; they merge into big empty sacs; the walls lose their stretch"
+}

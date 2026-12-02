@@ -1,0 +1,14 @@
+{
+ "name": "bx_l02",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 12 Bronchitis; reuse only when the user asks",
+  "kit": "mucosa_kit",
+  "s0": "18.6"
+ },
+ "description": "L02 air goes from the throat into the windpipe, which splits into two big tubes into the right and left lungs; the walls of these and the medium tubes can swell: bronchitis = airway inflammation; NIH sources, step by step on Health Decode"
+}

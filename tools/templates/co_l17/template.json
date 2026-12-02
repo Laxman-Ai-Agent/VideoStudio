@@ -1,0 +1,14 @@
+{
+ "name": "co_l17",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 11 COPD; reuse only when the user asks",
+  "kit": "airflow_kit",
+  "s0": "252.7"
+ },
+ "description": "L17 recap: years of smoke and dust bring a small swelling that narrows the airways and slowly cuts the sac walls; breathlessness or phlegm cough for weeks -> ask a doctor about lung tests"
+}

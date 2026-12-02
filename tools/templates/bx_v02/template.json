@@ -1,0 +1,14 @@
+{
+ "name": "bx_v02",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 12 Bronchitis; reuse only when the user asks",
+  "kit": "mucosa_kit",
+  "s0": "15.1"
+ },
+ "description": "V02 neutrophils carry a green enzyme that kills germs; after the fight dead neutrophils mix into the mucus, so phlegm turns yellow or green"
+}

@@ -1,0 +1,14 @@
+{
+ "name": "tb_v02",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 10 Tuberculosis; reuse only when the user asks",
+  "kit": "granule_kit",
+  "s0": "9.2"
+ },
+ "description": "V02 a hard waxy coat, so even macrophages that swallow it cannot melt it"
+}

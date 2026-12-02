@@ -1,0 +1,14 @@
+{
+ "name": "co_v01",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 11 COPD; reuse only when the user asks",
+  "kit": "airflow_kit",
+  "s0": "0.0"
+ },
+ "description": "V01 in COPD our own cells that come to protect the lungs slowly cut the lung walls"
+}

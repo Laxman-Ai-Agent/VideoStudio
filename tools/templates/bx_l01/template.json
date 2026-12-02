@@ -1,0 +1,14 @@
+{
+ "name": "bx_l01",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 12 Bronchitis; reuse only when the user asks",
+  "kit": "mucosa_kit",
+  "s0": "0.0"
+ },
+ "description": "L01 a cold goes in a week but for some the cough stays about three weeks after the fever, with yellow or green phlegm; that is common bronchitis; the cough is not the virus but the wound it leaves in the airways"
+}

@@ -1,0 +1,14 @@
+{
+ "name": "co_l03",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 11 COPD; reuse only when the user asks",
+  "kit": "airflow_kit",
+  "s0": "27.0"
+ },
+ "description": "L03 this is Chronic Obstructive Pulmonary Disease, COPD: a disease that blocks air in and out of the lungs for many years"
+}

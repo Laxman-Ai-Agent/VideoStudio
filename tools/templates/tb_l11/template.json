@@ -1,0 +1,14 @@
+{
+ "name": "tb_l11",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 10 Tuberculosis; reuse only when the user asks",
+  "kit": "granule_kit",
+  "s0": "113.4"
+ },
+ "description": "L11 hundreds of immune cells pile round the bacteria and build a wall: granuloma, a small jail the body builds"
+}

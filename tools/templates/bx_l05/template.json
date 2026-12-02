@@ -1,0 +1,14 @@
+{
+ "name": "bx_l05",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 12 Bronchitis; reuse only when the user asks",
+  "kit": "mucosa_kit",
+  "s0": "81.2"
+ },
+ "description": "L05 inside the cell the virus makes it a factory, hundreds of copies spread to neighbours; damaged cells peel off like old paint, the layer goes bare, cilia slow, mucus stalls in the tubes"
+}

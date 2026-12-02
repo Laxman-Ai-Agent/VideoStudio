@@ -1,0 +1,14 @@
+{
+ "name": "co_l18",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 11 COPD; reuse only when the user asks",
+  "kit": "airflow_kit",
+  "s0": "267.9"
+ },
+ "description": "L18 CTA: if you spread all the air sacs flat, a room or a playground? answer in comments; subscribe to Health Decode"
+}

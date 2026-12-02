@@ -1,0 +1,14 @@
+{
+ "name": "co_v06",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 11 COPD; reuse only when the user asks",
+  "kit": "airflow_kit",
+  "s0": "49.6"
+ },
+ "description": "V06 the full story is in the full video on the channel; follow Health Decode; comment your lung questions"
+}

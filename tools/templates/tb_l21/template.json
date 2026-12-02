@@ -1,0 +1,14 @@
+{
+ "name": "tb_l21",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 10 Tuberculosis; reuse only when the user asks",
+  "kit": "granule_kit",
+  "s0": "247.8"
+ },
+ "description": "L21 CTA: did you imagine the body keeps a bacterium in jail for years without killing it? comment; more jails and guards stories: subscribe to Health Decode"
+}

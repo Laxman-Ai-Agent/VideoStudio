@@ -1,0 +1,14 @@
+{
+ "name": "tb_v01",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 10 Tuberculosis; reuse only when the user asks",
+  "kit": "granule_kit",
+  "s0": "0.0"
+ },
+ "description": "V01 TB bacteria reach the lungs yet most people never cough for years - because the body locks it in a jail"
+}

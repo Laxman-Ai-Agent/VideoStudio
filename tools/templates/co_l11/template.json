@@ -1,0 +1,14 @@
+{
+ "name": "co_l11",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 11 COPD; reuse only when the user asks",
+  "kit": "airflow_kit",
+  "s0": "168.6"
+ },
+ "description": "L11 fewer walls means less room for oxygen to enter the blood; the thin blood vessels in the walls are lost too"
+}

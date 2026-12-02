@@ -1,0 +1,14 @@
+{
+ "name": "co_l13",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 11 COPD; reuse only when the user asks",
+  "kit": "airflow_kit",
+  "s0": "194.3"
+ },
+ "description": "L13 swelling scars the airway walls and narrows the path more; vessels in low-oxygen lungs tighten; the right side of the heart that pumps to the lungs comes under strain"
+}

@@ -1,0 +1,14 @@
+{
+ "name": "tb_l05",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 10 Tuberculosis; reuse only when the user asks",
+  "kit": "granule_kit",
+  "s0": "44.6"
+ },
+ "description": "L05 WHO: about a quarter of the world's new TB cases are in India"
+}

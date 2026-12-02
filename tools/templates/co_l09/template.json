@@ -1,0 +1,14 @@
+{
+ "name": "co_l09",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 11 COPD; reuse only when the user asks",
+  "kit": "airflow_kit",
+  "s0": "139.4"
+ },
+ "description": "L09 a lid so elastase does not over-cut; oxidants in smoke weaken the lid; people born with less of it get hit faster; more cutting, less stopping"
+}

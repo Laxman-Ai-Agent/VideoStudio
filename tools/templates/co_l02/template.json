@@ -1,0 +1,14 @@
+{
+ "name": "co_l02",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 11 COPD; reuse only when the user asks",
+  "kit": "airflow_kit",
+  "s0": "14.7"
+ },
+ "description": "L02 it starts in the thin airways and ends at the air sac walls; smoke and dust over years narrow the airways and slowly damage the sacs"
+}

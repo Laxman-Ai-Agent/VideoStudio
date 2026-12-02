@@ -1,0 +1,14 @@
+{
+ "name": "tb_l13",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 10 Tuberculosis; reuse only when the user asks",
+  "kit": "granule_kit",
+  "s0": "141.0"
+ },
+ "description": "L13 CDC: only about 5-10% of these people see it wake up at some point in life"
+}
