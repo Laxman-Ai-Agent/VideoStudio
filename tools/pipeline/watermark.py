@@ -1,6 +1,6 @@
 """Channel watermarks (user, 2026-12-02): YouTube + Instagram handles with their icons, small, light grey,
 semi-transparent, bottom centre, same place for the whole video. Each channel only its own handles (`CHANNELS`,
-keyed by the projects/ folder): The Dark World and Health Decode; never Zumba or any other project. Health Decode's
+keyed by the projects/ folder): The Dark World, Health Decode and Zumba Fitness (Blaze Beats); none for any other project. Health Decode's
 light backgrounds get a faint dark pill behind the text (light grey alone disappears on ivory / mint).
 
 16:9: one line 34 px above the bottom edge (captions sit higher, around y 870-900).
@@ -18,7 +18,8 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 # projects/ folder -> (YouTube, Instagram, pill behind the text)
 CHANNELS = {"The Dark World": ("@thedarkworld7221", "the_dark_world_7221", False),
-            "Healthdecode": ("@healthdecode7221", "health_decode_telugu", True)}
+            "Healthdecode": ("@healthdecode7221", "health_decode_telugu", True),
+            "Zumba Fitness": ("@blazebeatszumba", "@blazebeats_zumba", True)}  # Blaze Beats handles (user, 2026-11-27)
 FONT = Path("C:/Windows/Fonts/seguisb.ttf")
 INK = (232, 232, 232, 190)  # light grey, ~75 % opacity
 # frame size -> (font px, bottom of the line in px)

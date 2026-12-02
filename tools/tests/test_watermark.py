@@ -6,10 +6,11 @@ from pipeline import watermark
 def test_each_channel_only_its_own():
     assert watermark.channel_of(Path("projects/The Dark World/20__x/16x9/output/a.mp4")) == "The Dark World"
     assert watermark.channel_of(Path("projects/Healthdecode/10__x/9x16/output/a.mp4")) == "Healthdecode"
-    for other in ("Zumba Fitness", "Mythology"):
+    assert watermark.channel_of(Path("projects/Zumba Fitness/05__x/9x16/output/a.mp4")) == "Zumba Fitness"
+    for other in ("Mythology",):
         assert watermark.channel_of(Path(f"projects/{other}/01__x/9x16/output/a.mp4")) is None
-    dw, hd = watermark.CHANNELS["The Dark World"], watermark.CHANNELS["Healthdecode"]
-    assert not set(dw[:2]) & set(hd[:2])  # independent branding: no shared handle
+    handles = [h for c in watermark.CHANNELS.values() for h in c[:2]]
+    assert len(handles) == len(set(handles))  # independent branding: no shared handle
 
 
 def test_overlay_sits_at_the_bottom_centre():
