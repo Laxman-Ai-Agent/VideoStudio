@@ -54,3 +54,10 @@ prompts: `kaggle\images.cmd kaggle\.worknimals.json` ([{id, prompt, aspect_rati
 ## Hybrid render test (2026-11-10, not part of the pipeline)
 `tools\.venv\Scripts\python.exe kaggle\hybrid_local.py 07 8` then `... kaggle\hybrid_run.py`: one photo scene, text from Chrome as RGBA PNGs,
 photo motion + composite + NVENC on a T4 (`kernels/hybrid`). Results in `docs/STATUS.md` (GPU plan line); output in `kaggle/.work/hybrid/`.
+
+## Face swap on Kaggle CPU (Mythology epic test, 2026-12-02)
+`kaggle\faceswap.cmd <project folder>`: `work/faceswap.json` (or `<fmt>/work/faceswap.json`) = `[{"target": "E01", "masters": ["M01", "M02"]}]`.
+Uploads dataset `videostudio-faceswap` (masters from `assets/masters`, stills from `assets/ai`), runs CPU kernel `kernels/faceswap`
+(no GPU quota, so it never waits behind a GPU job): InsightFace buffalo_l finds the faces, each master goes to the face most like it
+(ArcFace cosine, greedy), inswapper_128 pastes it. Output `assets/ai_fs/<id>.png` + `report.json` (similarity before / after); originals stay.
+Models are NON-COMMERCIAL research licences (docs/LIBRARIES.md): test only, not for monetised uploads.

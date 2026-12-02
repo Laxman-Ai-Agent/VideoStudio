@@ -55,6 +55,7 @@ Evaluation checklist for a new library: license (MIT/Apache/BSD ok; AGPL/custom 
 | Simple Icons CDN (`providers.simple_icon`) | brand icon fallback for logo scenes, rendered to a transparent PNG | CC0 data; trademarks stay with their owners |
 | Google animated Noto emoji (`providers.noto_lottie`) | Lottie icons from `params.lottie` emoji | CC BY 4.0, credited |
 | kaggle (+ six) | 2.2.5 (1.17.0) | Apache-2.0 (MIT) | kaggle/ (own venv, optional) | Kaggle API: datasets, GPU notebooks, outputs | official CLI; lets Claude run GPU jobs without a browser; `six` is an undeclared dependency |
+| insightface + onnxruntime (Kaggle CPU kernel only, never local) | 0.7.3 + 1.20.1 | MIT code; MODELS buffalo_l + inswapper_128 are NON-COMMERCIAL research only | kaggle/faceswap.py (kernels/faceswap) | Mythology epic test: paste locked master portraits onto AI stills (character consistency) | user's choice 2026-12-02 to test it on the Ramayana sample; commercial / monetised upload needs another swap model or none |
 
 ## Planned (add when the phase starts, not before)
 | Library | Phase | Responsibility |

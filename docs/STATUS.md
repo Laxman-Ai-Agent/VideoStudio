@@ -3,6 +3,13 @@
 Updated 2026-11-29. Phases 0-5 done, plus paper style, transitions, kinetic text, UI cards, free asset sources,
 per-video themes, quote template, timeline page (dashboard `/timeline.html`: live preview of the real templates, scene list, warnings, transport, Render button), visual-assets.json and the Visual Assets dashboard. History: `docs/CHANGELOG.md` and git log.
 
+## Mythology 02 Jatayu_Epic + epic mode (2026-12-02)
+- User spec (ramayana-visuvals.txt) built as an ISOLATED extension: tools/epic (manifest schema + 6-part prompt rules, scenes, sfx), kit
+  tools/templates/epic_kit (9 components), data-driven template epic_scene, Kaggle CPU face swap kaggle/faceswap.cmd. Doc docs/EPIC_STYLE.md.
+- Sample `projects/Mythology/02__02-DEC-2026__Jatayu_Epic` (01's narration, Telugu only): 11 beats, 13 Kaggle stills + 3 masters, face swap on 6.
+- Pending: user review of the sample; English channel version (language "en" mirrors camera moves); face swap carries the master's expression
+  and its models are NON-COMMERCIAL (not for monetised uploads).
+
 ## Remotion Studio (2026-12-01)
 - `remotion.cmd` opens Remotion Studio (port 3000) for templates with a Composition.jsx (only `headline` today; every template currently renders with HyperFrames). Sample props, edit them in the props panel.
 - It also shows the newest project's `<fmt>/output/final*.mp4` (else all mp4s), one "Scene N" block per scenes.json scene (`--project <folder>` for another one). HyperFrames scenes are shown as the rendered MP4, not live code.

@@ -1,6 +1,8 @@
 # Changelog
 
 
+## 2026-12-02
+- Epic motion-graphics mode for the Mythology series (isolated, nothing else reads it): tools/epic/manifest.py (VideoProjectManifest / SceneItem, DNA anchors, prompt() + check_prompt()), tools/epic/scenes.py (epic.json -> scenes.json), tools/epic/sfx.py (six synthesised cues), tools/epic/make_geo.py; kit epic_kit (parallax, particles, split, focus card, three cards, map callout, chapter + lower third, synced captions, transitions); template epic_scene; kaggle/faceswap.py + kernels/faceswap (InsightFace on Kaggle CPU); tests test_epic.py. Sample project Mythology 02 Jatayu_Epic.
 ## 2026-12-01
 - Remotion Studio shows the newest project's output videos (folder "project", public dir = project folder, scene blocks from scenes.json; `--project` picks another).
 - Remotion Studio: `@remotion/cli` 4.0.541 added; `remotion.cmd` -> `tools/engines/remotion/studio.mjs` copies src/ + every template Composition.jsx into .studio/ (gitignored) and opens Studio with sample props. It never opened before because the CLI was missing and Root.jsx needs the render-time Template.jsx.

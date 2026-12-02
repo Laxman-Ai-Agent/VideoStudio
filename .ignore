@@ -6,3 +6,6 @@ uv.lock
 tools/tests/fixtures/
 three.min.js
 GLTFLoader.js
+ekgeo.js
+nkgeo.js
+tools/templates/epic_kit/epgeo.js
