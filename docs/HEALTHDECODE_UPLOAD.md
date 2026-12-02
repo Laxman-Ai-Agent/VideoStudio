@@ -119,6 +119,14 @@ Process and file shape: `docs/UPLOAD_METADATA.md`. Sheet only, never posted to t
 - The Telugu disclaimer line and 108 (India emergency number) are always in the long description.
 - Realistic AI images: the AI-visuals line, and remind the user to tick YouTube's "Altered or synthetic content".
 
+## Disclaimer intro (user, 2026-12-02)
+Every Health Decode final gets an animated educational-disclaimer intro in front (`pipeline/hd_intro.py`, template
+`tools/templates/hd_intro`; 16:9 2.0 s with the full paragraph, 9:16 1.6 s "For Health Awareness"; lengths in
+`CONFIG`). Its title is read from `<fmt>/output/metadata.json`, so for Health Decode write metadata.json (both
+formats) BEFORE `run --final`; without it the intro is skipped with a note. Write chapter / pinned-comment times
+from scenes.json as usual: adding the intro moves every m:ss (not 0:00) by its length and rewrites description.txt.
+Never on Dark World / Zumba / other projects. QC clip: `python -m pipeline.hd_intro --preview <final.mp4> <out.mp4>`.
+
 ## Fresh every video, structure the same (user, 2026-12-02; replaces the 2026-11-18 "About block word for word")
 YouTube "repetitious / inauthentic content": the section order and emoji headings stay (channel identity), the words
 inside are written fresh from each video's script. Only the short footer (from the first line starting with ⚠️) is

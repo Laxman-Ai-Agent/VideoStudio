@@ -2,6 +2,7 @@
 
 
 ## 2026-12-02
+- Health Decode educational-disclaimer intro on future finals (hd_intro.py, templates/hd_intro, studio.py hook before the watermark, chapter shift, test_hd_intro.py).
 - Zumba (Blaze Beats) watermark on future Zumba finals (CHANNELS entry, pill look).
 - Health Decode watermark (own handles, faint pill for light backgrounds) on future HD finals; watermark.py per channel (CHANNELS).
 - Dark World watermark (handles + icons, bottom centre, both formats) burned into DW finals only: pipeline/watermark.py, studio.py hook, test_watermark.py.

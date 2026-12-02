@@ -292,7 +292,12 @@ def run_project(p: Path, final: bool = False, workers: int = 4, review: bool = F
         bad = [f"{c.name}: {c.detail}" for c in f.checks if c.status != "ok"]
         if final and f.passed:
             export_final(src, dest)  # moved, not copied: work/ keeps no second copy of a final
-            from pipeline import watermark
+            from pipeline import hd_intro, watermark
+            if hd_intro.applies(dest):  # Health Decode only: disclaimer intro first, the watermark then covers it too
+                try:  # a failed intro render keeps the final as it is (replaced only on success)
+                    hd_intro.prepend(dest)
+                except Exception as e:
+                    print(f"  intro: FAILED ({type(e).__name__}: {e}); re-run `python -m pipeline.hd_intro` on the final")
             if watermark.channel_of(dest):  # Dark World / Health Decode handles burned in (user, 2026-12-02)
                 watermark.apply(dest)
             remove_previews_after_final(p, src.name)  # the final of this format is out: its previews go

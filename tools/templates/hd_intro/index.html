@@ -1,0 +1,80 @@
+<!doctype html><html><head><meta charset="utf-8">
+<!-- Health Decode ONLY: educational disclaimer intro (pipeline/hd_intro.py). No template.json on purpose: the scene
+     planner never picks it. Background = a blurred frame of the video itself (topic relevant, no stock footage). -->
+<script src="gsap.min.js"></script><script src="scene.js"></script>
+<link rel="stylesheet" href="fonts.css">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: {{W}}px; height: {{H}}px; overflow: hidden; background: #06181A; }
+#root { position: relative; width: {{W}}px; height: {{H}}px; overflow: hidden; font-family: "Noto Sans Telugu", "Inter", sans-serif; color: #F4FAF9; }
+#bg { position: absolute; inset: -4%; width: 108%; height: 108%; object-fit: cover; filter: blur(calc(var(--u) * 1.8)) saturate(1.1); }
+#shade { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 45%, rgba(4,40,42,.68), rgba(3,14,16,.93) 75%); }
+#grid { position: absolute; inset: 0; opacity: .08;
+        background-image: radial-gradient(circle, #7FE3D6 calc(var(--u) * .12), transparent calc(var(--u) * .14));
+        background-size: calc(var(--u) * 4) calc(var(--u) * 4); }
+#scan { position: absolute; left: 0; right: 0; height: calc(var(--u) * .25); top: 0;
+        background: linear-gradient(90deg, transparent, rgba(127,227,214,.55), transparent); }
+#logo { position: absolute; display: flex; align-items: center; gap: calc(var(--u) * 1.1);
+        font-family: "Inter", sans-serif; font-weight: 700; letter-spacing: .22em; font-size: calc(var(--u) * 2.1); color: #CFF5EF; }
+#mark { position: relative; width: calc(var(--u) * 4.2); height: calc(var(--u) * 4.2); border-radius: 50%;
+        border: calc(var(--u) * .3) solid #5FD3C3; display: grid; place-items: center; }
+#mark::before, #mark::after { content: ""; position: absolute; background: #5FD3C3; border-radius: calc(var(--u) * .2); }
+#mark::before { width: 46%; height: 14%; } #mark::after { width: 14%; height: 46%; }
+#ring { position: absolute; inset: -18%; border-radius: 50%; border: calc(var(--u) * .2) solid rgba(95,211,195,.6); }
+#mid { position: absolute; left: 50%; transform: translateX(-50%); text-align: center; display: flex; flex-direction: column; align-items: center; }
+#title { font-weight: 700; line-height: 1.32; text-shadow: 0 calc(var(--u) * .4) calc(var(--u) * 2) rgba(0,0,0,.45); }
+#title .w { display: inline-block; }
+#sub { margin-top: calc(var(--u) * 1); font-weight: 500; color: #BFE9E2; line-height: 1.4; }
+#line { height: calc(var(--u) * .3); background: linear-gradient(90deg, #5FD3C3, #E9C46A); border-radius: 9px;
+        margin: calc(var(--u) * 2.4) 0 calc(var(--u) * 2.2); transform-origin: 50% 50%; }
+#badge { font-family: "Inter", sans-serif; font-weight: 800; letter-spacing: .16em; color: #062A2B; background: #7FE3D6;
+         border-radius: 999px; padding: calc(var(--u) * .9) calc(var(--u) * 2.4); }
+#note { margin-top: calc(var(--u) * 1.6); font-family: "Inter", sans-serif; font-weight: 500; color: #DDEFEC; line-height: 1.5; }
+/* long 16:9: title is the hero, full disclaimer paragraph under the badge */
+.landscape #logo { left: 5%; top: 7%; }
+.landscape #mid { top: 22%; width: 80%; }
+.landscape #title { font-size: calc(var(--u) * 8.6); }
+.landscape #sub { font-size: calc(var(--u) * 3.6); }
+.landscape #line { width: 30%; }
+.landscape #badge { font-size: calc(var(--u) * 2.6); }
+.landscape #note { font-size: calc(var(--u) * 2.5); width: 82%; }
+/* Shorts 9:16: compact, middle band only (top bar and Shorts UI at the bottom stay clear) */
+.portrait #logo { left: 50%; transform: translateX(-50%); top: 22%; font-size: calc(var(--u) * 3.4); }
+.portrait #mark { width: calc(var(--u) * 6.4); height: calc(var(--u) * 6.4); }
+.portrait #mid { top: 33%; width: 88%; }
+.portrait #title { font-size: calc(var(--u) * 9.4); }
+.portrait #line { width: 40%; }
+.portrait #badge { font-size: calc(var(--u) * 3.9); }
+.portrait #note { font-size: calc(var(--u) * 4.4); letter-spacing: .04em; }
+</style></head><body>
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}">
+  <img id="bg" src="bg.jpg"><div id="shade"></div><div id="grid"></div><div id="scan"></div>
+  <div id="logo"><div id="mark"><div id="ring"></div></div><span>HEALTH DECODE</span></div>
+  <div id="mid"><div id="title"></div><div id="sub"></div><div id="line"></div><div id="badge"></div><div id="note"></div></div>
+</div>
+<script>
+  const S = window.SCENE, d = S.duration, root = document.getElementById("root");
+  root.style.setProperty("--u", Math.min(S.w, S.h) / 100 + "px");
+  root.classList.add(S.w > S.h ? "landscape" : "portrait");
+  const t = document.getElementById("title");
+  t.innerHTML = S.title.split(/\s+/).map(w => `<span class="w">${w.replace(/</g, "&lt;")}</span>`).join(" ");
+  document.getElementById("sub").textContent = S.sub || "";
+  document.getElementById("badge").textContent = S.badge;
+  document.getElementById("note").textContent = S.note;
+  const k = d / 2;  // every beat scales with the configured length (16:9 and 9:16 have their own)
+  const tl = gsap.timeline({ paused: true });
+  tl.fromTo("#bg", { scale: 1.08 }, { scale: 1, duration: d, ease: "none" }, 0)
+    .fromTo("#bg", { opacity: 0 }, { opacity: 1, duration: .25 * k }, 0)
+    .fromTo("#scan", { y: 0, opacity: 0 }, { y: S.h, opacity: 1, duration: 1.4 * k, ease: "power1.inOut" }, .05 * k)
+    .fromTo("#logo", { opacity: 0, y: -S.h * .01 }, { opacity: 1, y: 0, duration: .35 * k, ease: "power2.out" }, .08 * k)
+    .fromTo("#ring", { scale: .6, opacity: .9 }, { scale: 1.5, opacity: 0, duration: .8 * k, ease: "power1.out" }, .2 * k)
+    .fromTo("#title .w", { opacity: 0, y: S.h * .025, filter: "blur(6px)" },
+            { opacity: 1, y: 0, filter: "blur(0px)", duration: .4 * k, stagger: .05 * k, ease: "power3.out" }, .15 * k)
+    .fromTo("#sub", { opacity: 0 }, { opacity: 1, duration: .3 * k }, .45 * k)
+    .fromTo("#line", { scaleX: 0 }, { scaleX: 1, duration: .35 * k, ease: "power2.inOut" }, .5 * k)
+    .fromTo("#badge", { opacity: 0, scale: .9 }, { opacity: 1, scale: 1, duration: .3 * k, ease: "back.out(2)" }, .6 * k)
+    .fromTo("#note", { opacity: 0, y: S.h * .01 }, { opacity: 1, y: 0, duration: .3 * k }, .72 * k);
+  // no fade-out here: ffmpeg cross-fades the last XFADE seconds into the video (hd_intro.py)
+  tl.set({}, {}, d);
+  window.__timelines = { root: tl };
+</script></body></html>
