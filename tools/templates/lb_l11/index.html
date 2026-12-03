@@ -1,0 +1,21 @@
+<!doctype html><html><head><meta charset="utf-8">
+<script src="gsap.min.js"></script><script src="scene.js"></script>
+<link rel="stylesheet" href="studio.css"><script src="studio.js"></script>
+<script>window.WK_AR = {"L17": 1.75};</script>
+<script src="lf.js"></script><script src="lf2.js"></script>
+<style>/* 18 Low BP lb_l11: L11 sometimes the adjustment fails: dehydration lowers blood volume; heavy blood loss too */</style></head><body>
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}">
+  <div id="stage"></div>
+</div>
+<script>
+  const { W, H, D, V, u, K, tl, E, R, $, mk, place, out, show, svg, run, canvas, key, atmo, shot, enter, morph, sigwipe, head, te, tag, num, callout, list, chips, stamp, doc, ring, flash, cam,
+          plate, body, standup, tank, relay, hr, squeeze, vision } = WK;
+  const T = (x) => Math.max(0, x - 112.9);
+  atmo({ a: .8 });
+  head("WHEN IT <b>FAILS</b>", T(113.1), { x: W * .06, y: H * .1, size: 7, until: T(116.0) });
+  shot("L17", { t: T(116.0), d: 7, mv: "push", in: "fade", box: [0, 0, W * .5, H] });
+  tag("DEHYDRATION", T(118.4), { x: W * .54, y: H * .12, c: K.cy });
+  list([["నీళ్లు తక్కువ → రక్తం తక్కువ", T(118.8), null], ["ఎక్కువ <b>రక్తం</b> పోవడం", T(120.9), null]], W * .54, H * .3, { size: 2.6 });
+  WK.done();
+</script>
+</body></html>

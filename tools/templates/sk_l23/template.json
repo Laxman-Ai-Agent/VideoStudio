@@ -1,0 +1,14 @@
+{
+ "name": "sk_l23",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 19 Stroke; reuse only when the user asks",
+  "kit": "cross_kit",
+  "s0": "306.6"
+ },
+ "description": "L23 a small block in a pipe can wreck thousands of brain cells in minutes"
+}

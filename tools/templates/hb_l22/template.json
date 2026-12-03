@@ -1,0 +1,14 @@
+{
+ "name": "hb_l22",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 17 High BP; reuse only when the user asks",
+  "kit": "gauge_kit",
+  "s0": "264.3"
+ },
+ "description": "L22 at dangerous levels: unbearable headache, blurred vision; high BP is not a one-day problem but years of pressure"
+}

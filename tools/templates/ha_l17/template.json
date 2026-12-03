@@ -1,0 +1,14 @@
+{
+ "name": "ha_l17",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 16 Heart Attack; reuse only when the user asks",
+  "kit": "crown_kit",
+  "s0": "171.6"
+ },
+ "description": "L17 the muscle stops squeezing; salt-water balance breaks and the cells swell; after a while the damage cannot be undone"
+}

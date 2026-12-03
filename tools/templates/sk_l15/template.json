@@ -1,0 +1,14 @@
+{
+ "name": "sk_l15",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 19 Stroke; reuse only when the user asks",
+  "kit": "cross_kit",
+  "s0": "197.5"
+ },
+ "description": "L15 the penumbra cells get some blood; restore flow in time and they can be saved; delay makes it worse"
+}

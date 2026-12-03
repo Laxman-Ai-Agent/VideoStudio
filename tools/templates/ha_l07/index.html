@@ -1,0 +1,23 @@
+<!doctype html><html><head><meta charset="utf-8">
+<script src="gsap.min.js"></script><script src="scene.js"></script>
+<link rel="stylesheet" href="studio.css"><script src="studio.js"></script>
+<script>window.WK_AR = {"L07": 1.75};</script>
+<script src="cr.js"></script><script src="cr2.js"></script>
+<style>/* 16 Heart Attack ha_l07: L07 what happens inside these arteries over years; how a small change becomes a big danger; NIH and CDC science follows this order */</style></head><body>
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}">
+  <div id="stage"></div>
+</div>
+<script>
+  const { W, H, D, V, u, K, tl, E, R, $, mk, place, out, show, svg, run, canvas, key, atmo, shot, enter, morph, sigwipe, head, te, tag, num, callout, list, chips, stamp, doc, ring, flash, cam,
+          plate, heart, ecg, artery, meter, wall, clock, spine, chain } = WK;
+  const T = (x) => Math.max(0, x - 49.1);
+  atmo({ a: .8 });
+  shot("L07", { t: 0, d: 6.4, mv: "drift", in: "fade" });
+  head("INSIDE THE <b>PIPE</b>", T(49.4), { x: W * .06, y: H * .1, size: 7, until: T(55.2) });
+  tag("YEARS", T(50.4), { x: W * .06, y: H * .3, c: K.yl, until: T(55.2) });
+  te("చిన్న మార్పు → <b>పెద్ద ప్రమాదం</b>", T(52.4), { x: W * .06, y: H * .62, until: T(55.2) });
+  chain([W * .08, H * .1, W * .84, H * .32], T(55.4), { items: [["FAT", T(55.5), "#CA8A04"], ["PLAQUE", T(55.9), K.yl], ["CRACK", T(56.3), K.red], ["CLOT", T(56.7), K.gd]] });
+  chips([["N-I-H", T(56.5), K.cy], ["C-D-C", T(57.0), K.gd]], W * .36, H * .5, W * .4, { size: 4 });
+  WK.done();
+</script>
+</body></html>

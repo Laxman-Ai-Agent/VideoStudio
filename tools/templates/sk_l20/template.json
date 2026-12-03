@@ -1,0 +1,14 @@
+{
+ "name": "sk_l20",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 19 Stroke; reuse only when the user asks",
+  "kit": "cross_kit",
+  "s0": "261.6"
+ },
+ "description": "L20 vision area at the back -> part of vision lost; cerebellum -> stagger, lose balance; hemorrhagic blood irritating the membranes -> sudden unbearable headache"
+}

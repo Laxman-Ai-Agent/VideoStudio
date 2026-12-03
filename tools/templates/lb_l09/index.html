@@ -1,0 +1,23 @@
+<!doctype html><html><head><meta charset="utf-8">
+<script src="gsap.min.js"></script><script src="scene.js"></script>
+<link rel="stylesheet" href="studio.css"><script src="studio.js"></script>
+<script>window.WK_AR = {"L11": 1.75, "L12": 1.75};</script>
+<script src="lf.js"></script><script src="lf2.js"></script>
+<style>/* 18 Low BP lb_l09: L09 pressure falls, the sensors react; the brainstem gets the message and orders: heart faster, pipes tighter - noradrenaline tightens the vessel muscles */</style></head><body>
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}">
+  <div id="stage"></div>
+</div>
+<script>
+  const { W, H, D, V, u, K, tl, E, R, $, mk, place, out, show, svg, run, canvas, key, atmo, shot, enter, morph, sigwipe, head, te, tag, num, callout, list, chips, stamp, doc, ring, flash, cam,
+          plate, body, standup, tank, relay, hr, squeeze, vision } = WK;
+  const T = (x) => Math.max(0, x - 85.0);
+  atmo({ a: .7 });
+  plate("L11", [W * .05, H * .06, W * .42, H * .5], T(85.1), { label: "SIGNAL", c: K.cy, until: T(90.4) });
+  plate("L12", [W * .05, H * .06, W * .42, H * .5], T(90.5), { label: "BRAINSTEM", c: K.gd });
+  relay([W * .52, H * .06, W * .44, H * .5], T(85.4), { vert: true, items: [["PRESSURE ↓", T(85.6), K.or], ["BRAINSTEM", T(90.9), K.gd], ["ORDERS", T(93.0), K.cy]] });
+  hr([W * .05, H * .62, W * .4, H * .3], T(95.3), { fast: T(95.6), word: "FASTER ↑" });
+  squeeze([W * .55, H * .56, W * .4, H * .42], T(97.8), { tight: T(98.4) });
+  tag("NORADRENALINE", T(101.8), { x: W * .55, y: H * .52, c: K.cy, z: 20 });
+  WK.done();
+</script>
+</body></html>

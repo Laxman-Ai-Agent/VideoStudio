@@ -1,0 +1,14 @@
+{
+ "name": "hb_l14",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 17 High BP; reuse only when the user asks",
+  "kit": "gauge_kit",
+  "s0": "168.1"
+ },
+ "description": "L14 a new rubber pipe bends easily, an old hardened one does not; our pipes harden the same way"
+}

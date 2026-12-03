@@ -1,0 +1,14 @@
+{
+ "name": "ha_l22",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 16 Heart Attack; reuse only when the user asks",
+  "kit": "crown_kit",
+  "s0": "236.7"
+ },
+ "description": "L22 heavy pressure = lactic acid irritating pain nerves; adrenaline brings cold sweat and palpitations; blood backs up in the lungs - breathless; CDC: women may have nausea, back pain, tiredness"
+}

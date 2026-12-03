@@ -1,0 +1,14 @@
+{
+ "name": "ha_l01",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 16 Heart Attack; reuse only when the user asks",
+  "kit": "crown_kit",
+  "s0": "0.0"
+ },
+ "description": "L01 pain starts but the heart keeps beating; blood to one part of the muscle stops"
+}

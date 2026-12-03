@@ -1,6 +1,9 @@
 # Changelog
 
 
+## 2026-12-03
+- Health Decode 16 Heart Attack, 17 High BP, 18 Low BP, 19 Stroke 16:9 + 9:16 finals: light kits crown_kit, gauge_kit, lift_kit, cross_kit; sequences ha_* / hb_* / lb_* / sk_*; Kaggle 188 + 9 regenerated stills; own music per video; upload metadata.
+- align_mms: tiny trailing segment no longer breaks alignment (test_align_mms.py).
 ## 2026-12-02
 - Health Decode 13 Migraine, 14 Brain Tumor, 15 Meningitis 16:9 + 9:16 finals: light kits aura_kit (four phases, ion charge, spreading-depression pond, zigzag aura, trigeminal nerve + CGRP, volume knob), mass_kit (skull squeeze, cell division, VEGF sprout, leaky barrier, skull slots + pressure gauge, night/morning curve, optic nerve, brain regions), meninx_kit (three layers, cover, bug types, nose-throat carrier, choroid gate, missing guards, neck lock, swelling, glass test, hours clock); sequences mg_* / bt_* / mn_*; two Kaggle runs (146 stills, image-led on user request); own music per video.
 - Health Decode educational-disclaimer intro on future finals (hd_intro.py, templates/hd_intro, studio.py hook before the watermark, chapter shift, test_hd_intro.py).

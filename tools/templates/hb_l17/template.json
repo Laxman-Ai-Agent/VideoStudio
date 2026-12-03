@@ -1,0 +1,14 @@
+{
+ "name": "hb_l17",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 17 High BP; reuse only when the user asks",
+  "kit": "gauge_kit",
+  "s0": "202.7"
+ },
+ "description": "L17 a thick wall cannot relax and fill well; over time heart function suffers"
+}

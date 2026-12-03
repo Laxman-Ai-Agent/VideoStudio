@@ -1,0 +1,14 @@
+{
+ "name": "sk_l02",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 19 Stroke; reuse only when the user asks",
+  "kit": "cross_kit",
+  "s0": "17.7"
+ },
+ "description": "L02 the symptom depends on which brain area lost its blood; stroke = part of the brain loses blood and its cells stop working"
+}

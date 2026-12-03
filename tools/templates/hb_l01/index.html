@@ -1,0 +1,23 @@
+<!doctype html><html><head><meta charset="utf-8">
+<script src="gsap.min.js"></script><script src="scene.js"></script>
+<link rel="stylesheet" href="studio.css"><script src="studio.js"></script>
+<script>window.WK_AR = {"L01": 1.75, "L02": 1.75, "L03": 1.75};</script>
+<script src="ga.js"></script><script src="ga2.js"></script>
+<style>/* 17 High BP hb_l01: L01 a BP check shows two numbers like 120 by 80; top = pressure when the heart pumps, bottom = between beats */</style></head><body>
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}">
+  <div id="stage"></div>
+</div>
+<script>
+  const { W, H, D, V, u, K, tl, E, R, $, mk, place, out, show, svg, run, canvas, key, atmo, shot, enter, morph, sigwipe, head, te, tag, num, callout, list, chips, stamp, doc, ring, flash, cam,
+          plate, gauge, bpread, pipe, cascade, people, loop, organs, reset } = WK;
+  const T = (x) => Math.max(0, x - 0.0);
+  atmo({ a: .9 });
+  shot("L01", { t: 0, d: 4.4, mv: "push", until: T(4.1) });
+  head("TWO <b>NUMBERS</b>", T(0.4), { x: W * .06, y: H * .1, size: 7.6, until: T(4.0) });
+  bpread([W * .06, H * .12, W * .4, H * .56], T(4.2), { sys: 120, dia: 80, top: T(5.1), bot: T(10.3) });
+  plate("L02", [W * .52, H * .08, W * .42, H * .4], T(5.8), { label: "PUMPING", c: K.or, until: T(10.9) });
+  plate("L03", [W * .52, H * .08, W * .42, H * .4], T(11.0), { label: "RESTING", c: K.cy });
+  te("రెండు <b>బీట్ల</b> మధ్య", T(12.0), { x: W * .52, y: H * .58 });
+  WK.done();
+</script>
+</body></html>

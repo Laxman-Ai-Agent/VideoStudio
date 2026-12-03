@@ -1,0 +1,14 @@
+{
+ "name": "hb_l21",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 17 High BP; reuse only when the user asks",
+  "kit": "gauge_kit",
+  "s0": "250.1"
+ },
+ "description": "L21 neck baroreceptors do not warn much either: after years they accept high pressure as the normal level; so no signs"
+}

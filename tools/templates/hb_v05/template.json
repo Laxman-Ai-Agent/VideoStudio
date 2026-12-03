@@ -1,0 +1,14 @@
+{
+ "name": "hb_v05",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 17 High BP; reuse only when the user asks",
+  "kit": "gauge_kit",
+  "s0": "45.7"
+ },
+ "description": "V05 no pain does not mean no BP; checking BP sometimes is very important"
+}

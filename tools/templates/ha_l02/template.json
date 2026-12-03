@@ -1,0 +1,14 @@
+{
+ "name": "ha_l02",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 16 Heart Attack; reuse only when the user asks",
+  "kit": "crown_kit",
+  "s0": "8.9"
+ },
+ "description": "L02 cardiac arrest = the whole heart stops; a different problem from heart attack"
+}

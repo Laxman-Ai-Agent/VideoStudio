@@ -1,0 +1,14 @@
+{
+ "name": "lb_l06",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 18 Low BP; reuse only when the user asks",
+  "kit": "lift_kit",
+  "s0": "46.1"
+ },
+ "description": "L06 less blood in means less pumped out, BP drops suddenly; the brain is highest, blood needs enough pressure to reach it"
+}

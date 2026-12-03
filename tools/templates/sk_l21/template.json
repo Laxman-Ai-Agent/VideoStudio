@@ -1,0 +1,14 @@
+{
+ "name": "sk_l21",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 19 Stroke; reuse only when the user asks",
+  "kit": "cross_kit",
+  "s0": "282.8"
+ },
+ "description": "L21 remember: stroke signs often start suddenly, even without pain: face drooping, one arm or leg weak, slurred or no speech"
+}

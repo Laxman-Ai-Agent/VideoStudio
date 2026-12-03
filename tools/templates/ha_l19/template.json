@@ -1,0 +1,14 @@
+{
+ "name": "ha_l19",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 16 Heart Attack; reuse only when the user asks",
+  "kit": "crown_kit",
+  "s0": "195.6"
+ },
+ "description": "L19 dying cells leak troponin into the blood - the hospital blood test looks for it; neutrophils and macrophages clean up; weeks later a scar that cannot beat; the whole pump weakens"
+}

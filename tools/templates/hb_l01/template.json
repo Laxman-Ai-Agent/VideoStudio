@@ -1,0 +1,14 @@
+{
+ "name": "hb_l01",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 17 High BP; reuse only when the user asks",
+  "kit": "gauge_kit",
+  "s0": "0.0"
+ },
+ "description": "L01 a BP check shows two numbers like 120 by 80; top = pressure when the heart pumps, bottom = between beats"
+}

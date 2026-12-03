@@ -1,0 +1,14 @@
+{
+ "name": "hb_l02",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 17 High BP; reuse only when the user asks",
+  "kit": "gauge_kit",
+  "s0": "15.9"
+ },
+ "description": "L02 if both stay high, changes start without us knowing; for years, often with no pain - the real problem"
+}

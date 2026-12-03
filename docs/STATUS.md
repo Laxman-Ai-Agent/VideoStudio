@@ -20,6 +20,13 @@ per-video themes, quote template, timeline page (dashboard `/timeline.html`: liv
 - Zumba 01-05 metadata rewritten with docs/ZUMBA_UPLOAD.md (01 had none): 3 titles, footer, 10 tags, FB / IG / pinned in the 9x16 file; all PASS. 04's output mp4 + jpg (had 03's title) renamed to its own title.
 - Pending: the sheet keeps the old HD 10-15 text (sync fills empty cells only); on-screen "Educational video" text in the first 3 s for the next renders.
 
+## Health Decode 16 Heart Attack + 17 High BP + 18 Low BP + 19 Stroke (2026-12-03) - EIGHT FINALS (16:9 + 9:16)
+- From Desktop input / input - 2 / input - 3 / input - 4 (readme master prompt), no questions. Originals moved, pro_bass 1.15x, script words + align_mms (no local Whisper).
+- Kits: crown_kit (16, ha_: coronary crown, plaque cap, clot, oxygen clock, referred-pain path), gauge_kit (17, hb_: BP gauge, renin chain, stiff pipe), lift_kit (18, lb_: gravity tank, baroreceptor loop, heart-rate meter), cross_kit (19, sk_: crossing paths, core + penumbra, ion flood). Own music per video.
+- Kaggle 188 stills + 9 regenerated (kaggle/.work/hd16_19_fix.json). align_mms tiny-tail fix + test.
+- 480p QC fixes: cut-off headings, overlapping parts (until), numbers not in narration replaced by words (clock / battery / heart-rate labels). Finals: all 8 QA PASS, no placeholders (17, 18 16:9 needed a second try), HD intro + watermark; metadata desc_check PASS; sheet synced.
+- Pending: thumbnails (user).
+
 ## Health Decode 13 Migraine + 14 Brain Tumor + 15 Meningitis (2026-12-02) - SIX FINALS (16:9 + 9:16)
 - From Desktop input / input - 2 / input - 3 (same readme master prompt as 10-12), no questions. Originals moved (md5), pro_bass 1.15x, script words + align_mms (no local Whisper), empty visual-assets.json per format.
 - Light looks, different per video (identity 7 / 9 / 0 %): 13 peach "aura spark" (aura_kit, mg_: phases, ions, cortex pond wave, zigzag aura, nerve + CGRP, volume knob), 14 bone "pressure box" (mass_kit, bt_: skull squeeze, divide, VEGF sprout, BBB leak, skull slots + gauge, night/morning curve, eye, regions), 15 lilac "three membranes" (meninx_kit, mn_: layers, cover, bugs, carrier, choroid gate, guards, neck lock, swell, glass test, clock). Own music.mp3 per project (13/scripts/make_music.py mg|bt|mn).

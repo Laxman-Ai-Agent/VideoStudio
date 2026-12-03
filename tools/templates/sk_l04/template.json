@@ -1,0 +1,14 @@
+{
+ "name": "sk_l04",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 19 Stroke; reuse only when the user asks",
+  "kit": "cross_kit",
+  "s0": "44.5"
+ },
+ "description": "L04 what happens after blood stops? ischemic stroke: a clot blocks a brain artery; it can form there or travel from elsewhere"
+}

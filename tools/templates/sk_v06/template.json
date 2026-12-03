@@ -1,0 +1,14 @@
+{
+ "name": "sk_v06",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 19 Stroke; reuse only when the user asks",
+  "kit": "cross_kit",
+  "s0": "54.7"
+ },
+ "description": "V06 face droops on one side, one arm weak, slurred speech: emergency at once; even if signs go away do not ignore"
+}

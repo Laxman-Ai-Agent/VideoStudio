@@ -1,0 +1,14 @@
+{
+ "name": "sk_l17",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 19 Stroke; reuse only when the user asks",
+  "kit": "cross_kit",
+  "s0": "224.0"
+ },
+ "description": "L17 in a large stroke about 19 lakh neurons are damaged every minute (scientific estimate)"
+}

@@ -1,0 +1,14 @@
+{
+ "name": "hb_l13",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 17 High BP; reuse only when the user asks",
+  "kit": "gauge_kit",
+  "s0": "148.0"
+ },
+ "description": "L13 years of high pressure damage these cells; nitric oxide falls, vessel muscle stiffens; wall muscle cells grow - walls thick and hard"
+}

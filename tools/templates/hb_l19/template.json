@@ -1,0 +1,14 @@
+{
+ "name": "hb_l19",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 17 High BP; reuse only when the user asks",
+  "kit": "gauge_kit",
+  "s0": "221.3"
+ },
+ "description": "L19 retina vessels can be damaged; brain vessels can burst or clot - stroke risk; coronary arteries gather fat"
+}

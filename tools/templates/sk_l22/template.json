@@ -1,0 +1,14 @@
+{
+ "name": "sk_l22",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 19 Stroke; reuse only when the user asks",
+  "kit": "cross_kit",
+  "s0": "299.9"
+ },
+ "description": "L22 do not wait for signs to go away; a few minutes of delay can increase brain damage"
+}

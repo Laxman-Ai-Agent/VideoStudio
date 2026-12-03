@@ -1,0 +1,14 @@
+{
+ "name": "sk_v01",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 19 Stroke; reuse only when the user asks",
+  "kit": "cross_kit",
+  "s0": "0.0"
+ },
+ "description": "V01 in a stroke brain damage starts within minutes; WHO: a clot blocks a brain artery and the cells behind it lose oxygen"
+}

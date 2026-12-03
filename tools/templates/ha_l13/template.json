@@ -1,0 +1,14 @@
+{
+ "name": "ha_l13",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 16 Heart Attack; reuse only when the user asks",
+  "kit": "crown_kit",
+  "s0": "136.4"
+ },
+ "description": "L13 the clot slowly grows and closes the artery completely"
+}

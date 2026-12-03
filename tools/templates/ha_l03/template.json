@@ -1,0 +1,14 @@
+{
+ "name": "ha_l03",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 16 Heart Attack; reuse only when the user asks",
+  "kit": "crown_kit",
+  "s0": "18.4"
+ },
+ "description": "L03 first know how the heart feeds itself: it pumps blood to the whole body but its own muscle needs oxygen too"
+}

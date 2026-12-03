@@ -54,7 +54,11 @@ def load_audio(path: Path):
 def chunked_emission(model, wav, step: int):
     """Model emission of wav (1, samples) computed in windows of `step` samples, joined on the time axis."""
     import torch
-    return torch.cat([model(wav[:, i:i + step])[0] for i in range(0, wav.shape[1], step)], dim=1)
+    n = wav.shape[1]
+    cuts = list(range(0, n, step)) + [n]
+    if len(cuts) > 2 and cuts[-1] - cuts[-2] < step // 10:  # a tiny tail (60.01 s -> 0.01 s) is too short for the conv layers
+        del cuts[-2]
+    return torch.cat([model(wav[:, a:b])[0] for a, b in zip(cuts, cuts[1:])], dim=1)
 
 
 def align(audio: Path, texts: list[str]) -> list[tuple[float, float]]:

@@ -1,0 +1,14 @@
+{
+ "name": "sk_l03",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 19 Stroke; reuse only when the user asks",
+  "kit": "cross_kit",
+  "s0": "31.3"
+ },
+ "description": "L03 two types: artery blocked, or artery bursts and bleeds; CDC: about 87 of every 100 strokes are the first type"
+}

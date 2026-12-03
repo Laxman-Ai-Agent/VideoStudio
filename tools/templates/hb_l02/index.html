@@ -1,0 +1,23 @@
+<!doctype html><html><head><meta charset="utf-8">
+<script src="gsap.min.js"></script><script src="scene.js"></script>
+<link rel="stylesheet" href="studio.css"><script src="studio.js"></script>
+<script>window.WK_AR = {"L04": 1.75};</script>
+<script src="ga.js"></script><script src="ga2.js"></script>
+<style>/* 17 High BP hb_l02: L02 if both stay high, changes start without us knowing; for years, often with no pain - the real problem */</style></head><body>
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}">
+  <div id="stage"></div>
+</div>
+<script>
+  const { W, H, D, V, u, K, tl, E, R, $, mk, place, out, show, svg, run, canvas, key, atmo, shot, enter, morph, sigwipe, head, te, tag, num, callout, list, chips, stamp, doc, ring, flash, cam,
+          plate, gauge, bpread, pipe, cascade, people, loop, organs, reset } = WK;
+  const T = (x) => Math.max(0, x - 15.9);
+  atmo({ a: .8 });
+  sigwipe(T(15.9), { part: "out" });
+  shot("L04", { t: T(16.0), d: 9, mv: "drift" });
+  tag("ALWAYS HIGH", T(16.6), { x: W * .06, y: H * .1, c: K.red });
+  te("తెలియకుండానే <b>మార్పులు</b>", T(18.0), { x: W * .06, y: H * .22 });
+  chips([["YEARS", T(20.9), K.gd], ["NO PAIN", T(23.3), K.cy]], W * .06, H * .36, W * .5, { size: 3.6 });
+  head("THE <b>SILENT</b> PROBLEM", T(25.2), { x: W * .06, y: H * .62, size: 6.4 });
+  WK.done();
+</script>
+</body></html>

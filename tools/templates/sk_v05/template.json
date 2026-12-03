@@ -1,0 +1,14 @@
+{
+ "name": "sk_v05",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 19 Stroke; reuse only when the user asks",
+  "kit": "cross_kit",
+  "s0": "38.8"
+ },
+ "description": "V05 blood back in time can save them; delay and they die too, damage grows; the chance is only in this short time"
+}

@@ -1,0 +1,14 @@
+{
+ "name": "hb_l04",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 17 High BP; reuse only when the user asks",
+  "kit": "gauge_kit",
+  "s0": "36.3"
+ },
+ "description": "L04 WHO: about 128 crore people aged 30-79 have high BP; about half do not know; ICMR: 1 in 3 adults in India"
+}

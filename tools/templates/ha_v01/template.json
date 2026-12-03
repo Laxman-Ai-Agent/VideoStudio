@@ -1,0 +1,14 @@
+{
+ "name": "ha_v01",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 16 Heart Attack; reuse only when the user asks",
+  "kit": "crown_kit",
+  "s0": "0.0"
+ },
+ "description": "V01 in a heart attack the pain sometimes spreads to the left arm, jaw or back - why?"
+}

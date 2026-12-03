@@ -1,0 +1,14 @@
+{
+ "name": "sk_l08",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 19 Stroke; reuse only when the user asks",
+  "kit": "cross_kit",
+  "s0": "103.3"
+ },
+ "description": "L08 now the neurons where blood stopped: the brain is about 2 % of body weight but uses about 20 % of the oxygen"
+}

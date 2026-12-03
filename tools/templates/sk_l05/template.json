@@ -1,0 +1,14 @@
+{
+ "name": "sk_l05",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 19 Stroke; reuse only when the user asks",
+  "kit": "cross_kit",
+  "s0": "64.4"
+ },
+ "description": "L05 atrial fibrillation: the heart beats out of rhythm, blood pools in the upper chambers and clots; the clot travels and sticks in a brain artery"
+}

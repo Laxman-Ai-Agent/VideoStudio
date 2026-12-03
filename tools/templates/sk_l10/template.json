@@ -1,0 +1,14 @@
+{
+ "name": "sk_l10",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 19 Stroke; reuse only when the user asks",
+  "kit": "cross_kit",
+  "s0": "129.0"
+ },
+ "description": "L10 the sodium pumps fail; sodium and water flow in and the neuron swells"
+}

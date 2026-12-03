@@ -1,0 +1,14 @@
+{
+ "name": "hb_l11",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 17 High BP; reuse only when the user asks",
+  "kit": "gauge_kit",
+  "s0": "123.9"
+ },
+ "description": "L11 useful when needed, but if it keeps working long-term BP stays high"
+}

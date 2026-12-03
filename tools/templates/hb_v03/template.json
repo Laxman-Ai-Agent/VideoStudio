@@ -1,0 +1,14 @@
+{
+ "name": "hb_v03",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 17 High BP; reuse only when the user asks",
+  "kit": "gauge_kit",
+  "s0": "24.9"
+ },
+ "description": "V03 if BP stays high for weeks the sensors get used to it; no big alarm to the brain"
+}

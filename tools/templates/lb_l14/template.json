@@ -1,0 +1,14 @@
+{
+ "name": "lb_l14",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 18 Low BP; reuse only when the user asks",
+  "kit": "lift_kit",
+  "s0": "146.4"
+ },
+ "description": "L14 what happens when the brain gets less blood? cells lack oxygen and glucose; vision blurs first"
+}

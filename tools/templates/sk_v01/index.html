@@ -1,0 +1,21 @@
+<!doctype html><html><head><meta charset="utf-8">
+<script src="gsap.min.js"></script><script src="scene.js"></script>
+<link rel="stylesheet" href="studio.css"><script src="studio.js"></script>
+<script>window.WK_AR = {"S01": 0.5714, "S02": 0.5714};</script>
+<script src="cx.js"></script><script src="cx2.js"></script>
+<style>/* 19 Stroke sk_v01: V01 in a stroke brain damage starts within minutes; WHO: a clot blocks a brain artery and the cells behind it lose oxygen */</style></head><body>
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}">
+  <div id="stage"></div>
+</div>
+<script>
+  const { W, H, D, V, u, K, tl, E, R, $, mk, place, out, show, svg, run, canvas, key, atmo, shot, enter, morph, sigwipe, head, te, tag, num, callout, list, chips, stamp, doc, ring, flash, cam,
+          plate, cross, types, dots, route, bars, neuron, core, brainmap, field } = WK;
+  const T = (x) => Math.max(0, x - 0.0);
+  atmo({ a: .9 });
+  shot("S01", { t: 0, d: 4.8, mv: "push", box: [0, 0, W, H * .44], until: T(4.5) });
+  head("WITHIN <b>MINUTES</b>", T(0.4), { x: W * .07, y: H * .47, size: 7, until: T(4.5) });
+  plate("S02", [W * .08, H * .04, W * .84, H * .4], T(4.6), { label: "W-H-O", c: K.gd });
+  route([W * .1, H * .44, W * .8, H * .25], T(5.0), { go: T(6.4), src: "neck", plaque: 1 });
+  WK.done();
+</script>
+</body></html>

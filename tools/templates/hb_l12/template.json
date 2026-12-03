@@ -1,0 +1,14 @@
+{
+ "name": "hb_l12",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 17 High BP; reuse only when the user asks",
+  "kit": "gauge_kit",
+  "s0": "131.5"
+ },
+ "description": "L12 that extra pressure first hits the inner lining: a thin layer of cells, the endothelium; it makes nitric oxide that keeps vessels relaxed"
+}

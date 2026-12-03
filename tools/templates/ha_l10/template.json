@@ -1,0 +1,14 @@
+{
+ "name": "ha_l10",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 16 Heart Attack; reuse only when the user asks",
+  "kit": "crown_kit",
+  "s0": "87.8"
+ },
+ "description": "L10 over the years fat, foam cells and dead cells pile up into a plaque; a thin cap on top, soft fat inside; the dangerous change"
+}

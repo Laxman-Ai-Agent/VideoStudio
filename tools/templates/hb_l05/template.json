@@ -1,0 +1,14 @@
+{
+ "name": "hb_l05",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 17 High BP; reuse only when the user asks",
+  "kit": "gauge_kit",
+  "s0": "53.7"
+ },
+ "description": "L05 how does high BP start? the causes are inside our blood vessels; BP depends on two things: how much the heart pumps and how wide the pipes are"
+}

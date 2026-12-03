@@ -1,0 +1,14 @@
+{
+ "name": "hb_l16",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 17 High BP; reuse only when the user asks",
+  "kit": "gauge_kit",
+  "s0": "185.5"
+ },
+ "description": "L16 which organs get hurt most? first the heart: like arm muscles growing when lifting weights, the heart works hard and its left chamber wall thickens"
+}

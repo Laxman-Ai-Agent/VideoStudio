@@ -31,3 +31,16 @@ def test_chunked_emission_runs_model_per_window():
 
     em = chunked_emission(model, torch.zeros(1, 250), 100)
     assert calls == [100, 100, 50] and em.shape == (1, 25, 3)
+
+
+def test_chunked_emission_merges_tiny_tail():
+    torch = __import__("pytest").importorskip("torch")
+    from pipeline.align_mms import chunked_emission
+    calls = []
+
+    def model(x):
+        calls.append(x.shape[1])
+        return torch.zeros(1, x.shape[1] // 5, 3), None
+
+    em = chunked_emission(model, torch.zeros(1, 205), 100)  # 5-sample tail would crash the real model
+    assert calls == [100, 105] and em.shape == (1, 41, 3)

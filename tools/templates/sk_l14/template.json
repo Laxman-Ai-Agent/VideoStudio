@@ -1,0 +1,14 @@
+{
+ "name": "sk_l14",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 19 Stroke; reuse only when the user asks",
+  "kit": "cross_kit",
+  "s0": "184.5"
+ },
+ "description": "L14 compare it to a farm: the water channel is blocked, centre plants wilt fast, edge plants get moisture from the next field and live longer"
+}

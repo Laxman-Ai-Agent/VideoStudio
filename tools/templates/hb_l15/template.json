@@ -1,0 +1,14 @@
+{
+ "name": "hb_l15",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 17 High BP; reuse only when the user asks",
+  "kit": "gauge_kit",
+  "s0": "176.4"
+ },
+ "description": "L15 BP rises more, higher BP damages walls again - one after another, the problem keeps growing"
+}

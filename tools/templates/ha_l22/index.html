@@ -1,0 +1,27 @@
+<!doctype html><html><head><meta charset="utf-8">
+<script src="gsap.min.js"></script><script src="scene.js"></script>
+<link rel="stylesheet" href="studio.css"><script src="studio.js"></script>
+<script>window.WK_AR = {"L25": 1.75, "L28": 1.75, "L29": 1.75, "L30": 1.75};</script>
+<script src="cr.js"></script><script src="cr2.js"></script>
+<style>/* 16 Heart Attack ha_l22: L22 heavy pressure = lactic acid irritating pain nerves; adrenaline brings cold sweat and palpitations; blood backs up in the lungs - breathless; CDC: women may have nausea, back pain, tiredness */</style></head><body>
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}">
+  <div id="stage"></div>
+</div>
+<script>
+  const { W, H, D, V, u, K, tl, E, R, $, mk, place, out, show, svg, run, canvas, key, atmo, shot, enter, morph, sigwipe, head, te, tag, num, callout, list, chips, stamp, doc, ring, flash, cam,
+          plate, heart, ecg, artery, meter, wall, clock, spine, chain } = WK;
+  const T = (x) => Math.max(0, x - 236.7);
+  atmo({ a: .7 });
+  sigwipe(T(236.7), { part: "out" });
+  shot("L25", { t: T(236.8), d: 6.2, mv: "push", box: [0, 0, W * .5, H] });
+  head("HEAVY <b>PRESSURE</b>", T(237.2), { x: W * .54, y: H * .1, size: 5, until: T(243.0) });
+  chips([["LACTIC ACID", T(239.5), "#CA8A04"], ["IRRITATES NERVES", T(241.7), K.red]], W * .54, H * .3, W * .44, { size: 3, until: T(243.0) });
+  plate("L28", [W * .54, H * .08, W * .42, H * .5], T(243.2), { label: "ADRENALINE", c: K.yl, until: T(247.2) });
+  chips([["COLD SWEAT", T(245.0), K.cy], ["PALPITATIONS", T(245.8), K.red]], W * .54, H * .66, W * .44, { size: 3, until: T(247.2) });
+  plate("L29", [W * .54, H * .08, W * .42, H * .5], T(247.3), { label: "LUNGS BACK UP", c: K.gd, until: T(251.8) });
+  te("ఊపిరి <b>అందదు</b>", T(250.3), { x: W * .54, y: H * .68, until: T(251.8) });
+  plate("L30", [W * .54, H * .08, W * .42, H * .5], T(251.9), { label: "C-D-C · WOMEN", c: "#7C3AED" });
+  list([["వికారం", T(254.5), null], ["వెన్ను నొప్పి", T(255.6), null], ["బాగా అలసట", T(257.0), null]], W * .56, H * .64, { size: 2.4 });
+  WK.done();
+</script>
+</body></html>

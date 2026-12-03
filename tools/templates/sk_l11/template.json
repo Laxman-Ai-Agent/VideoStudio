@@ -1,0 +1,14 @@
+{
+ "name": "sk_l11",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 19 Stroke; reuse only when the user asks",
+  "kit": "cross_kit",
+  "s0": "137.4"
+ },
+ "description": "L11 glutamate floods out; it opens channels on nearby neurons and calcium pours in"
+}

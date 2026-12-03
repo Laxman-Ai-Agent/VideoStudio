@@ -1,0 +1,14 @@
+{
+ "name": "sk_v02",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 19 Stroke; reuse only when the user asks",
+  "kit": "cross_kit",
+  "s0": "13.3"
+ },
+ "description": "V02 brain cells cannot store energy for long, so soon after oxygen stops their work fails"
+}

@@ -1,0 +1,14 @@
+{
+ "name": "sk_l18",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 19 Stroke; reuse only when the user asks",
+  "kit": "cross_kit",
+  "s0": "230.9"
+ },
+ "description": "L18 the crossing paths show up in symptoms: left motor area loses blood, orders to the right muscles stop; right arm and leg weak, face droops"
+}

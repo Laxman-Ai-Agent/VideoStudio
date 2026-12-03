@@ -1,0 +1,14 @@
+{
+ "name": "ha_l14",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 16 Heart Attack; reuse only when the user asks",
+  "kit": "crown_kit",
+  "s0": "142.1"
+ },
+ "description": "L14 a pothole on the road brings a repair lorry; but if the lorry closes the whole road - the same happens here"
+}

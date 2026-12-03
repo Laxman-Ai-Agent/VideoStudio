@@ -1,0 +1,14 @@
+{
+ "name": "ha_l21",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 16 Heart Attack; reuse only when the user asks",
+  "kit": "crown_kit",
+  "s0": "227.0"
+ },
+ "description": "L21 the brain cannot tell where the signal came from, so it shows the pain in the familiar arm and jaw - referred pain"
+}

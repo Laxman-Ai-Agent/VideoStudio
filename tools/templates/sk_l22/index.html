@@ -1,0 +1,21 @@
+<!doctype html><html><head><meta charset="utf-8">
+<script src="gsap.min.js"></script><script src="scene.js"></script>
+<link rel="stylesheet" href="studio.css"><script src="studio.js"></script>
+<script>window.WK_AR = {"L39": 1.75, "L40": 1.75};</script>
+<script src="cx.js"></script><script src="cx2.js"></script>
+<style>/* 19 Stroke sk_l22: L22 do not wait for signs to go away; a few minutes of delay can increase brain damage */</style></head><body>
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}">
+  <div id="stage"></div>
+</div>
+<script>
+  const { W, H, D, V, u, K, tl, E, R, $, mk, place, out, show, svg, run, canvas, key, atmo, shot, enter, morph, sigwipe, head, te, tag, num, callout, list, chips, stamp, doc, ring, flash, cam,
+          plate, cross, types, dots, route, bars, neuron, core, brainmap, field } = WK;
+  const T = (x) => Math.max(0, x - 299.9);
+  atmo({ a: .8 });
+  shot("L39", { t: 0, d: 3, mv: "push", until: T(302.8) });
+  head("DON'T <b>WAIT</b>", T(300.1), { x: W * .06, y: H * .1, size: 8, until: T(302.7) });
+  shot("L40", { t: T(302.9), d: 3.8, mv: "push", in: "wipe" });
+  tag("EVERY MINUTE COUNTS", T(303.6), { x: W * .06, y: H * .1, c: K.red });
+  WK.done();
+</script>
+</body></html>

@@ -1,0 +1,23 @@
+<!doctype html><html><head><meta charset="utf-8">
+<script src="gsap.min.js"></script><script src="scene.js"></script>
+<link rel="stylesheet" href="studio.css"><script src="studio.js"></script>
+<script>window.WK_AR = {"L10": 1.75, "L07": 1.75, "L08": 1.75};</script>
+<script src="ga.js"></script><script src="ga2.js"></script>
+<style>/* 17 High BP hb_l05: L05 how does high BP start? the causes are inside our blood vessels; BP depends on two things: how much the heart pumps and how wide the pipes are */</style></head><body>
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}">
+  <div id="stage"></div>
+</div>
+<script>
+  const { W, H, D, V, u, K, tl, E, R, $, mk, place, out, show, svg, run, canvas, key, atmo, shot, enter, morph, sigwipe, head, te, tag, num, callout, list, chips, stamp, doc, ring, flash, cam,
+          plate, gauge, bpread, pipe, cascade, people, loop, organs, reset } = WK;
+  const T = (x) => Math.max(0, x - 53.7);
+  atmo({ a: .8 });
+  sigwipe(T(53.7), { part: "out" });
+  head("HOW DOES IT <b>START</b>?", T(53.9), { align: "center", y: H * .1, size: 6, until: T(60.2) });
+  shot("L10", { t: T(56.3), d: 4.2, mv: "push", in: "fade", box: [W * .2, H * .3, W * .6, H * .5], fr: 1, until: T(60.2) });
+  plate("L07", [W * .05, H * .1, W * .4, H * .46], T(60.3), { label: "PUMP", c: K.or });
+  plate("L08", [W * .55, H * .1, W * .4, H * .46], T(65.6), { label: "PIPE WIDTH", c: K.cy });
+  head("PUMP <b>×</b> PIPE", T(61.0), { align: "center", y: H * .66, size: 6 });
+  WK.done();
+</script>
+</body></html>

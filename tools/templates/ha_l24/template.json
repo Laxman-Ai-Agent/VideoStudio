@@ -1,0 +1,14 @@
+{
+ "name": "ha_l24",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 16 Heart Attack; reuse only when the user asks",
+  "kit": "crown_kit",
+  "s0": "272.5"
+ },
+ "description": "L24 comment which disease's cell story you want next; follow Health Decode"
+}

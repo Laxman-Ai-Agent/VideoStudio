@@ -1,0 +1,14 @@
+{
+ "name": "lb_l17",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 18 Low BP; reuse only when the user asks",
+  "kit": "lift_kit",
+  "s0": "174.3"
+ },
+ "description": "L17 if the brain still lacks blood you may faint and fall - and falling actually helps the body"
+}

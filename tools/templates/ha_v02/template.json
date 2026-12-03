@@ -1,0 +1,14 @@
+{
+ "name": "ha_v02",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 16 Heart Attack; reuse only when the user asks",
+  "kit": "crown_kit",
+  "s0": "8.2"
+ },
+ "description": "V02 a clot in the coronary artery, the muscle gets no oxygen, chemicals are released and cause pain"
+}

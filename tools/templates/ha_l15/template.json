@@ -1,0 +1,14 @@
+{
+ "name": "ha_l15",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 16 Heart Attack; reuse only when the user asks",
+  "kit": "crown_kit",
+  "s0": "150.7"
+ },
+ "description": "L15 the heart muscle stops getting blood and oxygen - that leads to the heart attack; those cells are cardiomyocytes"
+}

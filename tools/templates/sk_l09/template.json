@@ -1,0 +1,14 @@
+{
+ "name": "sk_l09",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 19 Stroke; reuse only when the user asks",
+  "kit": "cross_kit",
+  "s0": "115.2"
+ },
+ "description": "L09 brain cells need non-stop energy; neurons cannot store it; blood stops, oxygen and glucose fall, energy fails in minutes"
+}

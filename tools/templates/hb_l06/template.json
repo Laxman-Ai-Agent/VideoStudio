@@ -1,0 +1,14 @@
+{
+ "name": "hb_l06",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 17 High BP; reuse only when the user asks",
+  "kit": "gauge_kit",
+  "s0": "69.6"
+ },
+ "description": "L06 press the end of a garden hose and water shoots faster; narrow pipes need more pressure, so BP rises"
+}

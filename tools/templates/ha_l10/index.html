@@ -1,0 +1,24 @@
+<!doctype html><html><head><meta charset="utf-8">
+<script src="gsap.min.js"></script><script src="scene.js"></script>
+<link rel="stylesheet" href="studio.css"><script src="studio.js"></script>
+<script>window.WK_AR = {"L12": 1.75};</script>
+<script src="cr.js"></script><script src="cr2.js"></script>
+<style>/* 16 Heart Attack ha_l10: L10 over the years fat, foam cells and dead cells pile up into a plaque; a thin cap on top, soft fat inside; the dangerous change */</style></head><body>
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}">
+  <div id="stage"></div>
+</div>
+<script>
+  const { W, H, D, V, u, K, tl, E, R, $, mk, place, out, show, svg, run, canvas, key, atmo, shot, enter, morph, sigwipe, head, te, tag, num, callout, list, chips, stamp, doc, ring, flash, cam,
+          plate, heart, ecg, artery, meter, wall, clock, spine, chain } = WK;
+  const T = (x) => Math.max(0, x - 87.8);
+  atmo({ a: .7 });
+  sigwipe(T(87.8), { part: "out" });
+  artery([W * .04, H * .1, W * .56, H * .46], T(87.9), { ldl: T(87.9), mac: T(87.9), foam: T(88.4), plaque: T(90.0), cap: T(97.1), big: .5 });
+  chips([["FAT", T(88.5), "#CA8A04"], ["FOAM CELLS", T(90.0), K.cy], ["DEAD CELLS", T(91.2), "#6B7280"]], W * .04, H * .62, W * .56, { size: 3 });
+  head("<b>PLAQUE</b>", T(94.5), { x: W * .64, y: H * .1, size: 9, c: "#CA8A04" });
+  plate("L12", [W * .64, H * .32, W * .32, H * .4], T(97.0), { label: "THIN CAP · SOFT CORE", c: K.red, zoom: 1.14 });
+  te("బయట <b>గట్టి</b>, లోపల <b>మెత్తగా</b>", T(99.6), { x: W * .04, y: H * .8, size: 3.2 });
+  stamp("DANGER", W * .7, H * .78, T(105.4), { c: K.red, size: 5 });
+  WK.done();
+</script>
+</body></html>

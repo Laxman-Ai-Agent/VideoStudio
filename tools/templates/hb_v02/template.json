@@ -1,0 +1,14 @@
+{
+ "name": "hb_v02",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 17 High BP; reuse only when the user asks",
+  "kit": "gauge_kit",
+  "s0": "10.9"
+ },
+ "description": "V02 the reason is in the vessel walls: few nerves sense pressure as pain; baroreceptors in the neck tell the brain"
+}

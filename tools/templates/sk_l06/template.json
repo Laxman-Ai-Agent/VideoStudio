@@ -1,0 +1,14 @@
+{
+ "name": "sk_l06",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 19 Stroke; reuse only when the user asks",
+  "kit": "cross_kit",
+  "s0": "78.6"
+ },
+ "description": "L06 carotid arteries in the neck gather fat; a piece of plaque breaks off, reaches the brain and blocks an artery"
+}

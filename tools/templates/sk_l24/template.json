@@ -1,0 +1,14 @@
+{
+ "name": "sk_l24",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 19 Stroke; reuse only when the user asks",
+  "kit": "cross_kit",
+  "s0": "311.6"
+ },
+ "description": "L24 comment which brain or nerve disease to explain next; follow Health Decode"
+}
