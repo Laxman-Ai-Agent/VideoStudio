@@ -23,6 +23,11 @@ per-video themes, quote template, timeline page (dashboard `/timeline.html`: liv
 - Zumba 01-05 metadata rewritten with docs/ZUMBA_UPLOAD.md (01 had none): 3 titles, footer, 10 tags, FB / IG / pinned in the 9x16 file; all PASS. 04's output mp4 + jpg (had 03's title) renamed to its own title.
 - Pending: the sheet keeps the old HD 10-15 text (sync fills empty cells only); on-screen "Educational video" text in the first 3 s for the next renders.
 
+## Next video: documentary pauses (user, 2026-12-03) - TO BUILD with the next video
+- New narration file (original untouched) with 2-5 s pauses at new topic / heading / title moments; heading or full image holds, music rises (+ optional whoosh), then narration continues. Not every sentence.
+- Music: low but audible under speech (~12 LU under, ratio ~3; now 18 LU + ratio 8 = inaudible), high in every gap.
+- Shift every word / scene / caption / chapter time after each pause; tests; try on that video first, user checks.
+
 ## Health Decode 16 Heart Attack + 17 High BP + 18 Low BP + 19 Stroke (2026-12-03) - EIGHT FINALS (16:9 + 9:16)
 - From Desktop input / input - 2 / input - 3 / input - 4 (readme master prompt), no questions. Originals moved, pro_bass 1.15x, script words + align_mms (no local Whisper).
 - Kits: crown_kit (16, ha_: coronary crown, plaque cap, clot, oxygen clock, referred-pain path), gauge_kit (17, hb_: BP gauge, renin chain, stiff pipe), lift_kit (18, lb_: gravity tank, baroreceptor loop, heart-rate meter), cross_kit (19, sk_: crossing paths, core + penumbra, ion flood). Own music per video.
