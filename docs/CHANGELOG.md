@@ -2,6 +2,7 @@
 
 
 ## 2026-12-03
+- Assets brief appends the script-writing facts.md matched by topic (visual.find_facts; test_visual.py).
 - Health Decode 16 Heart Attack, 17 High BP, 18 Low BP, 19 Stroke 16:9 + 9:16 finals: light kits crown_kit, gauge_kit, lift_kit, cross_kit; sequences ha_* / hb_* / lb_* / sk_*; Kaggle 188 + 9 regenerated stills; own music per video; upload metadata.
 - align_mms: tiny trailing segment no longer breaks alignment (test_align_mms.py).
 ## 2026-12-02

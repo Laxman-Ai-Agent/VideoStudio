@@ -3,6 +3,9 @@
 Updated 2026-11-29. Phases 0-5 done, plus paper style, transitions, kinetic text, UI cards, free asset sources,
 per-video themes, quote template, timeline page (dashboard `/timeline.html`: live preview of the real templates, scene list, warnings, transport, Render button), visual-assets.json and the Visual Assets dashboard. History: `docs/CHANGELOG.md` and git log.
 
+## Script facts.md in the assets brief (2026-12-03)
+- `work/assets_brief.md` now ends with the matching `facts.md` from the script-writing repo (`E:/My-AI-Studio/scriprt writing/script-system/*/scripts/*_<Topic>/facts.md`, matched by the project name's topic after the last `__`; env `VIDEOSTUDIO_FACTS_DIR` overrides). Use its exact numbers in on-screen text, charts, prompts.
+
 ## Health Decode disclaimer intro (2026-12-02)
 - pipeline/hd_intro.py + tools/templates/hd_intro (no template.json: the planner never picks it). `run --final` on a Health Decode project: intro (blurred frame of the video, title from metadata.json, HEALTH DECODE mark, EDUCATIONAL PURPOSE ONLY; 16:9 3.0 s + paragraph, 9:16 1.6 s + "For Health Awareness"; big bold text) -> 0.25 s cross-fade into the held first frame -> narration delayed by the intro (sync kept), "hd_intro" tag stops a second one; chapters + pinned times + the intro length; then the watermark. Existing finals untouched.
 - 480p QC clips: 10 TB `16x9/work/intro_preview_480.mp4`, `9x16/work/intro_preview_480.mp4`. User: long 3 s, big bold text (done; paragraph readable ~2 s).

@@ -13,6 +13,7 @@ Flow (docs/ARCHITECTURE.md, "Visual assets"):
 3. render uses `main_files()` (one main visual per scene, fed into resolve) and `overlays()`.
 """
 import json
+import os
 import re
 from collections import Counter
 from collections.abc import Callable
@@ -27,6 +28,8 @@ from .visual_media import (ASPECTS, PROCESSED, _frame, _video, _video_seconds, c
                            crop_window, is_transparent, out_size, process)
 
 FILE = "visual-assets.json"
+# Script-writing repo: script-system/<channel>/scripts/<NNN_mon_dd_Topic>/facts.md (verified claims + sources)
+FACTS_DIR = Path(os.environ.get("VIDEOSTUDIO_FACTS_DIR", "E:/My-AI-Studio/scriprt writing/script-system"))
 UPLOADS = "assets/originals"       # files the USER gave (drop/A012.png is moved here by ingest); never deleted
 CLAUDE_OUT = "work/generated"      # files Claude made or downloaded (Kaggle images); deleted after processing
 ID_FILE = re.compile(r"^(a\d{3,4})(?:[_\-. ].*)?$", re.I)
@@ -71,6 +74,16 @@ def presenter_rules(root: Path) -> str:
             f'{Path(ref).name or "<photo>"}. Keep this exact person\'s face, hair and beard." then the outfit word for word, '
             'the expression and pose (shock = hands on head, mouth open; pointing = arm out to one side; ...), '
             'half body (waist up) or full body, plain light grey background, transparent PNG. See docs/STYLE.md.')
+
+def find_facts(project: Path, root: Path | None = None) -> Path | None:
+    """facts.md of the script-writing folder whose topic matches the project (19__29-NOV-2026__Earth_Interior ->
+    026_nov_29_Earth_Interior). The project root or a variant folder (16x9/) works. Newest wins on ties."""
+    root = root or FACTS_DIR
+    name = next((n for n in (project.name, project.parent.name) if "__" in n), project.name)
+    topic = "_" + name.split("__")[-1].lower()
+    hits = [f for f in root.glob("*/scripts/*/facts.md") if f.parent.name.lower().endswith(topic)]
+    return max(hits, key=lambda f: f.stat().st_mtime) if hits else None
+
 
 def brief(project: Path, plan: ScenePlan, transcript_text: str, formats: dict, theme: dict | None,
           local_assets: list[str], out: Path) -> None:
@@ -173,6 +186,12 @@ composite's id) and `processing.crop` [x, y, w, h] fractions.
 {json.dumps(example, ensure_ascii=False, indent=1)}
 ```
 """, "utf-8")
+    facts = find_facts(project)
+    if facts:
+        with out.open("a", encoding="utf-8") as f:
+            f.write(f"\n## Verified facts ({facts})\nUse these exact numbers, names and dates in on-screen text, charts and "
+                    f"prompts; prefer them over guesses. Medium-confidence claims: say them carefully.\n\n"
+                    f"{facts.read_text('utf-8')}\n")
 
 
 # ---- 2. sync --------------------------------------------------------------------

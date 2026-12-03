@@ -181,3 +181,16 @@ def test_written_scene_code_gets_its_pictures_and_their_content_is_in_the_key(tm
     rnd.build(job, tmp_path / "build", job.template)
     scene = json.loads((tmp_path / "build" / "scene.json").read_text("utf-8"))
     assert scene["images"] == ["img0.png"] and (tmp_path / "build" / "img0.png").exists()
+
+
+def test_brief_appends_matching_facts_md(tmp_path, monkeypatch):
+    facts = tmp_path / "fs" / "dark-world" / "scripts" / "026_nov_29_Earth_Interior" / "facts.md"
+    facts.parent.mkdir(parents=True)
+    facts.write_text("- Kola borehole 12,262 m - src - high", "utf-8")
+    (tmp_path / "fs" / "dark-world" / "scripts" / "027_nov_29_Point_Nemo").mkdir()
+    monkeypatch.setattr(visual, "FACTS_DIR", tmp_path / "fs")
+    proj = tmp_path / "19__29-NOV-2026__Earth_Interior" / "16x9"
+    assert visual.find_facts(proj) == facts and visual.find_facts(tmp_path / "20__X__Nothing") is None
+    out = tmp_path / "brief.md"
+    visual.brief(proj, _plan(), "n", {"16:9": {"width": 1920, "height": 1080}}, {"name": "t", "colors": {}}, [], out)
+    assert "## Verified facts" in out.read_text("utf-8") and "12,262 m" in out.read_text("utf-8")
