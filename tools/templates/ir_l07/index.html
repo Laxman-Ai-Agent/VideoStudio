@@ -1,0 +1,22 @@
+<!doctype html><html><head><meta charset="utf-8">
+<script src="gsap.min.js"></script><script src="scene.js"></script>
+<link rel="stylesheet" href="studio.css"><script src="studio.js"></script>
+<script>window.WK_AR = {"L21": 1.75, "L22": 1.75, "L23": 1.75};</script>
+<script src="ik.js"></script><script src="ik2.js"></script>
+<style>/* 20 Insulin Resistance ir_l07: L07 glucose stays high, the pancreas makes even more insulin; so much insulin turns food into stored fat instead of energy */</style></head><body>
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}">
+  <div id="stage"></div>
+</div>
+<script>
+  const { W, H, D, V, u, K, tl, E, R, $, mk, place, out, show, svg, run, canvas, key, atmo, shot, enter, morph, sigwipe, head, te, tag, num, callout, list, chips, stamp, doc, ring, flash, cam,
+          plate, lockkey, chain, tubes, loop, belly, steps, scale } = WK;
+  const T = (x) => Math.max(0, x - 60.0);
+  atmo({ a: .8 });
+  tubes([W * .02, H * .1, W * .36, H * .66], T(60.1), { g: [[T(60.1), .5], [T(61), .85]], i: [[T(60.1), .35], [T(64.5), .35], [T(66), .95]] });
+  plate("L21", [W * .42, H * .1, W * .54, H * .5], T(62.8), { label: "MORE INSULIN", c: K.cy, until: T(66.5) });
+  plate("L22", [W * .42, H * .1, W * .26, H * .5], T(66.6), { label: "INSULIN FLOOD", c: K.cy, d: 8 });
+  plate("L23", [W * .7, H * .1, W * .26, H * .5], T(70.0), { label: "STORED AS FAT", c: K.cy, d: 6 });
+  te("శక్తి కాదు · <b>కొవ్వు</b>", T(71.0), { x: W * .42, y: H * .7, c: K.cy });
+  WK.done();
+</script>
+</body></html>

@@ -1,0 +1,14 @@
+{
+ "name": "ml_v02",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 21 Malaria; reuse only when the user asks",
+  "kit": "plasmo_kit",
+  "s0": "9.4"
+ },
+ "description": "V02 WHO: malaria is caused by Plasmodium, a tiny parasite that grows inside red blood cells; every 48 hours they burst together"
+}

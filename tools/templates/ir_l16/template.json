@@ -1,0 +1,14 @@
+{
+ "name": "ir_l16",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 20 Insulin Resistance; reuse only when the user asks",
+  "kit": "key_kit",
+  "s0": "158.3"
+ },
+ "description": "L16 this video is for awareness only; ask your doctor before any decision; share with family who have sugar; comment how many minutes you walk"
+}

@@ -1,0 +1,14 @@
+{
+ "name": "ir_v01",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 20 Insulin Resistance; reuse only when the user asks",
+  "kit": "key_kit",
+  "s0": "0.0"
+ },
+ "description": "V01 sugar report normal but fat building up? not eating too much; your cells are not listening: insulin resistance"
+}

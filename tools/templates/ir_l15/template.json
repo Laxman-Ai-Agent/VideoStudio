@@ -1,0 +1,14 @@
+{
+ "name": "ir_l15",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 20 Insulin Resistance; reuse only when the user asks",
+  "kit": "key_kit",
+  "s0": "141.8"
+ },
+ "description": "L15 prevention: walk daily, cut packaged processed food, sleep enough; losing just 5-7 % of weight cuts diabetes risk a lot (NIH)"
+}

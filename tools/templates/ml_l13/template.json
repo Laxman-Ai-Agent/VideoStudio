@@ -1,0 +1,14 @@
+{
+ "name": "ml_l13",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 21 Malaria; reuse only when the user asks",
+  "kit": "plasmo_kit",
+  "s0": "158.5"
+ },
+ "description": "L13 TNF alpha and interleukin 1 are such signals, like a siren ringing across the town; inflammation spreads through the body"
+}

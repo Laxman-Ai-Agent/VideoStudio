@@ -1,6 +1,6 @@
 # Status
 
-Updated 2026-11-29. Phases 0-5 done, plus paper style, transitions, kinetic text, UI cards, free asset sources,
+Updated 2026-12-03. Phases 0-5 done, plus paper style, transitions, kinetic text, UI cards, free asset sources,
 per-video themes, quote template, timeline page (dashboard `/timeline.html`: live preview of the real templates, scene list, warnings, transport, Render button), visual-assets.json and the Visual Assets dashboard. History: `docs/CHANGELOG.md` and git log.
 
 ## Script facts.md in the assets brief (2026-12-03)
@@ -22,6 +22,13 @@ per-video themes, quote template, timeline page (dashboard `/timeline.html`: liv
 - Every sheet sync writes `<fmt>/output/description.txt` (3 titles / description / tags / Facebook / Instagram), pipeline/desc_txt.py; written for all HD and Zumba projects.
 - Zumba 01-05 metadata rewritten with docs/ZUMBA_UPLOAD.md (01 had none): 3 titles, footer, 10 tags, FB / IG / pinned in the 9x16 file; all PASS. 04's output mp4 + jpg (had 03's title) renamed to its own title.
 - Pending: the sheet keeps the old HD 10-15 text (sync fills empty cells only); on-screen "Educational video" text in the first 3 s for the next renders.
+
+## Health Decode 20 Insulin Resistance + 21 Malaria (2026-12-03) - FOUR FINALS (16:9 + 9:16), DARK look
+- From Desktop input / input - 2 (readme master prompt + "dark background, no questions"). Originals moved (md5), pro_bass 1.15x, script words + align_mms.
+- Dark kits forked from radio_kit (20's scripts/fork_kit.py ir|ml): key_kit (ik.js / ik2.js, prefix ir_), plasmo_kit (pk.js / pk2.js, prefix ml_). Theme roles: K.gd = primary, K.cy = secondary, K.or = accent (check before colouring parts).
+- ONE Kaggle run, 109 stills (kaggle/.work/hd20_21.json); 20 L37 (fake brand text) and 21 S12 (odd creature) left out. Identity 3 % / 7 %. Own music. Metadata desc_check PASS (sources opened).
+- 480p QC: 5 empty heading-only moments filled (plates earlier). Finals with HD intro + watermark, renamed to titles, Health_Decode_Channel folders (20's scripts/finish_channel.py).
+- Pending: thumbnails (user). Side test: projects/Mythology/hanuman_orbit (parallax orbit clip + LTX orbit test; user dropped it).
 
 ## Next video: documentary pauses (user, 2026-12-03) - TO BUILD with the next video
 - New narration file (original untouched) with 2-5 s pauses at new topic / heading / title moments; heading or full image holds, music rises (+ optional whoosh), then narration continues. Not every sentence.

@@ -1,0 +1,14 @@
+{
+ "name": "ir_l03",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 20 Insulin Resistance; reuse only when the user asks",
+  "kit": "key_kit",
+  "s0": "21.3"
+ },
+ "description": "L03 most think insulin is only a sugar hormone; but high insulin tells the body: store fat"
+}

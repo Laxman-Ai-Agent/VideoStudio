@@ -1,0 +1,21 @@
+<!doctype html><html><head><meta charset="utf-8">
+<script src="gsap.min.js"></script><script src="scene.js"></script>
+<link rel="stylesheet" href="studio.css"><script src="studio.js"></script>
+<script>window.WK_AR = {"L32": 1.75};</script>
+<script src="ik.js"></script><script src="ik2.js"></script>
+<style>/* 20 Insulin Resistance ir_l13: L13 CDC: in America alone about 4 crore people have diabetes */</style></head><body>
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}">
+  <div id="stage"></div>
+</div>
+<script>
+  const { W, H, D, V, u, K, tl, E, R, $, mk, place, out, show, svg, run, canvas, key, atmo, shot, enter, morph, sigwipe, head, te, tag, num, callout, list, chips, stamp, doc, ring, flash, cam,
+          plate, lockkey, chain, tubes, loop, belly, steps, scale } = WK;
+  const T = (x) => Math.max(0, x - 124.0);
+  atmo({ a: .8 });
+  plate("L32", [W * .05, H * .1, W * .44, H * .56], T(124.1), { label: "DIABETES", c: K.red, d: 4 });
+  tag("C-D-C", T(124.2), { x: W * .56, y: H * .12, c: K.gd });
+  num(0, 4, T(125.4), { x: W * .56, y: H * .24, size: 16, unit: "CRORE", d: 1.6, c: K.red, col: K.red });
+  te("ఒక్క <b>అమెరికాలోనే</b>", T(126.0), { x: W * .56, y: H * .6 });
+  WK.done();
+</script>
+</body></html>

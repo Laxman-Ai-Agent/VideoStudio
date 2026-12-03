@@ -1,0 +1,14 @@
+{
+ "name": "ml_l15",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 21 Malaria; reuse only when the user asks",
+  "kit": "plasmo_kit",
+  "s0": "180.5"
+ },
+ "description": "L15 in the brain it is cerebral malaria; kidneys and lungs can be harmed too; the spleen works non-stop filtering bad red cells and enlarges"
+}

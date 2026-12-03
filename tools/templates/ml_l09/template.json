@@ -1,0 +1,14 @@
+{
+ "name": "ml_l09",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 21 Malaria; reuse only when the user asks",
+  "kit": "plasmo_kit",
+  "s0": "104.0"
+ },
+ "description": "L09 the real attack: merozoites grab red blood cells, get in and eat hemoglobin; heme comes out and is poison to the parasite"
+}

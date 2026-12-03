@@ -1,0 +1,24 @@
+<!doctype html><html><head><meta charset="utf-8">
+<script src="gsap.min.js"></script><script src="scene.js"></script>
+<link rel="stylesheet" href="studio.css"><script src="studio.js"></script>
+<script>window.WK_AR = {"L44": 1.75, "L45": 1.75};</script>
+<script src="pk.js"></script><script src="pk2.js"></script>
+<style>/* 21 Malaria ml_l19: L19 red cells burst together on time, so the cycle repeats; fewer oxygen-carrying red cells cause anemia, weakness; cytokines also bring body ache and headache */</style></head><body>
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}">
+  <div id="stage"></div>
+</div>
+<script>
+  const { W, H, D, V, u, K, tl, E, R, $, mk, place, out, show, svg, run, canvas, key, atmo, shot, enter, morph, sigwipe, head, te, tag, num, callout, list, chips, stamp, doc, ring, flash, cam,
+          plate, journey, multiply, rbc, alarm, capillary, thermo, cycle, sync } = WK;
+  const T = (x) => Math.max(0, x - 226.3);
+  atmo({ a: .8 });
+  sync([W * .03, H * .08, W * .5, H * .6], T(226.4), { go: T(226.8), every: 2.4, until: T(231.3) });
+  cycle([W * .56, H * .04, W * .4, H * .7], T(226.5), { lit: [[0, T(227.4)], [1, T(228.6)], [2, T(229.8)]], until: T(231.3) });
+  plate("L44", [W * .05, H * .1, W * .46, H * .56], T(231.4), { label: "ANEMIA", c: K.or, until: T(240.7) });
+  head("<b>ANEMIA</b>", T(235.0), { x: W * .56, y: H * .12, size: 6, c: K.or, until: T(240.7) });
+  te("ఒంట్లో <b>సత్తువ</b> లేకపోవడం", T(237.0), { x: W * .56, y: H * .34, until: T(240.7) });
+  plate("L45", [W * .05, H * .1, W * .46, H * .56], T(240.8), { label: "ACHES · HEADACHE", c: K.cy });
+  chips([["CYTOKINES", T(242.5), K.cy]], W * .56, H * .2, W * .4, { size: 3.6 });
+  WK.done();
+</script>
+</body></html>

@@ -1,0 +1,23 @@
+<!doctype html><html><head><meta charset="utf-8">
+<script src="gsap.min.js"></script><script src="scene.js"></script>
+<link rel="stylesheet" href="studio.css"><script src="studio.js"></script>
+<script>window.WK_AR = {};</script>
+<script src="pk.js"></script><script src="pk2.js"></script>
+<style>/* 21 Malaria ml_v02: V02 WHO: malaria is caused by Plasmodium, a tiny parasite that grows inside red blood cells; every 48 hours they burst together */</style></head><body>
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}">
+  <div id="stage"></div>
+</div>
+<script>
+  const { W, H, D, V, u, K, tl, E, R, $, mk, place, out, show, svg, run, canvas, key, atmo, shot, enter, morph, sigwipe, head, te, tag, num, callout, list, chips, stamp, doc, ring, flash, cam,
+          plate, journey, multiply, rbc, alarm, capillary, thermo, cycle, sync } = WK;
+  const T = (x) => Math.max(0, x - 9.4);
+  atmo({ a: .8 });
+  sigwipe(T(9.4), { part: "out" });
+  tag("W-H-O", T(9.5), { x: W * .07, y: H * .04, c: K.cy });
+  rbc([W * .1, H * .08, W * .8, H * .36], T(9.6), { inv: T(11.6), eat: T(14.0), fill: T(16.6), burst: T(20.0) });
+  head("<b>PLASMODIUM</b>", T(11.5), { x: W * .07, y: H * .47, size: 7, c: K.gd, until: T(16.4) });
+  num(0, 48, T(16.6), { x: W * .07, y: H * .46, size: 13, unit: "HOURS", d: 1.4, c: K.gd, col: K.yl });
+  te("ఒకేసారి <b>పగిలిపోతాయి</b>", T(19.0), { x: W * .07, y: H * .61, size: 5 });
+  WK.done();
+</script>
+</body></html>

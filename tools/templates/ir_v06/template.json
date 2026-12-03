@@ -1,0 +1,14 @@
+{
+ "name": "ir_v06",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 20 Insulin Resistance; reuse only when the user asks",
+  "kit": "key_kit",
+  "s0": "46.2"
+ },
+ "description": "V06 while the pancreas struggles, sugar tests look normal; ignored it leads to prediabetes then type 2 diabetes"
+}

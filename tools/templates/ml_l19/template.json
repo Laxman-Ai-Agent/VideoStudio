@@ -1,0 +1,14 @@
+{
+ "name": "ml_l19",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 21 Malaria; reuse only when the user asks",
+  "kit": "plasmo_kit",
+  "s0": "226.3"
+ },
+ "description": "L19 red cells burst together on time, so the cycle repeats; fewer oxygen-carrying red cells cause anemia, weakness; cytokines also bring body ache and headache"
+}

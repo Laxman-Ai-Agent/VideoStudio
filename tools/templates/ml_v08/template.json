@@ -1,0 +1,14 @@
+{
+ "name": "ml_v08",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 21 Malaria; reuse only when the user asks",
+  "kit": "plasmo_kit",
+  "s0": "79.5"
+ },
+ "description": "V08 the full journey of Plasmodium from liver to blood is in the full video on the channel; comment which disease next; follow Health Decode"
+}

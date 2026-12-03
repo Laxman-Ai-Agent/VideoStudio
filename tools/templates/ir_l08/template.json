@@ -1,0 +1,14 @@
+{
+ "name": "ir_l08",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 20 Insulin Resistance; reuse only when the user asks",
+  "kit": "key_kit",
+  "s0": "74.1"
+ },
+ "description": "L08 fat builds up around the belly; the more fat, the worse insulin resistance gets: a vicious circle"
+}

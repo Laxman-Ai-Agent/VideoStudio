@@ -1,0 +1,14 @@
+{
+ "name": "ml_l05",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 21 Malaria; reuse only when the user asks",
+  "kit": "plasmo_kit",
+  "s0": "48.5"
+ },
+ "description": "L05 before drinking blood the mosquito releases saliva into the skin; it carries sporozoites; CDC: they travel in the blood straight to the liver"
+}

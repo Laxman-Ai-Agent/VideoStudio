@@ -1,0 +1,14 @@
+{
+ "name": "ml_l04",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 21 Malaria; reuse only when the user asks",
+  "kit": "plasmo_kit",
+  "s0": "37.4"
+ },
+ "description": "L04 WHO: about 26 crore malaria cases worldwide in 2023; the only way in: bite of a female Anopheles mosquito"
+}

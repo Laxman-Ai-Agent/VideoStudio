@@ -1,0 +1,14 @@
+{
+ "name": "ir_l11",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 20 Insulin Resistance; reuse only when the user asks",
+  "kit": "key_kit",
+  "s0": "100.5"
+ },
+ "description": "L11 most dangerous: no symptoms for years; the big myth: my sugar report is normal so I am fine"
+}

@@ -1,0 +1,14 @@
+{
+ "name": "ir_l02",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 20 Insulin Resistance; reuse only when the user asks",
+  "kit": "key_kit",
+  "s0": "9.8"
+ },
+ "description": "L02 surprise: sugar report normal, yet the problem grows silently inside; that is insulin resistance; let us see what happens"
+}

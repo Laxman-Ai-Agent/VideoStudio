@@ -1,0 +1,14 @@
+{
+ "name": "ml_l10",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 21 Malaria; reuse only when the user asks",
+  "kit": "plasmo_kit",
+  "s0": "118.6"
+ },
+ "description": "L10 the parasite packs heme into black hemozoin crystals, like tying kitchen garbage in a bag; in 48 hours 16-32 new merozoites; the cell bursts like a balloon"
+}

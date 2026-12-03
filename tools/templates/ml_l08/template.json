@@ -1,0 +1,14 @@
+{
+ "name": "ml_l08",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 21 Malaria; reuse only when the user asks",
+  "kit": "plasmo_kit",
+  "s0": "90.0"
+ },
+ "description": "L08 like a full godown opening its doors they all rush into the blood; vivax: some sleep in the liver as hypnozoites and wake months later (NIH)"
+}

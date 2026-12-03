@@ -1,0 +1,14 @@
+{
+ "name": "ml_l06",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 21 Malaria; reuse only when the user asks",
+  "kit": "plasmo_kit",
+  "s0": "60.9"
+ },
+ "description": "L06 why the liver? a special protein on the sporozoite recognises molecules on liver cells, like a key that fits a lock"
+}

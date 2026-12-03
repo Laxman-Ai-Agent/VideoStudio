@@ -1,0 +1,14 @@
+{
+ "name": "ml_v05",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 21 Malaria; reuse only when the user asks",
+  "kit": "plasmo_kit",
+  "s0": "44.7"
+ },
+ "description": "V05 cytokines push the thermostat level up at once; then normal body heat feels very cold to the brain"
+}

@@ -1,0 +1,14 @@
+{
+ "name": "ml_l18",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 21 Malaria; reuse only when the user asks",
+  "kit": "plasmo_kit",
+  "s0": "215.8"
+ },
+ "description": "L18 at the new level a high fever starts; when cytokines fall the level drops and the body sweats out the extra heat"
+}

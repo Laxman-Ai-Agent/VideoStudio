@@ -1,0 +1,14 @@
+{
+ "name": "ir_v05",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 20 Insulin Resistance; reuse only when the user asks",
+  "kit": "key_kit",
+  "s0": "35.6"
+ },
+ "description": "V05 high insulin signals: store fat! especially around the belly; more fat, worse resistance"
+}

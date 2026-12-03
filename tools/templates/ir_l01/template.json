@@ -1,0 +1,14 @@
+{
+ "name": "ir_l01",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 20 Insulin Resistance; reuse only when the user asks",
+  "kit": "key_kit",
+  "s0": "0.0"
+ },
+ "description": "L01 why does food turn into fat instead of energy? eating too much, or cells not listening?"
+}
