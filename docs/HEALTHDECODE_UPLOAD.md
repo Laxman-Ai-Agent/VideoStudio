@@ -134,6 +134,14 @@ the same in every video.
 - Never: "In this video, we explore the science behind ...", the long About block, the 6-line English disclaimer
   (the channel About page holds the long text). No sentence shape repeated video after video (hooks, line 2,
   chapter labels, the "explained in Telugu" endings: vary them).
+- Review feedback (user, 2026-12-03; this structure = the standard for every HD long video, only topic, keywords,
+  science and sources change; never copy one description to another; keep the first two lines' style):
+  1. Every number / statistic names its source, and SOURCES gives that page's exact URL ("CDC, Stroke facts: https://...").
+     Open each URL before using it (web fetch); a figure whose page cannot be opened is dropped or written without
+     a number. Shorts: no unsourced number lines.
+  2. Diagnosis wording: never "only test X confirms"; write "doctors decide from the exam, tests and imaging (CT / MRI)".
+  3. Emergency: "call 108 (India) or your local emergency number" (footer line below; Shorts "108 or your local
+     emergency number").
 - Explain, never treat or diagnose: line 2 says what the video explains; symptoms are "may appear in X, other
   causes too, tests confirm"; treatment is one line ("doctor decides which / how long; do not stop midway", free
   government care where true, e.g. NTEP for TB); never a medicine name, dose or home remedy as a treatment.
@@ -173,10 +181,10 @@ Fill the [brackets] in fresh words; the footer lines are the only fixed text.
 0:00 [chapter]   (from work/scenes.json; each >= 10 s; labels never copied from another video)
 
 📚 SOURCES
-[only sources the script used, " · "]
+[one line per source the script used: "Org, page name: exact URL" (opened and checked)]
 
 ⚠️ Educational only: ఈ video science ని అర్థం చేయించడానికి మాత్రమే, diagnosis లేదా treatment కోసం కాదు. మందులు మొదలుపెట్టే / ఆపే ముందు doctor ని సంప్రదించండి.
-This video is for education only, not medical advice. Emergency: 108.[ Tele-MANAS (free mental health helpline): 14416]
+This video is for education only, not medical advice. Emergency: call 108 (India) or your local emergency number.[ Tele-MANAS (free mental health helpline): 14416]
 Some visuals are AI-generated illustrations. Last reviewed: [Mon YYYY]
 [Affiliate links only: Some links in this description may be affiliate links; we may earn a small commission at no extra cost to you.]
 Health Decode: మన శరీరం వెనుక ఉన్న science, simple Telugu లో. Subscribe చేయండి.
@@ -195,7 +203,7 @@ Health Decode: మన శరీరం వెనుక ఉన్న science, simp
 🚨 [specific warning sign]
 [one question for the comments]? Comment చేయండి 👇
 
-⚠️ Educational only, not medical advice. Consult your doctor. Emergency: 108.[ Tele-MANAS: 14416.][ Some visuals are AI-generated.]
+⚠️ Educational only, not medical advice. Consult your doctor. Emergency: 108 or your local emergency number.[ Tele-MANAS: 14416.][ Some visuals are AI-generated.]
 👉 Full video: Comment "[keyword]" చేయండి, full video link వస్తుంది.
 🔔 Health Decode ని Subscribe చేయండి.
 
