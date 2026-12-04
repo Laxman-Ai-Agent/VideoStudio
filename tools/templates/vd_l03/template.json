@@ -1,0 +1,14 @@
+{
+ "name": "vd_l03",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 25 Vitamin D; reuse only when the user asks",
+  "kit": "sunray_kit",
+  "s0": "29.0"
+ },
+ "description": "L03 UVB rays touch it, one ring breaks and it becomes vitamin D3, only raw material; the liver turns it into the storage form (what the blood test measures)"
+}

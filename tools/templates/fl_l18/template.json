@@ -1,0 +1,14 @@
+{
+ "name": "fl_l18",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 22 Fatty Liver; reuse only when the user asks",
+  "kit": "lobule_kit",
+  "s0": "200.8"
+ },
+ "description": "L18 recap: own fat from sugar + maida, plus insulin resistance fat; heaviness and tiredness -> liver tests with a doctor; comment; follow Health Decode"
+}

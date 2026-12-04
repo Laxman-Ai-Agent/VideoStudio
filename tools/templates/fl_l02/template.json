@@ -1,0 +1,14 @@
+{
+ "name": "fl_l02",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 22 Fatty Liver; reuse only when the user asks",
+  "kit": "lobule_kit",
+  "s0": "7.8"
+ },
+ "description": "L02 AIIMS analysis: about 1 in 3 Indian adults; for most the cause is daily sugar and maida, not alcohol"
+}

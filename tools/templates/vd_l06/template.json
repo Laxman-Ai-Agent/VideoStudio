@@ -1,0 +1,14 @@
+{
+ "name": "vd_l06",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 25 Vitamin D; reuse only when the user asks",
+  "kit": "sunray_kit",
+  "s0": "73.7"
+ },
+ "description": "L06 enough vitamin D: 30-40 % of food calcium absorbed; low vitamin D: only 10-15 %"
+}

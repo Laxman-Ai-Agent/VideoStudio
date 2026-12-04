@@ -1,0 +1,14 @@
+{
+ "name": "vd_v01",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 25 Vitamin D; reuse only when the user asks",
+  "kit": "sunray_kit",
+  "s0": "0.0"
+ },
+ "description": "V01 soft bones from vitamin D deficiency are common even in sunny India; why? only a special ray touching skin makes it"
+}

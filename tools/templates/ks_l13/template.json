@@ -1,0 +1,14 @@
+{
+ "name": "ks_l13",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 23 Kidney Stones; reuse only when the user asks",
+  "kit": "crystal_kit",
+  "s0": "155.8"
+ },
+ "description": "L13 all this happens silently over weeks and months; a stone sitting still in the kidney causes no pain"
+}

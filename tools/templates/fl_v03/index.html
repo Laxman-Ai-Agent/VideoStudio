@@ -1,0 +1,21 @@
+<!doctype html><html><head><meta charset="utf-8">
+<script src="gsap.min.js"></script><script src="scene.js"></script>
+<link rel="stylesheet" href="studio.css"><script src="studio.js"></script>
+<script>window.WK_AR = {"S06": 0.5714, "S07": 0.5714};</script>
+<script src="lk.js"></script><script src="lk2.js"></script>
+<style>/* 22 Fatty Liver fl_v03: V03 too much fat damages cells, swelling starts; still no pain signal goes to the brain */</style></head><body>
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}">
+  <div id="stage"></div>
+</div>
+<script>
+  const { W, H, D, V, u, K, tl, E, R, $, mk, place, out, show, svg, run, canvas, key, atmo, shot, enter, morph, sigwipe, head, te, tag, num, callout, list, chips, stamp, doc, ring, flash, cam,
+          plate, people, shelves, split, cell, line, stages, capsule, tube } = WK;
+  const T = (x) => Math.max(0, x - 16.4);
+  atmo({ a: .8 });
+  plate("S06", [W * .08, H * .04, W * .84, H * .4], T(16.5), { label: "SWELLING", c: K.or, until: T(19.5) });
+  head("CELLS <b>DAMAGED</b>", T(17.3), { x: W * .07, y: H * .48, size: 6.4, c: K.or, until: T(19.5) });
+  plate("S07", [W * .08, H * .04, W * .84, H * .4], T(19.6), { label: "NO SIGNAL", c: K.or });
+  stamp("BRAIN: SILENT", W * .07, H * .5, T(20.4), { c: K.or, size: 5.4 });
+  WK.done();
+</script>
+</body></html>

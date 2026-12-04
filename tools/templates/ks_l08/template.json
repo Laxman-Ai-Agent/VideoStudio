@@ -1,0 +1,14 @@
+{
+ "name": "ks_l08",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 23 Kidney Stones; reuse only when the user asks",
+  "kit": "crystal_kit",
+  "s0": "81.9"
+ },
+ "description": "L08 calcium and oxalate come close and stick: the first crystal; citrate and magnesium guard against sticking, but too weak in concentrated urine"
+}

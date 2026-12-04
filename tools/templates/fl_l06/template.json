@@ -1,0 +1,14 @@
+{
+ "name": "fl_l06",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 22 Fatty Liver; reuse only when the user asks",
+  "kit": "lobule_kit",
+  "s0": "53.7"
+ },
+ "description": "L06 fructose has no brake inside liver cells; it goes straight to fat making: De Novo Lipogenesis, the liver makes its own fat; sweets and cool drinks go this way"
+}

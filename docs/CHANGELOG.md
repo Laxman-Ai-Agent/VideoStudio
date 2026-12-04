@@ -1,6 +1,9 @@
 # Changelog
 
 
+## 2026-12-04
+- Health Decode 22 Fatty Liver, 23 Kidney Stones, 24 Iron Anemia, 25 Vitamin D 16:9 + 9:16 finals: kits lobule_kit (light), crystal_kit (dark), heme_kit (light), sunray_kit (dark) forked from radio_kit; sequences fl_* / ks_* / ia_* / vd_*; one Kaggle run (206 stills); own music; metadata; 9:16 plates wider crop.
+
 ## 2026-12-03
 - Assets brief appends the script-writing facts.md matched by topic (visual.find_facts; test_visual.py).
 - Health Decode 16 Heart Attack, 17 High BP, 18 Low BP, 19 Stroke 16:9 + 9:16 finals: light kits crown_kit, gauge_kit, lift_kit, cross_kit; sequences ha_* / hb_* / lb_* / sk_*; Kaggle 188 + 9 regenerated stills; own music per video; upload metadata.

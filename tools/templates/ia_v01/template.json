@@ -1,0 +1,14 @@
+{
+ "name": "ia_v01",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 24 Iron Deficiency Anemia; reuse only when the user asks",
+  "kit": "heme_kit",
+  "s0": "0.0"
+ },
+ "description": "V01 even with iron in food it does not fully absorb; it needs vitamin C"
+}

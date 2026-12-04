@@ -1,0 +1,14 @@
+{
+ "name": "ks_l04",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 23 Kidney Stones; reuse only when the user asks",
+  "kit": "crystal_kit",
+  "s0": "31.2"
+ },
+ "description": "L04 the wastes carry calcium, oxalate, uric acid; some oxalate comes from food, some is made by the liver"
+}

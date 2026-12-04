@@ -1,0 +1,14 @@
+{
+ "name": "fl_l16",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 22 Fatty Liver; reuse only when the user asks",
+  "kit": "lobule_kit",
+  "s0": "177.8"
+ },
+ "description": "L16 cytokines reach the brain: constant tiredness; damaged cells leak ALT into blood; a rise in the blood test signals inner swelling"
+}

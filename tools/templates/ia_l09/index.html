@@ -1,0 +1,21 @@
+<!doctype html><html><head><meta charset="utf-8">
+<script src="gsap.min.js"></script><script src="scene.js"></script>
+<link rel="stylesheet" href="studio.css"><script src="studio.js"></script>
+<script>window.WK_AR = {"L23": 1.75, "L24": 1.75};</script>
+<script src="fe.js"></script><script src="fe2.js"></script>
+<style>/* 24 Iron Deficiency Anemia ia_l09: L09 marrow makes small pale red cells: iron deficiency anemia, empty vehicles in the blood */</style></head><body>
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}">
+  <div id="stage"></div>
+</div>
+<script>
+  const { W, H, D, V, u, K, tl, E, R, $, mk, place, out, show, svg, run, canvas, key, atmo, shot, enter, morph, sigwipe, head, te, tag, num, callout, list, chips, stamp, doc, ring, flash, cam,
+          plate, women, heme, marrow, loop, tank, compare, energy, heart, door } = WK;
+  const T = (x) => Math.max(0, x - 98.0);
+  atmo({ a: .8 });
+  compare([W * .04, H * .14, W * .46, H * .5], T(98.1), { go: T(99.4) });
+  plate("L23", [W * .54, H * .1, W * .42, H * .5], T(98.3), { label: "SMALL + PALE", c: K.gd, until: T(104.1) });
+  head("IRON DEFICIENCY <b>ANEMIA</b>", T(102.2), { x: W * .05, y: H * .72, size: 3.8, c: K.gd, until: T(104.1) });
+  plate("L24", [W * .54, H * .1, W * .42, H * .5], T(104.2), { label: "EMPTY VEHICLES", c: K.red });
+  WK.done();
+</script>
+</body></html>

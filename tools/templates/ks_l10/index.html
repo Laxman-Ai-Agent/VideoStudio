@@ -1,0 +1,20 @@
+<!doctype html><html><head><meta charset="utf-8">
+<script src="gsap.min.js"></script><script src="scene.js"></script>
+<link rel="stylesheet" href="studio.css"><script src="studio.js"></script>
+<script>window.WK_AR = {"L23": 1.75};</script>
+<script src="kc.js"></script><script src="kc2.js"></script>
+<style>/* 23 Kidney Stones ks_l10: L10 drinking more water dilutes minerals; they rarely meet */</style></head><body>
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}">
+  <div id="stage"></div>
+</div>
+<script>
+  const { W, H, D, V, u, K, tl, E, R, $, mk, place, out, show, svg, run, canvas, key, atmo, shot, enter, morph, sigwipe, head, te, tag, num, callout, list, chips, stamp, doc, ring, flash, cam,
+          plate, wave, cup, crowd, salt, pearl, ureter, ruler } = WK;
+  const T = (x) => Math.max(0, x - 118.7);
+  atmo({ a: .8 });
+  sigwipe(T(118.7), { part: "out" });
+  plate("L23", [W * .04, H * .1, W * .44, H * .56], T(118.8), { label: "MORE WATER", c: K.or });
+  crowd([W * .52, H * .1, W * .42, H * .64], T(119.0), { lv: [[T(119.0), .45], [T(120.6), 1]], n: 22, clump: T(119.0), wet: T(120.4), tag: "DILUTED", tagt: T(120.9) });
+  WK.done();
+</script>
+</body></html>

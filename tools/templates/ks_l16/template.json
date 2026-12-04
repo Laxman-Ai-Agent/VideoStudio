@@ -1,0 +1,14 @@
+{
+ "name": "ks_l16",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 23 Kidney Stones; reuse only when the user asks",
+  "kit": "crystal_kit",
+  "s0": "202.5"
+ },
+ "description": "L16 urine stops behind the stone, kidney pressure rises, its capsule stretches: flank pain; lower stone = pain lower"
+}

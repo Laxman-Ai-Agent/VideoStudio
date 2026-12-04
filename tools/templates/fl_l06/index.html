@@ -1,0 +1,24 @@
+<!doctype html><html><head><meta charset="utf-8">
+<script src="gsap.min.js"></script><script src="scene.js"></script>
+<link rel="stylesheet" href="studio.css"><script src="studio.js"></script>
+<script>window.WK_AR = {"L13": 1.75, "L14": 1.75, "L15": 1.75};</script>
+<script src="lk.js"></script><script src="lk2.js"></script>
+<style>/* 22 Fatty Liver fl_l06: L06 fructose has no brake inside liver cells; it goes straight to fat making: De Novo Lipogenesis, the liver makes its own fat; sweets and cool drinks go this way */</style></head><body>
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}">
+  <div id="stage"></div>
+</div>
+<script>
+  const { W, H, D, V, u, K, tl, E, R, $, mk, place, out, show, svg, run, canvas, key, atmo, shot, enter, morph, sigwipe, head, te, tag, num, callout, list, chips, stamp, doc, ring, flash, cam,
+          plate, people, shelves, split, cell, line, stages, capsule, tube } = WK;
+  const T = (x) => Math.max(0, x - 53.7);
+  atmo({ a: .8 });
+  sigwipe(T(53.7), { part: "out" });
+  plate("L13", [W * .04, H * .1, W * .42, H * .5], T(53.8), { label: "NO BRAKE", c: K.or, until: T(60.2) });
+  line([W * .5, H * .12, W * .46, H * .44], T(54.2), { label: "DE NOVO LIPOGENESIS", lt: T(63.1) });
+  plate("L14", [W * .04, H * .1, W * .42, H * .5], T(60.3), { label: "SUGAR → NEW FAT", c: K.cy, until: T(67.8) });
+  te("Liver తానే <b>కొవ్వు</b> తయారీ", T(64.8), { x: W * .5, y: H * .64, size: 3.6, c: K.cy, until: T(67.8) });
+  plate("L15", [W * .04, H * .1, W * .42, H * .5], T(67.9), { label: "SWEETS + COOL DRINKS", c: K.cy });
+  chips([["స్వీట్లు", T(68.0), K.cy], ["కూల్ డ్రింక్స్", T(68.8), K.cy]], W * .5, H * .64, W * .46, { size: 3.6 });
+  WK.done();
+</script>
+</body></html>

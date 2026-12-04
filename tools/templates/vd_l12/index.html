@@ -1,0 +1,22 @@
+<!doctype html><html><head><meta charset="utf-8">
+<script src="gsap.min.js"></script><script src="scene.js"></script>
+<link rel="stylesheet" href="studio.css"><script src="studio.js"></script>
+<script>window.WK_AR = {"L30": 1.75, "L31": 1.75, "L32": 1.75};</script>
+<script src="sd.js"></script><script src="sd2.js"></script>
+<style>/* 25 Vitamin D vd_l12: L12 vitamin D also works in immunity: macrophages and T-cells have receptors; with it a macrophage makes cathelicidin that punches holes in bacteria */</style></head><body>
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}">
+  <div id="stage"></div>
+</div>
+<script>
+  const { W, H, D, V, u, K, tl, E, R, $, mk, place, out, show, svg, run, canvas, key, atmo, shot, enter, morph, sigwipe, head, te, tag, num, callout, list, chips, stamp, doc, ring, flash, cam,
+          plate, journey, sun, absorb, vault, bone, shield, lock } = WK;
+  const T = (x) => Math.max(0, x - 149.2);
+  atmo({ a: .8 });
+  sigwipe(T(149.2), { part: "out" });
+  head("NOT JUST <b>BONES</b>", T(149.4), { x: W * .05, y: H * .08, size: 5.4, c: K.or, until: T(152.2) });
+  plate("L30", [W * .04, H * .22, W * .44, H * .52], T(152.3), { label: "IMMUNE RECEPTORS", c: K.or, until: T(156.9) });
+  plate("L31", [W * .04, H * .1, W * .44, H * .56], T(157.0), { label: "CATHELICIDIN", c: K.or, until: T(162.6) });
+  plate("L32", [W * .52, H * .14, W * .44, H * .5], T(162.7), { label: "HOLES IN BACTERIA", c: K.or });
+  WK.done();
+</script>
+</body></html>

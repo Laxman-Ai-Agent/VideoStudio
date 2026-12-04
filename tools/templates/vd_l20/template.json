@@ -1,0 +1,14 @@
+{
+ "name": "vd_l20",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 25 Vitamin D; reuse only when the user asks",
+  "kit": "sunray_kit",
+  "s0": "250.8"
+ },
+ "description": "L20 which self-made vitamin or hormone next? comment; follow Health Decode"
+}

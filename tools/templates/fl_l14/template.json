@@ -1,0 +1,14 @@
+{
+ "name": "fl_l14",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 22 Fatty Liver; reuse only when the user asks",
+  "kit": "lobule_kit",
+  "s0": "146.6"
+ },
+ "description": "L14 years of swelling wake stellate cells; they spin collagen to patch wounds; the soft liver hardens: fibrosis, then cirrhosis"
+}

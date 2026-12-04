@@ -1,0 +1,23 @@
+<!doctype html><html><head><meta charset="utf-8">
+<script src="gsap.min.js"></script><script src="scene.js"></script>
+<link rel="stylesheet" href="studio.css"><script src="studio.js"></script>
+<script>window.WK_AR = {"L13": 1.75, "L14": 1.75, "L15": 1.75, "L16": 1.75};</script>
+<script src="kc.js"></script><script src="kc2.js"></script>
+<style>/* 23 Kidney Stones ks_l07: L07 low water: the brain sends a hormone, kidneys pull water back into blood; urine little and dark yellow, but minerals stay the same */</style></head><body>
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}">
+  <div id="stage"></div>
+</div>
+<script>
+  const { W, H, D, V, u, K, tl, E, R, $, mk, place, out, show, svg, run, canvas, key, atmo, shot, enter, morph, sigwipe, head, te, tag, num, callout, list, chips, stamp, doc, ring, flash, cam,
+          plate, wave, cup, crowd, salt, pearl, ureter, ruler } = WK;
+  const T = (x) => Math.max(0, x - 64.7);
+  atmo({ a: .8 });
+  plate("L13", [W * .04, H * .1, W * .44, H * .56], T(64.8), { label: "LOW WATER", c: K.cy, until: T(68.2) });
+  plate("L14", [W * .52, H * .12, W * .44, H * .5], T(66.3), { label: "BRAIN HORMONE", c: K.gd, until: T(71.4) });
+  plate("L15", [W * .04, H * .1, W * .44, H * .56], T(68.3), { label: "SAVE WATER", c: K.gd, until: T(74.4) });
+  crowd([W * .52, H * .1, W * .42, H * .62], T(71.5), { lv: [[T(71.5), 1], [T(74.5), .4]], n: 34, label: "URINE" });
+  plate("L16", [W * .04, H * .1, W * .44, H * .56], T(74.5), { label: "DARK YELLOW", c: K.cy });
+  te("నీరు తగ్గినా <b>Minerals</b> అంతే", T(78.4), { x: W * .04, y: H * .76, size: 3.4, c: K.gd });
+  WK.done();
+</script>
+</body></html>

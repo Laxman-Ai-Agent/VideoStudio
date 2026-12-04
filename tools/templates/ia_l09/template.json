@@ -1,0 +1,14 @@
+{
+ "name": "ia_l09",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 24 Iron Deficiency Anemia; reuse only when the user asks",
+  "kit": "heme_kit",
+  "s0": "98.0"
+ },
+ "description": "L09 marrow makes small pale red cells: iron deficiency anemia, empty vehicles in the blood"
+}

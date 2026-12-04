@@ -1,0 +1,14 @@
+{
+ "name": "fl_l07",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 22 Fatty Liver; reuse only when the user asks",
+  "kit": "lobule_kit",
+  "s0": "71.6"
+ },
+ "description": "L07 maida is another road: turns to glucose fast, blood sugar jumps, pancreas releases more insulin"
+}

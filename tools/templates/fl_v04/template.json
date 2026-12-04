@@ -1,0 +1,14 @@
+{
+ "name": "fl_v04",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 22 Fatty Liver; reuse only when the user asks",
+  "kit": "lobule_kit",
+  "s0": "21.7"
+ },
+ "description": "V04 nerves only in the thin outer layer; when the swollen liver stretches it, heaviness under the right ribs"
+}

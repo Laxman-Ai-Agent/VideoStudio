@@ -1,0 +1,14 @@
+{
+ "name": "ks_l05",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 23 Kidney Stones; reuse only when the user asks",
+  "kit": "crystal_kit",
+  "s0": "40.6"
+ },
+ "description": "L05 example: 2 spoons of sugar dissolve in a cup of tea, 10 spoons and the rest settles at the bottom; same in urine"
+}

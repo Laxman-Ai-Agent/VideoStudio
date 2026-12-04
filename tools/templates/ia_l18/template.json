@@ -1,0 +1,14 @@
+{
+ "name": "ia_l18",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 24 Iron Deficiency Anemia; reuse only when the user asks",
+  "kit": "heme_kit",
+  "s0": "222.7"
+ },
+ "description": "L18 recap: low iron, hemoglobin does not fill, less oxygen, cells make less energy = tiredness; tired or pale -> hemoglobin test with a doctor; other causes exist"
+}

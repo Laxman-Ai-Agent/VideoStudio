@@ -1,0 +1,14 @@
+{
+ "name": "ks_v06",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 23 Kidney Stones; reuse only when the user asks",
+  "kit": "crystal_kit",
+  "s0": "48.6"
+ },
+ "description": "V06 how the stone is born: full video on the channel; comment the next topic; follow Health Decode"
+}

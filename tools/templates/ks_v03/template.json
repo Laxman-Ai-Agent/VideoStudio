@@ -1,0 +1,14 @@
+{
+ "name": "ks_v03",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 23 Kidney Stones; reuse only when the user asks",
+  "kit": "crystal_kit",
+  "s0": "17.1"
+ },
+ "description": "V03 the wall muscles squeeze downward in a wave; a stuck stone makes them clamp harder: pain peaks, then eases as they relax"
+}

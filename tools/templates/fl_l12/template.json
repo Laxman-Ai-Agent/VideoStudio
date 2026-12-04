@@ -1,0 +1,14 @@
+{
+ "name": "fl_l12",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 22 Fatty Liver; reuse only when the user asks",
+  "kit": "lobule_kit",
+  "s0": "117.1"
+ },
+ "description": "L12 damage: mitochondria burn fatty acids non-stop, free radicals form and hurt the cell wall"
+}

@@ -1,0 +1,14 @@
+{
+ "name": "ks_l07",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 23 Kidney Stones; reuse only when the user asks",
+  "kit": "crystal_kit",
+  "s0": "64.7"
+ },
+ "description": "L07 low water: the brain sends a hormone, kidneys pull water back into blood; urine little and dark yellow, but minerals stay the same"
+}

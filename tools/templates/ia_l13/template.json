@@ -1,0 +1,14 @@
+{
+ "name": "ia_l13",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 24 Iron Deficiency Anemia; reuse only when the user asks",
+  "kit": "heme_kit",
+  "s0": "141.4"
+ },
+ "description": "L13 the body adjusts: circulate blood faster, heart beats fast, palpitations, faster breathing: why stairs feel hard"
+}

@@ -1,0 +1,14 @@
+{
+ "name": "vd_l16",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 25 Vitamin D; reuse only when the user asks",
+  "kit": "sunray_kit",
+  "s0": "196.3"
+ },
+ "description": "L16 melanin blocks some rays: darker skin needs more time; clothes, glass windows, sunscreen and pollution also stop UVB"
+}

@@ -1,0 +1,14 @@
+{
+ "name": "ks_v02",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 23 Kidney Stones; reuse only when the user asks",
+  "kit": "crystal_kit",
+  "s0": "5.5"
+ },
+ "description": "V02 the cause is not the stone but a thin tube from kidney to bladder: the ureter, only 3-4 mm wide"
+}

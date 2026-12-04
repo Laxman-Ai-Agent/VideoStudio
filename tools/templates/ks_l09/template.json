@@ -1,0 +1,14 @@
+{
+ "name": "ks_l09",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 23 Kidney Stones; reuse only when the user asks",
+  "kit": "crystal_kit",
+  "s0": "98.7"
+ },
+ "description": "L09 salt: tubules take sodium back and calcium follows; too much salt, sodium leaves in urine and calcium slips out with it = more raw material"
+}

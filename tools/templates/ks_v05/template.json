@@ -1,0 +1,14 @@
+{
+ "name": "ks_v05",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 23 Kidney Stones; reuse only when the user asks",
+  "kit": "crystal_kit",
+  "s0": "43.1"
+ },
+ "description": "V05 NIH: small stones often pass out with urine on their own"
+}

@@ -1,0 +1,14 @@
+{
+ "name": "ks_l18",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 23 Kidney Stones; reuse only when the user asks",
+  "kit": "crystal_kit",
+  "s0": "234.2"
+ },
+ "description": "L18 recap: low water brings minerals close, a crystal forms, on a foundation it grows layer by layer; wave pain or blood in urine -> scan with a doctor"
+}

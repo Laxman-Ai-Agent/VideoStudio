@@ -1,0 +1,14 @@
+{
+ "name": "ia_l02",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 24 Iron Deficiency Anemia; reuse only when the user asks",
+  "kit": "heme_kit",
+  "s0": "10.5"
+ },
+ "description": "L02 WHO: about 1 in 3 women aged 15-49 worldwide; in India even more: NFHS found it in over half of women"
+}

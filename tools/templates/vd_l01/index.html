@@ -1,0 +1,26 @@
+<!doctype html><html><head><meta charset="utf-8">
+<script src="gsap.min.js"></script><script src="scene.js"></script>
+<link rel="stylesheet" href="studio.css"><script src="studio.js"></script>
+<script>window.WK_AR = {"L01": 1.75, "L02": 1.75, "L03": 1.75};</script>
+<script src="sd.js"></script><script src="sd2.js"></script>
+<style>/* 25 Vitamin D vd_l01: L01 vitamin D deficiency softens bones: back and leg bone pain; even in sunny India 70-90 of 100 people had it; checked with NIH information */</style></head><body>
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}">
+  <div id="stage"></div>
+</div>
+<script>
+  const { W, H, D, V, u, K, tl, E, R, $, mk, place, out, show, svg, run, canvas, key, atmo, shot, enter, morph, sigwipe, head, te, tag, num, callout, list, chips, stamp, doc, ring, flash, cam,
+          plate, journey, sun, absorb, vault, bone, shield, lock } = WK;
+  const T = (x) => Math.max(0, x - 0.0);
+tag("Educational video · doctor సలహా తీసుకోండి", T(0.2), { align: "center", y: H * (V ? .015 : .02), size: V ? 2.4 : 1.6, c: K.gd, until: T(3.2) });
+
+  atmo({ a: .9 });
+  shot("L01", { t: 0, d: 5.6, mv: "push", until: T(5.6) });
+  head("VITAMIN <b>D</b> LOW", T(0.4), { x: W * .06, y: H * .1, size: 6.4, c: K.gd, until: T(5.5) });
+  plate("L02", [W * .04, H * .1, W * .44, H * .56], T(5.9), { label: "SO MUCH SUN", c: K.gd, until: T(12.6) });
+  num(0, 90, T(8.6), { x: W * .54, y: H * .14, size: 13, unit: "/ 100", c: K.gd, fmt: (v) => Math.round(v * 70 / 90) + "–" + Math.round(v), until: T(12.6) });
+  te("వంద మందిలో <b>70-90</b> మందికి", T(9.4), { x: W * .54, y: H * .5, size: 3.6, until: T(12.6) });
+  plate("L03", [W * .04, H * .1, W * .44, H * .56], T(12.7), { label: "INDOORS", c: K.or });
+  tag("N-I-H FACT SHEET", T(14.5), { x: W * .54, y: H * .2, c: K.gd });
+  WK.done();
+</script>
+</body></html>

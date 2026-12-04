@@ -1,0 +1,14 @@
+{
+ "name": "vd_l19",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 25 Vitamin D; reuse only when the user asks",
+  "kit": "sunray_kit",
+  "s0": "234.3"
+ },
+ "description": "L19 recap: if the sun-to-bone journey breaks, the body takes calcium from bones; long bone pain or weak muscles -> vitamin D test with a doctor"
+}

@@ -1,0 +1,27 @@
+<!doctype html><html><head><meta charset="utf-8">
+<script src="gsap.min.js"></script><script src="scene.js"></script>
+<link rel="stylesheet" href="studio.css"><script src="studio.js"></script>
+<script>window.WK_AR = {"L39": 1.75, "L40": 1.75};</script>
+<script src="lk.js"></script><script src="lk2.js"></script>
+<style>/* 22 Fatty Liver fl_l18: L18 recap: own fat from sugar + maida, plus insulin resistance fat; heaviness and tiredness -> liver tests with a doctor; comment; follow Health Decode */</style></head><body>
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}">
+  <div id="stage"></div>
+</div>
+<script>
+  const { W, H, D, V, u, K, tl, E, R, $, mk, place, out, show, svg, run, canvas, key, atmo, shot, enter, morph, sigwipe, head, te, tag, num, callout, list, chips, stamp, doc, ring, flash, cam,
+          plate, people, shelves, split, cell, line, stages, capsule, tube } = WK;
+  const T = (x) => Math.max(0, x - 200.8);
+tag("Educational video · doctor సలహా తీసుకోండి", T(201.10000000000002), { align: "center", y: H * (V ? .015 : .02), size: V ? 2.4 : 1.6, c: K.gd });
+
+  atmo({ a: .8 });
+  sigwipe(T(200.8), { part: "out" });
+  list([["చక్కెర + మైదా → <b>సొంత కొవ్వు</b>", T(201.0), "n"], ["Insulin Resistance → <b>అదనపు కొవ్వు</b>", T(205.6), "n"]], W * .05, H * .12, { size: 3.6, until: T(208.7) });
+  plate("L39", [W * .05, H * .1, W * .44, H * .56], T(208.8), { label: "SEE A DOCTOR", c: K.gd, until: T(215.0) });
+  chips([["RIGHT-SIDE HEAVINESS", T(209.0), K.or], ["TIREDNESS", T(210.2), K.cy], ["LIVER TESTS", T(212.3), K.gd]], W * .53, H * .14, W * .44, { size: 2.8, until: T(215.0) });
+  plate("L40", [W * .05, H * .1, W * .44, H * .56], T(215.1), { label: "COMMENT", c: K.cy });
+  head("NEXT <b>ORGAN</b>?", T(215.4), { x: W * .53, y: H * .14, size: 5, c: K.cy });
+  stamp("FOLLOW", W * .56, H * .4, T(224.6), { c: K.gd, size: 6 });
+  te("<b>Health Decode</b>", T(223.9), { x: W * .53, y: H * .62, size: 3.8 });
+  WK.done();
+</script>
+</body></html>

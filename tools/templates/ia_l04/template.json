@@ -1,0 +1,14 @@
+{
+ "name": "ia_l04",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 24 Iron Deficiency Anemia; reuse only when the user asks",
+  "kit": "heme_kit",
+  "s0": "38.6"
+ },
+ "description": "L04 hemoglobin has four seats, an iron atom in each; oxygen binds to that iron; no iron = seat but nothing to hold oxygen"
+}

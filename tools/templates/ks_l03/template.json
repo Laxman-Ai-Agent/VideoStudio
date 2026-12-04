@@ -1,0 +1,14 @@
+{
+ "name": "ks_l03",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 23 Kidney Stones; reuse only when the user asks",
+  "kit": "crystal_kit",
+  "s0": "22.2"
+ },
+ "description": "L03 the stone is born inside the kidney where urine is made; kidneys filter blood all day, wastes dissolved in water leave as urine"
+}

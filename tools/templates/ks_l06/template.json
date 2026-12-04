@@ -1,0 +1,14 @@
+{
+ "name": "ks_l06",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 23 Kidney Stones; reuse only when the user asks",
+  "kit": "crystal_kit",
+  "s0": "55.7"
+ },
+ "description": "L06 urine carrying more minerals than it can hold = supersaturation: more minerals than water can dissolve"
+}

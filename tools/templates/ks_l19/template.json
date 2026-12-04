@@ -1,0 +1,14 @@
+{
+ "name": "ks_l19",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 23 Kidney Stones; reuse only when the user asks",
+  "kit": "crystal_kit",
+  "s0": "251.1"
+ },
+ "description": "L19 comment which body part next; follow Health Decode"
+}

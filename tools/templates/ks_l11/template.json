@@ -1,0 +1,14 @@
+{
+ "name": "ks_l11",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 23 Kidney Stones; reuse only when the user asks",
+  "kit": "crystal_kit",
+  "s0": "125.2"
+ },
+ "description": "L11 to grow, a crystal must hold on somewhere; at the urine tips white calcium phosphate spots form: Randall's plaque, a foundation"
+}

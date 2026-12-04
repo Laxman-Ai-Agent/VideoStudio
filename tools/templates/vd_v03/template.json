@@ -1,0 +1,14 @@
+{
+ "name": "vd_v03",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 25 Vitamin D; reuse only when the user asks",
+  "kit": "sunray_kit",
+  "s0": "24.6"
+ },
+ "description": "V03 at dawn and evening the slanted sun's UVB is stopped in the air: light, but no vitamin D; only a high sun sends UVB to the ground"
+}

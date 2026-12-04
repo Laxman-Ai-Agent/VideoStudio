@@ -1,0 +1,14 @@
+{
+ "name": "fl_l04",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 22 Fatty Liver; reuse only when the user asks",
+  "kit": "lobule_kit",
+  "s0": "27.9"
+ },
+ "description": "L04 normally fat is under 5 % of liver weight; above that, without alcohol = Non-Alcoholic Fatty Liver; the cause is food and sugar"
+}

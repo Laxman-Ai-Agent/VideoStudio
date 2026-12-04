@@ -1,0 +1,22 @@
+<!doctype html><html><head><meta charset="utf-8">
+<script src="gsap.min.js"></script><script src="scene.js"></script>
+<link rel="stylesheet" href="studio.css"><script src="studio.js"></script>
+<script>window.WK_AR = {"L07": 1.75, "L08": 1.75, "L09": 1.75};</script>
+<script src="kc.js"></script><script src="kc2.js"></script>
+<style>/* 23 Kidney Stones ks_l04: L04 the wastes carry calcium, oxalate, uric acid; some oxalate comes from food, some is made by the liver */</style></head><body>
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}">
+  <div id="stage"></div>
+</div>
+<script>
+  const { W, H, D, V, u, K, tl, E, R, $, mk, place, out, show, svg, run, canvas, key, atmo, shot, enter, morph, sigwipe, head, te, tag, num, callout, list, chips, stamp, doc, ring, flash, cam,
+          plate, wave, cup, crowd, salt, pearl, ureter, ruler } = WK;
+  const T = (x) => Math.max(0, x - 31.2);
+  atmo({ a: .8 });
+  sigwipe(T(31.2), { part: "out" });
+  plate("L07", [W * .04, H * .1, W * .44, H * .56], T(31.3), { label: "MINERALS", c: K.gd, until: T(35.2) });
+  chips([["CALCIUM", T(31.9), K.gd], ["OXALATE", T(32.5), K.cy], ["URIC ACID", T(33.6), K.gd]], W * .52, H * .14, W * .44, { size: 3.2, until: T(35.2) });
+  plate("L08", [W * .04, H * .1, W * .44, H * .56], T(35.3), { label: "OXALATE: FOOD", c: K.cy });
+  plate("L09", [W * .52, H * .14, W * .44, H * .5], T(38.1), { label: "+ LIVER MAKES IT", c: K.cy });
+  WK.done();
+</script>
+</body></html>

@@ -1,0 +1,14 @@
+{
+ "name": "ks_l15",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 23 Kidney Stones; reuse only when the user asks",
+  "kit": "crystal_kit",
+  "s0": "178.8"
+ },
+ "description": "L15 ureter walls have muscles that squeeze downward in a wave; a stuck stone makes them clamp harder; each squeeze = peak pain, relax = less: renal colic"
+}

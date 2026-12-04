@@ -1,0 +1,14 @@
+{
+ "name": "ia_l08",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 24 Iron Deficiency Anemia; reuse only when the user asks",
+  "kit": "heme_kit",
+  "s0": "83.8"
+ },
+ "description": "L08 if food does not replace iron the body uses stores: ferritin in the liver empties slowly; then marrow lacks iron"
+}

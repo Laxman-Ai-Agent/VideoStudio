@@ -1,0 +1,14 @@
+{
+ "name": "vd_l15",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 25 Vitamin D; reuse only when the user asks",
+  "kit": "sunray_kit",
+  "s0": "192.3"
+ },
+ "description": "L15 only when the sun is high does UVB reach the ground"
+}

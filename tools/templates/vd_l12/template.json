@@ -1,0 +1,14 @@
+{
+ "name": "vd_l12",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 25 Vitamin D; reuse only when the user asks",
+  "kit": "sunray_kit",
+  "s0": "149.2"
+ },
+ "description": "L12 vitamin D also works in immunity: macrophages and T-cells have receptors; with it a macrophage makes cathelicidin that punches holes in bacteria"
+}
