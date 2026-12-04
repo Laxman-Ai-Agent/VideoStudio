@@ -1,0 +1,14 @@
+{
+ "name": "gs_l06",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 28 Gallstones; reuse only when the user asks",
+  "kit": "bile_kit",
+  "s0": "79.0"
+ },
+ "description": "L06 the problem starts when the ratio breaks: the liver sends too much cholesterol, salts cannot hold it all, leftovers stick into invisible white needle crystals"
+}

@@ -1,0 +1,26 @@
+<!doctype html><html><head><meta charset="utf-8">
+<script src="gsap.min.js"></script><script src="scene.js"></script>
+<link rel="stylesheet" href="studio.css"><script src="studio.js"></script>
+<script>window.WK_AR = {"L01": 1.75, "L02": 1.75, "L03": 1.75};</script>
+<script src="mu.js"></script><script src="mu2.js"></script>
+<style>/* 27 Gastritis and Peptic Ulcer gu_l01: L01 gastritis = swollen stomach lining with burning and bloating; deeper it becomes a small sore, the ulcer; one root */</style></head><body>
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}">
+  <div id="stage"></div>
+</div>
+<script>
+  const { W, H, D, V, u, K, tl, E, R, $, mk, place, out, show, svg, run, canvas, key, atmo, shot, enter, morph, sigwipe, head, te, tag, num, callout, list, chips, stamp, doc, ring, flash, cam,
+          plate, wall, scale, bug, signal, clock, stages } = WK;
+  const T = (x) => Math.max(0, x - 0.0);
+tag("Educational video · doctor సలహా తీసుకోండి", T(0.2), { align: "center", y: H * (V ? .015 : .02), size: V ? 2.4 : 1.6, c: K.gd, until: T(3.2) });
+
+  atmo({ a: .9 });
+  shot("L01", { t: 0, d: 6.4, mv: "push", until: T(6.4) });
+  head("<b>GASTRITIS</b>", T(0.2), { x: W * .06, y: H * .1, size: 6.6, c: K.or, until: T(6.3) });
+  chips([["మంట", T(3.8), K.or], ["ఉబ్బరం", T(4.8), K.cy]], W * .06, H * .34, W * .4, { size: 3.6, until: T(6.3) });
+  plate("L02", [W * .04, H * .1, W * .44, H * .58], T(6.5), { label: "SWOLLEN LINING", c: K.or });
+  plate("L03", [W * .52, H * .1, W * .44, H * .58], T(8.4), { label: "SMALL SORE", c: K.or });
+  head("→ <b>ULCER</b>", T(10.5), { x: W * .54, y: H * .74, size: 4.6, c: K.or });
+  tag("ONE ROOT", T(11.8), { x: W * .06, y: H * .76, c: K.gd });
+  WK.done();
+</script>
+</body></html>

@@ -1,0 +1,22 @@
+<!doctype html><html><head><meta charset="utf-8">
+<script src="gsap.min.js"></script><script src="scene.js"></script>
+<link rel="stylesheet" href="studio.css"><script src="studio.js"></script>
+<script>window.WK_AR = {"L22": 1.75, "L23": 1.75};</script>
+<script src="bk.js"></script><script src="bk2.js"></script>
+<style>/* 28 Gallstones gs_l08: L08 another cause: the gallbladder not emptying; long fasting or very fast weight loss keeps it still for days; stagnant bile thickens, crystals form */</style></head><body>
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}">
+  <div id="stage"></div>
+</div>
+<script>
+  const { W, H, D, V, u, K, tl, E, R, $, mk, place, out, show, svg, run, canvas, key, atmo, shot, enter, morph, sigwipe, head, te, tag, num, callout, list, chips, stamp, doc, ring, flash, cam,
+          plate, sac, micelle, rings, ratio, referred, cck } = WK;
+  const T = (x) => Math.max(0, x - 116.8);
+  atmo({ a: .8 });
+  sigwipe(T(116.8), { part: "out" });
+  head("NOT <b>EMPTYING</b>", T(116.9), { x: W * .06, y: H * .06, size: 4.6, c: K.cy });
+  plate("L22", [W * .04, H * .1, W * .44, H * .58], T(120.5), { label: "LONG FASTING", c: K.cy });
+  plate("L23", [W * .52, H * .1, W * .44, H * .58], T(123.0), { label: "FAST WEIGHT LOSS", c: K.cy, until: T(127.0) });
+  sac([W * .52, H * .1, W * .44, H * .58], T(127.1), { fill: [[T(127.1), .9]], thick: T(128.0), stone: T(129.6), label: "STILL · THICK" });
+  WK.done();
+</script>
+</body></html>

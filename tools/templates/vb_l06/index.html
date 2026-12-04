@@ -1,0 +1,26 @@
+<!doctype html><html><head><meta charset="utf-8">
+<script src="gsap.min.js"></script><script src="scene.js"></script>
+<link rel="stylesheet" href="studio.css"><script src="studio.js"></script>
+<script>window.WK_AR = {"L18": 1.75, "L19": 1.75, "L20": 1.75, "L22": 1.75};</script>
+<script src="mk.js"></script><script src="mk2.js"></script>
+<style>/* 26 Vitamin B12 Deficiency vb_l06: L06 the pair reaches the gut end; receptors take only IF-bound B12; low acid with age stops it; liver stores 3-5 years */</style></head><body>
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}">
+  <div id="stage"></div>
+</div>
+<script>
+  const { W, H, D, V, u, K, tl, E, R, $, mk, place, out, show, svg, run, canvas, key, atmo, shot, enter, morph, sigwipe, head, te, tag, num, callout, list, chips, stamp, doc, ring, flash, cam,
+          plate, nerve, journey, divide, tank, legs, bars } = WK;
+  const T = (x) => Math.max(0, x - 81.5);
+  atmo({ a: .8 });
+  sigwipe(T(81.5), { part: "out" });
+  plate("L18", [W * .04, H * .1, W * .44, H * .58], T(81.6), { label: "SMALL GUT · END", c: K.gd, until: T(90.6) });
+  plate("L19", [W * .52, H * .1, W * .44, H * .58], T(84.9), { label: "RECEPTORS", c: K.gd, until: T(90.6) });
+  tag("ONLY WITH INTRINSIC FACTOR", T(86.4), { x: W * .06, y: H * .74, c: K.cy, until: T(90.6) });
+  plate("L20", [W * .04, H * .1, W * .44, H * .58], T(90.7), { label: "AGE · LESS ACID", c: K.or, until: T(95.3) });
+  head("JOURNEY <b>STOPS</b>", T(93.4), { x: W * .54, y: H * .2, size: 5, c: K.or, until: T(95.3) });
+  tank([W * .04, H * .1, W * .44, H * .58], T(95.4), { drain: T(99.9), d: 5, years: "3-5 YEARS" });
+  plate("L22", [W * .52, H * .1, W * .44, H * .58], T(96.2), { label: "LIVER STORE", c: K.gd });
+  head("THEN <b>SYMPTOMS</b>", T(104.3), { x: W * .54, y: H * .74, size: 4, c: K.or });
+  WK.done();
+</script>
+</body></html>

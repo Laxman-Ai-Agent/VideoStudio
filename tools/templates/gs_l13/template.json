@@ -1,0 +1,14 @@
+{
+ "name": "gs_l13",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 28 Gallstones; reuse only when the user asks",
+  "kit": "bile_kit",
+  "s0": "193.2"
+ },
+ "description": "L13 indigestion and vomiting: bile does not reach the gut, unsplit fat stays and bloats; the same nerve signals reach the brain's vomiting centre"
+}

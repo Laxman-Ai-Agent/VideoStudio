@@ -1,0 +1,14 @@
+{
+ "name": "gu_v04",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 27 Gastritis and Peptic Ulcer; reuse only when the user asks",
+  "kit": "mucus_kit",
+  "s0": "31.5"
+ },
+ "description": "V04 it clings to cells, releases toxins, the mucus weakens; acid touches the wall and makes a crater wound: the ulcer"
+}

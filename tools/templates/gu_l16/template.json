@@ -1,0 +1,14 @@
+{
+ "name": "gu_l16",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 27 Gastritis and Peptic Ulcer; reuse only when the user asks",
+  "kit": "mucus_kit",
+  "s0": "213.6"
+ },
+ "description": "L16 recap: gastritis and ulcer are two stages of one journey; acid is always there, the shield is what weakens; black stool or weeks of burning = see a doctor now"
+}

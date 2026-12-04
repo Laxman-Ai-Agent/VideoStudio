@@ -1,0 +1,14 @@
+{
+ "name": "vb_v02",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 26 Vitamin B12 Deficiency; reuse only when the user asks",
+  "kit": "myelin_kit",
+  "s0": "8.6"
+ },
+ "description": "V02 every nerve has a myelin coat like wire insulation; building it needs B12"
+}

@@ -1,0 +1,14 @@
+{
+ "name": "vb_v01",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 26 Vitamin B12 Deficiency; reuse only when the user asks",
+  "kit": "myelin_kit",
+  "s0": "0.0"
+ },
+ "description": "V01 B12 deficiency tingling and burning start in the soles, not the hands; the reason is nerve length"
+}

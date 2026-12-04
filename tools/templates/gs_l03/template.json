@@ -1,0 +1,14 @@
+{
+ "name": "gs_l03",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 28 Gallstones; reuse only when the user asks",
+  "kit": "bile_kit",
+  "s0": "29.9"
+ },
+ "description": "L03 the gallbladder: a small guava-shaped sac under the liver; the liver makes yellow-green bile daily, a natural soap that splits fat into droplets"
+}

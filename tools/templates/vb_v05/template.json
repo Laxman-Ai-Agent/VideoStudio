@@ -1,0 +1,14 @@
+{
+ "name": "vb_v05",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 26 Vitamin B12 Deficiency; reuse only when the user asks",
+  "kit": "myelin_kit",
+  "s0": "54.9"
+ },
+ "description": "V05 NIH: plant food has almost no B12, so vegetarians lack it more"
+}

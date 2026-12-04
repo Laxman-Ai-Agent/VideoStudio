@@ -1,0 +1,14 @@
+{
+ "name": "gu_l01",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 27 Gastritis and Peptic Ulcer; reuse only when the user asks",
+  "kit": "mucus_kit",
+  "s0": "0.0"
+ },
+ "description": "L01 gastritis = swollen stomach lining with burning and bloating; deeper it becomes a small sore, the ulcer; one root"
+}

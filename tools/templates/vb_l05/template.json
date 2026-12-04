@@ -1,0 +1,14 @@
+{
+ "name": "vb_l05",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 26 Vitamin B12 Deficiency; reuse only when the user asks",
+  "kit": "myelin_kit",
+  "s0": "56.1"
+ },
+ "description": "L05 the journey: B12 bound to protein, stomach acid frees it, parietal cells make Intrinsic Factor, a guard to the gut end"
+}

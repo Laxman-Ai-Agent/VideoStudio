@@ -1,0 +1,14 @@
+{
+ "name": "gu_l09",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 27 Gastritis and Peptic Ulcer; reuse only when the user asks",
+  "kit": "mucus_kit",
+  "s0": "111.4"
+ },
+ "description": "L09 hidden in the cloud it screws into the mucus, clings to cells, releases toxins; WHO: about half the world carries it, most have no trouble, for some it is the first step to an ulcer"
+}

@@ -1,0 +1,14 @@
+{
+ "name": "vb_l04",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 26 Vitamin B12 Deficiency; reuse only when the user asks",
+  "kit": "myelin_kit",
+  "s0": "42.6"
+ },
+ "description": "L04 so vegetarians lack it most; milk and curd are not enough; Indian studies: over half in some groups"
+}

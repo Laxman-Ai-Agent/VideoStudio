@@ -1,0 +1,14 @@
+{
+ "name": "gu_l15",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 27 Gastritis and Peptic Ulcer; reuse only when the user asks",
+  "kit": "mucus_kit",
+  "s0": "201.3"
+ },
+ "description": "L15 if the wound reaches a blood vessel it bleeds; blood mixed with acid turns black, so stool looks black and tarry"
+}

@@ -1,0 +1,14 @@
+{
+ "name": "vb_l08",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 26 Vitamin B12 Deficiency; reuse only when the user asks",
+  "kit": "myelin_kit",
+  "s0": "116.2"
+ },
+ "description": "L08 Folate makes a key DNA brick; B12 turns folate into its working form"
+}

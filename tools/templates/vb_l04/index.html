@@ -1,0 +1,23 @@
+<!doctype html><html><head><meta charset="utf-8">
+<script src="gsap.min.js"></script><script src="scene.js"></script>
+<link rel="stylesheet" href="studio.css"><script src="studio.js"></script>
+<script>window.WK_AR = {"L11": 1.75, "L12": 1.75, "L13": 1.75};</script>
+<script src="mk.js"></script><script src="mk2.js"></script>
+<style>/* 26 Vitamin B12 Deficiency vb_l04: L04 so vegetarians lack it most; milk and curd are not enough; Indian studies: over half in some groups */</style></head><body>
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}">
+  <div id="stage"></div>
+</div>
+<script>
+  const { W, H, D, V, u, K, tl, E, R, $, mk, place, out, show, svg, run, canvas, key, atmo, shot, enter, morph, sigwipe, head, te, tag, num, callout, list, chips, stamp, doc, ring, flash, cam,
+          plate, nerve, journey, divide, tank, legs, bars } = WK;
+  const T = (x) => Math.max(0, x - 42.6);
+  atmo({ a: .8 });
+  sigwipe(T(42.6), { part: "out" });
+  plate("L11", [W * .04, H * .1, W * .44, H * .58], T(42.7), { label: "VEGETARIANS", c: K.gd });
+  plate("L12", [W * .52, H * .1, W * .44, H * .58], T(47.3), { label: "MILK · CURD", c: K.cy, until: T(50.6) });
+  bars([W * .52, H * .1, W * .44, H * .58], T(50.7), { items: [["NEED", .9, T(50.9), K.gd], ["MILK + CURD", .3, T(51.4), K.cy]], until: T(52.7) });
+  plate("L13", [W * .52, H * .1, W * .44, H * .58], T(52.8), { label: "INDIAN STUDIES", c: K.or });
+  num(0, 50, T(53.4), { x: W * .54, y: H * .72, size: 7, unit: "%+ LOW", c: K.or });
+  WK.done();
+</script>
+</body></html>

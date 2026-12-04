@@ -1,0 +1,14 @@
+{
+ "name": "vb_v03",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 26 Vitamin B12 Deficiency; reuse only when the user asks",
+  "kit": "myelin_kit",
+  "s0": "19.9"
+ },
+ "description": "V03 low B12: methylmalonic acid builds up, myelin weakens and peels; like a bare wire, wrong signals; brain reads needles or burning"
+}

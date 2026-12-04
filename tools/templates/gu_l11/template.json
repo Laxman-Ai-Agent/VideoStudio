@@ -1,0 +1,14 @@
+{
+ "name": "gu_l11",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 27 Gastritis and Peptic Ulcer; reuse only when the user asks",
+  "kit": "mucus_kit",
+  "s0": "145.9"
+ },
+ "description": "L11 if bacteria stay or painkillers go on, the fight lasts months; mucus weakens, acid eats deep: a crater wound, the ulcer, in the stomach or duodenum"
+}

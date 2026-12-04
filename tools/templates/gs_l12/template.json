@@ -1,0 +1,14 @@
+{
+ "name": "gs_l12",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 28 Gallstones; reuse only when the user asks",
+  "kit": "bile_kit",
+  "s0": "176.4"
+ },
+ "description": "L12 nerves in the stretched wall send pain to the brain; they share a spinal cord path with shoulder nerves, so the brain feels it behind the right shoulder"
+}

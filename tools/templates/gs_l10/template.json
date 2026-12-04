@@ -1,0 +1,14 @@
+{
+ "name": "gs_l10",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 28 Gallstones; reuse only when the user asks",
+  "kit": "bile_kit",
+  "s0": "144.3"
+ },
+ "description": "L10 now the pain: fatty food reaches the duodenum, cells release the hormone cholecystokinin into blood; the gallbladder squeezes bile through a thin duct"
+}

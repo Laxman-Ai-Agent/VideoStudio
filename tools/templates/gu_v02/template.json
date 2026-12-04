@@ -1,0 +1,14 @@
+{
+ "name": "gu_v02",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 27 Gastritis and Peptic Ulcer; reuse only when the user asks",
+  "kit": "mucus_kit",
+  "s0": "7.6"
+ },
+ "description": "V02 stomach acid can slowly dissolve an iron nail; almost no germ survives in it"
+}

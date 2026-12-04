@@ -1,0 +1,14 @@
+{
+ "name": "vb_l16",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 26 Vitamin B12 Deficiency; reuse only when the user asks",
+  "kit": "myelin_kit",
+  "s0": "232.5"
+ },
+ "description": "L16 recap: one vitamin, DNA copying slows in the marrow, myelin weakens around nerves; burning, tingling, long tiredness"
+}

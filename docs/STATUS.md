@@ -3,6 +3,11 @@
 Updated 2026-12-04. Phases 0-5 done, plus paper style, transitions, kinetic text, UI cards, free asset sources,
 per-video themes, quote template, timeline page (dashboard `/timeline.html`: live preview of the real templates, scene list, warnings, transport, Render button), visual-assets.json and the Visual Assets dashboard. History: `docs/CHANGELOG.md` and git log.
 
+## Health Decode 26-28 (2026-12-04) - BUILT, waiting for stills + user's 480p go
+- 26 Vitamin B12 (light ice-white nerve wiring, myelin_kit vb_), 27 Gastritis + Ulcer (dark plum acid cave, mucus_kit gu_), 28 Gallstones (light porcelain sand bile, bile_kit gs_). From Desktop input / input - 2 / input - 3, originals moved (md5), pro_bass 1.15x, script words + align_mms.
+- Kits: 26's scripts/fork3.py (core) + make_parts.py (parts; canvas text uses the heading font, plate labels var(--font-head)). Written sequences 16:9 + 9:16 for all three, all build with no JS errors. Identity <= 9 %. Own music. Metadata both formats, desc_check PASS.
+- Kaggle: ONE run, 154 stills (kaggle/.work/hd26_28.json); first push failed on a DNS drop, retried in a loop. When they land: rebuild.py <fmt>, QA, then 480p ONLY when the user says.
+
 ## Thumbnail tool (2026-12-04)
 - `tools/thumb.py IMAGE "<project>/<fmt>/output"`: AI sparkle removed, 3:4 art centred on black 1080x1920, 16:9 as is, `<video title>.jpg` < 2 MB in output/ + *_Channel/. All channels. Done for Health Decode 10-13 (8 files).
 

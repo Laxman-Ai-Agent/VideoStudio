@@ -1,0 +1,14 @@
+{
+ "name": "gu_l13",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 27 Gastritis and Peptic Ulcer; reuse only when the user asks",
+  "kit": "mucus_kit",
+  "s0": "176.7"
+ },
+ "description": "L13 empty stomach between meals or at night: no food to block the acid, so the pain is worse then"
+}

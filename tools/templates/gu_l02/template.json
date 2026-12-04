@@ -1,0 +1,14 @@
+{
+ "name": "gu_l02",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 27 Gastritis and Peptic Ulcer; reuse only when the user asks",
+  "kit": "mucus_kit",
+  "s0": "13.9"
+ },
+ "description": "L02 the root: balance lost between stomach acid and the shield that protects the wall; facts from NIH NIDDK on peptic ulcers"
+}

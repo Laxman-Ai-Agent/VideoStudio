@@ -1,0 +1,14 @@
+{
+ "name": "gu_l14",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 27 Gastritis and Peptic Ulcer; reuse only when the user asks",
+  "kit": "mucus_kit",
+  "s0": "187.8"
+ },
+ "description": "L14 skipped meals do not make an ulcer but keep acid on it longer; spice and stress raise the burn but are not the real cause"
+}

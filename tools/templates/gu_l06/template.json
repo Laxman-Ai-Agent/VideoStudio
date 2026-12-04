@@ -1,0 +1,14 @@
+{
+ "name": "gu_l06",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 27 Gastritis and Peptic Ulcer; reuse only when the user asks",
+  "kit": "mucus_kit",
+  "s0": "62.0"
+ },
+ "description": "L06 all this runs on prostaglandins, small chemical messengers: they signal mucus, bicarbonate and blood flow"
+}

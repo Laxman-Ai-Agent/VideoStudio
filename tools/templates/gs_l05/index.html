@@ -1,0 +1,23 @@
+<!doctype html><html><head><meta charset="utf-8">
+<script src="gsap.min.js"></script><script src="scene.js"></script>
+<link rel="stylesheet" href="studio.css"><script src="studio.js"></script>
+<script>window.WK_AR = {"L13": 1.75, "L16": 1.75, "L15": 1.75};</script>
+<script src="bk.js"></script><script src="bk2.js"></script>
+<style>/* 28 Gallstones gs_l05: L05 bile holds bile salts, cholesterol, lecithin; cholesterol does not dissolve in water, salts and lecithin wrap it in tiny round packets; right ratio = clear liquid bile */</style></head><body>
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}">
+  <div id="stage"></div>
+</div>
+<script>
+  const { W, H, D, V, u, K, tl, E, R, $, mk, place, out, show, svg, run, canvas, key, atmo, shot, enter, morph, sigwipe, head, te, tag, num, callout, list, chips, stamp, doc, ring, flash, cam,
+          plate, sac, micelle, rings, ratio, referred, cck } = WK;
+  const T = (x) => Math.max(0, x - 60.0);
+  atmo({ a: .8 });
+  ratio([W * .04, H * .1, W * .44, H * .58], T(60.4), { lv: [[T(60.4), [.62, .3, .5]]] });
+  plate("L13", [W * .52, H * .1, W * .44, H * .58], T(60.6), { label: "3 INGREDIENTS", c: K.gd, until: T(65.1) });
+  plate("L16", [W * .52, H * .1, W * .44, H * .58], T(65.2), { label: "CHOLESTEROL", c: K.cy, until: T(67.6) });
+  micelle([W * .52, H * .1, W * .44, H * .58], T(67.7), { label: "WRAPPED", until: T(73.9) });
+  plate("L15", [W * .52, H * .1, W * .44, H * .58], T(74.0), { label: "CLEAR BILE", c: K.gd });
+  head("RATIO <b>OK</b> = CLEAR", T(76.2), { x: W * .54, y: H * .74, size: 3.8, c: K.gd });
+  WK.done();
+</script>
+</body></html>

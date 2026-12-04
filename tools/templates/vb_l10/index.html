@@ -1,0 +1,22 @@
+<!doctype html><html><head><meta charset="utf-8">
+<script src="gsap.min.js"></script><script src="scene.js"></script>
+<link rel="stylesheet" href="studio.css"><script src="studio.js"></script>
+<script>window.WK_AR = {"L29": 1.75, "L30": 1.75};</script>
+<script src="mk.js"></script><script src="mk2.js"></script>
+<style>/* 26 Vitamin B12 Deficiency vb_l10: L10 big but faulty red cells, fewer and fragile; too little oxygen brings tiredness and breathlessness */</style></head><body>
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}">
+  <div id="stage"></div>
+</div>
+<script>
+  const { W, H, D, V, u, K, tl, E, R, $, mk, place, out, show, svg, run, canvas, key, atmo, shot, enter, morph, sigwipe, head, te, tag, num, callout, list, chips, stamp, doc, ring, flash, cam,
+          plate, nerve, journey, divide, tank, legs, bars } = WK;
+  const T = (x) => Math.max(0, x - 142.8);
+  atmo({ a: .8 });
+  sigwipe(T(142.8), { part: "out" });
+  bars([W * .04, H * .1, W * .44, H * .58], T(143.0), { items: [["NORMAL", .85, T(143.4), K.gd], ["LOW B12", .35, T(147.0), K.or]], until: T(150.1) });
+  plate("L29", [W * .52, H * .1, W * .44, H * .58], T(146.8), { label: "BREAK EASILY", c: K.or, until: T(150.1) });
+  plate("L30", [W * .2, H * .08, W * .6, H * .62], T(150.2), { label: "LOW OXYGEN", c: K.or });
+  chips([["నీరసం", T(152.5), K.or], ["ఆయాసం", T(153.3), K.or]], W * .3, H * .74, W * .5, { size: 3.8 });
+  WK.done();
+</script>
+</body></html>

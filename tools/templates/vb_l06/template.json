@@ -1,0 +1,14 @@
+{
+ "name": "vb_l06",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 26 Vitamin B12 Deficiency; reuse only when the user asks",
+  "kit": "myelin_kit",
+  "s0": "81.5"
+ },
+ "description": "L06 the pair reaches the gut end; receptors take only IF-bound B12; low acid with age stops it; liver stores 3-5 years"
+}

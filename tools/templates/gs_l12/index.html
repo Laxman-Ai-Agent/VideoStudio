@@ -1,0 +1,23 @@
+<!doctype html><html><head><meta charset="utf-8">
+<script src="gsap.min.js"></script><script src="scene.js"></script>
+<link rel="stylesheet" href="studio.css"><script src="studio.js"></script>
+<script>window.WK_AR = {"L33": 1.75, "L34": 1.75, "L03": 1.75};</script>
+<script src="bk.js"></script><script src="bk2.js"></script>
+<style>/* 28 Gallstones gs_l12: L12 nerves in the stretched wall send pain to the brain; they share a spinal cord path with shoulder nerves, so the brain feels it behind the right shoulder */</style></head><body>
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}">
+  <div id="stage"></div>
+</div>
+<script>
+  const { W, H, D, V, u, K, tl, E, R, $, mk, place, out, show, svg, run, canvas, key, atmo, shot, enter, morph, sigwipe, head, te, tag, num, callout, list, chips, stamp, doc, ring, flash, cam,
+          plate, sac, micelle, rings, ratio, referred, cck } = WK;
+  const T = (x) => Math.max(0, x - 176.4);
+  atmo({ a: .8 });
+  sigwipe(T(176.4), { part: "out" });
+  plate("L33", [W * .04, H * .1, W * .44, H * .58], T(176.5), { label: "PAIN SIGNALS", c: K.or, until: T(183.2) });
+  head("THE <b>SCIENCE</b> OF THE PAIN", T(180.0), { x: W * .54, y: H * .1, size: 3.8, c: K.or, until: T(183.2) });
+  referred([W * .06, H * .1, W * .36, H * .66], T(183.3), { go: T(183.6), shoulder: T(189.4), label: "SHARED PATH" });
+  plate("L34", [W * .52, H * .1, W * .44, H * .58], T(183.6), { label: "SPINAL CORD", c: K.yl, until: T(188.2) });
+  plate("L03", [W * .52, H * .1, W * .44, H * .58], T(188.3), { label: "FELT IN THE SHOULDER", c: K.or });
+  WK.done();
+</script>
+</body></html>

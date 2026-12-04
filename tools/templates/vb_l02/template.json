@@ -1,0 +1,14 @@
+{
+ "name": "vb_l02",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 26 Vitamin B12 Deficiency; reuse only when the user asks",
+  "kit": "myelin_kit",
+  "s0": "12.8"
+ },
+ "description": "L02 the vitamin has two jobs: making blood cells and protecting nerves; facts from the NIH"
+}

@@ -1,0 +1,22 @@
+<!doctype html><html><head><meta charset="utf-8">
+<script src="gsap.min.js"></script><script src="scene.js"></script>
+<link rel="stylesheet" href="studio.css"><script src="studio.js"></script>
+<script>window.WK_AR = {"L05": 1.75, "L06": 1.75};</script>
+<script src="bk.js"></script><script src="bk2.js"></script>
+<style>/* 28 Gallstones gs_l02: L02 why always after fat? the answer is a small sac hiding under the liver; facts from NIH NIDDK on gallstones */</style></head><body>
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}">
+  <div id="stage"></div>
+</div>
+<script>
+  const { W, H, D, V, u, K, tl, E, R, $, mk, place, out, show, svg, run, canvas, key, atmo, shot, enter, morph, sigwipe, head, te, tag, num, callout, list, chips, stamp, doc, ring, flash, cam,
+          plate, sac, micelle, rings, ratio, referred, cck } = WK;
+  const T = (x) => Math.max(0, x - 15.9);
+  atmo({ a: .8 });
+  sigwipe(T(15.9), { part: "out" });
+  head("WHY AFTER <b>FAT</b>?", T(16.0), { x: W * .06, y: H * .08, size: 5, c: K.cy, until: T(23.4) });
+  plate("L05", [W * .04, H * .1, W * .44, H * .58], T(19.1), { label: "UNDER THE LIVER", c: K.gd, until: T(23.4) });
+  sac([W * .52, H * .1, W * .44, H * .58], T(20.6), { fill: [[T(20.6), .7]], until: T(23.4) });
+  plate("L06", [W * .2, H * .08, W * .6, H * .62], T(23.6), { label: "NIH · NIDDK", c: K.gd });
+  WK.done();
+</script>
+</body></html>
