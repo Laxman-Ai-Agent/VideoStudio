@@ -22,7 +22,7 @@ Talk to the user in Telugu (technical terms in English). Docs and code stay in E
 - `studio.cmd status 01`: stage checkpoints
 - `studio.cmd theme 01 [--preset NAME | --auto]`: show / pin / re-pick the video's visual theme (no render)
 - `studio.cmd sheet` (or double-click `sheet.cmd`; `sheet_watch.vbs` = hidden auto-refresh watcher, `--watch`; data flow files -> `projects/upload_sheet.json` -> sheet, `--restore` writes the JSON to the sheet): update the upload-path Google Sheet from output/ (also runs after every final; key setup `docs/SHEET_SETUP.md`). After every passed final write `<fmt>/output/metadata.json` (`docs/UPLOAD_METADATA.md`; rules per channel: `docs/DARKWORLD_UPLOAD.md`, `docs/HEALTHDECODE_UPLOAD.md`), then run it again
-- `tools\.venv\Scripts\python.exe tools	humb.py IMAGE "<project>/<fmt>/output"`: thumbnail the user gave (any channel) -> watermark removed, 3:4 framed on black 9:16, `<video title>.jpg`; then `studio.cmd sheet`
+- `tools\.venv\Scripts\python.exe tools\thumb.py IMAGE "<project>/<fmt>/output"`: thumbnail the user gave (any channel) -> watermark removed, 3:4 framed on black 9:16, `<video title>.jpg`; then `studio.cmd sheet`
 - `studio.cmd ui`: Visual Assets dashboard (http://127.0.0.1:8790): see assets, copy / edit prompts, upload / replace files
 - `remotion.cmd [port] [--project <folder>]`: Remotion Studio (http://localhost:3000): the newest project's output videos (scene blocks on the timeline) + the Remotion templates (`tools/templates/*/Composition.jsx`, sample props); preview only, renders still go through the pipeline
 - `studio.cmd assets 01`: after dropping generated files named by asset id (A012.png) into drop/: match, process, validate, update visual-assets.json (no render)
