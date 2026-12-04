@@ -1,0 +1,13 @@
+{
+ "name": "ei_l18_map",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 19 Earth_Interior; reuse only when the user asks",
+  "kit": "core_kit"
+ },
+ "description": "L18 what I love most: a map of a place no human has set foot in, drawn by listening to earthquake tremors"
+}

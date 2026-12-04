@@ -1,0 +1,23 @@
+<!doctype html><html><head><meta charset="utf-8">
+<script src="gsap.min.js"></script><script src="scene.js"></script>
+<link rel="stylesheet" href="studio.css"><script src="studio.js"></script>
+<script>window.WK_AR = {};</script>
+<script src="ek.js"></script><script src="ek2.js"></script><script src="ekgeo.js"></script>
+<style>/* 19 Earth_Interior ei_l17_spin: L17 one more thing: the ball spins at a slightly different speed; a 2024 study in Nature says since 2010 it has slowed relative to the mantle - still debated */</style></head><body>
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}">
+  <div id="stage"></div>
+</div>
+<script>
+  const { W, H, D, V, u, K, tl, E, R, $, mk, place, out, show, svg, run, canvas, key, atmo, shot, enter, morph, sigwipe, head, te, tag, num, callout, list, chips, stamp, doc, ring, flash, cam,
+          earth, bore, thermo, waves, convect, field, sizes, lattice, spin, kmap, plate } = WK;
+  const T = (x) => Math.max(0, x - 207.5);
+  atmo({ a: .7 });
+  sigwipe(0, { part: "out" });
+  spin([W * .03, H * .06, W * .46, H * .88], T(208.0), { slow: T(213.5) });
+  head("IT SPINS <b>DIFFERENTLY</b>", T(208.5), { x: W * .52, y: H * .1, size: 4.2 });
+  doc(`<h3>NATURE · 2024</h3><div class="rule"></div>Inner core rotation <span class="hl">has slowed relative to the mantle since 2010</span>`, W * .52, H * .3, W * .44, H * .3, T(211.6));
+  tag("SINCE 2010 · SLOWER", T(215.0), { x: W * .52, y: H * .73, c: K.red });
+  stamp("STILL DEBATED", W * .55, H * .84, T(218.3), { c: K.yl, size: 5 });
+  WK.done();
+</script>
+</body></html>

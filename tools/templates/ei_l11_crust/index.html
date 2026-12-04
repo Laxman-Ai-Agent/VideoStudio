@@ -1,0 +1,25 @@
+<!doctype html><html><head><meta charset="utf-8">
+<script src="gsap.min.js"></script><script src="scene.js"></script>
+<link rel="stylesheet" href="studio.css"><script src="studio.js"></script>
+<script>window.WK_AR = {"L30": 1.75, "L07": 1.75};</script>
+<script src="ek.js"></script><script src="ek2.js"></script><script src="ekgeo.js"></script>
+<style>/* 19 Earth_Interior ei_l11_crust: L11 with these clues the map top to bottom: first the layer we stand on - the Crust; 5-10 km under oceans, 30-70 km under continents; thin as an apple's skin */</style></head><body>
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}">
+  <div id="stage"></div>
+</div>
+<script>
+  const { W, H, D, V, u, K, tl, E, R, $, mk, place, out, show, svg, run, canvas, key, atmo, shot, enter, morph, sigwipe, head, te, tag, num, callout, list, chips, stamp, doc, ring, flash, cam,
+          earth, bore, thermo, waves, convect, field, sizes, lattice, spin, kmap, plate } = WK;
+  const T = (x) => Math.max(0, x - 114.9);
+  atmo({ a: .7 });
+  sigwipe(0, { part: "out" });
+  shot("L30", { t: 0, d: 4.4, mv: "pull", in: "cut", until: T(119.3) });
+  head("THE <b>MAP</b>, TOP TO BOTTOM", T(115.2), { y: H * .72, size: 5.2, until: T(119.2) });
+  earth([W * .4, H * .05, H * 1.3, H * 1.3], T(119.3), { hi: [["crust", T(120.9), T(132.8)]] });
+  head("CRUST", T(121.0), { x: W * .05, y: H * .1, size: 8.6, c: K.gd });
+  list([["సముద్రాల కింద <b>5–10 km</b>", T(122.8), "n"], ["ఖండాల కింద <b>30–70 km</b>", T(126.2), "n"]], W * .05, H * .32, { size: 4 });
+  shot("L07", { t: T(129.4), d: 3.5, mv: "push", in: "rise", box: [W * .05, H * .58, W * .3, H * .34], fr: true, z: 14 });
+  tag("THIN AS APPLE SKIN", T(129.9), { x: W * .05, y: H * .5, c: K.yl, z: 20 });
+  WK.done();
+</script>
+</body></html>

@@ -1,0 +1,13 @@
+{
+ "name": "ei_l07_melon",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 19 Earth_Interior; reuse only when the user asks",
+  "kit": "core_kit"
+ },
+ "description": "L07 these are Seismic Waves - quake waves racing through the Earth; like tapping a watermelon at the market and listening to tell if it is ripe"
+}

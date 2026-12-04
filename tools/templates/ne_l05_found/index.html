@@ -1,0 +1,22 @@
+<!doctype html><html><head><meta charset="utf-8">
+<script src="gsap.min.js"></script><script src="scene.js"></script>
+<link rel="stylesheet" href="studio.css"><script src="studio.js"></script>
+<script>window.WK_AR = {"L11": 1.75, "L03": 1.75};</script>
+<script src="nk.js"></script><script src="nk2.js"></script><script src="nkgeo.js"></script>
+<style>/* 20 Point_Nemo ne_l05_found: L05 strangely nobody discovered it by boat: in 1992 survey engineer Hrvoje Lukatela found it by calculating on a computer */</style></head><body>
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}">
+  <div id="stage"></div>
+</div>
+<script>
+  const { W, H, D, V, u, K, tl, E, R, $, mk, place, out, show, svg, run, canvas, key, atmo, shot, enter, morph, sigwipe, head, te, tag, num, callout, list, chips, stamp, doc, ring, flash, cam,
+          chart, globe, alt, room, reentry, column, timeline, plate, NEMO } = WK;
+  const T = (x) => Math.max(0, x - 45.5);
+  atmo({ a: .8 });
+  shot("L11", { t: 0, d: 3.6, mv: "panL", in: "fade", until: T(49.1) });
+  head("NOBODY <b>SAILED</b> THERE", T(45.8), { y: H * .7, size: 5.4, until: T(49.0) });
+  shot("L03", { t: T(49.1), d: 5.8, mv: "push", in: "wipe", box: [0, 0, W * .58, H] });
+  doc(`<h3>HRVOJE LUKATELA</h3><div class="rule"></div>SURVEY ENGINEER · <span class="hl">1992</span><br>FOUND IT WITH A COMPUTER`, W * .61, H * .26, W * .36, H * .3, T(49.4));
+  num(1980, 1992, T(50.0), { x: W * .61, y: H * .64, size: 12, c: K.yl, fmt: (v) => String(Math.round(v)), d: 1 });
+  WK.done();
+</script>
+</body></html>

@@ -1,0 +1,13 @@
+{
+ "name": "ei_l16_press",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 19 Earth_Interior; reuse only when the user asks",
+  "kit": "core_kit"
+ },
+ "description": "L16 because the weight of every layer above presses it beyond imagination: ~3.6 million times our air pressure; the iron atoms have no room to move and lock tight"
+}

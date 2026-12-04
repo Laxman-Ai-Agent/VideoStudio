@@ -1,0 +1,13 @@
+{
+ "name": "ei_l08_ps",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 19 Earth_Interior; reuse only when the user asks",
+  "kit": "core_kit"
+ },
+ "description": "L08 scientists read where the wave speed changes to judge the material inside; two kinds matter: P waves cross rock and liquid, S waves only solid and stop at liquid"
+}

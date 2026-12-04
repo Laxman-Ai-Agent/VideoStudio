@@ -1,0 +1,13 @@
+{
+ "name": "ne_l03_boat",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 20 Point_Nemo; reuse only when the user asks",
+  "kit": "nemo_kit"
+ },
+ "description": "L03 in a boat here, the nearest people are not on Earth - they are in the sky"
+}

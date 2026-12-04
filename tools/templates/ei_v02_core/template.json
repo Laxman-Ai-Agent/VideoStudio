@@ -1,0 +1,13 @@
+{
+ "name": "ei_v02_core",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 19 Earth_Interior; reuse only when the user asks",
+  "kit": "core_kit"
+ },
+ "description": "V02 it is called the Inner Core - a solid iron ball at the heart of the Earth, inside a spinning sea of molten iron"
+}

@@ -1,0 +1,13 @@
+{
+ "name": "ne_l16_home",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 20 Point_Nemo; reuse only when the user asks",
+  "kit": "nemo_kit"
+ },
+ "description": "L16 what moved me: this lonely ocean no one visits became the last home of the machines we sent into the sky"
+}

@@ -1,0 +1,13 @@
+{
+ "name": "ei_l14_inner",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 19 Earth_Interior; reuse only when the user asks",
+  "kit": "core_kit"
+ },
+ "description": "L14 innermost the Inner Core: a metal ball ~1,200 km from centre to edge - about 70% the size of our Moon"
+}

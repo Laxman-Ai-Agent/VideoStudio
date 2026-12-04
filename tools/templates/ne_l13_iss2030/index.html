@@ -1,0 +1,21 @@
+<!doctype html><html><head><meta charset="utf-8">
+<script src="gsap.min.js"></script><script src="scene.js"></script>
+<link rel="stylesheet" href="studio.css"><script src="studio.js"></script>
+<script>window.WK_AR = {"R01": 1.5686};</script>
+<script src="nk.js"></script><script src="nk2.js"></script><script src="nkgeo.js"></script>
+<style>/* 20 Point_Nemo ne_l13_iss2030: L13 by NASA's plan the ISS will also come this way around 2030; SpaceX is building a special vehicle for the job */</style></head><body>
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}">
+  <div id="stage"></div>
+</div>
+<script>
+  const { W, H, D, V, u, K, tl, E, R, $, mk, place, out, show, svg, run, canvas, key, atmo, shot, enter, morph, sigwipe, head, te, tag, num, callout, list, chips, stamp, doc, ring, flash, cam,
+          chart, globe, alt, room, reentry, column, timeline, plate, NEMO } = WK;
+  const T = (x) => Math.max(0, x - 135.8);
+  atmo({ a: .7 });
+  head("NEXT: <b>THE ISS</b>", T(136.0), { x: W * .04, y: H * .08, size: 6 });
+  timeline([W * .04, H * .55, W * .92, H * .4], T(135.8), [["1971", "FIRST ARRIVALS", T(136.2), K.gd], ["2001", "MIR", T(136.8), K.yl], ["2030", "ISS (PLANNED)", T(137.6), K.red]]);
+  plate("R01", [W * .5, H * .06, W * .46, H * .42], T(140.5), { label: "ISS", credit: "NASA · public domain" });
+  tag("SPACEX DEORBIT VEHICLE", T(140.9), { x: W * .04, y: H * .32, c: K.gd });
+  WK.done();
+</script>
+</body></html>

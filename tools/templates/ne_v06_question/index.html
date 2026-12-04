@@ -1,0 +1,20 @@
+<!doctype html><html><head><meta charset="utf-8">
+<script src="gsap.min.js"></script><script src="scene.js"></script>
+<link rel="stylesheet" href="studio.css"><script src="studio.js"></script>
+<script>window.WK_AR = {"S02": 0.5714};</script>
+<script src="nk.js"></script><script src="nk2.js"></script><script src="nkgeo.js"></script>
+<style>/* 20 Point_Nemo ne_v06_question: V06 could you spend one night in a boat on this empty ocean? */</style></head><body>
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}">
+  <div id="stage"></div>
+</div>
+<script>
+  const { W, H, D, V, u, K, tl, E, R, $, mk, place, out, show, svg, run, canvas, key, atmo, shot, enter, morph, sigwipe, head, te, tag, num, callout, list, chips, stamp, doc, ring, flash, cam,
+          chart, globe, alt, room, reentry, column, timeline, plate, NEMO } = WK;
+  const T = (x) => Math.max(0, x - 48.9);
+  atmo({ a: .8 });
+  shot("S02", { t: 0, d: 3.3, mv: "push", in: "cloud" });
+  head("ONE NIGHT <b>HERE</b>?", T(49.1), { align: "center", y: H * .12, size: 7 });
+  te("మీ సమాధానం <b>Comment</b> లో", T(50.6), { align: "center", y: H * .8, size: 5.6 });
+  WK.done();
+</script>
+</body></html>

@@ -1,0 +1,13 @@
+{
+ "name": "ne_l07_name",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 20 Point_Nemo; reuse only when the user asks",
+  "kit": "nemo_kit"
+ },
+ "description": "L07 the name comes from a novel - Captain Nemo of Jules Verne; in Latin nemo means no one"
+}

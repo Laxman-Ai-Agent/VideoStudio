@@ -1,0 +1,13 @@
+{
+ "name": "ei_l12_mantle",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 19 Earth_Interior; reuse only when the user asks",
+  "kit": "core_kit"
+ },
+ "description": "L12 below lies the Mantle, ~2,900 km thick: hot rock, solid yet slowly moving; hot rock rises, cooled rock sinks; continents drift a few cm a year - as fast as nails grow"
+}

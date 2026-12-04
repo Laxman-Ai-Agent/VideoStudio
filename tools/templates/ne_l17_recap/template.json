@@ -1,0 +1,13 @@
+{
+ "name": "ne_l17_recap",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 20 Point_Nemo; reuse only when the user asks",
+  "kit": "nemo_kit"
+ },
+ "description": "L17 that is the story: there the sky is closer than land, so finished spacecraft end up there too"
+}

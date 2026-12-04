@@ -1,0 +1,13 @@
+{
+ "name": "ne_l12_mir",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 20 Point_Nemo; reuse only when the user asks",
+  "kit": "nemo_kit"
+ },
+ "description": "L12 since 1971 more than 260 spacecraft are estimated to have fallen here; in 2001 Russia's Mir station came down in this South Pacific"
+}

@@ -1,0 +1,13 @@
+{
+ "name": "ei_l03_kola",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 19 Earth_Interior; reuse only when the user asks",
+  "kit": "core_kit"
+ },
+ "description": "L03 the 12 km hole is on the Kola Peninsula north of Russia; Soviet scientists began drilling in 1970 and after 19 years reached 12,262 m"
+}

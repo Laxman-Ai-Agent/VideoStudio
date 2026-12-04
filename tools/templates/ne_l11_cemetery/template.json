@@ -1,0 +1,13 @@
+{
+ "name": "ne_l11_cemetery",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 20 Point_Nemo; reuse only when the user asks",
+  "kit": "nemo_kit"
+ },
+ "description": "L11 so space agencies carefully steer them to this empty ocean - the Spacecraft Cemetery, the last stop of finished spacecraft"
+}

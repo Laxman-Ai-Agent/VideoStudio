@@ -1,0 +1,13 @@
+{
+ "name": "ne_l10_fall",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 20 Point_Nemo; reuse only when the user asks",
+  "kit": "nemo_kit"
+ },
+ "description": "L10 being so far away gave this spot another job: big satellites and stations must fall back; most burns up in the air, heavy pieces survive and must not fall where people live"
+}

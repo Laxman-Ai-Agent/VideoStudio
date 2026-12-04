@@ -1,0 +1,24 @@
+<!doctype html><html><head><meta charset="utf-8">
+<script src="gsap.min.js"></script><script src="scene.js"></script>
+<link rel="stylesheet" href="studio.css"><script src="studio.js"></script>
+<script>window.WK_AR = {"S05": 0.5714, "R02": 1.2657, "R01": 1.5686};</script>
+<script src="nk.js"></script><script src="nk2.js"></script><script src="nkgeo.js"></script>
+<style>/* 20 Point_Nemo ne_v05_grave: V05 this empty sea is the last stop for old satellites: agencies steer dead spacecraft down here; Mir came down here and one day the ISS will too */</style></head><body>
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}">
+  <div id="stage"></div>
+</div>
+<script>
+  const { W, H, D, V, u, K, tl, E, R, $, mk, place, out, show, svg, run, canvas, key, atmo, shot, enter, morph, sigwipe, head, te, tag, num, callout, list, chips, stamp, doc, ring, flash, cam,
+          chart, globe, alt, room, reentry, column, timeline, plate, NEMO } = WK;
+  const T = (x) => Math.max(0, x - 35.4);
+  atmo({ a: .7 });
+  shot("S05", { t: 0, d: 3.5, mv: "dive", a: .5, in: "fade", until: T(38.9) });
+  head("A <b>GRAVEYARD</b>", T(35.6), { align: "center", y: H * .1, size: 7, until: T(38.8) });
+  chart([0, H * .12, W, H * .76], T(38.9), { from: { c: [-140, -30], span: 80 }, to: { c: [-125, -45], span: 50 }, fly: [T(39.0), T(41.0)], nemo: T(39.0),
+    traj: T(39.4), zone: T(41.4), debris: { t: T(42.0), n: 50 }, until: T(43.5) });
+  head("SPACECRAFT <b>CEMETERY</b>", T(39.2), { align: "center", y: H * .03, size: 5.4, until: T(43.4) });
+  plate("R02", [W * .06, H * .2, W * .88, H * .52], T(43.5), { label: "MIR · 2001", credit: "NASA · public domain", until: T(46.4) });
+  plate("R01", [W * .06, H * .2, W * .88, H * .52], T(46.4), { label: "ISS · ONE DAY", credit: "NASA · public domain" });
+  WK.done();
+</script>
+</body></html>

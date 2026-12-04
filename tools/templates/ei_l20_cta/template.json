@@ -1,0 +1,13 @@
+{
+ "name": "ei_l20_cta",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 19 Earth_Interior; reuse only when the user asks",
+  "kit": "core_kit"
+ },
+ "description": "L20 subscribe to The Dark World for science hidden under our feet; which of the four layers would you choose to see up close? tell us in the comments"
+}

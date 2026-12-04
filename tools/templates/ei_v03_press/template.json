@@ -1,0 +1,13 @@
+{
+ "name": "ei_v03_press",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 19 Earth_Interior; reuse only when the user asks",
+  "kit": "core_kit"
+ },
+ "description": "V03 why does it not melt? the weight of every layer above presses it about 3.6 million times our air pressure; the atoms have no room and lock"
+}

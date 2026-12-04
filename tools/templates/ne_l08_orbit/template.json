@@ -1,0 +1,13 @@
+{
+ "name": "ne_l08_orbit",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 20 Point_Nemo; reuse only when the user asks",
+  "kit": "nemo_kit"
+ },
+ "description": "L08 why so close? per NASA the ISS circles ~400 km up at ~28,000 km/h, once every 90 minutes; sometimes its path crosses over Point Nemo"
+}

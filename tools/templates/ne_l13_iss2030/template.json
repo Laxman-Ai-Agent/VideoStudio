@@ -1,0 +1,13 @@
+{
+ "name": "ne_l13_iss2030",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 20 Point_Nemo; reuse only when the user asks",
+  "kit": "nemo_kit"
+ },
+ "description": "L13 by NASA's plan the ISS will also come this way around 2030; SpaceX is building a special vehicle for the job"
+}

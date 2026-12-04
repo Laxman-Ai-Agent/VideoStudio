@@ -1,0 +1,13 @@
+{
+ "name": "ne_l01_alone",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 20 Point_Nemo; reuse only when the user asks",
+  "kit": "nemo_kit"
+ },
+ "description": "L01 a spot in the middle of the ocean: nearest land 2,600+ km away, but straight up ~400 km people are circling"
+}

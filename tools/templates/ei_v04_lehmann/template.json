@@ -1,0 +1,13 @@
+{
+ "name": "ei_v04_lehmann",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 19 Earth_Interior; reuse only when the user asks",
+  "kit": "core_kit"
+ },
+ "description": "V04 no one has gone there; in 1936 Danish scientist Inge Lehmann studied quake waves - some bounced back off a hard wall inside the liquid; the ball was revealed"
+}

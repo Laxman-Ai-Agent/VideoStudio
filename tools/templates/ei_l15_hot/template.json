@@ -1,0 +1,13 @@
+{
+ "name": "ei_l15_hot",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 19 Earth_Interior; reuse only when the user asks",
+  "kit": "core_kit"
+ },
+ "description": "L15 the twist: near the inner core it is 5,000-6,000 C, about as hot as the Sun's surface; iron should melt - but it stays solid"
+}

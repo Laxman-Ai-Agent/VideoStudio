@@ -1,0 +1,24 @@
+<!doctype html><html><head><meta charset="utf-8">
+<script src="gsap.min.js"></script><script src="scene.js"></script>
+<link rel="stylesheet" href="studio.css"><script src="studio.js"></script>
+<script>window.WK_AR = {"S04": 0.5714};</script>
+<script src="ek.js"></script><script src="ek2.js"></script><script src="ekgeo.js"></script>
+<style>/* 19 Earth_Interior ei_v03_press: V03 why does it not melt? the weight of every layer above presses it about 3.6 million times our air pressure; the atoms have no room and lock */</style></head><body>
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}">
+  <div id="stage"></div>
+</div>
+<script>
+  const { W, H, D, V, u, K, tl, E, R, $, mk, place, out, show, svg, run, canvas, key, atmo, shot, enter, morph, sigwipe, head, te, tag, num, callout, list, chips, stamp, doc, ring, flash, cam,
+          earth, bore, thermo, waves, convect, field, sizes, lattice, spin, kmap, plate } = WK;
+  const T = (x) => Math.max(0, x - 17.6);
+  atmo({ a: .8 });
+  shot("S04", { t: 0, d: 7.8, mv: "push", a: .6, in: "fade", until: T(25.4) });
+  head("WHY NO <b>MELT</b>?", T(17.7), { align: "center", y: H * .12, size: 8, until: T(19.5) });
+  num(0, 3600000, T(20.6), { align: "center", y: H * .36, size: 13, c: K.yl, d: 2.2, until: T(25.3) });
+  tag("× THE AIR WE BREATHE", T(21.8), { align: "center", y: H * .5, c: K.gd, until: T(25.3) });
+  lattice([0, H * .18, W, H * .6], T(25.4), { press: T(25.6), lock: T(28.4) });
+  head("NO <b>ROOM</b> TO MOVE", T(25.6), { align: "center", y: H * .08, size: 6.6 });
+  stamp("LOCKED", W * .28, H * .82, T(28.7), { c: K.cy, size: 9 });
+  WK.done();
+</script>
+</body></html>

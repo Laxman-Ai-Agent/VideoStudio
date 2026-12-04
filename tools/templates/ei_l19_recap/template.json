@@ -1,0 +1,13 @@
+{
+ "name": "ei_l19_recap",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 19 Earth_Interior; reuse only when the user asks",
+  "kit": "core_kit"
+ },
+ "description": "L19 top to bottom once more: a thin crust over a slowly moving mantle, below it spinning liquid metal, and at the centre an iron ball as hot as the Sun that does not melt"
+}

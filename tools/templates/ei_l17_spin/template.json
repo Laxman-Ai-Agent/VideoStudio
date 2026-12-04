@@ -1,0 +1,13 @@
+{
+ "name": "ei_l17_spin",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 19 Earth_Interior; reuse only when the user asks",
+  "kit": "core_kit"
+ },
+ "description": "L17 one more thing: the ball spins at a slightly different speed; a 2024 study in Nature says since 2010 it has slowed relative to the mantle - still debated"
+}

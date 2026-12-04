@@ -1,0 +1,13 @@
+{
+ "name": "ne_v05_grave",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 20 Point_Nemo; reuse only when the user asks",
+  "kit": "nemo_kit"
+ },
+ "description": "V05 this empty sea is the last stop for old satellites: agencies steer dead spacecraft down here; Mir came down here and one day the ISS will too"
+}

@@ -1,0 +1,24 @@
+<!doctype html><html><head><meta charset="utf-8">
+<script src="gsap.min.js"></script><script src="scene.js"></script>
+<link rel="stylesheet" href="studio.css"><script src="studio.js"></script>
+<script>window.WK_AR = {"L21": 1.75};</script>
+<script src="ek.js"></script><script src="ek2.js"></script><script src="ekgeo.js"></script>
+<style>/* 19 Earth_Interior ei_l06_quakes: L06 so scientists made earthquakes their eyes: a big quake's tremors travel through the inside of the Earth to every corner of the world */</style></head><body>
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}">
+  <div id="stage"></div>
+</div>
+<script>
+  const { W, H, D, V, u, K, tl, E, R, $, mk, place, out, show, svg, run, canvas, key, atmo, shot, enter, morph, sigwipe, head, te, tag, num, callout, list, chips, stamp, doc, ring, flash, cam,
+          earth, bore, thermo, waves, convect, field, sizes, lattice, spin, kmap, plate } = WK;
+  const T = (x) => Math.max(0, x - 52.0);
+  atmo({ a: .7 });
+  sigwipe(0, { part: "out" });
+  shot("L21", { t: 0, d: 4.6, mv: "push", in: "cut", until: T(56.6) });
+  head("QUAKES BECAME THEIR <b>EYES</b>", T(52.4), { y: H * .7, size: 5.4, until: T(56.5) });
+  earth([W * .25, H * .02, W * .5, H * .96], T(56.6), { reveal: { crust: T(56.6), mantle: 999, outer: 999, inner: 999 }, quake: { t: T(56.8), a: -30 },
+    rays: [{ t: T(57.1), a1: 50, kind: "P" }, { t: T(57.4), a1: 110, kind: "P" }, { t: T(57.7), a1: 165, kind: "P" }, { t: T(58.0), a1: -140, kind: "P" }, { t: T(58.3), a1: -95, kind: "P" }] });
+  tag("QUAKE", T(56.9), { x: W * .05, y: H * .12, c: K.red });
+  te("ప్రపంచం <b>నలుమూలలకూ</b>", T(59.4), { x: W * .03, y: H * .8, size: 4.6 });
+  WK.done();
+</script>
+</body></html>

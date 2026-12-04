@@ -1,0 +1,22 @@
+<!doctype html><html><head><meta charset="utf-8">
+<script src="gsap.min.js"></script><script src="scene.js"></script>
+<link rel="stylesheet" href="studio.css"><script src="studio.js"></script>
+<script>window.WK_AR = {"L16": 1.75};</script>
+<script src="nk.js"></script><script src="nk2.js"></script><script src="nkgeo.js"></script>
+<style>/* 20 Point_Nemo ne_l14_gyre: L14 not only people - even fish rarely come here: currents spin in a huge wheel, the South Pacific Gyre, and block nutrients from coming in */</style></head><body>
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}">
+  <div id="stage"></div>
+</div>
+<script>
+  const { W, H, D, V, u, K, tl, E, R, $, mk, place, out, show, svg, run, canvas, key, atmo, shot, enter, morph, sigwipe, head, te, tag, num, callout, list, chips, stamp, doc, ring, flash, cam,
+          chart, globe, alt, room, reentry, column, timeline, plate, NEMO } = WK;
+  const T = (x) => Math.max(0, x - 143.7);
+  atmo({ a: .7 });
+  shot("L16", { t: 0, d: 3.4, mv: "panR", in: "fade", until: T(147.1) });
+  head("NOT EVEN <b>FISH</b>", T(144.0), { y: H * .7, size: 6, until: T(147.0) });
+  chart([0, 0, W, H], T(147.1), { to: { c: [-120, -45], span: 44 }, nemo: T(147.1), gyre: T(147.6) });
+  head("SOUTH PACIFIC <b>GYRE</b>", T(151.5), { x: W * .04, y: H * .06, size: 5.4 });
+  te("<b>పోషకాలు</b> లోపలికి రావు", T(153.6), { x: W * .03, y: H * .84, size: 4.6 });
+  WK.done();
+</script>
+</body></html>

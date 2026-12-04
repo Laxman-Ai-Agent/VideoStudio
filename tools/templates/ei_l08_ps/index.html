@@ -1,0 +1,22 @@
+<!doctype html><html><head><meta charset="utf-8">
+<script src="gsap.min.js"></script><script src="scene.js"></script>
+<link rel="stylesheet" href="studio.css"><script src="studio.js"></script>
+<script>window.WK_AR = {"L05": 1.75};</script>
+<script src="ek.js"></script><script src="ek2.js"></script><script src="ekgeo.js"></script>
+<style>/* 19 Earth_Interior ei_l08_ps: L08 scientists read where the wave speed changes to judge the material inside; two kinds matter: P waves cross rock and liquid, S waves only solid and stop at liquid */</style></head><body>
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}">
+  <div id="stage"></div>
+</div>
+<script>
+  const { W, H, D, V, u, K, tl, E, R, $, mk, place, out, show, svg, run, canvas, key, atmo, shot, enter, morph, sigwipe, head, te, tag, num, callout, list, chips, stamp, doc, ring, flash, cam,
+          earth, bore, thermo, waves, convect, field, sizes, lattice, spin, kmap, plate } = WK;
+  const T = (x) => Math.max(0, x - 71.7);
+  atmo({ a: .7 });
+  shot("L05", { t: 0, d: 4.8, mv: "drift", in: "fade", until: T(76.5) });
+  head("SPEED <b>CHANGES</b> → NEW MATERIAL", T(72.0), { y: H * .72, size: 4.6, until: T(76.4) });
+  head("TWO <b>KINDS</b>", T(76.6), { align: "center", y: H * .02, size: 4.6 });
+  waves([W * .04, H * .17, W * .92, H * .8], T(76.5), { tP: T(78.4), tS: T(81.4) });
+  tag("S: SOLID ONLY", T(84.0), { x: W * .62, y: H * .9, c: K.red });
+  WK.done();
+</script>
+</body></html>

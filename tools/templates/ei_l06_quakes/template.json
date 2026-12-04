@@ -1,0 +1,13 @@
+{
+ "name": "ei_l06_quakes",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 19 Earth_Interior; reuse only when the user asks",
+  "kit": "core_kit"
+ },
+ "description": "L06 so scientists made earthquakes their eyes: a big quake's tremors travel through the inside of the Earth to every corner of the world"
+}

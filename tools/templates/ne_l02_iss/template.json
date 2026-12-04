@@ -1,0 +1,13 @@
+{
+ "name": "ne_l02_iss",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 20 Point_Nemo; reuse only when the user asks",
+  "kit": "nemo_kit"
+ },
+ "description": "L02 they are astronauts on the International Space Station; this spot is called Point Nemo - the ocean point farthest from any coast"
+}

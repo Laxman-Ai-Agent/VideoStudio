@@ -1,0 +1,13 @@
+{
+ "name": "ei_l01_hole",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 19 Earth_Interior; reuse only when the user asks",
+  "kit": "core_kit"
+ },
+ "description": "L01 the deepest hole ever dug is only 12 km; the centre is ~6,400 km down - not even 1%, only a fifth of it"
+}

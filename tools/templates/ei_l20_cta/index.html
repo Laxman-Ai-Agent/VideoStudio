@@ -1,0 +1,23 @@
+<!doctype html><html><head><meta charset="utf-8">
+<script src="gsap.min.js"></script><script src="scene.js"></script>
+<link rel="stylesheet" href="studio.css"><script src="studio.js"></script>
+<script>window.WK_AR = {"L12": 1.75};</script>
+<script src="ek.js"></script><script src="ek2.js"></script><script src="ekgeo.js"></script>
+<style>/* 19 Earth_Interior ei_l20_cta: L20 subscribe to The Dark World for science hidden under our feet; which of the four layers would you choose to see up close? tell us in the comments */</style></head><body>
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}">
+  <div id="stage"></div>
+</div>
+<script>
+  const { W, H, D, V, u, K, tl, E, R, $, mk, place, out, show, svg, run, canvas, key, atmo, shot, enter, morph, sigwipe, head, te, tag, num, callout, list, chips, stamp, doc, ring, flash, cam,
+          earth, bore, thermo, waves, convect, field, sizes, lattice, spin, kmap, plate } = WK;
+  const T = (x) => Math.max(0, x - 237.5);
+  atmo({ a: .8 });
+  shot("L12", { t: 0, d: 3.9, mv: "push", in: "fade", until: T(241.4) });
+  head("THE DARK <b>WORLD</b>", T(237.7), { align: "center", y: H * .34, size: 8.4, until: T(241.3) });
+  tag("SUBSCRIBE", T(238.9), { align: "center", y: H * .58, c: K.red, until: T(241.3) });
+  head("WHICH <b>LAYER</b> WOULD YOU VISIT?", T(241.5), { align: "center", y: H * .08, size: 5 });
+  list([["CRUST", T(242.2), "n"], ["MANTLE", T(242.6), "n"], ["OUTER CORE", T(243.0), "n"], ["INNER CORE", T(243.4), "n"]], W * .36, H * .26, { size: 5.4 });
+  te("<b>కామెంట్‌</b>లో చెప్పండి", T(246.0), { align: "center", y: H * .84, size: 4.6 });
+  WK.done();
+</script>
+</body></html>

@@ -1,0 +1,13 @@
+{
+ "name": "ei_l11_crust",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 19 Earth_Interior; reuse only when the user asks",
+  "kit": "core_kit"
+ },
+ "description": "L11 with these clues the map top to bottom: first the layer we stand on - the Crust; 5-10 km under oceans, 30-70 km under continents; thin as an apple's skin"
+}
