@@ -3,6 +3,9 @@
 Updated 2026-12-04. Phases 0-5 done, plus paper style, transitions, kinetic text, UI cards, free asset sources,
 per-video themes, quote template, timeline page (dashboard `/timeline.html`: live preview of the real templates, scene list, warnings, transport, Render button), visual-assets.json and the Visual Assets dashboard. History: `docs/CHANGELOG.md` and git log.
 
+## Thumbnail tool (2026-12-04)
+- `tools/thumb.py IMAGE "<project>/<fmt>/output"`: AI sparkle removed, 3:4 art centred on black 1080x1920, 16:9 as is, `<video title>.jpg` < 2 MB in output/ + *_Channel/. All channels. Done for Health Decode 10-13 (8 files).
+
 ## Health Decode 22-25 finals (2026-12-04)
 - 22 Fatty Liver (light cream, lobule_kit fl_*), 23 Kidney Stones (dark teal, crystal_kit ks_*), 24 Iron Anemia (light rose, heme_kit ia_*), 25 Vitamin D (dark indigo, sunray_kit vd_*): 16:9 + 9:16 finals, each its own theme (identity <=7 %), own music, Kaggle 206 stills, metadata PASS, renamed to titles, Health_Decode_Channel + README, sheet synced. Shared batch scripts in 22's scripts/.
 - Kit plates in 9:16 now crop to a wider frame (ar >= box*.75, o.fit:"contain" keeps the old fit); was a thin strip.

@@ -1,0 +1,141 @@
+"""Channel thumbnails: remove the AI sparkle watermark, frame 3:4 art on black 9:16.
+
+python tools/thumb.py IMAGE "<project>/<16x9|9x16>/output"
+Saves "<video title>.jpg" (< 2 MB) there and in the project's *_Channel folder.
+"""
+import io
+import os
+import sys
+from itertools import product
+from pathlib import Path
+
+import numpy as np
+from PIL import Image
+from scipy import ndimage
+
+ASSETS = Path(__file__).parent / "thumb_assets"
+# ponytail: fixed sparkle box per source size; a new size needs a new entry + alpha png.
+BOXES = {(1493, 2000): ("sparkle_34", 1354, 1858, 96), (2000, 1116): ("sparkle_169", 1876, 992, 86)}
+PAD, MIN_GAIN = 24, 2.0
+DEBUG = bool(os.environ.get("THUMB_DEBUG"))
+
+
+def unblend(img: np.ndarray, alpha: np.ndarray) -> np.ndarray:
+    """Reverse a semi-transparent white overlay."""
+    a = alpha[..., None]
+    return np.clip((img - a * 255) / (1 - a), 0, 255)
+
+
+def edge_score(img: np.ndarray, weight: np.ndarray) -> float:
+    gy, gx = np.gradient(img.mean(2))
+    return float((np.minimum(np.hypot(gx, gy), 40) * weight).sum() / weight.sum())
+
+
+def smooth_fill(img: np.ndarray, mask: np.ndarray, steps: int) -> np.ndarray:
+    """Harmonic inpaint: masked pixels become the average of their neighbours."""
+    out = img.copy()
+    out[mask] = img[ndimage.binary_dilation(mask, iterations=2) & ~mask].mean(0)
+    for _ in range(steps):
+        avg = (np.roll(out, 1, 0) + np.roll(out, -1, 0) + np.roll(out, 1, 1) + np.roll(out, -1, 1)) / 4
+        out[mask] = avg[mask]
+    return out
+
+
+def find_layer(region: np.ndarray, bases: list[np.ndarray]) -> tuple:
+    """Best (gain, shift, strength, stack count) of one sparkle layer in the region."""
+    def edges(base, dy, dx):
+        shifted = np.roll(base, (dy, dx), (0, 1))
+        w = np.hypot(*np.gradient(shifted))
+        return shifted, w, edge_score(region, w)
+
+    def gain(base, dy, dx, k=1.0, twice=1):
+        shifted, w, before = edges(base, dy, dx)
+        a = np.minimum(1 - (1 - shifted * k) ** twice, 0.9)
+        return before - edge_score(unblend(region, a), w), a, w
+
+    where = max(product(range(len(bases)), range(-6, 7), range(-18, 19)),
+                key=lambda c: gain(bases[c[0]], c[1], c[2])[0])
+    i, dy, dx = where
+    # twice=2: two layers exactly on top of each other
+    fits = [(*gain(bases[i], dy, dx, k, t), (dx, dy, k, t))
+            for k, t in product((0.9, 0.95, 1.0, 1.05, 1.1), (1, 2))]
+    return max(fits, key=lambda f: f[0])
+
+
+def remove_sparkle(region: np.ndarray, alpha: np.ndarray) -> np.ndarray:
+    """Remove the sparkle (some images carry two) from a padded box.
+
+    One layer is reversed exactly. Stacked layers amplify compression noise when
+    reversed, so their area is filled from the surroundings instead.
+    """
+    small = ndimage.zoom(alpha, 0.93, order=1)  # a layer that survived a resize
+    gap = alpha.shape[0] - small.shape[0]
+    bases = [np.pad(alpha, PAD), np.pad(small, (PAD + gap // 2, PAD + gap - gap // 2))]
+    out, found = region, []
+    for _ in range(2):
+        gain, a, w, how = find_layer(out, bases)
+        if gain < MIN_GAIN:
+            break
+        if DEBUG:
+            print("layer", round(gain, 1), how)
+        out = unblend(out, a)
+        found.append((a, w, how[3]))
+    if not found:
+        return region
+    if len(found) > 1 or found[0][2] > 1:
+        mask = np.logical_or.reduce([a > 0.02 for a, _, _ in found])
+        return smooth_fill(region, ndimage.binary_dilation(mask, iterations=3), 4000)
+    # the anti-aliased rim never reverses exactly: smooth just those pixels
+    ring = ndimage.binary_dilation(found[0][1] > 0.03)
+    return np.where(ring[..., None], ndimage.median_filter(out, size=(5, 5, 1)), out)
+
+
+def make_alpha(src: Path) -> None:
+    """Rebuild an alpha template from an image whose area behind the sparkle is smooth."""
+    img = np.asarray(Image.open(src).convert("RGB"), float)
+    name, x, y, n = BOXES[img.shape[1::-1]]
+    obs = img[y:y + n, x:x + n]
+    inner = np.zeros(obs.shape[:2], bool)
+    inner[2:-2, 2:-2] = True
+    bg = smooth_fill(obs, inner, 6000)
+    alpha = np.clip(((obs - bg) / (255 - bg)).mean(2), 0, 0.9)
+    alpha[alpha < 0.04] = 0
+    ASSETS.mkdir(exist_ok=True)
+    Image.fromarray(np.round(alpha * 255).astype(np.uint8)).save(ASSETS / f"{name}.png")
+
+
+def clean(src: Path) -> Image.Image:
+    img = np.array(Image.open(src).convert("RGB"), float)
+    size = img.shape[1::-1]
+    if size not in BOXES:
+        sys.exit(f"unknown thumbnail size {size}: add its watermark box to BOXES")
+    name, x, y, n = BOXES[size]
+    alpha = np.asarray(Image.open(ASSETS / f"{name}.png"), float) / 255
+    box = slice(y - PAD, y + n + PAD), slice(x - PAD, x + n + PAD)
+    img[box] = remove_sparkle(img[box], alpha)
+    out = Image.fromarray(np.round(img).astype(np.uint8))
+    if size[1] > size[0]:  # 3:4 art, centred on black 1080x1920
+        art = out.resize((1080, round(size[1] * 1080 / size[0])), Image.LANCZOS)
+        out = Image.new("RGB", (1080, 1920))
+        out.paste(art, (0, (1920 - art.height) // 2))
+    return out
+
+
+def save(img: Image.Image, out_dir: Path) -> list[Path]:
+    video = next(out_dir.glob("*.mp4"))
+    fmt, project = out_dir.parent.name.upper(), out_dir.parents[1]
+    for quality in (95, 90, 80, 70):
+        buf = io.BytesIO()
+        img.save(buf, "JPEG", quality=quality)
+        if buf.tell() < 2_000_000:
+            break
+    dirs = [out_dir, *project.glob(f"*_Channel/{fmt}")]
+    paths = [d / f"{video.stem}.jpg" for d in dirs]
+    for p in paths:
+        p.write_bytes(buf.getvalue())
+    return paths
+
+
+if __name__ == "__main__":
+    for path in save(clean(Path(sys.argv[1])), Path(sys.argv[2]).resolve()):
+        print(ascii(str(path)), path.stat().st_size)
