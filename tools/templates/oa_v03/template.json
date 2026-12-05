@@ -1,0 +1,14 @@
+{
+ "name": "oa_v03",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 31 Knee Osteoarthritis; reuse only when the user asks",
+  "kit": "joint_kit",
+  "s0": "25.4"
+ },
+ "description": "V03 it thins over years without pain, because it has no nerves; no signal reaches the brain"
+}

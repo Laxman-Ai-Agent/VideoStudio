@@ -1,0 +1,14 @@
+{
+ "name": "ut_l15",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 30 Urinary Tract Infection; reuse only when the user asks",
+  "kit": "tract_kit",
+  "s0": "198.4"
+ },
+ "description": "L15 the urge: stretch nerves in the bladder wall report fullness; normally only past half full; swollen, they say full after a few drops"
+}

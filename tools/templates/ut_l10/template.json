@@ -1,0 +1,14 @@
+{
+ "name": "ut_l10",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 30 Urinary Tract Infection; reuse only when the user asks",
+  "kit": "tract_kit",
+  "s0": "128.8"
+ },
+ "description": "L10 some bacteria even hide inside the bladder wall cells: why UTI seems to go and keeps coming back"
+}

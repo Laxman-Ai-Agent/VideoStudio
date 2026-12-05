@@ -1,0 +1,14 @@
+{
+ "name": "oa_l19",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 31 Knee Osteoarthritis; reuse only when the user asks",
+  "kit": "joint_kit",
+  "s0": "251.0"
+ },
+ "description": "L19 comment which joint or bone problem next; follow Health Decode"
+}

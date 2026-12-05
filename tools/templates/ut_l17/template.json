@@ -1,0 +1,14 @@
+{
+ "name": "ut_l17",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 30 Urinary Tract Infection; reuse only when the user asks",
+  "kit": "tract_kit",
+  "s0": "228.5"
+ },
+ "description": "L17 recap: gut E. coli climbs the short route, grips with FimH, the immune fight swells the wall: burning and urge"
+}

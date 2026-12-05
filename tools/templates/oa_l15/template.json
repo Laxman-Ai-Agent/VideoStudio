@@ -1,0 +1,14 @@
+{
+ "name": "oa_l15",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 31 Knee Osteoarthritis; reuse only when the user asks",
+  "kit": "joint_kit",
+  "s0": "205.6"
+ },
+ "description": "L15 the quadriceps on the front of the thigh stretch a little at each step and absorb the shock before the joint; strong = less load, weak = it all hits bone"
+}

@@ -1,0 +1,24 @@
+<!doctype html><html><head><meta charset="utf-8">
+<script src="gsap.min.js"></script><script src="scene.js"></script>
+<link rel="stylesheet" href="studio.css"><script src="studio.js"></script>
+<script>window.WK_AR = {"L33": 1.75, "L34": 1.75, "L35": 1.75};</script>
+<script src="fo.js"></script><script src="fo2.js"></script>
+<style>/* 29 PCOS pc_l16: L16 muscles have a way to take in sugar without insulin: moving muscles bring hidden sugar doors to the surface; repeated, insulin works again */</style></head><body>
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}">
+  <div id="stage"></div>
+</div>
+<script>
+  const { W, H, D, V, u, K, tl, E, R, $, mk, place, out, show, svg, run, canvas, key, atmo, shot, enter, morph, sigwipe, head, te, tag, num, callout, list, chips, stamp, doc, ring, flash, cam,
+          plate, follicle, hormones, pearls, loop, door, grip } = WK;
+  const T = (x) => Math.max(0, x - 199.1);
+  atmo({ a: .8 });
+  sigwipe(T(199.1), { part: "out" });
+  plate("L33", [W * .04, H * .1, W * .44, H * .58], T(199.2), { label: "MOVEMENT", c: K.or, until: T(206.2) });
+  door([W * .52, H * .1, W * .44, H * .58], T(201.6), { move: T(207.4), label: "MUSCLE CELL" });
+  plate("L34", [W * .04, H * .1, W * .44, H * .58], T(206.4), { label: "SUGAR DOORS", c: K.or, until: T(215.4) });
+  tag("NO INSULIN NEEDED", T(212.6), { x: W * .52, y: H * .74, c: K.or });
+  plate("L35", [W * .04, H * .1, W * .44, H * .58], T(215.6), { label: "EVERY DAY", c: K.gd });
+  head("INSULIN <b>WORKS</b> AGAIN", T(218.1), { x: W * .04, y: H * .74, size: 4, c: K.or });
+  WK.done();
+</script>
+</body></html>

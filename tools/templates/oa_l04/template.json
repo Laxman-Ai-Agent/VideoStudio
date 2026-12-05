@@ -1,0 +1,14 @@
+{
+ "name": "oa_l04",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 31 Knee Osteoarthritis; reuse only when the user asks",
+  "kit": "joint_kit",
+  "s0": "42.2"
+ },
+ "description": "L04 the knee: thigh bone end meets shin bone top; the ends never touch, a white smooth soft layer covers them: cartilage; slicker than ice on ice"
+}

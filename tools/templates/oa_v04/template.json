@@ -1,0 +1,14 @@
+{
+ "name": "oa_v04",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 31 Knee Osteoarthritis; reuse only when the user asks",
+  "kit": "joint_kit",
+  "s0": "35.0"
+ },
+ "description": "V04 without the cushion, load falls on the bone beneath, full of nerves; every temple step sends pain signals"
+}

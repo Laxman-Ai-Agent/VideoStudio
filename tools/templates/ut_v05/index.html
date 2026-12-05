@@ -1,0 +1,21 @@
+<!doctype html><html><head><meta charset="utf-8">
+<script src="gsap.min.js"></script><script src="scene.js"></script>
+<link rel="stylesheet" href="studio.css"><script src="studio.js"></script>
+<script>window.WK_AR = {"S07": 0.5625, "S08": 0.5625};</script>
+<script src="tr.js"></script><script src="tr2.js"></script>
+<style>/* 30 Urinary Tract Infection ut_v05: V05 holding urine on long bus trips gives bacteria time to grow; CDC: most UTIs come from gut bacteria */</style></head><body>
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}">
+  <div id="stage"></div>
+</div>
+<script>
+  const { W, H, D, V, u, K, tl, E, R, $, mk, place, out, show, svg, run, canvas, key, atmo, shot, enter, morph, sigwipe, head, te, tag, num, callout, list, chips, stamp, doc, ring, flash, cam,
+          plate, tract, ruler, pili, divide, bladder, alarm } = WK;
+  const T = (x) => Math.max(0, x - 48.3);
+  atmo({ a: .8 });
+  plate("S07", [W * .08, H * .04, W * .84, H * .4], T(48.4), { label: "LONG BUS TRIPS", c: K.gd, until: T(53.5) });
+  divide([W * .1, H * .05, W * .8, H * .42], T(51.3), { step: .5, max: 6, until: T(53.5) });
+  plate("S08", [W * .08, H * .04, W * .84, H * .4], T(53.6), { label: "CDC", c: K.cy });
+  head("FROM THE <b>GUT</b>", T(56.0), { x: W * .07, y: H * .5, size: 6, c: "#A3E635" });
+  WK.done();
+</script>
+</body></html>

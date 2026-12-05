@@ -1,0 +1,14 @@
+{
+ "name": "pc_l10",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 29 PCOS; reuse only when the user asks",
+  "kit": "follicle_kit",
+  "s0": "116.2"
+ },
+ "description": "L10 why insulin? many with PCOS, even slim, have insulin resistance: muscle and fat cells do not listen to insulin"
+}

@@ -1,0 +1,14 @@
+{
+ "name": "ut_l03",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 30 Urinary Tract Infection; reuse only when the user asks",
+  "kit": "tract_kit",
+  "s0": "30.2"
+ },
+ "description": "L03 three questions: how do bacteria get in, how do they grip the wall, why the urge after a few drops"
+}

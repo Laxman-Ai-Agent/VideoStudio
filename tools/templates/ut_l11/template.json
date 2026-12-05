@@ -1,0 +1,14 @@
+{
+ "name": "ut_l11",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 30 Urinary Tract Infection; reuse only when the user asks",
+  "kit": "tract_kit",
+  "s0": "138.3"
+ },
+ "description": "L11 holding urine long: hours with no flushing; one bacterium splits in 20-30 minutes, thousands in a few hours; going often flushes them first"
+}

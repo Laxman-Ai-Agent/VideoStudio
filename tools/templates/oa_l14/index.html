@@ -1,0 +1,22 @@
+<!doctype html><html><head><meta charset="utf-8">
+<script src="gsap.min.js"></script><script src="scene.js"></script>
+<link rel="stylesheet" href="studio.css"><script src="studio.js"></script>
+<script>window.WK_AR = {"L31": 1.75, "L32": 1.75};</script>
+<script src="jt.js"></script><script src="jt2.js"></script>
+<style>/* 31 Knee Osteoarthritis oa_l14: L14 the weight sum: each step loads the knee several times body weight; study: lose 1 kg, about 4 kg less per step; 5 kg means 20 kg */</style></head><body>
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}">
+  <div id="stage"></div>
+</div>
+<script>
+  const { W, H, D, V, u, K, tl, E, R, $, mk, place, out, show, svg, run, canvas, key, atmo, shot, enter, morph, sigwipe, head, te, tag, num, callout, list, chips, stamp, doc, ring, flash, cam,
+          plate, knee, sponge, mesh, load, quad } = WK;
+  const T = (x) => Math.max(0, x - 187.2);
+  atmo({ a: .8 });
+  sigwipe(T(187.2), { part: "out" });
+  plate("L31", [W * .04, H * .1, W * .44, H * .58], T(187.3), { label: "EVERY STEP", c: K.gd, until: T(193.6) });
+  head("SEVERAL × <b>BODY WEIGHT</b>", T(191.6), { x: W * .54, y: H * .3, size: 4, c: K.gd, until: T(193.6) });
+  plate("L32", [W * .04, H * .1, W * .44, H * .58], T(193.7), { label: "LOSE WEIGHT", c: K.cy });
+  load([W * .52, H * .1, W * .44, H * .58], T(195.2), { a1: 1, a2: 5, k1: 4, k2: 20, t1: T(198.6), t2: T(202.6), al: "BODY", kl: "KNEE / STEP", label: "PER STEP" });
+  WK.done();
+</script>
+</body></html>

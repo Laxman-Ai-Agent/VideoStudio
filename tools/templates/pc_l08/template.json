@@ -1,0 +1,14 @@
+{
+ "name": "pc_l08",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 29 PCOS; reuse only when the user asks",
+  "kit": "follicle_kit",
+  "s0": "96.6"
+ },
+ "description": "L08 too many androgens: follicles stop halfway, none grows big enough to burst"
+}

@@ -1,0 +1,14 @@
+{
+ "name": "ut_l16",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 30 Urinary Tract Infection; reuse only when the user asks",
+  "kit": "tract_kit",
+  "s0": "215.9"
+ },
+ "description": "L16 if bacteria climb to the kidneys: fever, chills, flank pain, vomiting; local fight becomes whole-body"
+}

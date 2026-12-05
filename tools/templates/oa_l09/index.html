@@ -1,0 +1,21 @@
+<!doctype html><html><head><meta charset="utf-8">
+<script src="gsap.min.js"></script><script src="scene.js"></script>
+<link rel="stylesheet" href="studio.css"><script src="studio.js"></script>
+<script>window.WK_AR = {"L21": 1.75, "L22": 1.75, "L23": 1.75};</script>
+<script src="jt.js"></script><script src="jt2.js"></script>
+<style>/* 31 Knee Osteoarthritis oa_l09: L09 they stop repairing and make net-cutting enzymes; collagen snaps, water proteins wash out; the surface turns rough like an old carpet */</style></head><body>
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}">
+  <div id="stage"></div>
+</div>
+<script>
+  const { W, H, D, V, u, K, tl, E, R, $, mk, place, out, show, svg, run, canvas, key, atmo, shot, enter, morph, sigwipe, head, te, tag, num, callout, list, chips, stamp, doc, ring, flash, cam,
+          plate, knee, sponge, mesh, load, quad } = WK;
+  const T = (x) => Math.max(0, x - 122.4);
+  atmo({ a: .8 });
+  plate("L21", [W * .04, H * .1, W * .44, H * .58], T(122.5), { label: "NET-CUTTING ENZYMES", c: "#EA580C", until: T(132.1) });
+  mesh([W * .52, H * .1, W * .44, H * .58], T(122.6), { cut: T(125.2), rough: T(133.0), label: "THE NET BREAKS" });
+  plate("L22", [W * .04, H * .1, W * .44, H * .58], T(132.2), { label: "ROUGH SURFACE", c: K.gd, until: T(134.6) });
+  plate("L23", [W * .04, H * .1, W * .44, H * .58], T(134.7), { label: "OLD CARPET", c: K.gd });
+  WK.done();
+</script>
+</body></html>

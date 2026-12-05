@@ -1,0 +1,14 @@
+{
+ "name": "pc_v04",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 29 PCOS; reuse only when the user asks",
+  "kit": "follicle_kit",
+  "s0": "29.4"
+ },
+ "description": "V04 cells ignore insulin, so insulin builds up in blood; that extra insulin pushes the theca cells harder"
+}

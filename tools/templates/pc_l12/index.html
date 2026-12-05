@@ -1,0 +1,22 @@
+<!doctype html><html><head><meta charset="utf-8">
+<script src="gsap.min.js"></script><script src="scene.js"></script>
+<link rel="stylesheet" href="studio.css"><script src="studio.js"></script>
+<script>window.WK_AR = {"L25": 1.75, "L26": 1.75};</script>
+<script src="fo.js"></script><script src="fo2.js"></script>
+<style>/* 29 PCOS pc_l12: L12 the liver's SHBG protein holds androgens; high insulin means less SHBG, more free androgens in blood */</style></head><body>
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}">
+  <div id="stage"></div>
+</div>
+<script>
+  const { W, H, D, V, u, K, tl, E, R, $, mk, place, out, show, svg, run, canvas, key, atmo, shot, enter, morph, sigwipe, head, te, tag, num, callout, list, chips, stamp, doc, ring, flash, cam,
+          plate, follicle, hormones, pearls, loop, door, grip } = WK;
+  const T = (x) => Math.max(0, x - 146.9);
+  atmo({ a: .8 });
+  sigwipe(T(146.9), { part: "out" });
+  plate("L25", [W * .04, H * .1, W * .44, H * .58], T(147.0), { label: "LIVER · SHBG", c: K.or, until: T(157.1) });
+  grip([W * .52, H * .1, W * .44, H * .58], T(149.0), { release: T(154.9), label: "SHBG HOLDS" });
+  plate("L26", [W * .04, H * .1, W * .44, H * .58], T(157.3), { label: "FREE IN BLOOD", c: K.gd });
+  head("THE <b>INNER CHAIN</b>", T(161.4), { x: W * .52, y: H * .74, size: 4.4, c: K.gd });
+  WK.done();
+</script>
+</body></html>

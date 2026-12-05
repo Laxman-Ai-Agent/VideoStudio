@@ -1,0 +1,14 @@
+{
+ "name": "oa_l11",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 31 Knee Osteoarthritis; reuse only when the user asks",
+  "kit": "joint_kit",
+  "s0": "145.4"
+ },
+ "description": "L11 so where does pain come from? the bone below: without the cushion the load hits bone, which is full of nerves and vessels"
+}

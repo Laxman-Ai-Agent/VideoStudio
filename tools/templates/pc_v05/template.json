@@ -1,0 +1,14 @@
+{
+ "name": "pc_v05",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 29 PCOS; reuse only when the user asks",
+  "kit": "follicle_kit",
+  "s0": "37.0"
+ },
+ "description": "V05 androgens stop the follicles halfway, none bursts; they line up like a string of pearls; no egg, periods go off"
+}

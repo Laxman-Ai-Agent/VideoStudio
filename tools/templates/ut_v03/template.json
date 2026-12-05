@@ -1,0 +1,14 @@
+{
+ "name": "ut_v03",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 30 Urinary Tract Infection; reuse only when the user asks",
+  "kit": "tract_kit",
+  "s0": "26.1"
+ },
+ "description": "V03 in UTI gut E. coli stick to the bladder wall like Velcro; cells call white blood cells; the wall swells red"
+}

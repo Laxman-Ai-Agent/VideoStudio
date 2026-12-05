@@ -1,0 +1,14 @@
+{
+ "name": "pc_l17",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 29 PCOS; reuse only when the user asks",
+  "kit": "follicle_kit",
+  "s0": "220.8"
+ },
+ "description": "L17 less insulin, less extra signal to the ovaries; NIH: losing 5-10 percent of body weight restarts ovulation in some; 60 kg means 3-6 kg"
+}

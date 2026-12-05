@@ -1,0 +1,14 @@
+{
+ "name": "ut_l14",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 30 Urinary Tract Infection; reuse only when the user asks",
+  "kit": "tract_kit",
+  "s0": "187.0"
+ },
+ "description": "L14 why burning: pain nerve endings in the swollen urethra and bladder walls get sensitive; urine passing sends burning signals to the brain"
+}

@@ -1,0 +1,14 @@
+{
+ "name": "oa_l18",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 31 Knee Osteoarthritis; reuse only when the user asks",
+  "kit": "joint_kit",
+  "s0": "245.4"
+ },
+ "description": "L18 knee pain or swelling not easing for weeks: see a doctor for proper tests"
+}

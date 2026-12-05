@@ -1,0 +1,14 @@
+{
+ "name": "ut_l09",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 30 Urinary Tract Infection; reuse only when the user asks",
+  "kit": "tract_kit",
+  "s0": "109.8"
+ },
+ "description": "L09 E. coli's weapon: hundreds of hair-like hooks, FimH protein at each tip grips a sugar on bladder cells; like Velcro, flow cannot shake it"
+}

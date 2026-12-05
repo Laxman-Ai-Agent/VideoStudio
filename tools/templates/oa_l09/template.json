@@ -1,0 +1,14 @@
+{
+ "name": "oa_l09",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 31 Knee Osteoarthritis; reuse only when the user asks",
+  "kit": "joint_kit",
+  "s0": "122.4"
+ },
+ "description": "L09 they stop repairing and make net-cutting enzymes; collagen snaps, water proteins wash out; the surface turns rough like an old carpet"
+}

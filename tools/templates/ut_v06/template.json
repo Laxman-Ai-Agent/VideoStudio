@@ -1,0 +1,14 @@
+{
+ "name": "ut_v06",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 30 Urinary Tract Infection; reuse only when the user asks",
+  "kit": "tract_kit",
+  "s0": "58.0"
+ },
+ "description": "V06 the urge is not a full bladder, it is a false gauge from the swollen wall; burning over two days: see a doctor"
+}

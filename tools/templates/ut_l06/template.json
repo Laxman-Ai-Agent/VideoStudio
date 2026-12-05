@@ -1,0 +1,14 @@
+{
+ "name": "ut_l06",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 30 Urinary Tract Infection; reuse only when the user asks",
+  "kit": "tract_kit",
+  "s0": "67.5"
+ },
+ "description": "L06 the bacteria come from us: mostly E. coli from our own gut, harmless there; near the urethra they start climbing"
+}

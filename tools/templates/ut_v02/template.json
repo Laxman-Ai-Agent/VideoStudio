@@ -1,0 +1,14 @@
+{
+ "name": "ut_v02",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 30 Urinary Tract Infection; reuse only when the user asks",
+  "kit": "tract_kit",
+  "s0": "8.8"
+ },
+ "description": "V02 the bladder stores urine; stretch nerves in its wall tell the brain how full; normally only past half full"
+}

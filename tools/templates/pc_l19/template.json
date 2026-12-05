@@ -1,0 +1,14 @@
+{
+ "name": "pc_l19",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 29 PCOS; reuse only when the user asks",
+  "kit": "follicle_kit",
+  "s0": "252.3"
+ },
+ "description": "L19 PCOS is not only an ovary problem: brain, pancreas, liver and ovaries out of hormone balance"
+}

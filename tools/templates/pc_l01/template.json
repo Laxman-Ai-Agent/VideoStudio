@@ -1,0 +1,14 @@
+{
+ "name": "pc_l01",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 29 PCOS; reuse only when the user asks",
+  "kit": "follicle_kit",
+  "s0": "0.0"
+ },
+ "description": "L01 8-13 of every 100 women of child-bearing age have PCOS (WHO); ovaries + hormones off balance; periods, weight"
+}

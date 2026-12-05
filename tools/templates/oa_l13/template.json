@@ -1,0 +1,14 @@
+{
+ "name": "oa_l13",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 31 Knee Osteoarthritis; reuse only when the user asks",
+  "kit": "joint_kit",
+  "s0": "167.0"
+ },
+ "description": "L13 cartilage bits float in the sac and irritate its lining; it swells and makes more fluid, the knee puffs up; still overnight it thickens: morning stiffness; rough surfaces creak"
+}

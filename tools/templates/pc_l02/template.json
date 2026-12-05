@@ -1,0 +1,14 @@
+{
+ "name": "pc_l02",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 29 PCOS; reuse only when the user asks",
+  "kit": "follicle_kit",
+  "s0": "13.4"
+ },
+ "description": "L02 the scan shows a row of small water bubbles round the ovary edge; heard often in fertility clinics; most do not know they have it"
+}

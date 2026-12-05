@@ -1,0 +1,14 @@
+{
+ "name": "oa_v05",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 31 Knee Osteoarthritis; reuse only when the user asks",
+  "kit": "joint_kit",
+  "s0": "45.6"
+ },
+ "description": "V05 by the time pain starts much of the layer is gone; study: lose 1 kg, about 4 kg less on the knee per step"
+}

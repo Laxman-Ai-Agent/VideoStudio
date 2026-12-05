@@ -1,0 +1,14 @@
+{
+ "name": "pc_l12",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 29 PCOS; reuse only when the user asks",
+  "kit": "follicle_kit",
+  "s0": "146.9"
+ },
+ "description": "L12 the liver's SHBG protein holds androgens; high insulin means less SHBG, more free androgens in blood"
+}

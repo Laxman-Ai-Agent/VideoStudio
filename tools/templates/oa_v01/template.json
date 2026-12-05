@@ -1,0 +1,14 @@
+{
+ "name": "oa_v01",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 31 Knee Osteoarthritis; reuse only when the user asks",
+  "kit": "joint_kit",
+  "s0": "0.0"
+ },
+ "description": "V01 in osteoarthritis the knee pain does not come from the worn layer but from the bone under it"
+}

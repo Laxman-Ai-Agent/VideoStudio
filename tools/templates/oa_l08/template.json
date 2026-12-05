@@ -1,0 +1,14 @@
+{
+ "name": "oa_l08",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 31 Knee Osteoarthritis; reuse only when the user asks",
+  "kit": "joint_kit",
+  "s0": "113.7"
+ },
+ "description": "L08 in osteoarthritis the balance breaks: age, weight, old injury stress the chondrocytes"
+}

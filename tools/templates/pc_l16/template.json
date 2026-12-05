@@ -1,0 +1,14 @@
+{
+ "name": "pc_l16",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 29 PCOS; reuse only when the user asks",
+  "kit": "follicle_kit",
+  "s0": "199.1"
+ },
+ "description": "L16 muscles have a way to take in sugar without insulin: moving muscles bring hidden sugar doors to the surface; repeated, insulin works again"
+}

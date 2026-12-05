@@ -1,0 +1,14 @@
+{
+ "name": "ut_l18",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 30 Urinary Tract Infection; reuse only when the user asks",
+  "kit": "tract_kit",
+  "s0": "241.4"
+ },
+ "description": "L18 all the pain of UTI is the body's answer to gut bacteria on the wrong road; burning beyond two days or fever and back pain: see a doctor"
+}

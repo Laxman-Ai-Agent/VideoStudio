@@ -1,0 +1,14 @@
+{
+ "name": "pc_v06",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 29 PCOS; reuse only when the user asks",
+  "kit": "follicle_kit",
+  "s0": "48.0"
+ },
+ "description": "V06 heard often in fertility clinics; WHO: 8-13 of 100 women; the bubbles are marks of hormones gone off, not disease lumps"
+}

@@ -1,0 +1,14 @@
+{
+ "name": "oa_v06",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 31 Knee Osteoarthritis; reuse only when the user asks",
+  "kit": "joint_kit",
+  "s0": "56.7"
+ },
+ "description": "V06 CDC: the most common type of arthritis; knee pain comes when wear reaches the bone, not when it starts"
+}

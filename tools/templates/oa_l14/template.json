@@ -1,0 +1,14 @@
+{
+ "name": "oa_l14",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 31 Knee Osteoarthritis; reuse only when the user asks",
+  "kit": "joint_kit",
+  "s0": "187.2"
+ },
+ "description": "L14 the weight sum: each step loads the knee several times body weight; study: lose 1 kg, about 4 kg less per step; 5 kg means 20 kg"
+}

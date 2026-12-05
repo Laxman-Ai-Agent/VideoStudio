@@ -1,0 +1,14 @@
+{
+ "name": "pc_l20",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 29 PCOS; reuse only when the user asks",
+  "kit": "follicle_kit",
+  "s0": "260.9"
+ },
+ "description": "L20 irregular periods or more facial hair: see a doctor for tests; comment which hormone next; follow Health Decode"
+}

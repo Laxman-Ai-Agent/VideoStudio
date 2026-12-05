@@ -1,0 +1,21 @@
+<!doctype html><html><head><meta charset="utf-8">
+<script src="gsap.min.js"></script><script src="scene.js"></script>
+<link rel="stylesheet" href="studio.css"><script src="studio.js"></script>
+<script>window.WK_AR = {"L12": 1.75};</script>
+<script src="tr.js"></script><script src="tr2.js"></script>
+<style>/* 30 Urinary Tract Infection ut_l07: L07 women's urethra about 4 cm, men's about 20 cm: a fifth of the distance; close to the anus; so UTI is far commoner in women */</style></head><body>
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}">
+  <div id="stage"></div>
+</div>
+<script>
+  const { W, H, D, V, u, K, tl, E, R, $, mk, place, out, show, svg, run, canvas, key, atmo, shot, enter, morph, sigwipe, head, te, tag, num, callout, list, chips, stamp, doc, ring, flash, cam,
+          plate, tract, ruler, pili, divide, bladder, alarm } = WK;
+  const T = (x) => Math.max(0, x - 84.4);
+  atmo({ a: .8 });
+  ruler([W * .04, H * .1, W * .44, H * .58], T(84.5), { a: ["WOMEN", 4, T(85.2)], b: ["MEN", 20, T(88.6)], ratio: "1 / 5 THE DISTANCE", rt: T(92.0) });
+  plate("L12", [W * .52, H * .1, W * .44, H * .58], T(84.6), { label: "SHORT ROUTE", c: K.cy });
+  tag("CLOSE TO THE GUT EXIT", T(96.3), { x: W * .52, y: H * .74, c: K.or, until: T(100.2) });
+  head("MORE IN <b>WOMEN</b>", T(100.6), { x: W * .52, y: H * .74, size: 4.4, c: K.gd });
+  WK.done();
+</script>
+</body></html>

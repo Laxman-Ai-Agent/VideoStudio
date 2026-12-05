@@ -1,0 +1,14 @@
+{
+ "name": "pc_v07",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 29 PCOS; reuse only when the user asks",
+  "kit": "follicle_kit",
+  "s0": "63.2"
+ },
+ "description": "V07 comment which hormone next; follow Health Decode"
+}

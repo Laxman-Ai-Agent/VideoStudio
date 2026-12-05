@@ -1,0 +1,14 @@
+{
+ "name": "oa_l12",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 31 Knee Osteoarthritis; reuse only when the user asks",
+  "kit": "joint_kit",
+  "s0": "158.9"
+ },
+ "description": "L12 the bone hardens and grows thorn-like bone spurs at the edges that block movement"
+}

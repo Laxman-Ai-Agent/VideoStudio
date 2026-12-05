@@ -1,0 +1,14 @@
+{
+ "name": "oa_l02",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 31 Knee Osteoarthritis; reuse only when the user asks",
+  "kit": "joint_kit",
+  "s0": "11.7"
+ },
+ "description": "L02 the smooth layer on the bone ends wears slowly: pain on temple steps, stiffness getting up, creaking"
+}
