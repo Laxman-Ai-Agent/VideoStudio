@@ -59,7 +59,7 @@ def checks() -> list[tuple[str, str, str]]:
         except Exception as e:  # noqa: BLE001
             bad.append(f"{t}: {type(e).__name__}")
     r.append(("ok" if not bad and GSAP.exists() else "fail", "Templates",
-              ", ".join(names) if not bad and GSAP.exists() else f"{bad or ''} gsap: {GSAP.exists()}"))
+              f"{len(names)} load" if not bad and GSAP.exists() else f"{bad or ''} gsap: {GSAP.exists()}"))
     try:  # per-video themes: every preset loads and its fonts exist (else a safe font is used)
         from .theme import build, presets
         names = list(presets())
