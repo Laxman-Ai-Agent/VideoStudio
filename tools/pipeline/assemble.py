@@ -88,7 +88,7 @@ def sfx_cues(scenes: list[tuple[int, float, str, dict]], library: Path,
     cues, cuts = [], [start for _, start, _, _ in scenes[1:]]
     for sid, start, template, params in scenes[1:]:
         kind = params.get("sfx") or ("whoosh" if template in GRAPHIC or params.get("code")
-                                     or params.get("transition") in ("wipe", "zoom") else "none")
+                                     or params.get("transition") in ("wipe", "zoom", "whip", "leak") else "none")
         if kind != "none" and (f := pick(kind, sid)):
             cues.append((max(0.0, start - (SFX_LEAD if kind == "whoosh" else 0)), f))
     last = -POP_GAP

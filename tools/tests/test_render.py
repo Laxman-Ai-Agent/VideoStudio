@@ -210,6 +210,8 @@ def test_transitions_pair_both_sides_of_each_cut():
     b = BRAND.model_copy(update={"transitions": ["wipe", "bogus"]})
     assert rnd.transitions(plan, b) == {1: ("", "wipe"), 2: ("wipe", ""), 3: ("", "")}
     assert rnd.transitions(plan, BRAND) == {1: ("", ""), 2: ("", ""), 3: ("", "")}  # no list = hard cuts
+    w = BRAND.model_copy(update={"transitions": ["whip", "leak"]})  # 2026-12-06 transitions
+    assert rnd.transitions(_plan(), w) == {1: ("", "whip"), 2: ("whip", "leak"), 3: ("leak", "")}
 
 
 def test_kinetic_and_cards_pick_by_params():

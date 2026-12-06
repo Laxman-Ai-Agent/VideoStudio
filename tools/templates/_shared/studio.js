@@ -278,8 +278,9 @@
   }
 
   // Transitions (S.trans_in / S.trans_out, set per cut by render.transitions): the whole frame moves
-  // in over the first 0.25 s and out over the last 0.2 s; both sides of a cut use the same type.
-  const TIN = 0.25, TOUT = 0.2;
+  // in over the first 0.32 s and out over the last 0.28 s; both sides of a cut use the same type.
+  // In: expo.out (fast then settling, ~bezier(.22,1,.36,1)); out: power3.in (expo.in is invisible at 30 fps); blur peaks at the cut itself, so it reads as one move.
+  const TIN = 0.32, TOUT = 0.28;
   function transitions(tl) {
     const tin = S.trans_in, tout = S.trans_out, d = S.duration;
     if (!tin && !tout) return;
@@ -292,16 +293,30 @@
     root.appendChild(panel);
     tl.set(panel, { xPercent: -101 }, 0);
     const blur = k => `blur(${(u * k).toFixed(1)}px)`, open = "circle(75% at 50% 50%)", shut = "circle(0% at 50% 50%)";
-    const IN = { blur: [{ filter: blur(2), scale: 1.06 }, { filter: blur(0), scale: 1 }],
-                 zoom: [{ filter: blur(1.5), scale: 0.82 }, { filter: blur(0), scale: 1 }],
+    const lit = k => `brightness(${k})`;
+    const IN = { blur: [{ filter: blur(4), scale: 1.06 }, { filter: blur(0), scale: 1 }],
+                 zoom: [{ filter: blur(5), scale: 0.86 }, { filter: blur(0), scale: 1 }],
                  circle: [{ clipPath: shut }, { clipPath: open }],
-                 slide: [{ xPercent: 12, opacity: 0 }, { xPercent: 0, opacity: 1 }],
+                 slide: [{ xPercent: 12, opacity: 0, filter: blur(3) }, { xPercent: 0, opacity: 1, filter: blur(0) }],
+                 whip: [{ xPercent: 35, scaleX: 1.06, filter: blur(10) }, { xPercent: 0, scaleX: 1, filter: blur(0) }],
+                 leak: [{ filter: lit(1.3), scale: 1.03 }, { filter: lit(1), scale: 1 }],
                  dip: [{ opacity: 0 }, { opacity: 1 }], flash: [{ scale: 1.08 }, { scale: 1 }] };
-    const OUT = { blur: [{ filter: blur(0), scale: 1 }, { filter: blur(2), scale: 1.06 }],
-                  zoom: [{ filter: blur(0), scale: 1 }, { filter: blur(1.5), scale: 1.25 }],
+    const OUT = { blur: [{ filter: blur(0), scale: 1 }, { filter: blur(4), scale: 1.06 }],
+                  zoom: [{ filter: blur(0), scale: 1 }, { filter: blur(5), scale: 1.18 }],
                   circle: [{ clipPath: open }, { clipPath: shut }],
-                  slide: [{ xPercent: 0, opacity: 1 }, { xPercent: -12, opacity: 0 }],
+                  slide: [{ xPercent: 0, opacity: 1, filter: blur(0) }, { xPercent: -12, opacity: 0, filter: blur(3) }],
+                  whip: [{ xPercent: 0, scaleX: 1, filter: blur(0) }, { xPercent: -35, scaleX: 1.06, filter: blur(10) }],
+                  leak: [{ filter: lit(1) }, { filter: lit(1.3) }],
                   dip: [{ opacity: 1 }, { opacity: 0 }], flash: [{ scale: 1 }, { scale: 1.08 }] };
+    if (tin === "leak" || tout === "leak") {  // warm -> cyan light sweep over the cut (screen blend), topic shifts
+      const g = document.createElement("div");
+      g.className = "leak";
+      root.appendChild(g);
+      tl.set(g, { opacity: 0 }, 0);
+      if (tin === "leak") tl.fromTo(g, { opacity: 0.85, xPercent: 0 }, { opacity: 0, xPercent: 45, duration: TIN, ease: "expo.out" }, 0);
+      if (tout === "leak") tl.fromTo(g, { opacity: 0, xPercent: -45 }, { opacity: 0.85, xPercent: 0, duration: TOUT, ease: "power3.in", immediateRender: false },
+                                     Math.max(TIN, d - TOUT));
+    }
     if (tin === "flash" || tout === "flash") {  // dramatic: a white flash over the cut (use sparingly)
       const f = document.createElement("div");
       f.className = "flash";
@@ -311,10 +326,10 @@
       if (tout === "flash") tl.fromTo(f, { opacity: 0 }, { opacity: 0.9, duration: TOUT, ease: "power2.in", immediateRender: false },
                                       Math.max(TIN, d - TOUT));
     }
-    if (IN[tin]) tl.fromTo(wrap, IN[tin][0], { ...IN[tin][1], duration: TIN, ease: "power2.out" }, 0);
+    if (IN[tin]) tl.fromTo(wrap, IN[tin][0], { ...IN[tin][1], duration: TIN, ease: "expo.out" }, 0);
     if (tin === "wipe") tl.fromTo(panel, { xPercent: 0 }, { xPercent: 101, duration: TIN, ease: "power2.in" }, 0);
     const at = Math.max(TIN, d - TOUT);
-    if (OUT[tout]) tl.fromTo(wrap, OUT[tout][0], { ...OUT[tout][1], duration: TOUT, ease: "power2.in", immediateRender: false }, at);
+    if (OUT[tout]) tl.fromTo(wrap, OUT[tout][0], { ...OUT[tout][1], duration: TOUT, ease: "power3.in", immediateRender: false }, at);
     if (tout === "wipe") tl.fromTo(panel, { xPercent: -101 }, { xPercent: 0, duration: TOUT, ease: "power2.out", immediateRender: false }, at);
   }
 
