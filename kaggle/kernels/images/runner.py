@@ -17,6 +17,9 @@ DIFFUSERS = "0.42.1"
 REPO = "Tongyi-MAI/Z-Image-Turbo"
 REV = "f332072aa78be7aecdf3ee76d5c247082da564a6"
 SEED = 42
+UPSCALE = 2  # Real-ESRGAN x2plus (BSD-3) after generation: 1344x768 -> 2688x1536, sharp on 1080p zooms; 1 = off
+ESRGAN_URL = "https://github.com/xinntao/Real-ESRGAN/releases/download/v0.2.1/RealESRGAN_x2plus.pth"
+SPANDREL = "0.4.1"  # MIT: loads the ESRGAN weights with plain torch (basicsr breaks on new torchvision)
 
 t0 = time.time()
 if not JOBS:
@@ -142,6 +145,51 @@ except Exception as e:  # report.json must exist even on failure, so the local s
     import traceback
     traceback.print_exc()
     report["error"] = f"{type(e).__name__}: {e}"[:500]
+
+
+def tiled(m, x, s: int, size: int = 512, pad: int = 16):
+    """Upscale in 512 px tiles with a 16 px overlap (T4 memory); seams are cut from the overlap."""
+    _, _, h, w = x.shape
+    y = x.new_zeros(1, 3, h * s, w * s)
+    for i in range(0, h, size):
+        for j in range(0, w, size):
+            a, b, c, d = max(i - pad, 0), max(j - pad, 0), min(i + size + pad, h), min(j + size + pad, w)
+            o = m(x[:, :, a:c, b:d])
+            i2, j2 = min(i + size, h), min(j + size, w)
+            y[:, :, i * s:i2 * s, j * s:j2 * s] = o[:, :, (i - a) * s:(i2 - a) * s, (j - b) * s:(j2 - b) * s]
+    return y
+
+
+@torch.no_grad()
+def upscale() -> None:
+    """Every written image x UPSCALE in place; a failure keeps the original sizes (images are never lost)."""
+    files = sorted(out.glob("*.png"))
+    if UPSCALE < 2 or not files:
+        return
+    t = time.time()
+    gc.collect()
+    torch.cuda.empty_cache()
+    subprocess.run([sys.executable, "-m", "pip", "install", "-q", f"spandrel=={SPANDREL}"], check=True)
+    import urllib.request
+    from spandrel import ModelLoader
+    urllib.request.urlretrieve(ESRGAN_URL, "/tmp/esrgan.pth")
+    m = ModelLoader().load_from_file("/tmp/esrgan.pth").model.to("cuda:0").half().eval()
+    for f in files:
+        x = torch.from_numpy(np.asarray(Image.open(f).convert("RGB")).copy()).permute(2, 0, 1)[None].to("cuda:0").half() / 255
+        y = tiled(m, x, UPSCALE).clamp(0, 1).mul(255).round().byte()[0].permute(1, 2, 0).cpu().numpy()
+        Image.fromarray(y).save(f)
+        report["images"].setdefault(f.stem, {})["upscaled"] = f"{y.shape[1]}x{y.shape[0]}"
+    report["upscale_s"] = round(time.time() - t, 1)
+    step(f"upscaled {len(files)} image(s) x{UPSCALE} in {report['upscale_s']} s")
+
+
+if "error" not in report:
+    try:
+        upscale()
+    except Exception as e:
+        import traceback
+        traceback.print_exc()
+        report["upscale_error"] = f"{type(e).__name__}: {e}"[:300]
 report["total_s"] = round(time.time() - t0, 1)
 (out / "report.json").write_text(json.dumps(report, indent=1))
 print(json.dumps(report, indent=1))

@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-06 Real-ESRGAN upscale of AI stills
+- Kaggle images kernel: every Z-Image still is upscaled x2 with Real-ESRGAN x2plus (spandrel, 512 px tiles, fp16 on T4) before download; an upscale failure keeps the original images (report.json upscale_error). kaggle/test_upscale.py checks the tile stitching.
+
 ## 2026-12-06 Dashboard split + automatic image QC sheets
 - ui/backend/service.py (560 lines) split: previews, thumbnails, edits and renders moved to service_render.py (re-exported, server.py unchanged).
 - kaggle/images.py prompts.json runs make the img_qc contact sheets by themselves when the stills land (tools/ still never imports kaggle/).
