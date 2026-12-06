@@ -35,3 +35,10 @@ captures/
 clips/
 kaggle/output/
 kaggle/hf_token
+
+# agent worktrees, logs, root scratch outputs
+.claude/worktrees/
+.claude/settings.local.json
+*.log
+/output/
+/thumbnails_clean/

@@ -1,0 +1,37 @@
+# Kept out of searches (ripgrep / Grep tool): huge one-line data files that would flood the context.
+map.js
+lottie.min.js
+package-lock.json
+uv.lock
+tools/tests/fixtures/
+three.min.js
+GLTFLoader.js
+ekgeo.js
+nkgeo.js
+tools/templates/epic_kit/epgeo.js
+# bundled libraries / geometry data (any kit)
+*.min.js
+*geo.js
+*_geo.js
+# archives, locks, venvs, caches, media
+docs/CHANGELOG_20*.md
+tools/.venv/
+kaggle/.venv/
+kaggle/.work/
+kaggle/output/
+tools/models/
+tools/.cache/
+**/node_modules/
+.claude/worktrees/
+_library/
+captures/
+clips/
+output/
+thumbnails_clean/
+*.log
+*.mp4
+*.mp3
+*.wav
+*.png
+*.jpg
+*.webp
