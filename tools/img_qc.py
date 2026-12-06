@@ -1,12 +1,15 @@
 """AI still QC: contact sheets for Claude's eyes, then a redo job for the stills that fail.
 
-python tools/img_qc.py sheet JOB.json            -> JOB.qc/sheet_NN.jpg (12 stills each, id under each)
-                                                   + JOB.qc/index.md (id | prompt | the narration it sits under)
+python tools/img_qc.py sheet JOB.json            -> JOB.qc/scores.json (CLIP prompt match + dark/flat check per still)
+                                                   + JOB.qc/verdict.json (automatic: the stills that fail, with reason)
+                                                   + JOB.qc/sheet_NN.jpg (12 stills each, id + score under each, red = fail)
+                                                   + JOB.qc/index.md (id | prompt | narration | auto verdict)
 python tools/img_qc.py redo JOB.json VERDICT.json -> JOB_redo.json (same Kaggle job format, failed items only,
                                                    prompts hardened for the fault); push it with kaggle/images.cmd
 
-VERDICT.json = {"29_L07": "fake text on the sign", "29_S03": "two brains"}  (Claude writes it after looking).
-Look for: letters / fake brand text, extra or fused limbs and fingers, doubled organs or subjects, wrong object
+VERDICT.json = {"29_L07": "fake text on the sign", "29_S03": "two brains"}. `sheet` writes the automatic one (CLIP
+catches wrong subjects, black / flat stills, missing files); Claude still looks at the sheets and adds what CLIP
+cannot see, then runs redo. Look for: letters / fake brand text, extra or fused limbs and fingers, doubled organs or subjects, wrong object
 for the narration (Big Ear drawn as a dish), logos, watermark, gore. Files are never deleted: the redo run
 overwrites the same name when it lands.
 """
@@ -17,9 +20,14 @@ import re
 import sys
 from pathlib import Path
 
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageStat
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 ROOT = Path(__file__).resolve().parent.parent
+# Calibrated 2026-12-06 on 962 accepted stills of 7 Kaggle jobs (docs/CHANGELOG.md): match = CLIP cosine of the still
+# with its own prompt subject, margin = match minus the best other prompt of the same job.
+MATCH_MIN, MARGIN_MIN = 0.23, -0.06
+DARK_MEAN, FLAT_STD = 10, 6  # 64x64 grey mean / stddev; darkest accepted still: mean 16, std 13
 COLS, ROWS, CELL_W = 4, 3, 480
 # fault words -> what the redo prompt adds (the job prompts already end with "Zero text, ...")
 FIXES = [
@@ -54,11 +62,52 @@ def narration_for(still: Path) -> str:
     return " / ".join(lines) or "(not used in any scene yet)"
 
 
-def sheets(job: Path) -> list[Path]:
+def subject(prompt: str) -> str:
+    return prompt.split(". Photorealistic")[0].split(". Zero text")[0]
+
+
+def dark_or_flat(im: Image.Image) -> str:
+    st = ImageStat.Stat(im.convert("L").resize((64, 64)))
+    return "near-black image" if st.mean[0] < DARK_MEAN else "flat empty image" if st.stddev[0] < FLAT_STD else ""
+
+
+def score(job: Path, clip=None) -> dict:
+    """-> {id: {match, margin, fault}}; writes JOB.qc/scores.json and JOB.qc/verdict.json (failed ids only)."""
+    items = json.loads(job.read_text("utf-8"))
+    have = [(i, f) for i in items if (f := still_path(i))]
+    res = {i["id"]: {"match": None, "margin": None, "fault": "missing still"} for i in items if not still_path(i)}
+    if have:
+        if clip is None:
+            from pipeline.config import setup_env
+            setup_env()
+            from pipeline.clipmatch import load_clip as clip
+        images, texts = clip()
+        tv = texts([subject(i["prompt"]) for i, _ in have])
+        for k in range(0, len(have), 16):
+            ims = [Image.open(f).convert("RGB") for _, f in have[k:k + 16]]
+            for n, (v, im) in enumerate(zip(images(ims), ims), start=k):
+                sims = [sum(a * b for a, b in zip(v, t)) for t in tv]
+                own = sims[n]
+                rival = max(range(len(sims)), key=lambda q: -9 if q == n else sims[q])
+                margin = own - sims[rival] if len(sims) > 1 else 1.0
+                fault = dark_or_flat(im) or (f"wrong subject: prompt match {own:.3f} < {MATCH_MIN}" if own < MATCH_MIN
+                                             else f"wrong subject: looks more like {have[rival][0]['id']}"
+                                             if margin < MARGIN_MIN else "")
+                res[have[n][0]["id"]] = {"match": round(own, 3), "margin": round(margin, 3), "fault": fault}
+    out = job.with_suffix(".qc")
+    out.mkdir(exist_ok=True)
+    (out / "scores.json").write_text(json.dumps(res, indent=1), "utf-8")
+    verdict = {k: r["fault"] for k, r in res.items() if r["fault"]}
+    (out / "verdict.json").write_text(json.dumps(verdict, indent=1), "utf-8")
+    return res
+
+
+def sheets(job: Path, scores: dict | None = None) -> list[Path]:
     items = json.loads(job.read_text("utf-8"))
     out = job.with_suffix(".qc")
     out.mkdir(exist_ok=True)
-    rows, pages, cell_h = ["| id | prompt | narration |", "|---|---|---|"], [], int(CELL_W * 9 / 16) + 26
+    scores = scores or {}
+    rows, pages, cell_h = ["| id | prompt | narration | auto |", "|---|---|---|---|"], [], int(CELL_W * 9 / 16) + 26
     per = COLS * ROWS
     for p in range(0, len(items), per):
         page = Image.new("RGB", (COLS * CELL_W, ROWS * cell_h), "#202020")
@@ -70,14 +119,18 @@ def sheets(job: Path) -> list[Path]:
                 im = Image.open(f).convert("RGB")
                 im.thumbnail((CELL_W - 8, cell_h - 30))
                 page.paste(im, (x + (CELL_W - im.width) // 2, y + 4))
-            draw.text((x + 6, y + cell_h - 22), it["id"] + ("" if f else "  MISSING"), fill="#FFD400" if f else "#FF4040")
+            sc = scores.get(it["id"], {})
+            label = it["id"] + ("" if f else "  MISSING") + (f"  {sc['match']:.2f}" if sc.get("match") is not None else "")
+            draw.text((x + 6, y + cell_h - 22), label + ("  FAIL" if sc.get("fault") and f else ""),
+                      fill="#FF4040" if sc.get("fault") or not f else "#FFD400")
         name = out / f"sheet_{p // per + 1:02d}.jpg"
         page.save(name, quality=85)
         pages.append(name)
     for it in items:
         f = still_path(it)
-        prompt = it["prompt"].split(". Photorealistic")[0].split(". Zero text")[0][:180].replace("|", "/")
-        rows.append(f"| {it['id']} | {prompt} | {(narration_for(f) if f else 'MISSING').replace('|', '/')} |")
+        prompt = subject(it["prompt"])[:180].replace("|", "/")
+        auto = (scores.get(it["id"]) or {}).get("fault", "") or ("ok" if it["id"] in scores else "")
+        rows.append(f"| {it['id']} | {prompt} | {(narration_for(f) if f else 'MISSING').replace('|', '/')} | {auto} |")
     (out / "index.md").write_text("\n".join(rows) + "\n", "utf-8")
     return pages
 
@@ -101,8 +154,13 @@ def redo(job: Path, verdict: Path) -> Path:
 
 def main(argv: list[str]) -> int:
     if len(argv) >= 2 and argv[0] == "sheet":
-        pages = sheets(Path(argv[1]))
+        job = Path(argv[1])
+        res = score(job)
+        pages = sheets(job, res)
+        bad = sum(1 for r in res.values() if r["fault"])
         print(f"{len(pages)} sheet(s): {pages[0].parent}  (index.md = prompt + narration per id)")
+        print(f"auto QC: {bad}/{len(res)} failed -> verdict.json (add what CLIP cannot see, then: redo {job} "
+              f"{pages[0].parent / 'verdict.json'})")
         return 0
     if len(argv) >= 3 and argv[0] == "redo":
         print(f"redo job: {redo(Path(argv[1]), Path(argv[2]))}")

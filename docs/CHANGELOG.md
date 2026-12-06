@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-06 Automatic AI-image QC (upgrade phase 2)
+- `img_qc.py sheet JOB.json` now also scores every still with the CLIP already used by clipmatch (openai/clip-vit-base-patch32, local, no new library; OpenCLIP not needed): match = cosine with its own prompt subject, margin = match minus the best other prompt of the job; plus near-black (grey mean < 10) / flat (std < 6) checks and missing files. Writes JOB.qc/scores.json + an automatic JOB.qc/verdict.json that `redo` reads; sheet cells show the score (red FAIL), index.md has an auto column. Kaggle runs get it automatically (kaggle/images.py already calls `sheet`).
+- Calibrated on 962 accepted stills of 7 jobs (hd16_19, hd20_21, hd22_25, hd26_28, hd29_31, ei19_ne20, tt17_ws18). Rule: match < 0.23 or margin < -0.06 = fail. Measured: 5.2 % of accepted stills flagged (the lowest ones looked at: mostly real wrong subjects, e.g. pills for platelets, a skeleton for sun rays); simulated wrong subjects caught 85 % (another prompt of the same job) / 89 % (a still of another topic). Known misses: 20_L37 fake brand text (CLIP text probe had no signal, so no text check), 21_S12 odd creature (match 0.238, margin -0.044): faces, hands and text still need Claude's look at the sheets.
 ## 2026-12-06 2.5D depth parallax
 - tools/depth.py + pipeline/depth.py: Depth-Anything-V2-Small (Apache-2.0, local CPU, transformers already installed) -> <picture folder>/depth/<name>.png; pictures unchanged.
 - tools/templates/_shared/depth.js (in every scene's studio.js): WKDepth.attach() WebGL parallax, near-to-far occlusion search (no doubled edges), GSAP-driven so frames are exact; null = fallback to the plain image.

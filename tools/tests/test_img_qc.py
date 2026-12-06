@@ -37,3 +37,46 @@ def test_redo_hardens_only_failed_items(tmp_path):
     v.write_text(json.dumps({"nope": "x"}), "utf-8")
     with pytest.raises(SystemExit):
         img_qc.redo(job, v)
+
+
+def _fake_clip():
+    """Colour -> vector, prompt word -> vector: no model download."""
+    def images(ims):
+        return [{(255, 0, 0): [1, 0, 0], (0, 0, 255): [0, 1, 0], (0, 0, 0): [0, 0, 1],
+                 (0, 255, 0): [0.6, 0.8, 0]}[im.getpixel((0, 0))] for im in ims]
+
+    def texts(txts):
+        return [[1, 0, 0] if "red" in t else [0, 1, 0] if "blue" in t else [0, 0, 1] for t in txts]
+    return images, texts
+
+
+def test_score_writes_auto_verdict_that_redo_reads(tmp_path):
+    out = tmp_path / "p" / "assets" / "ai"
+    out.mkdir(parents=True)
+    cases = {"L01": ("red", "A red apple."), "L02": ("red", "A blue sea."), "L03": ("black", "A night sky."),
+             "L04": (None, "A red car."), "L05": ("lime", "A red rose.")}
+    items = []
+    for name, (colour, prompt) in cases.items():
+        if colour:
+            im = Image.new("RGB", (32, 18), colour)
+            if colour != "black":
+                im.paste("white", (16, 0, 32, 18))  # texture, else the flat check fires
+            im.save(out / f"{name}.png")
+        items.append({"id": f"9_{name}", "prompt": prompt + " Zero text.", "name": name, "out": str(out)})
+    job = tmp_path / "job.json"
+    job.write_text(json.dumps(items), "utf-8")
+    res = img_qc.score(job, clip=_fake_clip)
+    assert res["9_L01"]["fault"] == "" and res["9_L01"]["match"] == 1
+    assert res["9_L02"]["fault"].startswith("wrong subject: prompt match 0.000")
+    assert res["9_L03"]["fault"] == "near-black image"
+    assert res["9_L04"]["fault"] == "missing still"
+    assert res["9_L05"]["fault"] == "wrong subject: looks more like 9_L02" and res["9_L05"]["margin"] < img_qc.MARGIN_MIN
+    verdict = tmp_path / "job.qc" / "verdict.json"
+    assert set(json.loads(verdict.read_text("utf-8"))) == {"9_L02", "9_L03", "9_L04", "9_L05"}
+    assert json.loads((tmp_path / "job.qc" / "scores.json").read_text("utf-8"))["9_L01"]["margin"] == 0
+    redo = json.loads(img_qc.redo(job, verdict).read_text("utf-8"))
+    assert [i["name"] for i in redo] == ["L02", "L03", "L04", "L05"]
+    assert "Follow the subject description literally" in redo[0]["prompt"]
+    img_qc.sheets(job, res)
+    idx = (tmp_path / "job.qc" / "index.md").read_text("utf-8")
+    assert "| 9_L01 | A red apple | (not used in any scene yet) | ok |" in idx and "| near-black image |" in idx
