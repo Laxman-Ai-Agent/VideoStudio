@@ -29,6 +29,7 @@ Talk to the user in Telugu (technical terms in English). Docs and code stay in E
 - `tools\.venv\Scripts\python.exe toolsatch.py setup|transcript|finish ...`: the repeated batch steps (Desktop input -> projects with md5 + pro_bass voice; align_mms JSON -> transcript; finals renamed to titles + channel README). Use these, never a new per-project copy; only kits, sequences, music, prompts stay per project
 - `tools\.venv\Scripts\python.exe tools	humb_auto.py "<project>/<fmt>" [--job JOB.json] [--pick N]`: thumbnail options from the video's stills + metadata thumbnail_text (Chrome draws Telugu) -> output/thumb_options/; sets the title-named thumbnail only when none exists (batch finish runs it)
 - `tools\.venv\Scripts\python.exe tools\source_check.py <project>/publishing/LONG/sources.txt`: Dark World links open? evidence for each NEEDS REVIEW line -> sources_check.txt (a lead, not a verdict)
+- `tools\.venv\Scripts\python.exe tools\depth.py <project>/<fmt>`: depth maps for the video's stills (2.5D parallax, `WKDepth.attach` in kit code; `studio run` makes missing ones itself)
 - `studio.cmd assets 01`: after dropping generated files named by asset id (A012.png) into drop/: match, process, validate, update visual-assets.json (no render)
 - New video: after scenes.json the run stops once more; read `work/assets_brief.md` and write `visual-assets.json` (every asset, exact prompts)
 - `studio.cmd run 01`: all stages, resumes; exit 2 = waiting (plan, asset descriptions, fact check, precheck)

@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-06 2.5D depth parallax
+- tools/depth.py + pipeline/depth.py: Depth-Anything-V2-Small (Apache-2.0, local CPU, transformers already installed) -> <picture folder>/depth/<name>.png; pictures unchanged.
+- tools/templates/_shared/depth.js (in every scene's studio.js): WKDepth.attach() WebGL parallax, near-to-far occlusion search (no doubled edges), GSAP-driven so frames are exact; null = fallback to the plain image.
+- render: scene.js `depths` (aspect-checked), depth maps in the scene cache key; studio run makes missing maps for scenes whose code or kit calls WKDepth. Measured: same render time as a plain zoom (12.5 vs 12.7 s for 4 s 720p).
+
 ## 2026-12-06 Real-ESRGAN upscale of AI stills
 - Kaggle images kernel: every Z-Image still is upscaled x2 with Real-ESRGAN x2plus (spandrel, 512 px tiles, fp16 on T4) before download; an upscale failure keeps the original images (report.json upscale_error). kaggle/test_upscale.py checks the tile stitching.
 

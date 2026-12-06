@@ -102,6 +102,13 @@ Drawn 2D graphics and 3D are not the point: use them only a little, where no pic
   Real-ESRGAN upscale. Image-to-video (LTX-Video) only when the drop clips do not cover a scene (slow: minutes per clip).
 - Measure the render time on the sample scenes before planning the whole video around a heavy effect.
 
+## 2.5D depth parallax (2026-12-06)
+Every scene has `window.WKDepth` (tools/templates/_shared/depth.js) and `S.depths[i]` (the depth map of `S.images[i]`, "" when none).
+In a kit's shot(): `const dp = WKDepth.attach(im, src(k), depthOf(k), tl, t, d, { dir: [1, .25], amt: .028 })`; when it returns
+null keep the plain background image (fallback). Near things slide past far ones: use it on pictures with a clear foreground
+(person, object, doorway), sparingly (hero / hook shots), never on flat pictures (documents, charts, maps).
+`studio run` makes the missing depth maps itself (tools/depth.py, CPU). amt above .04 starts to stretch edges.
+
 ## Craft (how it moves; Claude as motion designer, 2026-11-11)
 - Storyboard first: before writing code, one line per sequence: words -> pictures -> motion -> transition. Claude decides;
   no user approval needed for the storyboard (user, 2026-11-11). Build the video as 15-20 SEQUENCES (10-25 s, one

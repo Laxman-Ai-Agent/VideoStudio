@@ -233,6 +233,9 @@ def run_project(p: Path, final: bool = False, workers: int = 4, review: bool = F
     plan = ScenePlan.model_validate_json(scenes_json.read_text("utf-8"))
     mode = "final" if final else "preview"
     from pipeline import precheck
+    from pipeline import depth
+    if (n := depth.ensure(plan, ROOT, rnd.TEMPLATES)):  # 2.5D parallax (WKDepth): depth maps of the pictures it shows
+        print(f"  depth: {n} depth map(s) made")
     if not precheck.gate(plan, ROOT, rnd.TEMPLATES, audio, transcript.duration, None if final else p, transcript.words):  # missing pictures, broken code
         return NEEDS_USER
     from pipeline import layout_qa  # browser check of the built pages before the 480p render (finals follow a QC'd preview)

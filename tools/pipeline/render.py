@@ -20,7 +20,7 @@ from .config import BRAND, ENGINES, ROOT, TOOLS
 from .contracts import (Brand, RenderReport, Resolved, ResolvedScene, Scene, ScenePlan, SceneRender,
                         TemplateSpec, ThemeSpec, Word, Prepared)
 from .project import atomic_write
-from . import grade, textzone
+from . import depth, grade, textzone
 from .fonts import FONTS, font_css  # noqa: F401  (rnd.font_css kept for callers)
 from .theme import TRANSITIONS, transitions  # noqa: F401  (moved to theme.py 2026-11-10; render.transitions kept)
 
@@ -176,7 +176,7 @@ def plan_jobs(plan: ScenePlan, resolved: Resolved, brand: Brand, fmt: str, root:
             asset_hash += ":" + ":".join(file_hash(f) for f in layers)
         imgs = [root / f for f in s.params.get("images", [])]
         if imgs:  # pictures used inside written scene code: their content is part of the key
-            asset_hash += f":g{grade.GRADE_VERSION}:" + ":".join(file_hash(f) if f.exists() else "none" for f in imgs)
+            asset_hash += f":g{grade.GRADE_VERSION}:" + ":".join(file_hash(f) if f.exists() else "none" for f in imgs) + ":d:" + depth.key(imgs)
         raw = [root / f for f in s.params.get("files", [])]
         if raw:  # raw files for written scene code (3D models, textures): copied ungraded, content is part of the key
             asset_hash += ":raw:" + ":".join(file_hash(f) if f.exists() else "none" for f in raw)
@@ -252,7 +252,7 @@ def build(job: Job, build_dir: Path, template: str, error: str = "") -> None:
     shutil.rmtree(build_dir, ignore_errors=True)
     build_dir.mkdir(parents=True)
     shutil.copy2(GSAP, build_dir / GSAP.name)
-    (build_dir / "studio.js").write_text((SHARED / "layout.js").read_text("utf-8") + "\n" + (SHARED / "studio.js").read_text("utf-8"), "utf-8")
+    (build_dir / "studio.js").write_text("\n".join((SHARED / f).read_text("utf-8") for f in ("layout.js", "studio.js", "depth.js")), "utf-8")
     (build_dir / "studio.css").write_text(font_css(job.style.fonts.values(), build_dir) + "\n"
                                           + (SHARED / "studio.css").read_text("utf-8"), "utf-8")
     asset_name, fit = "", "cover"
@@ -285,6 +285,7 @@ def build(job: Job, build_dir: Path, template: str, error: str = "") -> None:
             shutil.copy2(g, build_dir / images[-1])
         else:
             images.append("")
+    depths = [depth.copy_for(ROOT / f, build_dir, f"img{i}_d.png") for i, f in enumerate(job.scene.params.get("images", []))]
     for src in (ROOT / f for f in job.scene.params.get("files", [])):  # raw files (3D models, textures), not graded
         if src.exists():
             shutil.copy2(src, build_dir / src.name)
@@ -302,7 +303,7 @@ def build(job: Job, build_dir: Path, template: str, error: str = "") -> None:
         ovl.append({"src": name, **pl, "w": d["asset_w"], "h": d["asset_h"], "cx": _centre_x(src)})
     scene = {"id": s.id, "w": job.w, "h": job.h, "fps": job.fps, "duration": job.duration,
              "text": s.on_screen_text, "query": s.query, "visual_type": s.visual_type, "narration": s.narration, "params": s.params,
-             "asset": asset_name, "asset2": asset2, "images": images, "fit": fit, **_dims(job.layers[0] if template == "cutout_title" else job.asset if asset_name else None),
+             "asset": asset_name, "asset2": asset2, "images": images, "depths": depths, "fit": fit, **_dims(job.layers[0] if template == "cutout_title" else job.asset if asset_name else None),
              "colors": {**st.colors, "marker": st.colors.get("highlight") or st.colors.get("accent", "")},
              "theme": st.name, "style": {"background": st.background, "text": st.text, "motion": st.motion, "captions": st.captions},
              "fonts": {"telugu": f.get("body"), "latin": f.get("body"), "heading": f.get("heading"), "script": f.get("script"), "hero": f.get("hero")},
