@@ -317,7 +317,7 @@ def test_render_phase_after_the_last_scene():
     assert service.phase(head) == "scenes"
     assert service.phase(head + "  render 16:9: done (2 scenes, 1920x1080)\n") == "assemble"
     assert service.phase(head + "  render 16:9: done (2 scenes)\n  assemble 16:9: done (music: x)\n") == "qa"
-    js = (Path(service.__file__).parents[1] / "frontend" / "timeline.js").read_text("utf-8")
+    js = (Path(service.__file__).parents[1] / "frontend" / "timeline_render.js").read_text("utf-8")
     assert "if (!d) { renderTimer = setTimeout(renderStatus" in js  # a failed poll retries instead of freezing "running"
 
 

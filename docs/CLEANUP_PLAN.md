@@ -42,3 +42,9 @@ Audit of the workspace for files that waste LLM context or disk. User media (`pr
 
 ## Listed only (never deleted)
 - `projects/*/scripts/` (user history), `captures/`, `clips/`, `output/`, `thumbnails_clean/`, `_library/`, `drop/`.
+
+## Decisions (2026-12-06, user: "you choose")
+- Deleted (all in git history): Kaggle seedvc / indicf5 / video / hybrid experiments + kernels, docs/YPP_AUDIT_2026-11-20.md,
+  27 old kaggle/.work/*.log; sheet_watch.log left (the watcher holds it open).
+- Kept: fix_paths.py, migrate_layout.py (cheap, documented), EXPLAINER_PLAN.md (referenced), kaggle/output media,
+  kaggle/.work run folders/json (job state), duplicate three.min.js (old videos load it by path).
