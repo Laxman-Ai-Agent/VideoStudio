@@ -10,7 +10,8 @@ r"""Batch steps that every new video repeated as a per-project script (setup_*, 
       Documentary pauses (pipeline/pauses.py): silence at topic changes, words + scenes shifted, music swells there.
       --auto N = after the sentence end nearest every N s; --at = original times (snapped to a word gap) : length.
   python tools/batch.py finish "<project>" ["<project>" ...]
-      Final videos renamed to metadata.json's title; <Channel>_Channel/{16X9,9X16} copies + README.txt paths.
+      Final videos renamed to metadata.json's title; <Channel>_Channel/{16X9,9X16} copies + README.txt paths;
+      no thumbnail yet -> tools/thumb_auto.py options + a default one (the user's own image replaces it via thumb.py).
 """
 from __future__ import annotations
 
@@ -146,7 +147,7 @@ def title_file(title: str) -> str:
     return re.sub(r"\s+", " ", re.sub(r'[<>:"/\\|?*]', "", title)).strip() + ".mp4"
 
 
-def finish(project: Path) -> Path:
+def finish(project: Path, auto_thumb: bool = True) -> Path:
     chan = CHANNEL_DIR.get(project.parent.name, project.parent.name.replace(" ", "_") + "_Channel")
     dw, lines = chan == "Dark_World_Channel", []
     for fmt, up, label in FMTS:
@@ -167,6 +168,13 @@ def finish(project: Path) -> Path:
             if (O / f).exists():
                 shutil.copy2(O / f, C / f)
         thumb = next(iter(sorted(O.glob("*.jpg"))), None)
+        if not thumb and auto_thumb and meta.get("thumbnail_text"):  # options + a default; the user's own replaces it
+            import thumb_auto
+            try:
+                thumb_auto.make(project / fmt)
+            except (SystemExit, Exception) as e:  # noqa: BLE001 - a thumbnail never blocks the finish
+                print(f"  thumbnail options skipped: {e}")
+            thumb = next(iter(sorted(O.glob("*.jpg"))), None)
         lines += [label, f"Video: {dst}", f"Script: {O / 'script.txt'}",
                   f"Thumbnail: {thumb or O / 'thumbnail.jpg'}" + ("" if thumb else "  (pending)")]
         if not dw:  # Dark World README: only video, script, thumbnail (user rule)

@@ -41,7 +41,7 @@ def test_finish_renames_and_writes_readme(tmp_path):
         O.mkdir(parents=True)
         (O / "final_16x9.mp4").write_bytes(b"v")
         (O / "metadata.json").write_text(json.dumps({"title": 'Typhoid: "fever"?  in Telugu'}), "utf-8")
-        readme = batch.finish(P).read_text("utf-8")
+        readme = batch.finish(P, auto_thumb=False).read_text("utf-8")
         assert (O / "Typhoid fever in Telugu.mp4").exists() and not (O / "final_16x9.mp4").exists()
         assert ("description" in readme) is not dw and "(pending)" in readme
-        assert batch.finish(P)  # second run: already renamed, still fine
+        assert batch.finish(P, auto_thumb=False)  # second run: already renamed, still fine

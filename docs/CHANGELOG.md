@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-06 Automatic thumbnails
+- tools/thumb_auto.py: up to 3 options per format from metadata thumbnail_text, the best-matching still (Kaggle prompt words) and the theme (fonts, bright highlight colour); default title-named thumbnail when none exists; batch finish runs it. test_thumb_auto.py.
+
 ## 2026-12-06 Cleanups
 - `studio.cmd sheet --overwrite <name part>`: text cells of those projects rewritten from metadata (HD 10-15 done). thumb.py syncs the sheet itself.
 - studio.py split (studio_cmds.py: theme / assets commands) - fixes a NameError in `studio.cmd assets` without visual-assets.json (project_key not imported; test_studio_cmds.py); render.py split (workers.py).
