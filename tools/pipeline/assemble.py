@@ -13,6 +13,7 @@ LUFS, TRUE_PEAK, LRA = -14.0, -1.5, 11.0
 # a brick-wall limiter at -2 dBFS after loudnorm keeps the encoded true peak under the QA limit
 PEAK_GUARD = "alimiter=limit=0.794:level=false"
 MUSIC_UNDER, SFX_UNDER, POP_UNDER = 12.0, 10.0, 16.0  # LU below the narration before ducking
+IMPACT_UNDER = 12.0  # sub drop at a documentary pause: felt, under the music swell (tools/sfx_gen.py makes them)
 # user 2026-12-03: music was inaudible at 18 LU + ratio 8; now low but heard under speech
 DUCK = "sidechaincompress=threshold=0.05:ratio=3:attack=30:release=500"
 SWELL = 2.5  # x music level in a documentary pause (+8 dB: "music rises", user 2026-12-03)
@@ -75,11 +76,12 @@ def code_beats(html: str) -> list[float]:
 
 
 def sfx_cues(scenes: list[tuple[int, float, str, dict]], library: Path,
-             templates: Path | None = None) -> list[tuple[float, Path]]:
+             templates: Path | None = None, pauses: list[tuple[float, float]] = ()) -> list[tuple[float, Path]]:
     """(id, start, template, params) per scene -> [(time, file)]. Cuts into a graphic scene, a written
     sequence (params.code) or with a wipe/zoom transition get a whoosh; `params.sfx` = "whoosh" |
     "click" | "none" overrides. Inside written sequences a soft pop marks each number / callout / stamp
-    (`params.pops` = false turns them off). Missing sfx folders = no sfx."""
+    (`params.pops` = false turns them off). A sub drop (sfx/impact) opens each documentary pause.
+    Missing sfx folders = no sfx."""
     def pick(kind: str, n: int) -> Path | None:
         d = library / "sfx" / kind
         files = sorted(f for f in d.iterdir() if f.suffix.lower() in AUDIO_EXT) if d.is_dir() else []
@@ -91,6 +93,9 @@ def sfx_cues(scenes: list[tuple[int, float, str, dict]], library: Path,
                                      or params.get("transition") in ("wipe", "zoom", "whip", "leak") else "none")
         if kind != "none" and (f := pick(kind, sid)):
             cues.append((max(0.0, start - (SFX_LEAD if kind == "whoosh" else 0)), f))
+    for k, (a, _) in enumerate(pauses):
+        if f := pick("impact", k):
+            cues.append((a + 0.05, f))
     last = -POP_GAP
     for sid, start, _, params in scenes:
         html = templates / str(params.get("code")) / "index.html" if templates and params.get("code") else None
@@ -134,7 +139,7 @@ def mix_graph(narration_lufs: float | None, length: float, music: Path | None,
     first = 2 + (1 if music else 0)
     for i, (t, f) in enumerate(sfx):
         inputs += ["-i", str(f)]
-        under = POP_UNDER if f.parent.name == "pop" else SFX_UNDER
+        under = {"pop": POP_UNDER, "impact": IMPACT_UNDER}.get(f.parent.name, SFX_UNDER)
         parts.append(f"[{first + i}:a]aresample=48000,volume={_gain(base - under, f)}dB,"
                      f"adelay={int(t * 1000)}:all=1[s{i}]")
         mixin.append(f"[s{i}]")

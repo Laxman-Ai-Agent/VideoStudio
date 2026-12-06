@@ -43,7 +43,7 @@ def test_plan_timing_images_and_lengths(tmp_path):
 
 def test_sequence_cuts_whoosh_and_numbers_pop(tmp_path):
     lib, tpl = tmp_path / "lib", tmp_path / "tpl"
-    for k in ("whoosh", "pop"):
+    for k in ("whoosh", "pop", "impact"):
         (lib / "sfx" / k).mkdir(parents=True)
         (lib / "sfx" / k / f"{k}.wav").write_bytes(b"x")
     (tpl / "s2").mkdir(parents=True)
@@ -54,6 +54,18 @@ def test_sequence_cuts_whoosh_and_numbers_pop(tmp_path):
     assert cues == [(9.85, "whoosh"), (12.5, "pop"), (15.0, "pop")]
     off = [(1, 0.0, "s1", {}), (2, 10.0, "s2", {"code": "s2", "pops": False, "sfx": "none"})]
     assert sfx_cues(off, lib, tpl) == []
+    paused = [(round(t, 2), f.parent.name) for t, f in sfx_cues(off, lib, tpl, pauses=[(3.0, 6.0)])]
+    assert paused == [(3.05, "impact")]  # a sub drop opens each documentary pause
+
+
+def test_sfx_gen_makes_original_sounds_once(tmp_path):
+    import sfx_gen
+    from scipy.io import wavfile
+    made = sfx_gen.write(tmp_path)
+    assert {f.parent.name for f in made} == {"whoosh", "pop", "impact", "click"} and len(made) == 17
+    sr, a = wavfile.read(made[0])
+    assert sr == 48000 and a.shape[1] == 2 and 0.5 < abs(a).max() / 32767 < 0.75
+    assert sfx_gen.write(tmp_path) == []  # never overwrites
 
 
 def test_pacing_flags_long_stretches_without_a_new_element(tmp_path):
