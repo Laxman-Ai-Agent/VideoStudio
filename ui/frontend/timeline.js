@@ -215,80 +215,6 @@ function setZoom(pps) {
   draw();
 }
 
-// ---- render (the same command as `studio.cmd run <id> [--final]`) ----
-let renderTimer = 0;
-const mmss = (n) => `${Math.floor(n / 60)}:${String(Math.round(n % 60)).padStart(2, "0")}`;
-let tick = 0, shown = null;
-function paintRender() {  // big clock: elapsed since the render started (ticks every second between polls)
-  const d = shown;
-  if (!d) return;
-  const el_ = d.state === "running" ? d.elapsed + Math.round((Date.now() - d.at) / 1000) : d.elapsed || 0;
-  $("rtime").textContent = mmss(el_);
-  $("rprog").style.width = d.last ? Math.min(100, (100 * el_) / d.last) + "%" : "0";
-  if (d.state === "running" && d.last) {
-    const left = d.last - el_;
-    $("rlab").textContent = left > 0 ? `Elapsed · about ${mmss(left)} left` : "Elapsed · taking longer than last time";
-  }
-  paintPop(d, el_);
-}
-// every error comes up as a red popup (the old messages were a thin line that was easy to miss)
-function showError(text, title = "Something went wrong") {
-  $("err-title").textContent = title;
-  $("err-text").textContent = String(text || "").slice(0, 900);
-  const box = $("errpop"), close = () => { box.hidden = true; document.removeEventListener("keydown", key); };
-  const key = (e) => { if (e.key === "Escape" || e.key === "Enter") close(); };
-  box.hidden = false;
-  document.addEventListener("keydown", key);
-  $("err-ok").onclick = close;
-  box.onclick = (e) => { if (e.target === box) close(); };
-  $("err-ok").focus();
-}
-window.showError = showError;
-let lastFailShown = "";
-function showRender(d) {
-  if ((d.state === "failed" || d.state === "waiting") && d.ago > 120) d = { state: "idle", tail: d.tail };  // a failure from long ago (an earlier visit) is not news
-  const last = (d.tail || []).filter((x) => x.trim()).slice(-1)[0] || "";
-  const names = { running: "Rendering", done: "Render finished", failed: "Render failed", waiting: "Waiting for you" };
-  const box = $("rbar");
-  box.className = d.state === "idle" || d.state === "done" ? "" : "show " + d.state;  // a finished render needs no bar
-  shown = { ...d, at: Date.now() };
-  $("rlab").textContent = d.state === "running" ? "Elapsed" : (names[d.state] || "") + " in";
-  $("rlast").textContent = d.last ? mmss(d.last) : "first run: unknown";
-  $("rstep").textContent = d.state === "done" ? "Done: see the project's output folder" : last.trim();
-  $("rstep").title = (d.tail || []).join("\n");
-  $("rstate").textContent = "";
-  if (d.state === "failed") {  // once per failed run
-    const key = st.pid + ":" + (d.elapsed || 0) + ":" + last;
-    if (key !== lastFailShown) { lastFailShown = key; showError(last || "The render stopped. See work/logs/ui_render.log in the project folder.", "Render failed"); }
-  }
-  $("render").disabled = d.state === "running";
-  $("render").textContent = d.state === "running" ? "Rendering..." : "Render";
-  clearInterval(tick);
-  paintRender();
-  if (d.state === "running") tick = setInterval(paintRender, 1000);
-}
-async function renderStatus() {
-  clearTimeout(renderTimer);
-  const d = await fetch(`/api/projects/${enc(st.pid)}/render`, { cache: "no-store" }).then((r) => r.json()).catch(() => null);
-  if (!d) { renderTimer = setTimeout(renderStatus, 5000); return; }  // a missed poll must not freeze the clock on "running"
-  showRender(d);
-  if (d.state === "running") renderTimer = setTimeout(renderStatus, 3000);
-}
-async function startRender() {
-  const final = $("rmode").value === "final";
-  const ask = final ? `Start the FINAL ${st.fmt} (full resolution) render now? It runs in the background and takes several minutes.`
-                    : "Start a 480p preview render now? It runs in the background.";
-  if (!confirm(ask)) return;
-  const r = await fetch(`/api/projects/${enc(st.pid)}/render?fmt=${enc(st.fmt)}${final ? "&final=1" : ""}`, { method: "POST" });
-  const d = await r.json().catch(() => ({}));
-  if (!r.ok) { showError(d.error || r.status, "Render did not start"); return; }
-  popRun = true;
-  popDone = false; popScene = 0;
-  $("rpop").hidden = false;
-  showRender(d);
-  renderStatus();
-}
-
 // ---- load a project ----
 function openEditor() { setView("preview"); setEdit(true); ed.tab = "elements"; drawEdit(); }  // big preview + every edit panel
 function setFmt(f) {
@@ -409,7 +335,7 @@ $("zout").onclick = () => setZoom(st.pps / 1.25);
 $("fit").onclick = () => setZoom(($("scroll").clientWidth - 40) / st.dur);
 $("ruler").onclick = (e) => seek((e.clientX - $("ruler").getBoundingClientRect().left) / st.pps);
 $("warnBtn").onclick = () => { st.onlyWarn = !st.onlyWarn; drawList(); };
-$("render").onclick = startRender;
+$("render").onclick = () => startRender();  // defined in timeline_render.js
 $("proj").onchange = () => load($("proj").value);
 document.querySelectorAll("#fmtSeg button").forEach((b) => (b.onclick = () => {
   setFmt(b.dataset.f);

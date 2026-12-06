@@ -128,6 +128,15 @@
         "projects/The Dark World/20__29-NOV-2026__Point_Nemo"
       ],
       "port": 3001
+    },
+    {
+      "name": "studio-ui",
+      "runtimeExecutable": "tools/.venv/Scripts/python.exe",
+      "runtimeArgs": [
+        "tools/studio.py",
+        "ui"
+      ],
+      "port": 8790
     }
   ]
 }
