@@ -24,6 +24,13 @@ def test_digits_english_scale_commas_and_noise():
     assert vals("Velcro రెండు ముక్కలు, ఒక రోజు") == []  # lone small words are not claims
 
 
+def test_english_number_words():
+    assert vals("revenue roughly seven times, half billion dollars") == [7, 0.5e9]
+    assert vals("two hundred million users") == [200e6]
+    assert vals("Voyager One, Voyager Two") == []  # names, not claims
+    assert check("seven times.", "- revenue grew seven times")["check"] == []
+
+
 def test_voyager_facts_contradiction_is_an_error():
     line = "- Voyager 1 is now about 25,900 crore km (25.9 billion km) away"
     assert inconsistent(line) and not inconsistent("- about 2,590 crore km (25.9 billion km)")

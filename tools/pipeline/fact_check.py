@@ -19,6 +19,11 @@ _UNITS = {
     "ఇరవై": 20, "ముప్పై": 30, "ముప్ఫై": 30, "నలభై": 40, "యాభై": 50, "అరవై": 60, "డెబ్బై": 70, "ఎనభై": 80,
     "తొంభై": 90, "నూట": 100, "నూరు": 100,
 }
+# English number words in the narration ("seven times", "half billion"); case-insensitive, no endings
+_EN_UNITS = dict(zip("one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen "
+                     "seventeen eighteen nineteen".split(), range(1, 20)))
+_EN_UNITS.update(dict(zip("twenty thirty forty fifty sixty seventy eighty ninety".split(), range(20, 100, 10))))
+_EN_UNITS["half"] = 0.5
 _HUNDRED = ("వందల", "వంద", "వందలు")
 _THOUSAND = ("వేల", "వెయ్యి", "వేలు", "వేయి")
 _BIG = {"లక్షల": 10**5, "లక్ష": 10**5, "లక్షలు": 10**5, "కోట్ల": 10**7, "కోటి": 10**7, "కోట్లు": 10**7}
@@ -33,6 +38,11 @@ def _word(tok: str) -> tuple[str, float] | None:
     """('unit'|'hundred'|'thousand'|'big'|'point', value) when tok is a number word (+ an allowed ending)."""
     tables = [("unit", _UNITS), ("hundred", dict.fromkeys(_HUNDRED, 100)), ("thousand", dict.fromkeys(_THOUSAND, 1000)),
               ("big", _BIG), ("point", dict.fromkeys(_POINT, 0))]
+    low = tok.lower()
+    if low in _EN_UNITS:
+        return "unit", _EN_UNITS[low]
+    if low in ("hundred", "hundreds"):
+        return "hundred", 100
     best = None
     for kind, table in tables:
         for w, v in table.items():
@@ -98,7 +108,8 @@ _NUM_EN = re.compile(r"(\d[\d,]*(?:\.\d+)?)\s*(thousand|lakhs?|million|crores?|b
 
 def fact_numbers(line: str) -> list[float]:
     """Values in a facts.md line, scale words applied (25.9 billion -> 2.59e10)."""
-    return [float(n.replace(",", "")) * _EN_SCALE.get((s or "").lower(), 1) for n, s in _NUM_EN.findall(line)]
+    vals = [float(n.replace(",", "")) * _EN_SCALE.get((s or "").lower(), 1) for n, s in _NUM_EN.findall(line)]
+    return vals + [v for v, _ in parse_te(line)]  # "seven times", "half a billion" in the facts too
 
 
 _PAIR = re.compile(r"(\d[\d,]*(?:\.\d+)?)\s*(thousand|lakhs?|million|crores?|billion|trillion)\b[^()\n]{0,20}"

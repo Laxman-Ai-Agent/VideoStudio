@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-06 Fact check: English number words
+- parse_te reads "seven times", "half billion", "two hundred million" (names like Voyager One stay out); facts.md lines are parsed the same way.
+
 ## 2026-12-06 Pacing gate
 - Preview runs stop when a written sequence has > 8 s with nothing new (precheck.HARD_STILL; work/pacing.ok overrides); 5-8 s still only warns; finals only warn.
 
