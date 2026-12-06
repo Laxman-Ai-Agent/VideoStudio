@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-06 Sources link check (Dark World)
+- tools/source_check.py publishing/*/sources.txt: opens every link in headless Chrome (tools/fetch_pages.mjs), lists dead links, and for each NEEDS REVIEW line names the linked pages holding its numbers and key words -> sources_check.txt (sources.txt untouched). CLAIM/SOURCE/URL/STATUS blocks are matched against their own links.
+
 ## 2026-12-06 Hook check
 - precheck.hook (warning in every run): something on screen by 0.5 s, >= 3 visual changes in the first 5 s, and a question, number or twist word in the first 5 s of narration.
 
