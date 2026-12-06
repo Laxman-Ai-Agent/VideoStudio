@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-06 Dashboard split + automatic image QC sheets
+- ui/backend/service.py (560 lines) split: previews, thumbnails, edits and renders moved to service_render.py (re-exported, server.py unchanged).
+- kaggle/images.py prompts.json runs make the img_qc contact sheets by themselves when the stills land (tools/ still never imports kaggle/).
+
 ## 2026-12-06 Stale picture paths fixed (Dark World 06-09)
 - tools/fix_paths.py PROJECT_DIR: missing file paths in <fmt>/work/*.json repointed to the one same-name file inside the project (.bak kept). Ran on 06-09: 0 missing images left (was 187).
 

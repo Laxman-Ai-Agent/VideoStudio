@@ -120,6 +120,11 @@ def main() -> int:
         else:
             print(f"  {j['id']}: FAILED ({report.get('error')})")
     print(f"  {n}/{len(jobs)} image(s) written to {a.out or sorted({str(f) for f, _ in dests.values()})}")
+    qc = HERE.parent / "tools" / "img_qc.py"  # optional: contact sheets for the AI-image check (Kaggle never needed by tools/)
+    if n and a.project.endswith(".json") and qc.exists():
+        import subprocess
+        import sys
+        subprocess.run([sys.executable, str(qc), "sheet", a.project], check=False)
     if n == len(jobs):
         MARKER.unlink(missing_ok=True)
         if not a.out and not a.project.endswith(".json"):
