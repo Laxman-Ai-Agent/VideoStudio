@@ -31,7 +31,13 @@ marketing post, agency reel, infographic reel, business reel) + two sample photo
 
 ## Every video its own look (user, 2026-11-10)
 - No fixed template: topic decides style, story decides editing; consistent inside a video, different between videos
-  (max ~30% alike the previous videos; earlier videos are references to avoid, never defaults).
+  (max 10% alike the last videos, `identity.py` MAX_SIMILAR; earlier videos are references to avoid, never defaults).
+- 100% fresh design (user, 2026-12-06): before planning scenes, read the script's mood, topic and pacing and invent a
+  visual identity for this video only: own layouts, info-cards, callouts and compositions; a topic-driven high-contrast
+  palette and font hierarchy (dark / cinematic backgrounds where they fit, clean negative space); bespoke transitions,
+  camera moves and kinetic type. Never copy layouts, palettes, font pairs, card styles or motion presets from earlier
+  videos. Channel brand (watermark, a chosen mode's base look) stays; everything else is new. Goal: a custom-directed
+  high-end documentary, never a template clone.
 - Per video: fonts, heading design, word animation, palette, background, camera move, transition set, chosen from the
   topic and tone (Claude writes the project `theme.json` with `motion` + `direction`, see plan brief).
 - Visual kinds by topic, never all at once: geopolitics footage/maps/data; science diagrams/2D animation; history
