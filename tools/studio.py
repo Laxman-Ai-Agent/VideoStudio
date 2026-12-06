@@ -233,7 +233,7 @@ def run_project(p: Path, final: bool = False, workers: int = 4, review: bool = F
     plan = ScenePlan.model_validate_json(scenes_json.read_text("utf-8"))
     mode = "final" if final else "preview"
     from pipeline import precheck
-    if not precheck.gate(plan, ROOT, rnd.TEMPLATES, audio, transcript.duration):  # missing pictures, broken code
+    if not precheck.gate(plan, ROOT, rnd.TEMPLATES, audio, transcript.duration, None if final else p):  # missing pictures, broken code
         return NEEDS_USER
     from pipeline import layout_qa  # browser check of the built pages before the 480p render (finals follow a QC'd preview)
     if not final and not layout_qa.gate(p, [f for f in ("16:9", "9:16") if f in brand.formats and (not only or f == only)]):

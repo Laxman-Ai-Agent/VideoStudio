@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-06 Pacing gate
+- Preview runs stop when a written sequence has > 8 s with nothing new (precheck.HARD_STILL; work/pacing.ok overrides); 5-8 s still only warns; finals only warn.
+
 ## 2026-12-06 Automatic thumbnails
 - tools/thumb_auto.py: up to 3 options per format from metadata thumbnail_text, the best-matching still (Kaggle prompt words) and the theme (fonts, bright highlight colour); default title-named thumbnail when none exists; batch finish runs it. test_thumb_auto.py.
 

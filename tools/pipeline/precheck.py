@@ -75,7 +75,8 @@ def check(plan, root: Path, templates: Path, audio_len: float | None, transcript
 
 _ANY_T = re.compile(r"\bT\(([\d.]+)\)")
 _SHOT_T = re.compile(r"\bt:\s*([\d.]+)")
-MAX_STILL = 5.0  # s: user brief 2026-12-06, a visible change every 3-5 s
+MAX_STILL = 5.0  # s: user brief 2026-12-06, a visible change every 3-5 s (warning)
+HARD_STILL = 8.0  # s: longer than this stops a preview run until fixed or work/pacing.ok
 
 
 def pacing(plan, templates: Path, max_gap: float = MAX_STILL) -> list[str]:
@@ -99,8 +100,9 @@ def pacing(plan, templates: Path, max_gap: float = MAX_STILL) -> list[str]:
     return warn
 
 
-def gate(plan, root: Path, templates: Path, audio: Path, transcript_len: float) -> bool:
-    """Check + print for `studio run` before any render; False = stop. Pacing only warns."""
+def gate(plan, root: Path, templates: Path, audio: Path, transcript_len: float, project: Path | None = None) -> bool:
+    """Check + print for `studio run` before any render; False = stop. Pacing warns over MAX_STILL and, when
+    `project` is given (preview runs), stops over HARD_STILL unless work/pacing.ok exists."""
     from .qa import duration
     problems, slow = check(plan, root, templates, duration(audio), transcript_len), pacing(plan, templates)
     print(f"  precheck: {len(problems)} problem(s), {len(slow)} slow stretch(es) > {MAX_STILL:.0f} s")
@@ -110,4 +112,8 @@ def gate(plan, root: Path, templates: Path, audio: Path, transcript_len: float) 
         print(f"    {e}")
     if problems:
         print("  STOP: fix the problems above, then run again.")
-    return not problems
+    frozen = pacing(plan, templates, HARD_STILL) if project and not (project / "work" / "pacing.ok").exists() else []
+    if frozen and not problems:
+        print(f"  STOP: {len(frozen)} stretch(es) over {HARD_STILL:.0f} s with nothing new: add a beat (callout, number,"
+              " plate, cam move) in those sequences, or create work/pacing.ok, then run again.")
+    return not problems and not frozen

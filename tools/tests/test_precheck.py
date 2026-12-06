@@ -62,3 +62,16 @@ def test_pacing_flags_long_stretches_without_a_new_element(tmp_path):
     plan = _plan([_scene(1, 0, 12, code="s1")])
     assert precheck.pacing(plan, tmp_path) == ["scene 1 (s1): nothing new 5.0-12.0 s (7.0 s)"]
     assert precheck.pacing(plan, tmp_path, max_gap=8) == []
+
+
+def test_gate_stops_preview_on_long_static_stretch_until_ok(tmp_path, monkeypatch):
+    (tmp_path / "s1").mkdir()
+    (tmp_path / "s1" / "index.html").write_text(SEQ, "utf-8")  # nothing new 5.0-14.0 s
+    plan = _plan([_scene(1, 0, 14, code="s1", names=["L01", "L02"])])
+    monkeypatch.setattr("pipeline.qa.duration", lambda f: 14.0)
+    proj = tmp_path / "p"
+    (proj / "work").mkdir(parents=True)
+    assert precheck.gate(plan, tmp_path, tmp_path, tmp_path / "a.mp3", 14.0) is True  # final: warning only
+    assert precheck.gate(plan, tmp_path, tmp_path, tmp_path / "a.mp3", 14.0, proj) is False
+    (proj / "work" / "pacing.ok").write_text("fine", "utf-8")
+    assert precheck.gate(plan, tmp_path, tmp_path, tmp_path / "a.mp3", 14.0, proj) is True
