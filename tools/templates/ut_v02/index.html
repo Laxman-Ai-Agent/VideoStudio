@@ -1,7 +1,7 @@
 <!doctype html><html><head><meta charset="utf-8">
 <script src="gsap.min.js"></script><script src="scene.js"></script>
 <link rel="stylesheet" href="studio.css"><script src="studio.js"></script>
-<script>window.WK_AR = {};</script>
+<script>window.WK_AR = {"S02": 0.5714};</script>
 <script src="tr.js"></script><script src="tr2.js"></script>
 <style>/* 30 Urinary Tract Infection ut_v02: V02 the bladder stores urine; stretch nerves in its wall tell the brain how full; normally only past half full */</style></head><body>
 <div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}">
@@ -13,8 +13,10 @@
   const T = (x) => Math.max(0, x - 8.8);
   atmo({ a: .8 });
   sigwipe(T(8.8), { part: "out" });
-  bladder([W * .1, H * .05, W * .8, H * .42], T(8.9), { lv: [[T(8.9), .25], [T(22.4), .62]], label: "BLADDER" });
+  bladder([W * .1, H * .05, W * .8, H * .42], T(8.9), { lv: [[T(8.9), .25]], label: "BLADDER", until: T(15.8) });
+  plate("S02", [W * .08, H * .04, W * .84, H * .4], T(15.9), { label: "STRETCH NERVES", c: K.cy, until: T(21.6) });
   head("STRETCH <b>NERVES</b>", T(16.4), { x: W * .07, y: H * .52, size: 5.4, c: K.cy, until: T(21.6) });
+  bladder([W * .1, H * .05, W * .8, H * .42], T(21.7), { lv: [[T(21.7), .3], [T(22.4), .62]], label: "BLADDER" });
   tag("OVER HALF FULL → SIGNAL", T(22.4), { x: W * .07, y: H * .52, c: K.cy });
   WK.done();
 </script>

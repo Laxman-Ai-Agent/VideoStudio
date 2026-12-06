@@ -1,7 +1,7 @@
 <!doctype html><html><head><meta charset="utf-8">
 <script src="gsap.min.js"></script><script src="scene.js"></script>
 <link rel="stylesheet" href="studio.css"><script src="studio.js"></script>
-<script>window.WK_AR = {"L26": 1.75};</script>
+<script>window.WK_AR = {"L03": 1.75, "L26": 1.75};</script>
 <script src="jt.js"></script><script src="jt2.js"></script>
 <style>/* 31 Knee Osteoarthritis oa_l11: L11 so where does pain come from? the bone below: without the cushion the load hits bone, which is full of nerves and vessels */</style></head><body>
 <div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}">
@@ -12,7 +12,8 @@
           plate, knee, sponge, mesh, load, quad } = WK;
   const T = (x) => Math.max(0, x - 145.4);
   atmo({ a: .8 });
-  head("PAIN FROM <b>WHERE</b>?", T(145.6), { x: W * .5, y: H * .38, size: 5.6, c: K.gd, align: "center", until: T(150.6) });
+  plate("L03", [W * .04, H * .1, W * .44, H * .58], T(145.5), { label: "NO NERVES IN CARTILAGE", c: K.cy, until: T(150.6) });
+  head("PAIN FROM <b>WHERE</b>?", T(145.8), { x: W * .54, y: H * .3, size: 5, c: K.gd, until: T(150.6) });
   knee([W * .04, H * .1, W * .44, H * .58], T(150.7), { wear: T(150.7), wd: .1, grind: T(153.2), pain: T(151.2), label: "THE BONE BELOW" });
   plate("L26", [W * .52, H * .1, W * .44, H * .58], T(156.2), { label: "NERVES · VESSELS", c: "#EA580C" });
   tag("NO CUSHION", T(153.2), { x: W * .52, y: H * .74, c: K.cy });

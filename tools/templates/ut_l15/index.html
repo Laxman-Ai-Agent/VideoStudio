@@ -12,8 +12,8 @@
           plate, tract, ruler, pili, divide, bladder, alarm } = WK;
   const T = (x) => Math.max(0, x - 198.4);
   atmo({ a: .8 });
-  head("WHY THE <b>URGE</b>?", T(198.6), { x: W * .54, y: H * .12, size: 4.6, c: K.cy, until: T(203.5) });
-  plate("L27", [W * .04, H * .1, W * .44, H * .58], T(203.6), { label: "STRETCH NERVES", c: K.cy, until: T(210.6) });
+  head("WHY THE <b>URGE</b>?", T(198.6), { x: W * .54, y: H * .3, size: 4.6, c: K.cy, until: T(203.5) });
+  plate("L27", [W * .04, H * .1, W * .44, H * .58], T(198.7), { label: "STRETCH NERVES", c: K.cy, until: T(210.6) });
   bladder([W * .52, H * .1, W * .44, H * .58], T(203.8), { lv: [[T(203.8), .2], [T(207.6), .65], [T(210.6), .12]], false: T(212.9), label: "FULLNESS GAUGE" });
   plate("L28", [W * .04, H * .1, W * .44, H * .58], T(210.7), { label: "FALSE 'FULL'", c: "#F43F5E" });
   WK.done();

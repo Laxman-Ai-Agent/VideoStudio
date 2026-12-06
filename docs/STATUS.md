@@ -1,7 +1,13 @@
 # Status
 
-Updated 2026-12-04. Phases 0-5 done, plus paper style, transitions, kinetic text, UI cards, free asset sources,
+Updated 2026-12-06. Phases 0-5 done, plus paper style, transitions, kinetic text, UI cards, free asset sources,
 per-video themes, quote template, timeline page (dashboard `/timeline.html`: live preview of the real templates, scene list, warnings, transport, Render button), visual-assets.json and the Visual Assets dashboard. History: `docs/CHANGELOG.md` and git log.
+
+## Health Decode 29-31 (2026-12-06) - FINALS DONE
+- 29 PCOS (light pearl ivory, follicle_kit pc_), 30 UTI (dark midnight flow, tract_kit ut_), 31 Knee Osteoarthritis (light glacier collagen, joint_kit oa_). From Desktop input / input - 2 / input - 3, originals moved (md5), pro_bass 1.15x, script words + align_mms.
+- Scripts in 29's scripts/ (setup_29_31, fork3, make_parts + parts_pc/ut/oa.js, setup_themes, make_prompts, make_music, make_metadata + meta_text, finish_channel). Identity <= 9 %. Own music. desc_check PASS (CDC pages 403 -> not listed as sources).
+- Kaggle ONE run, 141 stills (kaggle/.work/hd29_31.json), all usable. 480p QC: 4 heading-only moments filled. Finals 6/6 QA PASS, renamed, channel folders, sheet synced. Thumbnails pending (user).
+- Lesson: a final batch started with `&` inside a foreground shell died with the session; run batches with run_in_background.
 
 ## Health Decode 26-28 (2026-12-04) - FINALS DONE
 - 26 Vitamin B12 (light ice-white nerve wiring, myelin_kit vb_), 27 Gastritis + Ulcer (dark plum acid cave, mucus_kit gu_), 28 Gallstones (light porcelain sand bile, bile_kit gs_). From Desktop input / input - 2 / input - 3, originals moved (md5), pro_bass 1.15x, script words + align_mms.

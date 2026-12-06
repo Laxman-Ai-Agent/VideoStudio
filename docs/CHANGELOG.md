@@ -5,6 +5,7 @@
 - Stills landed (154), rebuild + QA, 480p previews PASS, 1080p finals for 16:9 + 9:16 of 26/27/28, renamed to titles, channel folders, sheet synced.
 
 ## 2026-12-04 Health Decode 26-28 build
+- Projects 29 PCOS, 30 UTI, 31 Knee Osteoarthritis: three new kits (follicle_kit, tract_kit, joint_kit), written sequences pc_/ut_/oa_, Kaggle hd29_31, 6 finals.
 - Projects 26 Vitamin B12, 27 Gastritis Ulcer, 28 Gallstones: audio, alignment, three new kits (myelin_kit, mucus_kit, bile_kit), written sequences, themes, music, metadata; Kaggle stills job hd26_28.
 
 ## 2026-12-04
