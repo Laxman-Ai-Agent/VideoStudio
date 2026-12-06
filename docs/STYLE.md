@@ -82,3 +82,16 @@ narration, assets and scene length; never every effect on every scene. Merges wi
   user says so. Visuals follow the spoken words; motion graphics carry images; heavy motion.
 - The full catalog (23 word / moment categories, their motion and where the image goes, rules across all of them):
   `.claude/skills/my-editor/motion.md`.
+
+## AI image prompts (Kaggle Z-Image, 2026-12-06)
+- Order, one sentence each: subject + action -> environment + scale -> composition + free space -> light + palette
+  -> camera + render style -> negatives. One subject idea per prompt; the subject sentence comes first (CLIP QC scores it).
+- Composition: one single wide frame of the asked aspect, never split-screen, collage, grid, diptych, panels or a frame
+  border. Subject off-centre with 25-30 % clean negative space (left, right or top third) for overlays; bottom band
+  free for captions.
+- Background follows the video's mode: dark modes (Dark World, cinematic, healthcare, dark HD themes) = deep dark
+  void + rim light; light modes (Health Decode light themes) stay light. Never force dark on a light theme.
+- Never a writing thing as the subject: no sign, label, chart, graph, title, poster, book page, screen with text,
+  newspaper, banner, packaging. Show the physical thing or an abstract shape (glow, waveform, structure) instead.
+- Every prompt ends with: "Pure visual imagery completely free of any letters, numbers, symbols, labels, watermarks, or frames."
+- Check before the Kaggle push: `img_qc.py lint JOB.json` (wording only, no model).

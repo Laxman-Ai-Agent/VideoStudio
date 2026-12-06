@@ -54,7 +54,8 @@ def test_score_writes_auto_verdict_that_redo_reads(tmp_path):
     out = tmp_path / "p" / "assets" / "ai"
     out.mkdir(parents=True)
     cases = {"L01": ("red", "A red apple."), "L02": ("red", "A blue sea."), "L03": ("black", "A night sky."),
-             "L04": (None, "A red car."), "L05": ("lime", "A red rose.")}
+             "L04": (None, "A red car."), "L05": ("lime", "A red rose."), "L06": ("blue", "A blue wave."),
+             "L07": ("red", "A red apple again.")}
     items = []
     for name, (colour, prompt) in cases.items():
         if colour:
@@ -65,18 +66,45 @@ def test_score_writes_auto_verdict_that_redo_reads(tmp_path):
         items.append({"id": f"9_{name}", "prompt": prompt + " Zero text.", "name": name, "out": str(out)})
     job = tmp_path / "job.json"
     job.write_text(json.dumps(items), "utf-8")
-    res = img_qc.score(job, clip=_fake_clip)
+    def ocr():  # blue stills carry fake writing
+        return lambda im: [("SALE 50", 0.95), ("x", 0.99)] if im.getpixel((0, 0)) == (0, 0, 255) else [("ab", 0.4)]
+    res = img_qc.score(job, clip=_fake_clip, ocr=ocr)
     assert res["9_L01"]["fault"] == "" and res["9_L01"]["match"] == 1
     assert res["9_L02"]["fault"].startswith("wrong subject: prompt match 0.000")
     assert res["9_L03"]["fault"] == "near-black image"
     assert res["9_L04"]["fault"] == "missing still"
     assert res["9_L05"]["fault"] == "wrong subject: looks more like 9_L02" and res["9_L05"]["margin"] < img_qc.MARGIN_MIN
     verdict = tmp_path / "job.qc" / "verdict.json"
-    assert set(json.loads(verdict.read_text("utf-8"))) == {"9_L02", "9_L03", "9_L04", "9_L05"}
+    assert res["9_L06"]["fault"] == "fake text on the still: SALE 50"
+    assert res["9_L07"]["fault"] == "looks the same as 9_L01"
+    assert set(json.loads(verdict.read_text("utf-8"))) == {"9_L02", "9_L03", "9_L04", "9_L05", "9_L06", "9_L07"}
     assert json.loads((tmp_path / "job.qc" / "scores.json").read_text("utf-8"))["9_L01"]["margin"] == 0
     redo = json.loads(img_qc.redo(job, verdict).read_text("utf-8"))
-    assert [i["name"] for i in redo] == ["L02", "L03", "L04", "L05"]
+    assert [i["name"] for i in redo] == ["L02", "L03", "L04", "L05", "L06", "L07"]
+    assert "different composition" in redo[-1]["prompt"] and "no writing anywhere" in redo[-2]["prompt"]
     assert "Follow the subject description literally" in redo[0]["prompt"]
     img_qc.sheets(job, res)
     idx = (tmp_path / "job.qc" / "index.md").read_text("utf-8")
     assert "| 9_L01 | A red apple | (not used in any scene yet) | ok |" in idx and "| near-black image |" in idx
+
+
+def test_lint_prompt_rules(tmp_path):
+    ok = "A lone lighthouse on black rocks, deep navy void, subject on the right third. " + img_qc.SUFFIX
+    items = [{"id": "a", "prompt": ok},
+             {"id": "b", "prompt": "A hospital sign glowing at night. " + img_qc.SUFFIX},
+             {"id": "c", "prompt": "Split-screen of two lungs. Zero text, no labels."}]
+    job = tmp_path / "j.json"
+    job.write_text(json.dumps(items), "utf-8")
+    bad = img_qc.lint(job)
+    assert set(bad) == {"b", "c"} and "writing as subject: 'sign'" in bad["b"]
+    assert bad["c"] == ["not one frame: 'Split-screen'", "missing the no-text suffix"]
+    assert img_qc.subject(ok) == "A lone lighthouse on black rocks, deep navy void, subject on the right third"
+
+
+def test_soft_still_fails(monkeypatch):
+    sharp = Image.new("L", (64, 64), 0)
+    sharp.paste(255, (0, 0, 32, 64))
+    soft = Image.linear_gradient("L").resize((64, 64))
+    monkeypatch.setattr(img_qc, "SHARP_MIN", 50)
+    assert img_qc.pixel_fault(sharp.convert("RGB")) == ""
+    assert img_qc.pixel_fault(soft.convert("RGB")).startswith("soft / blurry image")

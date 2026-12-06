@@ -28,6 +28,9 @@ ROOT = Path(__file__).resolve().parent.parent
 # with its own prompt subject, margin = match minus the best other prompt of the same job.
 MATCH_MIN, MARGIN_MIN = 0.23, -0.06
 DARK_MEAN, FLAT_STD = 10, 6  # 64x64 grey mean / stddev; darkest accepted still: mean 16, std 13
+DUP_MIN = 0.98      # CLIP image-image cosine: above = the same picture again (19 Stroke had 6 near-identical brains)
+SHARP_MIN = 0   # Laplacian variance on the 960 px grey still: below = soft / blurry
+TEXT_CONF, TEXT_CHARS = 0.8, 3  # RapidOCR line confidence + letters/digits in it: readable fake text
 COLS, ROWS, CELL_W = 4, 3, 480
 # fault words -> what the redo prompt adds (the job prompts already end with "Zero text, ...")
 FIXES = [
@@ -36,6 +39,8 @@ FIXES = [
     (r"limb|finger|hand|arm|leg|anatom|fused|extra", "Anatomically correct people, natural hands with five "
      "fingers, two arms, two legs, nothing fused or duplicated."),
     (r"two |double|duplicate|twin|second", "Exactly one main subject, shown once, no duplicates or mirrored copies."),
+    (r"soft|blur", "Tack-sharp focus on the main subject, crisp fine detail."),
+    (r"same as", "A clearly different composition, camera angle and framing from the other stills of this video."),
     (r"creature|monster|odd|weird|scary|gore", "Calm, realistic, nothing grotesque, no creatures, no gore."),
     (r"wrong|not a|should be|instead", "Follow the subject description literally."),
 ]
@@ -62,16 +67,62 @@ def narration_for(still: Path) -> str:
     return " / ".join(lines) or "(not used in any scene yet)"
 
 
+SUFFIX = "Pure visual imagery completely free of any letters, numbers, symbols, labels, watermarks, or frames."
+WRITING = r"\b(signs?|signboards?|labels?|charts?|graphs?|titles?|posters?|banners?|newspapers?|book pages?|packaging|text)\b"
+COLLAGE = r"\b(split[- ]screen|collage|grid of|diptych|triptych|panels|side[- ]by[- ]side)\b"
+
+
+def lint(job: Path) -> dict:
+    """Prompt wording faults before a Kaggle push (docs/STYLE.md "AI image prompts"): {id: [faults]}."""
+    bad = {}
+    for it in json.loads(job.read_text("utf-8")):
+        p, faults = it["prompt"], []
+        if m := re.search(WRITING, subject(p), re.I):
+            faults.append(f"writing as subject: '{m.group(0)}'")
+        if m := re.search(COLLAGE, p, re.I):
+            faults.append(f"not one frame: '{m.group(0)}'")
+        if not p.rstrip().endswith(SUFFIX):
+            faults.append("missing the no-text suffix")
+        if faults:
+            bad[it["id"]] = faults
+    return bad
+
+
 def subject(prompt: str) -> str:
-    return prompt.split(". Photorealistic")[0].split(". Zero text")[0]
+    """The prompt before its style / negative part (what CLIP scores and the sheets show)."""
+    return re.split(r"\. (?:Photorealistic|Zero text|No text|Pure visual imagery)", prompt)[0]
 
 
-def dark_or_flat(im: Image.Image) -> str:
+def pixel_fault(im: Image.Image) -> str:
+    """Near-black, flat or soft still ("" = fine). Sharpness = variance of the 4-neighbour Laplacian."""
+    import numpy as np
     st = ImageStat.Stat(im.convert("L").resize((64, 64)))
-    return "near-black image" if st.mean[0] < DARK_MEAN else "flat empty image" if st.stddev[0] < FLAT_STD else ""
+    if st.mean[0] < DARK_MEAN:
+        return "near-black image"
+    if st.stddev[0] < FLAT_STD:
+        return "flat empty image"
+    g = np.asarray(im.convert("L"), dtype=np.float32)
+    lap = (g[1:-1, 1:-1] * 4 - g[:-2, 1:-1] - g[2:, 1:-1] - g[1:-1, :-2] - g[1:-1, 2:]).var()
+    return f"soft / blurry image (sharpness {lap:.0f} < {SHARP_MIN})" if lap < SHARP_MIN else ""
 
 
-def score(job: Path, clip=None) -> dict:
+def load_ocr():
+    """-> read(PIL image) -> [(text, confidence)], or None when RapidOCR (uv group `match`) is not installed."""
+    try:
+        from rapidocr_onnxruntime import RapidOCR
+    except ImportError:
+        return None
+    import numpy as np
+    engine = RapidOCR()
+    return lambda im: [(t, float(c)) for _, t, c in (engine(np.array(im))[0] or [])]
+
+
+def text_fault(im: Image.Image, read) -> str:
+    lines = [t for t, c in read(im) if c >= TEXT_CONF and sum(ch.isalnum() for ch in t) >= TEXT_CHARS]
+    return f"fake text on the still: {', '.join(lines)[:60]}" if lines else ""
+
+
+def score(job: Path, clip=None, ocr=load_ocr) -> dict:
     """-> {id: {match, margin, fault}}; writes JOB.qc/scores.json and JOB.qc/verdict.json (failed ids only)."""
     items = json.loads(job.read_text("utf-8"))
     have = [(i, f) for i in items if (f := still_path(i))]
@@ -82,18 +133,28 @@ def score(job: Path, clip=None) -> dict:
             setup_env()
             from pipeline.clipmatch import load_clip as clip
         images, texts = clip()
-        tv = texts([subject(i["prompt"]) for i, _ in have])
+        read = ocr()
+        if read is None:
+            print("  (no RapidOCR: text check skipped; uv sync --group match)")
+        tv, iv = texts([subject(i["prompt"]) for i, _ in have]), []
         for k in range(0, len(have), 16):
             ims = [Image.open(f).convert("RGB") for _, f in have[k:k + 16]]
-            for n, (v, im) in enumerate(zip(images(ims), ims), start=k):
+            for im in ims:
+                im.thumbnail((960, 960))
+            iv += images(ims)
+            for n, (v, im) in enumerate(zip(iv[k:], ims), start=k):
                 sims = [sum(a * b for a, b in zip(v, t)) for t in tv]
                 own = sims[n]
                 rival = max(range(len(sims)), key=lambda q: -9 if q == n else sims[q])
                 margin = own - sims[rival] if len(sims) > 1 else 1.0
-                fault = dark_or_flat(im) or (f"wrong subject: prompt match {own:.3f} < {MATCH_MIN}" if own < MATCH_MIN
+                fault = pixel_fault(im) or (read and text_fault(im, read)) or (f"wrong subject: prompt match {own:.3f} < {MATCH_MIN}" if own < MATCH_MIN
                                              else f"wrong subject: looks more like {have[rival][0]['id']}"
                                              if margin < MARGIN_MIN else "")
                 res[have[n][0]["id"]] = {"match": round(own, 3), "margin": round(margin, 3), "fault": fault}
+        for b in range(len(have)):  # a later still that repeats an earlier one is the one to redo
+            twin = next((a for a in range(b) if sum(x * y for x, y in zip(iv[a], iv[b])) >= DUP_MIN), None)
+            if twin is not None and not res[have[b][0]["id"]]["fault"]:
+                res[have[b][0]["id"]]["fault"] = f"looks the same as {have[twin][0]['id']}"
     out = job.with_suffix(".qc")
     out.mkdir(exist_ok=True)
     (out / "scores.json").write_text(json.dumps(res, indent=1), "utf-8")
@@ -162,6 +223,12 @@ def main(argv: list[str]) -> int:
         print(f"auto QC: {bad}/{len(res)} failed -> verdict.json (add what CLIP cannot see, then: redo {job} "
               f"{pages[0].parent / 'verdict.json'})")
         return 0
+    if len(argv) >= 2 and argv[0] == "lint":
+        bad = lint(Path(argv[1]))
+        for k, f in bad.items():
+            print(f"  {k}: {'; '.join(f)}")
+        print(f"lint: {len(bad)} prompt(s) to fix" if bad else "lint: all prompts OK")
+        return 1 if bad else 0
     if len(argv) >= 3 and argv[0] == "redo":
         print(f"redo job: {redo(Path(argv[1]), Path(argv[2]))}")
         return 0

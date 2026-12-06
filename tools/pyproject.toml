@@ -19,6 +19,7 @@ align = [
     "uroman==1.*",
 ]
 match = [
+    "rapidocr-onnxruntime==1.4.4",
     "torch==2.8.0",
     "transformers==4.*",
 ]

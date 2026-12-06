@@ -3,6 +3,12 @@
 Updated 2026-12-06. Phases 0-5 done, plus paper style, transitions, kinetic text, UI cards, free asset sources,
 per-video themes, quote template, timeline page (dashboard `/timeline.html`: live preview of the real templates, scene list, warnings, transport, Render button), visual-assets.json and the Visual Assets dashboard. History: `docs/CHANGELOG.md` and git log.
 
+## In progress (2026-12-06, from 3 user briefs: prompts/pacing, transitions, audio; user: do what helps, no asking)
+- [ ] Image QC: RapidOCR fake text + sharpness + repeated stills in `img_qc.py sheet` (thresholds from 962 stills), `img_qc.py lint` prompt rules (docs/STYLE.md "AI image prompts").
+- [x] Transitions (studio.js, DONE): new `leak` (warm/cyan light sweep, screen blend) + `whip` (fast pan, directional blur); smoother expo-out ease, ~0.3/0.35 s, blur peaking mid-cut; add to theme TRANSITIONS; check one scene render (no black frames, length same).
+- [x] SFX (DONE): procedural variety in `_library/sfx` (whoosh ~8, pop ~5, impact/sub drop ~3, tick ~3) + subtle sub drop at documentary pauses.
+- Skipped on purpose: Remotion `<SmoothTransition />` (we render with Hyperframes), true scene overlap (audio drift risk), mood BGM folders / audio history (own music per video), scene gap/overlap check (ScenePlan contract already refuses them).
+
 ## Pipeline upgrades (2026-12-06) - DONE
 - Audit: per-video theme + identity limit, word-level captions (studio.js), transitions, -14 LUFS two-pass, ducking were already built. Gaps fixed: (1) sfx was 0 in every written-sequence final -> whoosh at sequence cuts + pops at num/callout/stamp beats; (2) music inaudible -> 12 LU / ratio 3; (3) pipeline/precheck.py stops before render on missing images, unknown sequence picture ids, broken / clashing JS, length mismatch; warns on > 5 s stretches with nothing new.
 - Dry run: 31 16:9 re-mixed in the scratchpad (-14.08 LUFS, 19 cues); all 2026-11-28+ projects precheck 0 problems; 06-09 old image paths fixed with tools/fix_paths.py (0 missing). Also new: thumb_auto, pacing gate, hook check, English number words in fact check, Dark World source_check (sources_check.txt next to each sources.txt). service.py split and auto img_qc sheets done. Upgrade plan 2026-12-06 (6 phases): 1 depth parallax DONE (WKDepth, tools/depth.py); 2 auto image QC DONE (CLIP scores + automatic verdict.json in `img_qc.py sheet`; still look at the sheets for text / hands / faces); next 3 final video QC, 4 YouTube Analytics (user's OAuth), 5 Wan hook clips, 6 ACE-Step music.

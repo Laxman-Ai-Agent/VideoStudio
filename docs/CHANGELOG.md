@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-06 Procedural SFX variety + sub drop at pauses
+- tools/sfx_gen.py (numpy + scipy, no samples, original): whoosh soft x4 / fast x3, pop x4, impact sub drop x3, tick x3 into _library/sfx (17 new; whoosh 3 -> 10, pop 1 -> 5); never overwrites. Sweep through 2-pole lowpass, centroid 1.6-3.5 kHz (first try 6-7.7 kHz was hiss).
+- Mix: a sub drop (sfx/impact, 12 LU under the narration) opens every documentary pause (pauses.json windows), with the music swell. Test mix (31 Knee narration + music, 40 s): -14.04 LUFS, -2.0 dBTP; <80 Hz band +22 dB in the pause; soft whoosh +3 dB over the voice band.
+- Brief items not done on purpose: mood BGM folders / audio history (own music per video), sidechain retune (user-approved 12 LU + swell).
+## 2026-12-06 Smoother cut transitions + whip / leak
+- studio.js transitions: in 0.32 s with expo.out (~bezier(.22,1,.36,1)), out 0.28 s with power3.in (expo.in moved nothing visible at 30 fps); blur stronger and peaking at the cut (blur 4, zoom 5 px-units, slide gets blur 3); zoom out 1.18 / in 0.86.
+- New `whip` (35 % pan + scaleX stretch + blur 10 = directional smear) and `leak` (warm -> cyan light sweep, screen blend, brightness 1.3) in theme TRANSITIONS; both get the cut whoosh. Checked on 31 Knee scene 2 (both orders): 351/351 frames, 0 black frames.
+- Brief items not done on purpose: Remotion `<SmoothTransition />` (scenes render with HyperFrames), true scene overlap (audio drift risk), spring physics (GSAP back/expo eases already settle).
 ## 2026-12-06 Automatic AI-image QC (upgrade phase 2)
 - `img_qc.py sheet JOB.json` now also scores every still with the CLIP already used by clipmatch (openai/clip-vit-base-patch32, local, no new library; OpenCLIP not needed): match = cosine with its own prompt subject, margin = match minus the best other prompt of the job; plus near-black (grey mean < 10) / flat (std < 6) checks and missing files. Writes JOB.qc/scores.json + an automatic JOB.qc/verdict.json that `redo` reads; sheet cells show the score (red FAIL), index.md has an auto column. Kaggle runs get it automatically (kaggle/images.py already calls `sheet`).
 - Calibrated on 962 accepted stills of 7 jobs (hd16_19, hd20_21, hd22_25, hd26_28, hd29_31, ei19_ne20, tt17_ws18). Rule: match < 0.23 or margin < -0.06 = fail. Measured: 5.2 % of accepted stills flagged (the lowest ones looked at: mostly real wrong subjects, e.g. pills for platelets, a skeleton for sun rays); simulated wrong subjects caught 85 % (another prompt of the same job) / 89 % (a still of another topic). Known misses: 20_L37 fake brand text (CLIP text probe had no signal, so no text check), 21_S12 odd creature (match 0.238, margin -0.044): faces, hands and text still need Claude's look at the sheets.
