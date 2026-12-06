@@ -12,3 +12,4 @@ description: Edit a VideoStudio project from narration audio into a documentary-
 5. Apply every rule in `rules.md`. When the user says "make this a rule" / "ఇది rule చేయి", append it there with the date.
 6. Notes from the user: re-render only the affected scenes. Batch all notes in one pass.
 7. Log what you did in the project's `project.md`.
+8. Kaggle stills landed: `tools\.venv\Scripts\python.exe tools\img_qc.py sheet <job.json>`, look at every `sheet_NN.jpg` with `index.md` (prompt + narration per id): fake text / logos, extra or fused limbs, doubled subjects, wrong object for the words. Failures -> `verdict.json` {id: fault} -> `img_qc.py redo <job.json> verdict.json` -> push `<job>_redo.json` (join a queued run if one is waiting). Never render with a failed still.
