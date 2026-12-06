@@ -64,6 +64,26 @@ def test_cache_isolation_and_single_scene_rerender(tmp_path):
     assert [s.status for s in rep.scenes] == ["rendered", "rendered", "cached"]
 
 
+def test_network_failure_is_retried_code_error_is_not(tmp_path):
+    calls, flaky = [], {"n": 0}
+
+    def render(build_dir, out, fps, final):
+        sid = json.loads((build_dir / "scene.js").read_text("utf-8").split("=", 1)[1].rstrip(";\n"))["id"]
+        calls.append({1: "headline", 2: "chart"}.get(sid, "other"))
+        if sid == 2:
+            raise RuntimeError("boom: bad code")
+        if sid == 1 and flaky["n"] < 1:
+            flaky["n"] += 1
+            raise RuntimeError("page.goto: net::ERR_NETWORK_CHANGED")
+        _ffmpeg("-f", "lavfi", "-i", "color=c=red:s=64x36:r=30", "-frames:v", "5", "-pix_fmt", "yuv420p", str(out))
+
+    jobs = rnd.plan_jobs(_plan(), RESOLVED, BRAND, "16:9", tmp_path, tmp_path / "o", final=False)
+    rep = rnd.render_format(jobs, "16:9", False, workers=1, render=render, log=lambda *_: None)
+    assert [s.status for s in rep.scenes] == ["rendered", "failed", "rendered"]
+    # each failure also renders its tile: headline fail + tile + retry; chart fail + tile, never retried
+    assert calls.count("headline") == 3 and calls.count("chart") == 2
+
+
 def test_assemble_matches_scene_length_and_has_audio(tmp_path):
     clip, audio, out = tmp_path / "c.mp4", tmp_path / "a.wav", tmp_path / "o.mp4"
     _ffmpeg("-f", "lavfi", "-i", "color=c=blue:s=64x36:r=30", "-frames:v", "30", "-pix_fmt", "yuv420p", str(clip))

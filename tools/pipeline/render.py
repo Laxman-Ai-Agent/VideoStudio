@@ -9,6 +9,7 @@ import json
 import os
 import shutil
 import subprocess
+import re
 import time
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
@@ -418,6 +419,13 @@ def render_one(job: Job, final: bool, render=None) -> SceneRender:
                        key=job.key, seconds=round(time.monotonic() - t0, 1), error=error)
 
 
+# a scene that failed for one of these reasons is rendered again right away (one at a time), up to RETRIES
+# times; ERR_NETWORK_CHANGED cost a manual re-run in 16 Rogue Planets and 13-15. Code errors are not retried.
+TRANSIENT = re.compile(r"net::|ERR_NETWORK|ERR_CONNECTION|ECONNRESET|timed? ?out|Target closed|Protocol error|"
+                       r"Navigation|browser has disconnected|Session closed", re.I)
+RETRIES = 2
+
+
 def render_format(jobs: list[Job], fmt: str, final: bool, workers: int = 4,
                   render=None, log=print) -> RenderReport:
     """Render every uncached job with `workers` parallel HyperFrames processes; write report.json."""
@@ -445,6 +453,14 @@ def render_format(jobs: list[Job], fmt: str, final: bool, workers: int = 4,
     with ThreadPoolExecutor(max_workers=n) as pool:
         for r in pool.map(one, todo):
             results[r.id] = r
+    by_id = {j.scene.id: j for j in todo}
+    for attempt in range(RETRIES):
+        again = [by_id[i] for i, r in results.items() if r.status == "failed" and TRANSIENT.search(r.error or "")]
+        if not again:
+            break
+        log(f"    {fmt} retry {attempt + 1}: {len(again)} scene(s) with a network / browser error")
+        for j in again:
+            results[j.scene.id] = one(j)
     j0 = jobs[0]
     report = RenderReport(format=fmt, width=j0.w, height=j0.h, fps=j0.fps,
                           scenes=[results[j.scene.id] for j in jobs])
