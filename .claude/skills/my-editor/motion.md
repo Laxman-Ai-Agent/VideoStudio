@@ -142,5 +142,22 @@ Analyse topic, category, script and emotional tone first, then choose the identi
   the palette, consistent between consecutive scenes, natural skin tones, nothing looking pasted-in.
 - One design system inside the video (background, type, images, motion, transitions, effects work together); scenes
   vary within it.
-- Between videos: at least 70% different (background, fonts, palette, image treatment, layouts, text animation, motion
-  graphics, transitions, effects, editing rhythm); similarity below ~30% (`studio.cmd theme NN` shows the score).
+- Between videos: at least 90% different (background, fonts, palette, image treatment, layouts, text animation, motion
+  graphics, transitions, effects, editing rhythm); `studio.cmd theme NN` shows the theme score, QA `fresh design`
+  fails a final whose kit + scene code shares > 10% with the last 3 videos. Write each kit new, never fork one.
+
+## Design pass before code (2026-12-06, adapted from anthropics/skills frontend-design, Apache 2.0)
+1. Write a short design plan in work/design.md before any kit code: subject world (materials, tools, places of the
+   topic), 4-6 named hex colours, 1-2 clearly different font families + size scale, layout idea per section (small
+   ASCII sketch), the ONE signature motion moment of the video, and what the earlier 3 videos did (to avoid).
+2. Review the plan against the script and redo every line that reads like a default; only then write the kit.
+- Open with the most characteristic thing of the topic's world, not a big number + small label + gradient.
+- Type is the personality: deliberate faces, a clear scale, type treatment as a design element.
+- Borders, numbers, outlines and labels must carry meaning; numbered markers only for a real sequence.
+- Defaults to avoid: identical rounded cards with one radius everywhere, the same soft shadow on everything, gradient
+  washes, ALL-CAPS eyebrow labels over every heading, middle-dot meta strings, "WORD - fragment" labels, cliche
+  palettes (cream + terracotta, near-black + acid green / vermilion, #0B0B0B / #111 as "black").
+- Motion stays heavy (user rule), but orchestrated: each scene has one main motion idea the others serve; no identical
+  fade-and-slide entrance on every element.
+- "Remove one accessory": per scene, drop one decoration that does not serve the narration.
+- Note in design.md what was tried, so the next video picks something else.

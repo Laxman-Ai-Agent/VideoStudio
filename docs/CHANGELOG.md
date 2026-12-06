@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-06 Design pass before code
+- my-editor/motion.md: design plan (work/design.md) + self-review before writing a kit, defaults to avoid, one main motion idea per scene; ideas adapted (own words) from anthropics/skills frontend-design (Apache 2.0). Stale 30% wording -> 10% + QA `fresh design`.
+
 ## 2026-12-06 Fresh design fingerprint (rule: 100% fresh design every video)
 - pipeline/identity.py code_check: the video's motion code (kit *.js + scene index.html, prefix / colours / numbers normalized) vs the last 3 videos; > 10% shared lines = warn (review) / fail (final), same channel brand skipped. In QA (`fresh design`) and `studio.cmd theme`.
 - Calibrated on the existing projects: hand-written kits 2-8%, forked kits (fork3.py era, HD 11-31, DW 11-20) 30-60%. Old finals untouched. Eases / CSS-feature tokens were tried and dropped (~90% alike in every video, no signal).
