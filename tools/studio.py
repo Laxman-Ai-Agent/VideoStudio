@@ -235,6 +235,9 @@ def run_project(p: Path, final: bool = False, workers: int = 4, review: bool = F
     from pipeline import precheck
     if not precheck.gate(plan, ROOT, rnd.TEMPLATES, audio, transcript.duration):  # missing pictures, broken code
         return NEEDS_USER
+    from pipeline import layout_qa  # browser check of the built pages before the 480p render (finals follow a QC'd preview)
+    if not final and not layout_qa.gate(p, [f for f in ("16:9", "9:16") if f in brand.formats and (not only or f == only)]):
+        return NEEDS_USER
     failed, assembled = 0, []
     for fmt in ("16:9", "9:16"):
         if fmt not in brand.formats or (only and fmt != only):  # --format: one aspect only, cache untouched

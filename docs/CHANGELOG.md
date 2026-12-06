@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-06 Image QC + layout QA
+- tools/img_qc.py: contact sheets + index (prompt + narration) of a Kaggle job's stills, `redo` -> hardened redo job; my-editor step 8.
+- tools/layout_qa.mjs (shared, replaces per-project qa_frames.mjs for new videos) + pipeline/layout_qa.py: before every preview render, 0.5 s samples of each changed scene (cached by build key); stops on overlaps / off-frame / JS errors seen >= 0.5 s.
+
 ## 2026-12-06 Precheck, sequence SFX, audible music
 - pipeline/precheck.py + gate in `run` before render (errors stop, pacing warns); assemble: whoosh at written-sequence cuts, pop at num/callout/stamp (1.5 s apart, not near cuts, 16 LU under), music 12 LU under with ratio-3 ducking. test_precheck.py.
 
