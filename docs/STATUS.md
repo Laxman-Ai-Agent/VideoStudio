@@ -5,7 +5,7 @@ per-video themes, quote template, timeline page (dashboard `/timeline.html`: liv
 
 ## Pipeline upgrades (2026-12-06) - DONE
 - Audit: per-video theme + identity limit, word-level captions (studio.js), transitions, -14 LUFS two-pass, ducking were already built. Gaps fixed: (1) sfx was 0 in every written-sequence final -> whoosh at sequence cuts + pops at num/callout/stamp beats; (2) music inaudible -> 12 LU / ratio 3; (3) pipeline/precheck.py stops before render on missing images, unknown sequence picture ids, broken / clashing JS, length mismatch; warns on > 5 s stretches with nothing new.
-- Dry run: 31 16:9 re-mixed in the scratchpad (-14.08 LUFS, 19 cues); all 2026-11-28+ projects precheck 0 problems; 06-09 (old layout) report real missing image paths.
+- Dry run: 31 16:9 re-mixed in the scratchpad (-14.08 LUFS, 19 cues); all 2026-11-28+ projects precheck 0 problems; 06-09 old image paths fixed with tools/fix_paths.py (0 missing). Also new: thumb_auto, pacing gate, hook check, English number words in fact check, Dark World source_check (sources_check.txt next to each sources.txt). Not done: YouTube analytics (needs the user's OAuth), ui/backend/service.py split (560 lines), auto img_qc when stills land.
 - Splits done: studio.py 425 (+ studio_cmds.py), render.py 448 (+ workers.py). Still over 450: ui/backend/service.py 560 (tests monkeypatch its globals; split with test changes).
 
 ## Fact check stage (2026-12-06) - DONE

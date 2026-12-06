@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-06 Stale picture paths fixed (Dark World 06-09)
+- tools/fix_paths.py PROJECT_DIR: missing file paths in <fmt>/work/*.json repointed to the one same-name file inside the project (.bak kept). Ran on 06-09: 0 missing images left (was 187).
+
 ## 2026-12-06 Sources link check (Dark World)
 - tools/source_check.py publishing/*/sources.txt: opens every link in headless Chrome (tools/fetch_pages.mjs), lists dead links, and for each NEEDS REVIEW line names the linked pages holding its numbers and key words -> sources_check.txt (sources.txt untouched). CLAIM/SOURCE/URL/STATUS blocks are matched against their own links.
 
