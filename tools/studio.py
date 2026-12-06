@@ -87,12 +87,8 @@ def run_project(p: Path, final: bool = False, workers: int = 4, review: bool = F
     transcript = Transcript.model_validate_json(transcript_json.read_text("utf-8"))
     from pipeline.script_out import write_script
     write_script(p)  # output/script.txt: the final spoken words
-    from pipeline.fact_check import run as fact_check
-    fc = fact_check(p)  # work/fact_check.md: spoken numbers vs the script repo's facts.md
-    print(f"  fact check: {len(fc['errors'])} error(s), {len(fc['check'])} number(s) to verify -> work/fact_check.md")
-    if fc["blocked"]:
-        print("  STOP: facts.md contradicts itself (see work/fact_check.md ERROR). Fix the narration or the fact,")
-        print("        then create work/fact_check.ok and run again.")
+    from pipeline.fact_check import gate as fact_gate
+    if not fact_gate(p):  # work/fact_check.md; stops on a facts.md self-contradiction
         return NEEDS_USER
     scenes_json, brief = w / "scenes.json", w / "plan_brief.md"
     if not scenes_json.exists():
@@ -236,6 +232,9 @@ def run_project(p: Path, final: bool = False, workers: int = 4, review: bool = F
     brand = Brand.model_validate_json((BRAND / "brand.json").read_text("utf-8"))
     plan = ScenePlan.model_validate_json(scenes_json.read_text("utf-8"))
     mode = "final" if final else "preview"
+    from pipeline import precheck
+    if not precheck.gate(plan, ROOT, rnd.TEMPLATES, audio, transcript.duration):  # missing pictures, broken code
+        return NEEDS_USER
     failed, assembled = 0, []
     for fmt in ("16:9", "9:16"):
         if fmt not in brand.formats or (only and fmt != only):  # --format: one aspect only, cache untouched
@@ -265,7 +264,7 @@ def run_project(p: Path, final: bool = False, workers: int = 4, review: bool = F
         # a video's own original track (format folder, then topic folder) beats the brand mood folder (user 2026-11-29)
         music = pick_music(LIBRARY, brand.music_mood, own=(p / "music.mp3", p.parent / "music.mp3"))
         cues = sfx_cues([(j.scene.id, j.scene.start, j.template, {**j.scene.params, "transition": j.trans[0]})
-                         for j in jobs], LIBRARY)
+                         for j in jobs], LIBRARY, rnd.TEMPLATES)
         ran = run_stage(p, f"assemble_{d}", clips + [audio] + ([music] if music else []) + [f for _, f in cues],
                         [out], lambda c=clips, o=out, m=music, q=cues: assemble(c, audio, o, brand.fps, total, m, q),
                         extra=f"{total}|{[(round(t, 3), f.name) for t, f in cues]}")

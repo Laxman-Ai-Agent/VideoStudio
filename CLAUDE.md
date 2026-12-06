@@ -27,7 +27,8 @@ Talk to the user in Telugu (technical terms in English). Docs and code stay in E
 - `remotion.cmd [port] [--project <folder>]`: Remotion Studio (http://localhost:3000): the newest project's output videos (scene blocks on the timeline) + the Remotion templates (`tools/templates/*/Composition.jsx`, sample props); preview only, renders still go through the pipeline
 - `studio.cmd assets 01`: after dropping generated files named by asset id (A012.png) into drop/: match, process, validate, update visual-assets.json (no render)
 - New video: after scenes.json the run stops once more; read `work/assets_brief.md` and write `visual-assets.json` (every asset, exact prompts)
-- `studio.cmd run 01`: all stages, resumes; exit 2 = waiting (plan, asset descriptions)
+- `studio.cmd run 01`: all stages, resumes; exit 2 = waiting (plan, asset descriptions, fact check, precheck)
+  - Next video, same command: after the transcript it writes `work/fact_check.md` (read CHECK before scenes.json; STOP on a facts.md contradiction until `work/fact_check.ok`); before any render the precheck stops on missing pictures / broken scene code / length mismatch and lists pacing stretches > 5 s; the mix adds whooshes at sequence cuts + soft pops at numbers / callouts / stamps (`params.sfx`, `params.pops: false`), music 12 LU under, -14 LUFS.
 - `studio.cmd run 01 --review`: stop after the storyboard (timeline check, no render)
 - `studio.cmd run 01 --final`: full-resolution render (default is a 720p preview); `--workers N` (default 4); `--format 16:9|9:16|all` (default 16:9 only; render 9:16 only when the user asks)
 - `voice.cmd "C:/Users/me/Downloads/audio.mp3" [--speeds 1.15]`: the user's approved narration chain (atempo, strong bass, clean-up, -14 LUFS) -> `audio_1.10x/1.15x/1.20x.mp3` next to the original

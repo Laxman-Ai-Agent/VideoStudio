@@ -22,7 +22,7 @@ Newest last. Format: decision · why · revisit when. All dated 2026-11-07. Full
 18. `output/preview_*.mp4` vs `output/final_*.mp4` · a 720p file must never be mistaken for the upload.
 19. Charts never invent numbers: data only from `scene.params` (cited); without data, text motion, never decorative bars or trend lines (2026-11-11: the stat card's drawn trend line was removed) · numbers as objects (motion.md 5, 6), a new graph look per video.
 20. Captions are an overlay inside each scene render · keeps the per-scene cache · a caption style must cross cuts.
-21. Music = first file in `_library/music/<music_mood>/`, 18 LU under narration, ducked, faded; whoosh before cuts into headline/chart; loudnorm on the mix · per-project music choice wanted.
+21. Music = first file in `_library/music/<music_mood>/`, 12 LU under narration (was 18, inaudible; user 2026-12-03), ducked, faded; whoosh before cuts into headline/chart; loudnorm on the mix · per-project music choice wanted.
 22. Parallax: rembg `silueta` on CPU, opt-in, hole filled with blur · rough edges (try `STUDIO_REMBG_MODEL=isnet-general-use`).
 23. QA: previews always exported, `--final` only on pass; placeholder tiles warn in previews, fail in finals · a MISSING tile must never reach an upload.
 24. Remotion 4.0.541 second engine (system Chrome); headline ported (same look, slightly faster) · licence free for individuals (re-check above 3 people). Superseded for headline by #30.

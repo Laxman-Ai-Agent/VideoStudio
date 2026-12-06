@@ -1,0 +1,64 @@
+"""Pre-render check and the sequence SFX cues (whoosh at sequence cuts, pops at numbers)."""
+from pipeline import precheck
+from pipeline.assemble import code_beats, sfx_cues
+from pipeline.contracts import ScenePlan
+
+SEQ = """<script src="kit.js"></script><script>
+  const T = (x) => Math.max(0, x - 1.0);
+  shot("L01", { t: 0 }); plate("L02", [0, 0, 1, 1], T(2.0));
+  num(0, 10, T(3.5), { x: 1 }); stamp("RISK", 1, 2, T(6.0));
+</script>"""
+
+
+def _plan(scenes):
+    return ScenePlan.model_validate({"scenes": scenes})
+
+
+def _scene(i, a, b, **params):
+    return {"id": i, "start": a, "end": b, "visual_type": "motion_graphic", "query": "q", "narration": "n", "params": params}
+
+
+def test_code_checks_ids_reserved_names_and_syntax():
+    assert precheck.check_code(SEQ, ["L01", "L02"]) == []
+    errs = precheck.check_code(SEQ, ["L01"])
+    assert errs == ["uses picture L02 but params.names has no L02 (empty frame)"]
+    assert "window property" in precheck.check_code("<script>\nconst top = 1;\n</script>", [])[0]
+    assert "studio.css" in precheck.check_code('<div class="big tx">a</div>', [])[0]
+    if precheck.shutil.which("node"):
+        assert "parse" in precheck.check_code("<script>const a = ;</script>", [])[0]
+
+
+def test_plan_timing_images_and_lengths(tmp_path):
+    tpl = tmp_path / "templates"
+    (tpl / "ok_l01").mkdir(parents=True)
+    (tpl / "ok_l01" / "index.html").write_text(SEQ, "utf-8")
+    (tmp_path / "a.png").write_bytes(b"x")
+    good = _plan([_scene(1, 0, 5, code="ok_l01", names=["L01", "L02"], images=["a.png"]), _scene(2, 5, 10)])
+    assert precheck.check(good, tmp_path, tpl, 10.2, 10.0) == []
+    bad = _plan([_scene(1, 0, 5, code="gone", images=["b.png"]), _scene(2, 5, 10)])
+    errs = precheck.check(bad, tmp_path, tpl, 12.0, None)
+    assert any("image missing b.png" in e for e in errs) and any("not in tools/templates" in e for e in errs)
+    assert any("narration audio is 12.00" in e for e in errs)
+
+
+def test_sequence_cuts_whoosh_and_numbers_pop(tmp_path):
+    lib, tpl = tmp_path / "lib", tmp_path / "tpl"
+    for k in ("whoosh", "pop"):
+        (lib / "sfx" / k).mkdir(parents=True)
+        (lib / "sfx" / k / f"{k}.wav").write_bytes(b"x")
+    (tpl / "s2").mkdir(parents=True)
+    (tpl / "s2" / "index.html").write_text(SEQ, "utf-8")
+    assert code_beats(SEQ) == [2.5, 5.0]  # T offset 1.0 removed; plate is not a beat
+    scenes = [(1, 0.0, "s1", {"code": "s1"}), (2, 10.0, "s2", {"code": "s2"})]
+    cues = [(round(t, 2), f.parent.name) for t, f in sfx_cues(scenes, lib, tpl)]
+    assert cues == [(9.85, "whoosh"), (12.5, "pop"), (15.0, "pop")]
+    off = [(1, 0.0, "s1", {}), (2, 10.0, "s2", {"code": "s2", "pops": False, "sfx": "none"})]
+    assert sfx_cues(off, lib, tpl) == []
+
+
+def test_pacing_flags_long_stretches_without_a_new_element(tmp_path):
+    (tmp_path / "s1").mkdir()
+    (tmp_path / "s1" / "index.html").write_text(SEQ, "utf-8")  # changes at 0, 1.0, 2.5, 5.0 (T offset 1)
+    plan = _plan([_scene(1, 0, 12, code="s1")])
+    assert precheck.pacing(plan, tmp_path) == ["scene 1 (s1): nothing new 5.0-12.0 s (7.0 s)"]
+    assert precheck.pacing(plan, tmp_path, max_gap=8) == []

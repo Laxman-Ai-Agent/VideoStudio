@@ -3,6 +3,11 @@
 Updated 2026-12-06. Phases 0-5 done, plus paper style, transitions, kinetic text, UI cards, free asset sources,
 per-video themes, quote template, timeline page (dashboard `/timeline.html`: live preview of the real templates, scene list, warnings, transport, Render button), visual-assets.json and the Visual Assets dashboard. History: `docs/CHANGELOG.md` and git log.
 
+## Pipeline upgrades (2026-12-06) - DONE
+- Audit: per-video theme + identity limit, word-level captions (studio.js), transitions, -14 LUFS two-pass, ducking were already built. Gaps fixed: (1) sfx was 0 in every written-sequence final -> whoosh at sequence cuts + pops at num/callout/stamp beats; (2) music inaudible -> 12 LU / ratio 3; (3) pipeline/precheck.py stops before render on missing images, unknown sequence picture ids, broken / clashing JS, length mismatch; warns on > 5 s stretches with nothing new.
+- Dry run: 31 16:9 re-mixed in the scratchpad (-14.08 LUFS, 19 cues); all 2026-11-28+ projects precheck 0 problems; 06-09 (old layout) report real missing image paths.
+- studio.py is 524 lines (over 450 before this work): split it next time it is touched.
+
 ## Fact check stage (2026-12-06) - DONE
 - `run` writes work/fact_check.md after the transcript (spoken numbers vs facts.md); STOP on a facts.md self-contradiction until work/fact_check.ok. Caught the Voyager 25,900 crore km error (facts.md itself wrong). Read its CHECK list before scenes.json.
 - Plan (improvement phases): 2 AI-image QC vs narration, 3 layout QA before render, 4 shared batch scripts, 5 documentary pauses, 6 render retry.
@@ -55,7 +60,7 @@ per-video themes, quote template, timeline page (dashboard `/timeline.html`: liv
 
 ## Next video: documentary pauses (user, 2026-12-03) - TO BUILD with the next video
 - New narration file (original untouched) with 2-5 s pauses at new topic / heading / title moments; heading or full image holds, music rises (+ optional whoosh), then narration continues. Not every sentence.
-- Music: low but audible under speech (~12 LU under, ratio ~3; now 18 LU + ratio 8 = inaudible), high in every gap.
+- Music: low but audible under speech: DONE 2026-12-06 (12 LU under, ratio 3); still to do: high in every gap.
 - Shift every word / scene / caption / chapter time after each pause; tests; try on that video first, user checks.
 
 ## Health Decode 16 Heart Attack + 17 High BP + 18 Low BP + 19 Stroke (2026-12-03) - EIGHT FINALS (16:9 + 9:16)

@@ -163,3 +163,13 @@ def run(project: Path) -> dict:
     (project / "work" / "fact_check.md").write_text(report(res, facts_path), "utf-8")
     res["blocked"] = bool(res["errors"]) and not (project / "work" / "fact_check.ok").exists()
     return res
+
+
+def gate(project: Path) -> bool:
+    """Run + print for `studio run`; False = stop (facts.md contradicts itself, no work/fact_check.ok)."""
+    fc = run(project)
+    print(f"  fact check: {len(fc['errors'])} error(s), {len(fc['check'])} number(s) to verify -> work/fact_check.md")
+    if fc["blocked"]:
+        print("  STOP: facts.md contradicts itself (see work/fact_check.md ERROR). Fix the narration or the fact,")
+        print("        then create work/fact_check.ok and run again.")
+    return not fc["blocked"]

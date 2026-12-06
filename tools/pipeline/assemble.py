@@ -12,7 +12,10 @@ LUFS, TRUE_PEAK, LRA = -14.0, -1.5, 11.0
 # linear loudnorm cannot limit and AAC adds overshoot (05 final measured -0.9 dBTP vs QA max -1.0):
 # a brick-wall limiter at -2 dBFS after loudnorm keeps the encoded true peak under the QA limit
 PEAK_GUARD = "alimiter=limit=0.794:level=false"
-MUSIC_UNDER, SFX_UNDER = 18.0, 10.0  # LU below the narration before ducking
+MUSIC_UNDER, SFX_UNDER, POP_UNDER = 12.0, 10.0, 16.0  # LU below the narration before ducking
+# user 2026-12-03: music was inaudible at 18 LU + ratio 8; now low but heard under speech
+DUCK = "sidechaincompress=threshold=0.05:ratio=3:attack=30:release=500"
+POP_GAP = 1.5  # s: at most one data pop per 1.5 s, none near a cut
 AUDIO_EXT = {".mp3", ".wav", ".m4a", ".aac", ".ogg", ".flac"}
 SFX_LEAD = 0.15  # a whoosh starts slightly before the cut
 GRAPHIC = {"headline", "chart"}  # cuts into these get a whoosh unless the scene says otherwise
@@ -60,18 +63,44 @@ def pick_music(library: Path, mood: str, own=()) -> Path | None:
     return next((f for f in sorted(d.iterdir()) if f.suffix.lower() in AUDIO_EXT), None)
 
 
-def sfx_cues(scenes: list[tuple[int, float, str, dict]], library: Path) -> list[tuple[float, Path]]:
-    """(id, start, template, params) per scene -> [(time, file)]. Cuts into a graphic scene or with a
-    wipe/zoom transition (params.transition, filled in by studio) get a
-    whoosh; `params.sfx` = "whoosh" | "click" | "none" overrides. Missing sfx folders = no sfx."""
-    cues = []
-    for sid, start, template, params in scenes[1:]:
-        kind = params.get("sfx") or ("whoosh" if template in GRAPHIC or params.get("transition") in ("wipe", "zoom") else "none")
+_BEAT = re.compile(r"\b(?:num|callout|stamp)\([^;\n]*?\bT\(([\d.]+)\)")
+_T0 = re.compile(r"const T = \(x\) => Math\.max\(0, x - ([\d.]+)\)")
+
+
+def code_beats(html: str) -> list[float]:
+    """Scene-relative times a written sequence shows a number / callout / stamp (its T(x) minus the T offset)."""
+    off = float(m.group(1)) if (m := _T0.search(html)) else 0.0
+    return sorted({round(max(0.0, float(t) - off), 2) for t in _BEAT.findall(html)})
+
+
+def sfx_cues(scenes: list[tuple[int, float, str, dict]], library: Path,
+             templates: Path | None = None) -> list[tuple[float, Path]]:
+    """(id, start, template, params) per scene -> [(time, file)]. Cuts into a graphic scene, a written
+    sequence (params.code) or with a wipe/zoom transition get a whoosh; `params.sfx` = "whoosh" |
+    "click" | "none" overrides. Inside written sequences a soft pop marks each number / callout / stamp
+    (`params.pops` = false turns them off). Missing sfx folders = no sfx."""
+    def pick(kind: str, n: int) -> Path | None:
         d = library / "sfx" / kind
         files = sorted(f for f in d.iterdir() if f.suffix.lower() in AUDIO_EXT) if d.is_dir() else []
-        if kind != "none" and files:
-            cues.append((max(0.0, start - (SFX_LEAD if kind == "whoosh" else 0)), files[sid % len(files)]))
-    return cues
+        return files[n % len(files)] if files else None
+
+    cues, cuts = [], [start for _, start, _, _ in scenes[1:]]
+    for sid, start, template, params in scenes[1:]:
+        kind = params.get("sfx") or ("whoosh" if template in GRAPHIC or params.get("code")
+                                     or params.get("transition") in ("wipe", "zoom") else "none")
+        if kind != "none" and (f := pick(kind, sid)):
+            cues.append((max(0.0, start - (SFX_LEAD if kind == "whoosh" else 0)), f))
+    last = -POP_GAP
+    for sid, start, _, params in scenes:
+        html = templates / str(params.get("code")) / "index.html" if templates and params.get("code") else None
+        if not html or not html.exists() or params.get("pops") is False:
+            continue
+        for i, t in enumerate(code_beats(html.read_text("utf-8"))):
+            at = start + t
+            if at - last >= POP_GAP and all(abs(at - c) > 0.6 for c in cuts) and (f := pick("pop", sid + i)):
+                cues.append((at, f))
+                last = at
+    return sorted(cues, key=lambda c: c[0])
 
 
 def _gain(target: float, f: Path) -> float:
@@ -90,12 +119,13 @@ def mix_graph(narration_lufs: float | None, length: float, music: Path | None,
         fade = max(0.0, length - 2)
         parts.append(f"[2:a]aresample=48000,atrim=0:{length:.3f},volume={_gain(base - MUSIC_UNDER, music)}dB,"
                      f"afade=t=in:d=1,afade=t=out:st={fade:.3f}:d=2[m0]")
-        parts.append("[m0][key]sidechaincompress=threshold=0.03:ratio=8:attack=20:release=350[mus]")
+        parts.append(f"[m0][key]{DUCK}[mus]")
         mixin.append("[mus]")
     first = 2 + (1 if music else 0)
     for i, (t, f) in enumerate(sfx):
         inputs += ["-i", str(f)]
-        parts.append(f"[{first + i}:a]aresample=48000,volume={_gain(base - SFX_UNDER, f)}dB,"
+        under = POP_UNDER if f.parent.name == "pop" else SFX_UNDER
+        parts.append(f"[{first + i}:a]aresample=48000,volume={_gain(base - under, f)}dB,"
                      f"adelay={int(t * 1000)}:all=1[s{i}]")
         mixin.append(f"[s{i}]")
     if len(mixin) > 1:

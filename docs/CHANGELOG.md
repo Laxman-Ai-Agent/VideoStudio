@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-06 Precheck, sequence SFX, audible music
+- pipeline/precheck.py + gate in `run` before render (errors stop, pacing warns); assemble: whoosh at written-sequence cuts, pop at num/callout/stamp (1.5 s apart, not near cuts, 16 LU under), music 12 LU under with ratio-3 ducking. test_precheck.py.
+
 ## 2026-12-06 Fact check stage
 - pipeline/fact_check.py: Telugu number words (Indian grouping, endings, digits + English scale) from output/script.txt vs facts.md -> work/fact_check.md (ERROR facts.md contradicts itself, CHECK numbers not in facts.md, NOTE unsourced). `run` stops on ERROR until work/fact_check.ok. Plan brief step 0 reads it.
 - find_facts: fuzzy fallback (same channel, rare shared words; Voyager_Journey -> Voyager_1_and_2, Vitamin_D no longer -> B12). test_fact_check.py.
