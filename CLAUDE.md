@@ -26,6 +26,7 @@ Talk to the user in Telugu (technical terms in English). Docs and code stay in E
 - `studio.cmd ui`: Visual Assets dashboard (http://127.0.0.1:8790): see assets, copy / edit prompts, upload / replace files
 - `remotion.cmd [port] [--project <folder>]`: Remotion Studio (http://localhost:3000): the newest project's output videos (scene blocks on the timeline) + the Remotion templates (`tools/templates/*/Composition.jsx`, sample props); preview only, renders still go through the pipeline
 - `tools\.venv\Scripts\python.exe tools\img_qc.py sheet JOB.json` (then `redo JOB.json verdict.json`): after Kaggle stills land, contact sheets + index for the AI-image check, redo job for failed stills
+- `tools\.venv\Scripts\python.exe toolsatch.py setup|transcript|finish ...`: the repeated batch steps (Desktop input -> projects with md5 + pro_bass voice; align_mms JSON -> transcript; finals renamed to titles + channel README). Use these, never a new per-project copy; only kits, sequences, music, prompts stay per project
 - `studio.cmd assets 01`: after dropping generated files named by asset id (A012.png) into drop/: match, process, validate, update visual-assets.json (no render)
 - New video: after scenes.json the run stops once more; read `work/assets_brief.md` and write `visual-assets.json` (every asset, exact prompts)
 - `studio.cmd run 01`: all stages, resumes; exit 2 = waiting (plan, asset descriptions, fact check, precheck)

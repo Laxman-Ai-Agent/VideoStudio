@@ -10,7 +10,7 @@ per-video themes, quote template, timeline page (dashboard `/timeline.html`: liv
 
 ## Fact check stage (2026-12-06) - DONE
 - `run` writes work/fact_check.md after the transcript (spoken numbers vs facts.md); STOP on a facts.md self-contradiction until work/fact_check.ok. Caught the Voyager 25,900 crore km error (facts.md itself wrong). Read its CHECK list before scenes.json.
-- Plan (improvement phases): 2 AI-image QC (DONE: tools/img_qc.py), 3 layout QA before render (DONE: layout_qa), 4 shared batch scripts, 5 documentary pauses, 6 render retry.
+- Plan (improvement phases): 2 AI-image QC (DONE: tools/img_qc.py), 3 layout QA before render (DONE: layout_qa), 4 shared batch scripts (DONE: tools/batch.py), 5 documentary pauses, 6 render retry.
 
 ## Health Decode 29-31 (2026-12-06) - FINALS DONE
 - 29 PCOS (light pearl ivory, follicle_kit pc_), 30 UTI (dark midnight flow, tract_kit ut_), 31 Knee Osteoarthritis (light glacier collagen, joint_kit oa_). From Desktop input / input - 2 / input - 3, originals moved (md5), pro_bass 1.15x, script words + align_mms.

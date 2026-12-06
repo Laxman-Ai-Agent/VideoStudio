@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-06 Shared batch steps
+- tools/batch.py (setup / transcript / finish) replaces the per-project setup_*, make_transcript, finish_channel copies; voice.py `--preset pro_bass` (was patched in every setup script). test_batch.py.
+
 ## 2026-12-06 Image QC + layout QA
 - tools/img_qc.py: contact sheets + index (prompt + narration) of a Kaggle job's stills, `redo` -> hardened redo job; my-editor step 8.
 - tools/layout_qa.mjs (shared, replaces per-project qa_frames.mjs for new videos) + pipeline/layout_qa.py: before every preview render, 0.5 s samples of each changed scene (cached by build key); stops on overlaps / off-frame / JS errors seen >= 0.5 s.

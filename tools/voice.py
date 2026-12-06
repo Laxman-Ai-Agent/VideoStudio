@@ -16,21 +16,25 @@ from pathlib import Path
 CHAIN = ("highpass=f=55,afftdn=nr=10:nf=-30:tn=1,bass=g=7:f=120:w=0.8,equalizer=f=250:t=q:w=1.2:g=1.5,"
          "equalizer=f=4000:t=q:w=1:g=2.5,deesser=i=0.4:m=0.5:f=0.5,"
          "acompressor=threshold=-20dB:ratio=3:attack=10:release=150:makeup=2")
+# "pro_bass" (ElevenLabs voices, user 2026-11-2x): no denoise, bass +7 dB at 200 Hz, clarity at 3.5 kHz
+PRESETS = {"studio": CHAIN,
+           "pro_bass": CHAIN.replace("afftdn=nr=10:nf=-30:tn=1,", "").replace("bass=g=7:f=120:w=0.8", "bass=g=7:f=200:w=0.6")
+                       .replace("f=4000", "f=3500")}
 LOUD = "loudnorm=I=-14:TP=-1.5:LRA=11"
 
 
-def chain(speed: float) -> str:
-    return (f"atempo={speed}," if abs(speed - 1) > 1e-6 else "") + CHAIN
+def chain(speed: float, preset: str = "studio") -> str:
+    return (f"atempo={speed}," if abs(speed - 1) > 1e-6 else "") + (CHAIN if preset == "studio" else PRESETS[preset])
 
 
 def out_name(src: Path, speed: float) -> Path:
     return src.with_name(f"{src.stem}_{speed:.2f}x.mp3")
 
 
-def convert(src: Path, speed: float) -> Path:
+def convert(src: Path, speed: float, preset: str = "studio") -> Path:
     if not 0.5 <= speed <= 2.0:
         raise ValueError(f"speed {speed} outside atempo's single-stage range 0.5-2.0")
-    af = chain(speed)
+    af = chain(speed, preset)
     p = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", str(src), "-af", f"{af},{LOUD}:print_format=json",
                         "-f", "null", "-"], capture_output=True, text=True, encoding="utf-8", errors="replace")
     t = p.stderr
@@ -47,12 +51,13 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("audio", type=Path)
     ap.add_argument("--speeds", type=float, nargs="+", default=[1.10, 1.15, 1.20])
+    ap.add_argument("--preset", choices=sorted(PRESETS), default="studio")
     a = ap.parse_args()
     if not a.audio.is_file():
         print(f"not found: {a.audio}")
         return 1
     for s in a.speeds:
-        print(f"  {s:.2f}x -> {convert(a.audio, s)}")
+        print(f"  {s:.2f}x -> {convert(a.audio, s, a.preset)}")
     return 0
 
 
