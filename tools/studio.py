@@ -288,7 +288,7 @@ def run_project(p: Path, final: bool = False, workers: int = 4, review: bool = F
     from pipeline.qa import check
     from pipeline import identity
     qa_json = w / "qa.json"
-    looks = (identity.identity_check(p, theme, brand.transitions, final),
+    looks = (identity.identity_check(p, theme, brand.transitions, final), identity.code_check(p, theme, final),
              identity.variety_check(plan, rnd.transitions(plan, brand, theme), final))
 
     def qa():

@@ -115,6 +115,7 @@ def theme_command(project: Path, preset: str | None, auto: bool) -> int:
         score, shared = identity.similarity(t, prev, bt)
         print(f"  vs {name}: {score:.0%} alike" + (f" (shared: {', '.join(shared)})" if shared else ""))
     print(f"  {identity.identity_check(project, t, bt).detail}")
+    print(f"  fresh design: {identity.code_check(project, t).detail}")
     for i in t.issues:
         print(f"  fallback: {i}")
     print(f"  saved: {project / 'work' / 'theme.json'}  (overrides: {manual})")

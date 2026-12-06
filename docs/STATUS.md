@@ -5,6 +5,9 @@ Updated 2026-12-06. Pipeline: transcript (Kaggle Whisper + align_mms) -> fact ch
 metadata, sheet. Health Decode finals up to 31, Dark World up to 20. Per-project history: `docs/STATUS_ARCHIVE_2026-11.md`
 (read only the project you need, `grep -n`), `docs/CHANGELOG.md`, git log. Commands: `docs/COMMANDS.md`.
 
+## Fresh design check (2026-12-06) - DONE
+- QA `fresh design`: a new video's kit + scene code may share at most 10% with the last 3 videos (forks fail the final). Write each kit new; no fork scripts.
+
 ## Viz looks + icons (2026-12-06) - DONE, try on the next video
 - `tools/templates/viz_lib`: `WKViz.bars` (6 looks), `number` (6), `map` (6, route line + pins), `icon` + `drawOn`; scene params `"libs": ["viz_lib", "map"]`.
 - New themes get `motion.viz` (pipeline/viz.py: looks unlike the last 4 videos). Old projects unchanged (theme stage cached, kit-only render keys unchanged).

@@ -126,3 +126,28 @@ def test_same_channel_brand_is_not_compared_with_itself(tmp_path):
     me = tmp_path / "02__10-NOV-2026__b"
     assert idt.identity_check(me, Z, BT, final=True).status == "ok"      # same brand look on purpose
     assert idt.identity_check(me, A, BT, final=True).status == "fail"    # no brand: still a copy
+
+
+def test_forked_kit_is_caught_by_the_code_fingerprint(tmp_path):
+    """User rule 2026-12-06 "100% fresh design": a kit forked from an earlier video (new prefix, colours,
+    numbers) is a copy; freshly written code is not."""
+    import json
+    tpl, root = tmp_path / "tpl", tmp_path / "proj"
+    body = [f"  .{{p}}-card{i} {{{{ position: absolute; border-radius: {i}px; box-shadow: 0 0 {i}px #ff0000; }}}}"
+            for i in range(40)]
+
+    def video(name, kit, prefix, lines):
+        (tpl / kit).mkdir(parents=True)
+        (tpl / kit / f"{prefix}.js").write_text("\n".join(x.format(p=prefix) for x in lines), "utf-8")
+        (root / name / "work").mkdir(parents=True)
+        (root / name / "work" / "scenes.json").write_text(json.dumps({"scenes": [{"params": {"kit": kit}}]}), "utf-8")
+        return root / name
+
+    video("01__10-NOV-2026__a", "a_kit", "ak", body)
+    fork = video("02__10-NOV-2026__b", "b_kit", "bk", [x.replace("#ff0000", "#00ff00").replace(": 0 0", ": 0 1") for x in body])
+    fresh = video("03__10-NOV-2026__c", "c_kit", "ck", [f"  const wave{i} = drawSpiral({{{{ turns: {i}, ink: K.ink }}}});" for i in range(40)])
+    assert idt._norm(".ak-card { color: #FF0000; top: 12px }", {"ak"}) == ".k-card { color: #c; top: 0px }"
+    bad = idt.code_check(fork, final=True, templates=tpl)
+    assert bad.status == "fail" and "01__10-NOV-2026__a" in bad.detail
+    assert idt.code_check(fresh, final=True, templates=tpl).status == "ok"
+    assert idt.code_check(root / "01__10-NOV-2026__a", templates=tpl).detail.startswith("no earlier videos")

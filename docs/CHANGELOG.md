@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-06 Fresh design fingerprint (rule: 100% fresh design every video)
+- pipeline/identity.py code_check: the video's motion code (kit *.js + scene index.html, prefix / colours / numbers normalized) vs the last 3 videos; > 10% shared lines = warn (review) / fail (final), same channel brand skipped. In QA (`fresh design`) and `studio.cmd theme`.
+- Calibrated on the existing projects: hand-written kits 2-8%, forked kits (fork3.py era, HD 11-31, DW 11-20) 30-60%. Old finals untouched. Eases / CSS-feature tokens were tried and dropped (~90% alike in every video, no signal).
+
 ## 2026-12-06 Multi-picture layouts (WKGallery)
 - User: not a fixed rotation; content decides. `auto` default = `story` (full-screen pictures, each with its own line on the picture, kinetic words + marker box on key words, text place lower / center / side / top, camera move and cut vary per shot and scene); split only for comparisons (o.kind or vs / పోలిస్తే / తేడా in the narration), list / gallery / detail kinds for the rest.
 - templates/viz_lib/gallery.js: full, split half / diagonal (15 deg) / triptych (4-frame stagger, glowing dividers), filmstrip (spoken picture 1.15x + bright, neighbours dimmed), 3D tilted wall (camera glide, hero lifts out, rest blurred), bento grid 60/40 + dark picture with round insets, evidence board (tilted polaroids drop with overshoot, red strings draw on). Every panel micro-zooms; 9:16 has its own arrangement.

@@ -37,7 +37,7 @@ marketing post, agency reel, infographic reel, business reel) + two sample photo
   palette and font hierarchy (dark / cinematic backgrounds where they fit, clean negative space); bespoke transitions,
   camera moves and kinetic type. Never copy layouts, palettes, font pairs, card styles or motion presets from earlier
   videos. Channel brand (watermark, a chosen mode's base look) stays; everything else is new. Goal: a custom-directed
-  high-end documentary, never a template clone.
+  high-end documentary, never a template clone. Checked: QA `fresh design` (identity.code_check, <= 10% code shared).
 - Per video: fonts, heading design, word animation, palette, background, camera move, transition set, chosen from the
   topic and tone (Claude writes the project `theme.json` with `motion` + `direction`, see plan brief).
 - Visual kinds by topic, never all at once: geopolitics footage/maps/data; science diagrams/2D animation; history

@@ -3,12 +3,16 @@
 Style memory = the work/theme.json of every earlier project (fonts, palette, backgrounds, motion and the
 creative `direction`). Nothing extra is stored, so no project data is ever discarded. Used by the plan
 brief (what to stay away from), `studio.cmd theme NN` and QA (identity + variety checks).
-User rule 2026-11-10: a new video is at most ~30% alike the previous videos; variety inside a video.
+User rule 2026-11-10: a new video is at most 10% alike the previous videos; variety inside a video.
+Design fingerprint (user 2026-12-06, "100% fresh design"): the video's own motion code (kit + scene files)
+compared line by line with the earlier videos' code, so a forked kit (same cards, layouts, motion) is caught.
 """
 import colorsys
+import json
+import re
 from pathlib import Path
 
-from .config import CHANNELS
+from .config import CHANNELS, TOOLS
 from .contracts import QACheck, ScenePlan, ThemeSpec
 from .project import project_dirs, project_order
 from .theme import MOTION_DEFAULT, _rgb
@@ -61,10 +65,9 @@ def similarity(a: ThemeSpec, b: ThemeSpec, brand_transitions=()) -> tuple[float,
     return round(sum(w * v for w, v in parts.values()), 2), [k for k, (_, v) in parts.items() if v >= 0.5]
 
 
-def previous(project: Path, n: int = LOOKBACK) -> list[tuple[str, ThemeSpec]]:
-    """The n projects before this one (folder name order) that have a theme, newest first. Variations of one
-    topic (03_Topic/16x9, /9x16) share a look on purpose: they are compared with earlier topics only."""
-    import re
+def _earlier(project: Path) -> tuple[Path, list[Path]]:
+    """(topic folder, earlier topic folders newest first). Variations of one topic (03_Topic/16x9, /9x16)
+    share a look on purpose: they are compared with earlier topics only."""
     if re.match(r"^\d+x\d+$", project.name):
         project = project.parent
     root = project.parent  # projects/ itself, or a channel / group folder inside it
@@ -72,10 +75,15 @@ def previous(project: Path, n: int = LOOKBACK) -> list[tuple[str, ThemeSpec]]:
         root = root.parent
     elif root.parent.name in CHANNELS:
         root = root.parent.parent
-    out = []
     me = project_order(project)
     earlier = [x for x in project_dirs(root) if me and project_order(x) and project_order(x) < me]
-    for d in sorted(earlier, key=project_order, reverse=True):
+    return project, sorted(earlier, key=project_order, reverse=True)
+
+
+def previous(project: Path, n: int = LOOKBACK) -> list[tuple[str, ThemeSpec]]:
+    """The n projects before this one (folder name order) that have a theme, newest first."""
+    out = []
+    for d in _earlier(project)[1]:
         f = next((g for g in [d / "work" / "theme.json", *sorted(d.glob("*x*/work/theme.json"))] if g.exists()), None)
         if f:
             try:
@@ -124,3 +132,65 @@ def variety_check(plan: ScenePlan, trans: dict[int, tuple[str, str]], final: boo
             issues.append(f"transition {cur!r} {RUN}x in a row (at scene {sid})")
     return QACheck(name="variety", status=("fail" if final else "warn") if issues else "ok",
                    detail="; ".join(issues) or f"no transition {RUN}x in a row")
+
+
+def _norm(line: str, prefixes: set[str]) -> str:
+    """One code line with what a fork changes cheaply (class prefix, colours, numbers, spacing) taken out."""
+    s = line.strip().lower()
+    for p in prefixes:
+        s = re.sub(rf"\b{re.escape(p)}(?=[-_.(])", "k", s)
+    s = re.sub(r"#[0-9a-f]{3,8}\b", "#c", s)
+    return re.sub(r"\s+", " ", re.sub(r"\d+(\.\d+)?", "0", s))
+
+
+def code_lines(topic: Path, templates: Path = TOOLS / "templates") -> set[str]:
+    """Design fingerprint of a video: normalized lines (>= 30 chars) of its motion kit(s) and scene code.
+    Shared libraries (viz_lib, studio.js) are left out: they are meant to be shared."""
+    scenes = []
+    for f in [topic / "work" / "scenes.json", *sorted(topic.glob("*x*/work/scenes.json"))]:
+        if f.exists():
+            try:
+                scenes += json.loads(f.read_text("utf-8")).get("scenes", [])
+            except ValueError:
+                continue
+    kits = {s.get("params", {}).get("kit") for s in scenes} - {None, ""}
+    kit_files = [x for k in sorted(kits) for x in sorted((templates / k).glob("*.js"))]
+    codes = {s.get("params", {}).get("code") for s in scenes} - {None, ""}
+    files = kit_files + [templates / c / "index.html" for c in sorted(codes) if (templates / c / "index.html").exists()]
+    prefixes = {re.sub(r"\d+$", "", x.stem) for x in kit_files}
+    lines = {_norm(ln, prefixes) for x in files for ln in x.read_text("utf-8", errors="ignore").splitlines()}
+    return {ln for ln in lines if len(ln) >= 30}
+
+
+def code_check(project: Path, theme: ThemeSpec | None = None, final: bool = False,
+               templates: Path = TOOLS / "templates") -> QACheck:
+    """Share of this video's motion code already in one of the last LOOKBACK videos (forked kits score 30-60%,
+    fresh ones 2-8% on the 2026-12 projects). Same channel brand (theme.direction.brand) is not compared."""
+    topic, earlier = _earlier(project)
+    mine = code_lines(topic, templates)
+    if not mine:
+        return QACheck(name="fresh design", status="ok", detail="no written motion code")
+    brand, rows = (theme.direction.get("brand") if theme else None), []
+    for d in earlier:
+        if brand and _brand(d) == brand:
+            continue
+        theirs = code_lines(d, templates)
+        if theirs:
+            rows.append((d.name, len(mine & theirs) / len(mine)))
+        if len(rows) >= LOOKBACK:
+            break
+    worst = max(rows, key=lambda r: r[1], default=None)
+    if worst is None or worst[1] <= MAX_SIMILAR:
+        detail = f"max {worst[1]:.0%} code reused from {worst[0]}" if worst else "no earlier videos"
+        return QACheck(name="fresh design", status="ok", detail=detail + f" (limit {MAX_SIMILAR:.0%})")
+    return QACheck(name="fresh design", status="fail" if final else "warn",
+                   detail=f"{worst[1]:.0%} of the motion code (kit + scenes) copied from {worst[0]} "
+                          f"(limit {MAX_SIMILAR:.0%}): write a new kit, do not fork")
+
+
+def _brand(d: Path):
+    f = next((g for g in [d / "work" / "theme.json", *sorted(d.glob("*x*/work/theme.json"))] if g.exists()), None)
+    try:
+        return json.loads(f.read_text("utf-8")).get("direction", {}).get("brand") if f else None
+    except ValueError:
+        return None
