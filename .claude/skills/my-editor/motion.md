@@ -26,7 +26,8 @@ Drawn 2D graphics and 3D are not the point: use them only a little, where no pic
 7. Graphs never repeat a look from earlier videos; numbers become objects, not plain bars (see 5, 6). Charts, numbers, maps
    and icons: build on `WKViz` (scene params `"libs": ["viz_lib"]`, + `"map"`; `<script src="viz.js">`, `viz_map.js`,
    `map.js`, kit `icons.js` from `tools/icons.py pack`) instead of drawing them from scratch; the look is taken from the
-   theme (`motion.viz`, different from the last videos) - compose the scene around it fresh every time.
+   theme (`motion.viz`, different from the last videos) - compose the scene around it fresh every time. 2+ pictures in one scene: `WKGallery` (`gallery.js`, same lib):
+   split / filmstrip / 3D wall / bento / round insets / evidence board, `auto` varies it scene by scene.
 
 ## Objects = real images (user, 2026-11-11, STRICT)
 - When the narration names an object (laptop, fan, phone, TV, ...), show its actual picture, never a drawing made of shapes.

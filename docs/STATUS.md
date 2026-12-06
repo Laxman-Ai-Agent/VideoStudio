@@ -8,6 +8,7 @@ metadata, sheet. Health Decode finals up to 31, Dark World up to 20. Per-project
 ## Viz looks + icons (2026-12-06) - DONE, try on the next video
 - `tools/templates/viz_lib`: `WKViz.bars` (6 looks), `number` (6), `map` (6, route line + pins), `icon` + `drawOn`; scene params `"libs": ["viz_lib", "map"]`.
 - New themes get `motion.viz` (pipeline/viz.py: looks unlike the last 4 videos). Old projects unchanged (theme stage cached, kit-only render keys unchanged).
+- `viz_lib/gallery.js` (WKGallery): multi-picture layouts (split half/diagonal/triptych, filmstrip, 3D wall, bento grid/circles, evidence board), `auto` by picture count, never the same on neighbouring scenes.
 - Lucide icons in `_library/icons/lucide` (`tools/icons.py fetch | find | pack`). Not used in a real video yet.
 
 ## Cleanup (2026-12-06) - DONE

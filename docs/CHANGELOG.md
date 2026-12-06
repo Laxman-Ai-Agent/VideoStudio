@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-06 Multi-picture layouts (WKGallery)
+- templates/viz_lib/gallery.js: full, split half / diagonal (15 deg) / triptych (4-frame stagger, glowing dividers), filmstrip (spoken picture 1.15x + bright, neighbours dimmed), 3D tilted wall (camera glide, hero lifts out, rest blurred), bento grid 60/40 + dark picture with round insets, evidence board (tilted polaroids drop with overshoot, red strings draw on). Every panel micro-zooms; 9:16 has its own arrangement.
+- `auto` picks by picture count; odd / even scene ids use disjoint sets, so neighbouring scenes never share a layout (test). Remotion components and vault/ from the brief skipped (renders are HyperFrames + GSAP); the old photo template's split2 / stack stay for template scenes.
+
 ## 2026-12-06 Chart / number / map looks per video + Lucide icons
 - templates/viz_lib/viz.js + viz_map.js (WKViz): bars columns|rows|lollipop|blocks|outline|glass, number count|ring|ticker|meter|dots|dial, map dark|atlas|neon|blueprint|halftone|lift (route draw-on + moving dot, pins, fly-in). All 18 checked in the browser.
 - pipeline/viz.py: theme stage adds motion.viz with the least recently used look per kind (last 4 videos); render: scene params.libs copies + keys shared lib folders (kit-only keys unchanged).

@@ -62,3 +62,18 @@ def test_scene_libs_are_copied_and_keyed(tmp_path):
     rnd.build(j, tmp_path / "b", j.template)
     assert {"viz.js", "viz_map.js", "map.js"} <= {f.name for f in (tmp_path / "b").iterdir()}
     assert job({"libs": ["viz_lib"]}).key != job({"libs": ["viz_lib", "map"]}).key
+
+
+def test_gallery_never_repeats_a_layout_on_neighbouring_scenes():
+    import shutil
+    import subprocess
+    node = shutil.which("node")
+    if not node:
+        import pytest
+        pytest.skip("node not installed")
+    js = TOOLS / "templates" / "viz_lib" / "gallery.js"
+    code = ("global.window={};eval(require('fs').readFileSync(process.argv[1],'utf8'));const G=window.WKGallery;"
+            "let bad=0,prev='';for(let id=1;id<300;id++){const n=2+(id*7919)%11,c=G.choose(n,{id});if(c===prev)bad++;prev=c;}"
+            "console.log(bad, G.choose(1,{id:5}), G.choices(8,1).length>0)")
+    out = subprocess.run([node, "-e", code, str(js)], capture_output=True, text=True, check=True).stdout.split()
+    assert out == ["0", "full", "true"]
