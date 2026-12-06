@@ -25,7 +25,12 @@ def make_theme(p: Path, force: bool = False):
 
     def build():
         override = json.loads(manual.read_text("utf-8")) if manual.exists() else None
-        atomic_write(out, th.build(th.theme_text(p), override).model_dump_json(indent=2))
+        spec = th.build(th.theme_text(p), override)
+        if "viz" not in spec.motion:  # chart / number / map looks unlike the last videos (pipeline/viz.py)
+            from pipeline import identity, viz
+            spec.motion["viz"] = viz.pick((p.parent if is_variation(p) else p).name,
+                                          [t.motion for _, t in identity.previous(p, viz.LOOKBACK)])
+        atomic_write(out, spec.model_dump_json(indent=2))
 
     run_stage(p, "theme", inputs, [out], build, force=force, extra=fonts)
     return ThemeSpec.model_validate_json(out.read_text("utf-8"))

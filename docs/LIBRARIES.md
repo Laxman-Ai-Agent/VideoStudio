@@ -48,6 +48,7 @@ Evaluation checklist for a new library: license (MIT/Apache/BSD ok; AGPL/custom 
 | 13 English font families (Poppins, Montserrat, Inter, Oswald, Bebas Neue, Anton, Archivo Black, Playfair Display, DM Serif Display, Instrument Serif, Caveat, Pacifico, Bangers) | google/fonts main, 2026-11-08 | SIL OFL 1.1 (`OFL.txt` per family) | render (`font_css`) | same folder-per-family store as the Telugu fonts; catalog in `_brand/fonts/README.md` |
 | lottie-web (SVG player, vendored in `tools/templates/lottie/lottie.min.js`) | 5.13.0 | MIT | templates/lottie | plays Lottie JSON frame-exactly from the GSAP timeline | standard player, one file, no npm install |
 | three.js UMD build + GLTFLoader (vendored in `tools/templates/moon_kit/three.min.js`, `GLTFLoader.js`) | 0.147.0 | MIT | templates/moon_kit | 3D scenes (Moon globe, rover glTF, flight paths) rendered per frame from the GSAP timeline | last release with a global UMD build + examples/js loaders (plain script tags, no bundler); user OK 2026-11-15 |
+| Lucide icons (`lucide-static`, only icons/*.svg + tags.json in `_library/icons/lucide`, not in git) | 1.88.0 | ISC | tools/icons.py | line icons for written scenes (medical, science, tech); `icons.py pack KIT names` puts only the named icons into the video's kit (`WKViz.icon`) | 2500+ consistent stroke icons, recolourable (currentColor) and drawable (stroke draw-on); one icon set, Simple Icons stays for brand logos only |
 
 ## Free online sources (no key, no cost)
 | Source | Used for | License of what we fetch |

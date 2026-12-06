@@ -20,7 +20,7 @@ Talk to the user in Telugu (technical terms in English). Docs and code stay in E
 - `studio.cmd doctor | new "Name" | status 01 | theme 01 | assets 01 | ui | sheet`
 - `studio.cmd run 01` (all stages, resumes; exit 2 = waiting: plan, asset brief, fact check, precheck); `--review`, `--final`, `--format 16:9|9:16|all`, `--workers N`
 - `tools\.venv\Scripts\python.exe tools\<tool>.py`: `batch` (setup / transcript / finish), `img_qc` (lint before Kaggle push, sheet + redo after),
-  `thumb`, `thumb_auto`, `depth`, `source_check`, `sfx_gen`, `desc_check`; `voice.cmd`, `remotion.cmd`, `kaggle\run.cmd NN`
+  `thumb`, `thumb_auto`, `icons` (fetch / find / pack), `depth`, `source_check`, `sfx_gen`, `desc_check`; `voice.cmd`, `remotion.cmd`, `kaggle\run.cmd NN`
 - After every passed final: `<fmt>/output/metadata.json` (`docs/UPLOAD_METADATA.md`), then `studio.cmd sheet`
 - Tests: `tools\.venv\Scripts\python.exe -m pytest tools -q`
 

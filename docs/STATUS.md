@@ -5,6 +5,11 @@ Updated 2026-12-06. Pipeline: transcript (Kaggle Whisper + align_mms) -> fact ch
 metadata, sheet. Health Decode finals up to 31, Dark World up to 20. Per-project history: `docs/STATUS_ARCHIVE_2026-11.md`
 (read only the project you need, `grep -n`), `docs/CHANGELOG.md`, git log. Commands: `docs/COMMANDS.md`.
 
+## Viz looks + icons (2026-12-06) - DONE, try on the next video
+- `tools/templates/viz_lib`: `WKViz.bars` (6 looks), `number` (6), `map` (6, route line + pins), `icon` + `drawOn`; scene params `"libs": ["viz_lib", "map"]`.
+- New themes get `motion.viz` (pipeline/viz.py: looks unlike the last 4 videos). Old projects unchanged (theme stage cached, kit-only render keys unchanged).
+- Lucide icons in `_library/icons/lucide` (`tools/icons.py fetch | find | pack`). Not used in a real video yet.
+
 ## Cleanup (2026-12-06) - DONE
 - `docs/CLEANUP_PLAN.md`: stale worktrees, Kaggle voice/video/hybrid experiments, old logs removed; `.ignore` / `.claudeignore` skip
   big libs, archives, caches, media; doctor prints a template count; STATUS history moved to the archive; CLAUDE.md commands -> docs/COMMANDS.md.

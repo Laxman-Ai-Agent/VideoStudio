@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-06 Chart / number / map looks per video + Lucide icons
+- templates/viz_lib/viz.js + viz_map.js (WKViz): bars columns|rows|lollipop|blocks|outline|glass, number count|ring|ticker|meter|dots|dial, map dark|atlas|neon|blueprint|halftone|lift (route draw-on + moving dot, pins, fly-in). All 18 checked in the browser.
+- pipeline/viz.py: theme stage adds motion.viz with the least recently used look per kind (last 4 videos); render: scene params.libs copies + keys shared lib folders (kit-only keys unchanged).
+- tools/icons.py: Lucide 1.88.0 (ISC) fetch / find / pack (only named icons go into the kit's icons.js). Vault/Remotion/React parts of the brief skipped: renders use HyperFrames + GSAP.
+
 ## 2026-12-06 Workspace cleanup (token savings)
 - docs/CLEANUP_PLAN.md: removed 2 merged agent worktrees (~500 MB) + 4 merged branches, Kaggle seedvc / indicf5 / video / hybrid experiments, docs/YPP_AUDIT, empty ui/dummy.json, old kaggle/.work logs.
 - `.ignore` + new `.claudeignore`: big libs (*.min.js, *geo.js), archives, venvs, caches, logs, media skipped by searches; `.gitignore`: worktrees, logs, root output/ + thumbnails_clean/.

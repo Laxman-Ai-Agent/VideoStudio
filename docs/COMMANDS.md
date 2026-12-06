@@ -24,3 +24,5 @@ Run from the repo root. `CLAUDE.md` has the short list; details per command here
 - `tools\.venv\Scripts\python.exe tools\sfx_gen.py`: original procedural SFX (whoosh, pop, sub drop, tick) into `_library/sfx`, only missing files; the mix rotates them per cue, sub drop at documentary pauses
 - `voice.cmd "C:/Users/me/Downloads/audio.mp3" [--speeds 1.15]`: the user's approved narration chain (atempo, strong bass, clean-up, -14 LUFS) -> `audio_1.10x/1.15x/1.20x.mp3` next to the original
 - `tools\.venv\Scripts\python.exe -m pytest tools -q`: tests
+- `tools\.venv\Scripts\python.exe tools\icons.py fetch | find WORD ... | pack KIT name ...`: Lucide line icons (fetch once into `_library/icons/lucide`); `pack` writes `tools/templates/KIT/icons.js` with only the named icons for `WKViz.icon(name)`
+- Charts / numbers / maps in written scenes: `"libs": ["viz_lib"]` (+ `"map"` for maps) in the scene params, then `WKViz.bars / number / map / icon / drawOn` (`tools/templates/viz_lib/viz.js` header). The look per video comes from the theme (`motion.viz`, picked by `pipeline/viz.py`, unlike the last 4 videos)
