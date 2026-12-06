@@ -79,32 +79,68 @@ MAX_STILL = 5.0  # s: user brief 2026-12-06, a visible change every 3-5 s (warni
 HARD_STILL = 8.0  # s: longer than this stops a preview run until fixed or work/pacing.ok
 
 
+def change_times(scene, templates: Path, bounds: bool = True) -> list[float] | None:
+    """Scene-relative times a written sequence brings something new (every T(x) / shot t:), 0 and the end
+    included; None for scenes without written code."""
+    code = (scene.params or {}).get("code")
+    html = templates / str(code) / "index.html" if code else None
+    if not html or not html.exists():
+        return None
+    src = html.read_text("utf-8")
+    m = re.search(r"const T = \(x\) => Math\.max\(0, x - ([\d.]+)\)", src)
+    off = float(m.group(1)) if m else 0.0
+    d = scene.end - scene.start
+    times = ({0.0, d} if bounds else set()) | {max(0.0, float(t) - off) for t in _ANY_T.findall(src)} | {float(t) for t in _SHOT_T.findall(src)}
+    return sorted(t for t in times if t <= d)
+
+
 def pacing(plan, templates: Path, max_gap: float = MAX_STILL) -> list[str]:
     """Warnings (not errors): written sequences with a stretch longer than max_gap where no new element
     enters (every T(x) / shot t: is a change). Camera drift alone does not count."""
     warn = []
     for s in plan.scenes:
-        code = (s.params or {}).get("code")
-        html = templates / str(code) / "index.html" if code else None
-        if not html or not html.exists():
-            continue
-        src = html.read_text("utf-8")
-        m = re.search(r"const T = \(x\) => Math\.max\(0, x - ([\d.]+)\)", src)
-        off = float(m.group(1)) if m else 0.0
-        times = sorted({0.0, s.end - s.start} | {max(0.0, float(t) - off) for t in _ANY_T.findall(src)}
-                       | {float(t) for t in _SHOT_T.findall(src)})
-        times = [t for t in times if t <= s.end - s.start]
-        gaps = [(a, b) for a, b in zip(times, times[1:]) if b - a > max_gap]
-        for a, b in gaps:
-            warn.append(f"scene {s.id} ({code}): nothing new {a:.1f}-{b:.1f} s ({b - a:.1f} s)")
+        times = change_times(s, templates)
+        for a, b in zip(times or [], (times or [])[1:]):
+            if b - a > max_gap:
+                warn.append(f"scene {s.id} ({s.params.get('code')}): nothing new {a:.1f}-{b:.1f} s ({b - a:.1f} s)")
     return warn
 
 
-def gate(plan, root: Path, templates: Path, audio: Path, transcript_len: float, project: Path | None = None) -> bool:
+# a hook asks, counts or turns: question words, a number (parse_te), or a twist ("not X ... but Y")
+HOOK_WORDS = ("?", "ఎందుకు", "ఎలా", "ఏమిటి", "ఎవరు", "ఎక్కడ", "ఏం ", "కాదు", "రాదు", "లేదు", "కానీ", "అసలు",
+              "నిజానికి", "ఆశ్చర్య", "రహస్య", "secret", "why", "how")
+
+
+def hook(plan, templates: Path, words: list | None = None, first: float = 5.0) -> list[str]:
+    """Warnings for a weak opening: nothing on screen by 0.5 s, fewer than 3 visual changes in the first
+    `first` s (written sequences), no question or number in the narration's first `first` s."""
+    from .fact_check import parse_te
+    warn, beats = [], set()
+    for s in plan.scenes:
+        if s.start >= first:
+            break
+        ct = change_times(s, templates, bounds=False)
+        beats |= {round(s.start + t, 1) for t in (ct if ct is not None else [0.0]) if s.start + t < first}
+        beats.add(round(s.start, 1) if s.start > 0 else -1)  # a cut is a change; the video start is not
+    beats.discard(-1)
+    if not any(t <= 0.5 for t in beats):
+        warn.append(f"hook: nothing appears before {min(beats, default=first):.1f} s (want <= 0.5 s)")
+    if len(beats) < 3:
+        warn.append(f"hook: only {len(beats)} visual change(s) in the first {first:.0f} s (want >= 3)")
+    text = " ".join(w.text for w in (words or []) if w.start < first)
+    if text and not any(q in text.lower() for q in HOOK_WORDS) and not parse_te(text):
+        warn.append(f"hook: no question, number or twist in the first {first:.0f} s of narration")
+    return warn
+
+
+def gate(plan, root: Path, templates: Path, audio: Path, transcript_len: float, project: Path | None = None,
+         words: list | None = None) -> bool:
     """Check + print for `studio run` before any render; False = stop. Pacing warns over MAX_STILL and, when
     `project` is given (preview runs), stops over HARD_STILL unless work/pacing.ok exists."""
     from .qa import duration
     problems, slow = check(plan, root, templates, duration(audio), transcript_len), pacing(plan, templates)
+    for w in hook(plan, templates, words):
+        print(f"    {w}")
     print(f"  precheck: {len(problems)} problem(s), {len(slow)} slow stretch(es) > {MAX_STILL:.0f} s")
     for w in slow:  # add a beat (callout, number, plate, camera move) in that sequence
         print(f"    pacing: {w}")

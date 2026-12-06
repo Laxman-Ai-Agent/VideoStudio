@@ -75,3 +75,16 @@ def test_gate_stops_preview_on_long_static_stretch_until_ok(tmp_path, monkeypatc
     assert precheck.gate(plan, tmp_path, tmp_path, tmp_path / "a.mp3", 14.0, proj) is False
     (proj / "work" / "pacing.ok").write_text("fine", "utf-8")
     assert precheck.gate(plan, tmp_path, tmp_path, tmp_path / "a.mp3", 14.0, proj) is True
+
+
+def test_hook_wants_an_early_picture_beats_and_a_question_number_or_twist(tmp_path):
+    from types import SimpleNamespace as W
+    (tmp_path / "s1").mkdir()
+    (tmp_path / "s1" / "index.html").write_text(SEQ, "utf-8")  # shot at 0, changes at 1.0 / 2.5 / 5.0
+    plan = _plan([_scene(1, 0, 14, code="s1")])
+    flat = [W(text="మోకాలు", start=0.2), W(text="నొప్పి", start=0.8)]
+    assert precheck.hook(plan, tmp_path, flat) == ["hook: no question, number or twist in the first 5 s of narration"]
+    assert precheck.hook(plan, tmp_path, flat + [W(text="ఎందుకు?", start=1.5)]) == []
+    assert precheck.hook(plan, tmp_path, [W(text="పొర", start=0.2), W(text="కాదు", start=0.6)]) == []
+    late = _plan([_scene(1, 0, 14)])  # a plain scene: on screen at 0 but no beats inside
+    assert precheck.hook(late, tmp_path, []) == ["hook: only 1 visual change(s) in the first 5 s (want >= 3)"]

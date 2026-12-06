@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-06 Hook check
+- precheck.hook (warning in every run): something on screen by 0.5 s, >= 3 visual changes in the first 5 s, and a question, number or twist word in the first 5 s of narration.
+
 ## 2026-12-06 Fact check: English number words
 - parse_te reads "seven times", "half billion", "two hundred million" (names like Voyager One stay out); facts.md lines are parsed the same way.
 
