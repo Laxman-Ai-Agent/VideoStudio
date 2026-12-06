@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-06 Cleanups
+- `studio.cmd sheet --overwrite <name part>`: text cells of those projects rewritten from metadata (HD 10-15 done). thumb.py syncs the sheet itself.
+- studio.py split (studio_cmds.py: theme / assets commands) - fixes a NameError in `studio.cmd assets` without visual-assets.json (project_key not imported; test_studio_cmds.py); render.py split (workers.py).
+
 ## 2026-12-06 Render retry
 - render_format retries scenes that failed with a network / browser error (net::, ERR_NETWORK_CHANGED, timeouts, closed target) up to 2 times, one at a time; code errors are not retried.
 

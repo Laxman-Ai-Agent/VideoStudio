@@ -6,7 +6,7 @@ per-video themes, quote template, timeline page (dashboard `/timeline.html`: liv
 ## Pipeline upgrades (2026-12-06) - DONE
 - Audit: per-video theme + identity limit, word-level captions (studio.js), transitions, -14 LUFS two-pass, ducking were already built. Gaps fixed: (1) sfx was 0 in every written-sequence final -> whoosh at sequence cuts + pops at num/callout/stamp beats; (2) music inaudible -> 12 LU / ratio 3; (3) pipeline/precheck.py stops before render on missing images, unknown sequence picture ids, broken / clashing JS, length mismatch; warns on > 5 s stretches with nothing new.
 - Dry run: 31 16:9 re-mixed in the scratchpad (-14.08 LUFS, 19 cues); all 2026-11-28+ projects precheck 0 problems; 06-09 (old layout) report real missing image paths.
-- studio.py is 524 lines (over 450 before this work): split it next time it is touched.
+- Splits done: studio.py 425 (+ studio_cmds.py), render.py 448 (+ workers.py). Still over 450: ui/backend/service.py 560 (tests monkeypatch its globals; split with test changes).
 
 ## Fact check stage (2026-12-06) - DONE
 - `run` writes work/fact_check.md after the transcript (spoken numbers vs facts.md); STOP on a facts.md self-contradiction until work/fact_check.ok. Caught the Voyager 25,900 crore km error (facts.md itself wrong). Read its CHECK list before scenes.json.
@@ -49,7 +49,7 @@ per-video themes, quote template, timeline page (dashboard `/timeline.html`: liv
 - tools/desc_check.py ignores that footer and keeps Telugu words whole (vowel signs split them before); HD 10-15 rewritten, all 12 PASS.
 - Every sheet sync writes `<fmt>/output/description.txt` (3 titles / description / tags / Facebook / Instagram), pipeline/desc_txt.py; written for all HD and Zumba projects.
 - Zumba 01-05 metadata rewritten with docs/ZUMBA_UPLOAD.md (01 had none): 3 titles, footer, 10 tags, FB / IG / pinned in the 9x16 file; all PASS. 04's output mp4 + jpg (had 03's title) renamed to its own title.
-- Pending: the sheet keeps the old HD 10-15 text (sync fills empty cells only); on-screen "Educational video" text in the first 3 s for the next renders.
+- DONE 2026-12-06: sheet text for HD 10-15 rewritten (`studio.cmd sheet --overwrite 13__02-DEC-2026 ...`; only 13-15 differed). Still pending: on-screen "Educational video" text in the first 3 s for the next renders.
 
 ## Health Decode 20 Insulin Resistance + 21 Malaria (2026-12-03) - FOUR FINALS (16:9 + 9:16), DARK look
 - From Desktop input / input - 2 (readme master prompt + "dark background, no questions"). Originals moved (md5), pro_bass 1.15x, script words + align_mms.

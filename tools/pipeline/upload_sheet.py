@@ -150,8 +150,10 @@ def _order(name: str) -> tuple:
     return (0, *(-x for x in o), name) if o else (1, 0, 0, 0, 0, name)
 
 
-def merge(existing: list[list[str]], scanned: dict[str, dict[int, str]], today=None) -> list[list[str]]:
-    """Sheet rows (A2:AD, as read) + scanned projects -> the rows to write back."""
+def merge(existing: list[list[str]], scanned: dict[str, dict[int, str]], today=None,
+          overwrite: tuple[str, ...] = ()) -> list[list[str]]:
+    """Sheet rows (A2:AD, as read) + scanned projects -> the rows to write back. Projects whose name contains
+    one of `overwrite` get their text cells replaced from metadata (`studio.cmd sheet --overwrite 10__`)."""
     rows = {}
     for r in existing:
         r = (list(r) + [""] * WIDTH)[:WIDTH]
@@ -165,8 +167,9 @@ def merge(existing: list[list[str]], scanned: dict[str, dict[int, str]], today=N
                 r[c] = found[c]
             elif r[c] in ("", NOT_FOUND):
                 r[c] = NOT_FOUND
+        redo = any(o in name for o in overwrite)
         for c, v in found.items():
-            if c not in PATH_COLS and not r[c]:  # text the user already has in the sheet is never replaced
+            if c not in PATH_COLS and (not r[c] or redo):  # text the user already has in the sheet is kept unless asked
                 r[c] = v
     fill_times(list(rows.values()), today)
     for r in rows.values():  # video already uploaded (Upload = DONE): its thumbnail went up with it (user, 2026-11-20)
@@ -209,7 +212,7 @@ def _ok(r):
     return r
 
 
-def sync(projects_dir: Path = PROJECTS) -> bool:
+def sync(projects_dir: Path = PROJECTS, overwrite: tuple[str, ...] = ()) -> bool:
     if not SHEET_KEY.is_file():
         print(f"  sheet: no key at {SHEET_KEY} (setup: docs/SHEET_SETUP.md); sheet not updated")
         return False
@@ -221,7 +224,7 @@ def sync(projects_dir: Path = PROJECTS) -> bool:
         kept = (saved or {}).get("tabs", {}).get(tab, {})
         headers = got[0] if got else kept.get("headers", [])
         base = got[1:] if len(got) > 1 else kept.get("rows", [])  # an emptied tab comes back from the JSON
-        values[tab] = [headers] + merge(base, scanned)
+        values[tab] = [headers] + merge(base, scanned, overwrite=overwrite)
     snap = build(values)
     save(snap)  # 1. project files -> projects/upload_sheet.json
     write_sheet(s, snap)  # 2. JSON -> Google Sheet

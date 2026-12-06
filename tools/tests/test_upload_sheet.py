@@ -51,6 +51,16 @@ def test_merge_keeps_user_columns_and_paths_sorts_by_date():
     assert all(len(r) == WIDTH for r in rows)
 
 
+def test_merge_overwrite_replaces_text_only_for_named_projects():
+    row = [""] * WIDTH
+    row[1], row[TI16], row[V16] = "10__02-DEC-2026__TB", "Old title", "v.mp4"
+    other = [""] * WIDTH
+    other[1], other[TI16] = "11__02-DEC-2026__COPD", "Keep me"
+    scanned = {"10__02-DEC-2026__TB": {TI16: "New title"}, "11__02-DEC-2026__COPD": {TI16: "Not this"}}
+    rows = {r[1]: r for r in merge([row, other], scanned, overwrite=("10__",))}
+    assert rows["10__02-DEC-2026__TB"][TI16] == "New title" and rows["11__02-DEC-2026__COPD"][TI16] == "Keep me"
+
+
 def test_channel_projects_needs_a_final_and_a_channel(tmp_path):
     touch(tmp_path / "The Dark World" / "02__10-NOV-2026__X" / "output" / "final_16x9.mp4")
     touch(tmp_path / "The Dark World" / "03__11-NOV-2026__Y" / "16x9" / "output" / "preview_16x9.mp4")

@@ -1,7 +1,7 @@
 """Channel thumbnails: remove the AI sparkle watermark, frame 3:4 art on black 9:16.
 
 python tools/thumb.py IMAGE "<project>/<16x9|9x16>/output"
-Saves "<video title>.jpg" (< 2 MB) there and in the project's *_Channel folder.
+Saves "<video title>.jpg" (< 2 MB) there and in the project's *_Channel folder, then syncs the upload sheet.
 """
 import io
 import os
@@ -139,3 +139,6 @@ def save(img: Image.Image, out_dir: Path) -> list[Path]:
 if __name__ == "__main__":
     for path in save(clean(Path(sys.argv[1])), Path(sys.argv[2]).resolve()):
         print(ascii(str(path)), path.stat().st_size)
+    sys.path.insert(0, str(Path(__file__).parent))
+    from pipeline.upload_sheet import sync_safe
+    sync_safe()  # the sheet's thumbnail cells point at the new JPG (was a manual `studio.cmd sheet`)
