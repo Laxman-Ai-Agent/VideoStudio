@@ -75,13 +75,33 @@ def presenter_rules(root: Path) -> str:
             'the expression and pose (shock = hands on head, mouth open; pointing = arm out to one side; ...), '
             'half body (waist up) or full body, plain light grey background, transparent PNG. See docs/STYLE.md.')
 
+def _fuzzy_facts(topic: str, project: Path, all_facts: list[Path]) -> list[Path]:
+    """Same channel only (The Dark World -> dark-world); words weigh 1 / folders that have them; best >= 0.5."""
+    key = lambda n: "".join(c for c in n.lower() if c.isalnum())  # noqa: E731
+    chan = key(next((q.name for q in (project, *project.parents) if q.parent.name == "projects"), ""))
+    pool = [f for f in all_facts if chan and (key(f.parents[2].name) in chan or chan in key(f.parents[2].name))] or all_facts
+    words = {f: f.parent.name.lower().split("_")[3:] for f in pool}  # drop NNN_mon_dd
+    mine = [w for w in topic.strip("_").split("_") if w]
+
+    def hit(w: str, theirs: list[str]) -> float:
+        return 1.0 if w in theirs else 0.4 if len(w) >= 3 and any(len(t) >= 3 and (t.startswith(w) or w.startswith(t))
+                                                               for t in theirs) else 0.0
+    df = {w: sum(hit(w, t) > 0 for t in words.values()) or 1 for w in mine}
+    score = {f: sum(hit(w, t) / df[w] for w in mine) for f, t in words.items()}
+    best = max(score.values(), default=0)
+    return [f for f, s in score.items() if best >= 0.5 and s == best]
+
+
 def find_facts(project: Path, root: Path | None = None) -> Path | None:
     """facts.md of the script-writing folder whose topic matches the project (19__29-NOV-2026__Earth_Interior ->
     026_nov_29_Earth_Interior). The project root or a variant folder (16x9/) works. Newest wins on ties."""
     root = root or FACTS_DIR
     name = next((n for n in (project.name, project.parent.name) if "__" in n), project.name)
     topic = "_" + name.split("__")[-1].lower()
-    hits = [f for f in root.glob("*/scripts/*/facts.md") if f.parent.name.lower().endswith(topic)]
+    all_facts = list(root.glob("*/scripts/*/facts.md"))
+    hits = [f for f in all_facts if f.parent.name.lower().endswith(topic)]
+    if not hits:  # names drift (Voyager_Journey <-> Voyager_1_and_2): fuzzy match, rare shared words count most
+        hits = _fuzzy_facts(topic, project, all_facts)
     return max(hits, key=lambda f: f.stat().st_mtime) if hits else None
 
 

@@ -87,6 +87,13 @@ def run_project(p: Path, final: bool = False, workers: int = 4, review: bool = F
     transcript = Transcript.model_validate_json(transcript_json.read_text("utf-8"))
     from pipeline.script_out import write_script
     write_script(p)  # output/script.txt: the final spoken words
+    from pipeline.fact_check import run as fact_check
+    fc = fact_check(p)  # work/fact_check.md: spoken numbers vs the script repo's facts.md
+    print(f"  fact check: {len(fc['errors'])} error(s), {len(fc['check'])} number(s) to verify -> work/fact_check.md")
+    if fc["blocked"]:
+        print("  STOP: facts.md contradicts itself (see work/fact_check.md ERROR). Fix the narration or the fact,")
+        print("        then create work/fact_check.ok and run again.")
+        return NEEDS_USER
     scenes_json, brief = w / "scenes.json", w / "plan_brief.md"
     if not scenes_json.exists():
         write_brief(p, transcript, brief)

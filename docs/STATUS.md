@@ -3,6 +3,10 @@
 Updated 2026-12-06. Phases 0-5 done, plus paper style, transitions, kinetic text, UI cards, free asset sources,
 per-video themes, quote template, timeline page (dashboard `/timeline.html`: live preview of the real templates, scene list, warnings, transport, Render button), visual-assets.json and the Visual Assets dashboard. History: `docs/CHANGELOG.md` and git log.
 
+## Fact check stage (2026-12-06) - DONE
+- `run` writes work/fact_check.md after the transcript (spoken numbers vs facts.md); STOP on a facts.md self-contradiction until work/fact_check.ok. Caught the Voyager 25,900 crore km error (facts.md itself wrong). Read its CHECK list before scenes.json.
+- Plan (improvement phases): 2 AI-image QC vs narration, 3 layout QA before render, 4 shared batch scripts, 5 documentary pauses, 6 render retry.
+
 ## Health Decode 29-31 (2026-12-06) - FINALS DONE
 - 29 PCOS (light pearl ivory, follicle_kit pc_), 30 UTI (dark midnight flow, tract_kit ut_), 31 Knee Osteoarthritis (light glacier collagen, joint_kit oa_). From Desktop input / input - 2 / input - 3, originals moved (md5), pro_bass 1.15x, script words + align_mms.
 - Scripts in 29's scripts/ (setup_29_31, fork3, make_parts + parts_pc/ut/oa.js, setup_themes, make_prompts, make_music, make_metadata + meta_text, finish_channel). Identity <= 9 %. Own music. desc_check PASS (CDC pages 403 -> not listed as sources).

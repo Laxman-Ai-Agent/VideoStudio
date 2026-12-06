@@ -46,6 +46,7 @@ def write_brief(project: Path, transcript: Transcript, out: Path) -> None:
     font_list = sorted(d.name for d in FONTS.iterdir() if d.is_dir()) if FONTS.is_dir() else []
     out.write_text(f"""# Plan brief: {project.name}
 
+0. Read `work/fact_check.md`: verify every CHECK number (facts.md / source) before it goes on screen; a wrong one goes to the user, never into a chart.
 1. Creative direction FIRST: write `theme.json` in the project folder (see "Creative direction" below).
 2. Then `work/scenes.json` for this narration, then run `studio.cmd run {ref(project)}` again.
 
