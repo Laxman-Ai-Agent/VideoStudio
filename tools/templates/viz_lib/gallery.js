@@ -1,7 +1,7 @@
 // WKGallery: multi-image layouts for written scene code (scene params "libs": ["viz_lib"], <script src="gallery.js">).
 // imgs = picture URLs (S.images). Every layout adds its tweens to the GSAP timeline `tl` from time `at`.
-//   WKGallery.auto(host, imgs, tl, at, o)  picks a layout by picture count, never the same as the previous scene
-//   full | split (o.look half|diagonal|triptych) | filmstrip | wall | bento (o.look grid|circles) | board
+//   WKGallery.auto(host, imgs, tl, at, o)  picks the layout from the CONTENT (see auto below); default = story:
+//   full pictures, text on the picture, highlighted words. Also by name: story | full | split (o.look half|diagonal|triptych) | filmstrip | wall | bento (o.look grid|circles) | board
 // o.beats = [times] when each picture becomes the active one (filmstrip / wall / board); default spread evenly.
 (function () {
   const S = window.SCENE || {}, NS = "http://www.w3.org/2000/svg", EASE = "expo.out", IO = "power3.inOut";
@@ -143,17 +143,76 @@
     return w;
   }
 
-  // odd and even scene ids draw from disjoint sets, so two neighbouring scenes never share a layout (1 picture: always full)
-  const PICK = { odd: { 2: ["split:half"], 3: ["split:triptych", "board"], 4: ["board", "wall"], 7: ["wall"] },
-                 even: { 2: ["split:diagonal", "bento:circles"], 3: ["bento:grid", "bento:circles"], 4: ["filmstrip", "bento:circles"], 7: ["filmstrip"] } };
-  function choices(n, id = S.id || 0) { return n < 2 ? ["full"] : PICK[id % 2 ? "odd" : "even"][n >= 7 ? 7 : n >= 4 ? 4 : n]; }
-  function choose(n, o = {}) {  // rotates with the scene id + the video's theme
-    const id = o.id ?? S.id ?? 0, c = choices(n, id), seed = [...String(S.theme || "")].reduce((a, ch) => a + ch.charCodeAt(0), 0);
-    return o.layout || c[(Math.floor(id / 2) + seed) % c.length];
+  // story: full-screen pictures one after another, each with its own line of text on the picture and highlighted
+  // words. shots = [{img, text, mark: ["word", ...] | true (last word), t (start)}]. Text place, camera move and the cut
+  // between shots change with the shot and the scene id, so two story scenes do not look the same.
+  const PLACES = ["lower", "center", "side", "top"], MOVES = [[1, 1.1, 0, 0], [1.08, 1.08, 3, -3], [1.08, 1.08, -3, 3], [1.14, 1.02, 0, 0]];
+  function story(host, shots, tl, at = 0, o = {}) {
+    const U = u(), w = layer(host), id = S.id || 0, n = shots.length;
+    const ts = shots.map((sh, i) => sh.t ?? at + i * (D() - at) / n);
+    shots.forEach((sh, i) => {
+      const t = ts[i], end = ts[i + 1] ?? D(), f = frame(sh.img, `inset:0;z-index:${i};`, w), v = (i + id) % 4;
+      const [s0, s1, x0, x1] = MOVES[v];
+      tl.fromTo(f.img, { scale: s0, xPercent: x0 }, { scale: s1, xPercent: x1, duration: Math.max(0.5, end - t + 0.6), ease: "none" }, t);
+      if (i) {  // cut into the next picture: crossfade | wipe | zoom-through
+        const c = (i + id) % 3;
+        if (c === 0) tl.fromTo(f, { opacity: 0 }, { opacity: 1, duration: 0.5, ease: IO }, t - 0.25);
+        else if (c === 1) tl.fromTo(f, { clipPath: "inset(0 0 0 100%)" }, { clipPath: "inset(0 0 0 0%)", duration: 0.6, ease: IO }, t - 0.3);
+        else tl.fromTo(f, { opacity: 0, scale: 1.25 }, { opacity: 1, scale: 1, duration: 0.6, ease: EASE }, t - 0.3);
+      } else tl.fromTo(f, { opacity: 0 }, { opacity: 1, duration: 0.4 }, t);
+      if (sh.text) caption(f, sh.text, sh.mark, tl, t + 0.35, o.place || PLACES[(i + id + (o.shift || 0)) % 4]);
+    });
+    return w;
+  }
+  function caption(box, text, mark, tl, at, place) {  // text on the picture, readable over any photo, words highlighted
+    const U = u(), T = tall();
+    const scrim = { lower: "linear-gradient(0deg,#000c 0%,#0000 55%)", center: "radial-gradient(ellipse at 50% 50%,#000a 0%,#0000 70%)",
+                    side: "linear-gradient(90deg,#000d 0%,#0000 60%)", top: "linear-gradient(180deg,#000c 0%,#0000 45%)" }[place];
+    el(`position:absolute;inset:0;background:${scrim};`, box);
+    const pos = { lower: `left:${U * 6}px;right:${U * 6}px;bottom:${U * (T ? 16 : 9)}px;text-align:left;`,
+                  center: `left:${U * 8}px;right:${U * 8}px;top:50%;transform:translateY(-50%);text-align:center;`,
+                  side: `left:${U * 6}px;width:${T ? 80 : 44}%;top:50%;transform:translateY(-50%);text-align:left;`,
+                  top: `left:${U * 6}px;right:${U * 6}px;top:${U * (T ? 12 : 7)}px;text-align:left;` }[place];
+    const big = place === "center" ? 9 : 6.2, t = el(`position:absolute;${pos}font-family:var(--font-h, var(--font));font-weight:var(--hw,800);color:#fff;font-size:${U * big}px;line-height:1.25;text-shadow:0 ${U * 0.3}px ${U * 1.2}px #000a;`, box);
+    const words = window.kinetic ? (window.kinetic(t, text, tl, at), [...t.querySelectorAll(".word")]) : text.split(/\s+/).map((wd) => {
+      const sp = document.createElement("span"); sp.className = "word"; sp.textContent = wd; t.append(sp, " ");
+      tl.fromTo(sp, { opacity: 0, y: U * 3 }, { opacity: 1, y: 0, duration: 0.35, ease: "back.out(2)" }, at); return sp; });
+    const want = mark === true ? [words.length - 1] : words.map((sp, k) => ([].concat(mark || []).includes(sp.textContent.replace(/[.,!?;:"'“”‘’]/g, "")) ? k : -1)).filter((k) => k >= 0);
+    want.forEach((k, j) => {  // highlighter sweep behind the word (studio.css .mk), dark text on the marker
+      const sp = words[k]; if (!sp) return;
+      sp.classList.add("mk"); sp.style.cssText += `background-image:linear-gradient(var(--marker, var(--accent)),var(--marker, var(--accent)));background-repeat:no-repeat;background-position:0 50%;padding:0 ${U * 0.5}px;border-radius:${U * 0.4}px;`;
+      const ht = at + 0.25 + k * 0.12 + j * 0.1;  // full marker box + dark text: readable on any photo
+      tl.fromTo(sp, { backgroundSize: "0% 100%" }, { backgroundSize: "100% 100%", duration: 0.4, ease: "power2.out" }, ht);
+      tl.to(sp, { color: "#151515", textShadow: "none", duration: 0.2 }, ht + 0.1);
+    });
+    return t;
+  }
+
+  // auto: the layout follows the CONTENT (o.kind, or guessed from the pictures and the narration):
+  //   story (default: full pictures with text + highlights) | compare (split) | list (triptych / bento / board / filmstrip)
+  //   gallery (many pictures: wall / filmstrip) | detail (hero + close-ups: bento circles / grid).
+  // Inside one kind, odd and even scene ids use different layouts, so neighbouring scenes never repeat one.
+  const KIND = { compare: [["split:half"], ["split:diagonal"]], detail: [["bento:circles"], ["bento:grid"]],
+                 gallery: [["wall"], ["filmstrip"]], list3: [["split:triptych"], ["bento:grid"]], list: [["board"], ["filmstrip"]] };
+  const COMPARE = /\bvs\.?\b|versus|పోలిస్తే|పోల్చి|తేడా|బదులు|కాకుండా/i;
+  function kindOf(n, o = {}) {
+    if (o.kind) return o.kind;
+    if (n >= 7) return "gallery";
+    if (n === 2 && COMPARE.test(S.narration || "")) return "compare";
+    if ((o.labels || []).length >= 3) return "list";
+    return "story";
+  }
+  function choose(n, o = {}) {
+    const id = o.id ?? S.id ?? 0, k = kindOf(n, o);
+    if (o.layout) return o.layout;
+    if (k === "story" || n < 2) return "story";
+    const set = KIND[k === "list" && n <= 3 ? "list3" : k] || KIND.list;
+    return set[id % 2][0];
   }
   function auto(host, imgs, tl, at = 0, o = {}) {
     const [name, look] = choose(imgs.length, o).split(":");
+    if (name === "story") return story(host, imgs.map((img, i) => ({ img, text: (o.texts || [])[i], mark: (o.marks || [])[i] ?? true, t: (o.beats || [])[i] })), tl, at, o);
     return { full, split, filmstrip, wall, bento, board }[name](host, imgs, tl, at, { ...o, look: o.look || look });
   }
-  window.WKGallery = { auto, choose, choices, full, split, filmstrip, wall, bento, board };
+  window.WKGallery = { auto, choose, kindOf, story, caption, full, split, filmstrip, wall, bento, board };
 })();

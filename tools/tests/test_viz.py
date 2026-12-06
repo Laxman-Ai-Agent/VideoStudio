@@ -73,7 +73,8 @@ def test_gallery_never_repeats_a_layout_on_neighbouring_scenes():
         pytest.skip("node not installed")
     js = TOOLS / "templates" / "viz_lib" / "gallery.js"
     code = ("global.window={};eval(require('fs').readFileSync(process.argv[1],'utf8'));const G=window.WKGallery;"
-            "let bad=0,prev='';for(let id=1;id<300;id++){const n=2+(id*7919)%11,c=G.choose(n,{id});if(c===prev)bad++;prev=c;}"
-            "console.log(bad, G.choose(1,{id:5}), G.choices(8,1).length>0)")
+            "let bad=0;for(const kind of ['compare','list','gallery','detail'])for(let id=1;id<50;id++){"
+            "const n=2+(id*7919)%11;if(G.choose(n,{id,kind})===G.choose(n,{id:id+1,kind}))bad++;}"
+            "console.log(bad, G.choose(3,{id:5}), G.choose(9,{id:5}), G.choose(4,{id:2,labels:['a','b','c']}))")
     out = subprocess.run([node, "-e", code, str(js)], capture_output=True, text=True, check=True).stdout.split()
-    assert out == ["0", "full", "true"]
+    assert out == ["0", "story", "filmstrip", "board"]  # default = full pictures with text; many pictures -> gallery

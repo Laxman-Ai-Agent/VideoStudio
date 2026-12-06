@@ -1,6 +1,7 @@
 # Changelog
 
 ## 2026-12-06 Multi-picture layouts (WKGallery)
+- User: not a fixed rotation; content decides. `auto` default = `story` (full-screen pictures, each with its own line on the picture, kinetic words + marker box on key words, text place lower / center / side / top, camera move and cut vary per shot and scene); split only for comparisons (o.kind or vs / పోలిస్తే / తేడా in the narration), list / gallery / detail kinds for the rest.
 - templates/viz_lib/gallery.js: full, split half / diagonal (15 deg) / triptych (4-frame stagger, glowing dividers), filmstrip (spoken picture 1.15x + bright, neighbours dimmed), 3D tilted wall (camera glide, hero lifts out, rest blurred), bento grid 60/40 + dark picture with round insets, evidence board (tilted polaroids drop with overshoot, red strings draw on). Every panel micro-zooms; 9:16 has its own arrangement.
 - `auto` picks by picture count; odd / even scene ids use disjoint sets, so neighbouring scenes never share a layout (test). Remotion components and vault/ from the brief skipped (renders are HyperFrames + GSAP); the old photo template's split2 / stack stay for template scenes.
 
