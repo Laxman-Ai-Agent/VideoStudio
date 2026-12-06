@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-06 Documentary pauses
+- pipeline/pauses.py + `batch.py pauses`: silence inserted at chosen / auto sentence ends (audio_nopause.mp3 kept, re-apply safe), words + scenes shifted, stages marked (no Whisper); assemble swells the music in the pause windows. test_pauses.py.
+
 ## 2026-12-06 Shared batch steps
 - tools/batch.py (setup / transcript / finish) replaces the per-project setup_*, make_transcript, finish_channel copies; voice.py `--preset pro_bass` (was patched in every setup script). test_batch.py.
 

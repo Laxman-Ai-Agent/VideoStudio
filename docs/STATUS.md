@@ -10,7 +10,7 @@ per-video themes, quote template, timeline page (dashboard `/timeline.html`: liv
 
 ## Fact check stage (2026-12-06) - DONE
 - `run` writes work/fact_check.md after the transcript (spoken numbers vs facts.md); STOP on a facts.md self-contradiction until work/fact_check.ok. Caught the Voyager 25,900 crore km error (facts.md itself wrong). Read its CHECK list before scenes.json.
-- Plan (improvement phases): 2 AI-image QC (DONE: tools/img_qc.py), 3 layout QA before render (DONE: layout_qa), 4 shared batch scripts (DONE: tools/batch.py), 5 documentary pauses, 6 render retry.
+- Plan (improvement phases): 2 AI-image QC (DONE: tools/img_qc.py), 3 layout QA before render (DONE: layout_qa), 4 shared batch scripts (DONE: tools/batch.py), 5 documentary pauses (DONE: batch.py pauses), 6 render retry.
 
 ## Health Decode 29-31 (2026-12-06) - FINALS DONE
 - 29 PCOS (light pearl ivory, follicle_kit pc_), 30 UTI (dark midnight flow, tract_kit ut_), 31 Knee Osteoarthritis (light glacier collagen, joint_kit oa_). From Desktop input / input - 2 / input - 3, originals moved (md5), pro_bass 1.15x, script words + align_mms.
@@ -58,7 +58,8 @@ per-video themes, quote template, timeline page (dashboard `/timeline.html`: liv
 - 480p QC: 5 empty heading-only moments filled (plates earlier). Finals with HD intro + watermark, renamed to titles, Health_Decode_Channel folders (20's scripts/finish_channel.py).
 - Pending: thumbnails (user). Side test: projects/Mythology/hanuman_orbit (parallax orbit clip + LTX orbit test; user dropped it).
 
-## Next video: documentary pauses (user, 2026-12-03) - TO BUILD with the next video
+## Next video: documentary pauses (user, 2026-12-03) - TOOL BUILT 2026-12-06, try on the next video (user checks)
+- After the transcript, before scenes.json: pick 3-6 topic changes, `tools/batch.py pauses <fmt> --at T:LEN ...` (or `--auto 60`); plan a heading / full image holding each pause; assemble swells the music (x2.5) in work/pauses.json windows.
 - New narration file (original untouched) with 2-5 s pauses at new topic / heading / title moments; heading or full image holds, music rises (+ optional whoosh), then narration continues. Not every sentence.
 - Music: low but audible under speech: DONE 2026-12-06 (12 LU under, ratio 3); still to do: high in every gap.
 - Shift every word / scene / caption / chapter time after each pause; tests; try on that video first, user checks.

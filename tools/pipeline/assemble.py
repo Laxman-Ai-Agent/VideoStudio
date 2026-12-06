@@ -15,6 +15,7 @@ PEAK_GUARD = "alimiter=limit=0.794:level=false"
 MUSIC_UNDER, SFX_UNDER, POP_UNDER = 12.0, 10.0, 16.0  # LU below the narration before ducking
 # user 2026-12-03: music was inaudible at 18 LU + ratio 8; now low but heard under speech
 DUCK = "sidechaincompress=threshold=0.05:ratio=3:attack=30:release=500"
+SWELL = 2.5  # x music level in a documentary pause (+8 dB: "music rises", user 2026-12-03)
 POP_GAP = 1.5  # s: at most one data pop per 1.5 s, none near a cut
 AUDIO_EXT = {".mp3", ".wav", ".m4a", ".aac", ".ogg", ".flac"}
 SFX_LEAD = 0.15  # a whoosh starts slightly before the cut
@@ -108,8 +109,17 @@ def _gain(target: float, f: Path) -> float:
     return round(target - lf, 2) if lf is not None else -12.0
 
 
+def swell_expr(windows: list[tuple[float, float]], gain: float = SWELL, ramp: float = 0.6) -> str:
+    """ffmpeg volume expression: 1 outside, `gain` inside each window, linear ramps at both ends."""
+    g = [f"clip(min((t-{a})/{ramp},({b}-t)/{ramp}),0,1)" for a, b in windows]
+    m = g[0]
+    for x in g[1:]:
+        m = f"max({m},{x})"
+    return f"1+{gain - 1:.3f}*{m}"
+
+
 def mix_graph(narration_lufs: float | None, length: float, music: Path | None,
-              sfx: list[tuple[float, Path]]) -> tuple[list[str], str]:
+              sfx: list[tuple[float, Path]], swell: list[tuple[float, float]] = ()) -> tuple[list[str], str]:
     """Extra ffmpeg inputs (after 0 = video, 1 = narration) and a filter graph ending in [mix]."""
     base = narration_lufs if narration_lufs is not None else LUFS
     inputs, parts, mixin = [], [], ["[nar]"]
@@ -119,7 +129,7 @@ def mix_graph(narration_lufs: float | None, length: float, music: Path | None,
         fade = max(0.0, length - 2)
         parts.append(f"[2:a]aresample=48000,atrim=0:{length:.3f},volume={_gain(base - MUSIC_UNDER, music)}dB,"
                      f"afade=t=in:d=1,afade=t=out:st={fade:.3f}:d=2[m0]")
-        parts.append(f"[m0][key]{DUCK}[mus]")
+        parts.append(f"[m0][key]{DUCK}" + (f",volume='{swell_expr(list(swell))}':eval=frame" if swell else "") + "[mus]")
         mixin.append("[mus]")
     first = 2 + (1 if music else 0)
     for i, (t, f) in enumerate(sfx):
@@ -137,14 +147,15 @@ def mix_graph(narration_lufs: float | None, length: float, music: Path | None,
 
 
 def assemble(clips: list[Path], audio: Path, out: Path, fps: int, frames: int,
-             music: Path | None = None, sfx: list[tuple[float, Path]] = ()) -> None:
+             music: Path | None = None, sfx: list[tuple[float, Path]] = (),
+             swell: list[tuple[float, float]] = ()) -> None:
     """Video = clips back to back (re-encoded once, so mixed sources can't break concat), length
     fixed to `frames`; audio = narration (+ music ducked under it + sfx), loudnorm on the mix."""
     length = frames / fps
     lst = out.with_suffix(".concat.txt")
     atomic_write(lst, "".join(f"file '{c.resolve().as_posix()}'\n" for c in clips))
     tmp = out.with_name(out.stem + ".tmp.mp4")
-    extra, graph = mix_graph(loudness(audio) if (music or sfx) else None, length, music, list(sfx))
+    extra, graph = mix_graph(loudness(audio) if (music or sfx) else None, length, music, list(sfx), list(swell))
     srcs = ["-f", "concat", "-safe", "0", "-i", str(lst), "-i", str(audio), *extra]
     try:
         m = _loudnorm_json(srcs + ["-filter_complex", graph + f";[mix]{_probe_json()}[o]", "-map", "[o]"])

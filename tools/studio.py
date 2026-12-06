@@ -268,9 +268,11 @@ def run_project(p: Path, final: bool = False, workers: int = 4, review: bool = F
         music = pick_music(LIBRARY, brand.music_mood, own=(p / "music.mp3", p.parent / "music.mp3"))
         cues = sfx_cues([(j.scene.id, j.scene.start, j.template, {**j.scene.params, "transition": j.trans[0]})
                          for j in jobs], LIBRARY, rnd.TEMPLATES)
+        pz = w / "pauses.json"  # documentary pauses: the music rises in each silent window
+        swell = [tuple(x) for x in json.loads(pz.read_text("utf-8"))["windows"]] if pz.exists() else []
         ran = run_stage(p, f"assemble_{d}", clips + [audio] + ([music] if music else []) + [f for _, f in cues],
-                        [out], lambda c=clips, o=out, m=music, q=cues: assemble(c, audio, o, brand.fps, total, m, q),
-                        extra=f"{total}|{[(round(t, 3), f.name) for t, f in cues]}")
+                        [out], lambda c=clips, o=out, m=music, q=cues, s=swell: assemble(c, audio, o, brand.fps, total, m, q, s),
+                        extra=f"{total}|{[(round(t, 3), f.name) for t, f in cues]}|{swell}")
         print(f"  assemble {fmt}: {'done' if ran else 'up to date'}"
               f" (music: {music.name if music else 'none'}, sfx: {len(cues)})")
         rep = RenderReport.model_validate_json(report_json.read_text("utf-8"))

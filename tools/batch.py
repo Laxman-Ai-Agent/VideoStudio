@@ -6,6 +6,9 @@ r"""Batch steps that every new video repeated as a per-project script (setup_*, 
       into projects/<channel>/<name>/<fmt>/input/; voice chain -> <fmt>/audio.mp3; input/gemini.json {} ; project.md.
   python tools/batch.py transcript "<project>/<fmt>"
       <fmt>/input/gemini_corrected.json (align_mms output) -> work/{whisper,transcript}.json, stages marked done.
+  python tools/batch.py pauses "<project>/<fmt>" [--auto 45] [--at 61.2:3 128.4:4]
+      Documentary pauses (pipeline/pauses.py): silence at topic changes, words + scenes shifted, music swells there.
+      --auto N = after the sentence end nearest every N s; --at = original times (snapped to a word gap) : length.
   python tools/batch.py finish "<project>" ["<project>" ...]
       Final videos renamed to metadata.json's title; <Channel>_Channel/{16X9,9X16} copies + README.txt paths.
 """
@@ -117,6 +120,28 @@ def transcript(fmt_dir: Path) -> int:
     return len(words)
 
 
+def add_pauses(fmt_dir: Path, every: float = 0, at: list[str] = ()) -> list:
+    from pipeline import pauses
+    from pipeline.project import run_stage
+    from pipeline.transcribe import MODEL
+    w = fmt_dir / "work"
+    t = json.loads((w / "transcript.json").read_text("utf-8"))
+    old = json.loads((w / "pauses.json").read_text("utf-8"))["pauses"] if (w / "pauses.json").exists() else []
+    words = [{**x, "start": pauses.unshift(x["start"], old), "end": pauses.unshift(x["end"], old)}
+             for x in t["words"]]  # pick points on the original (no-pause) timeline
+    want = pauses.suggest(words, every) if every else []
+    want += [(pauses.snap(float(s.split(":")[0]), words), float(s.split(":")[1]) if ":" in s else 3.0) for s in at]
+    if not want:
+        raise SystemExit("give --auto N or --at TIME:LEN")
+    used = pauses.apply(fmt_dir, want)
+    audio = fmt_dir / "input" / "audio.mp3"
+    run_stage(fmt_dir, "transcribe", [audio], [w / "whisper.json"], lambda: None, extra=MODEL)  # no Whisper re-run
+    run_stage(fmt_dir, "align", [w / "whisper.json"] + [f for f in [fmt_dir / "input" / "script.txt"] if f.exists()],
+              [w / "transcript.json"], lambda: None)
+    print(f"{len(used)} pause(s): " + ", ".join(f"{p:.1f}s+{n:.0f}" for p, n in used) + f" -> {w / 'pauses.json'}")
+    return used
+
+
 def title_file(title: str) -> str:
     return re.sub(r"\s+", " ", re.sub(r'[<>:"/\\|?*]', "", title)).strip() + ".mp4"
 
@@ -165,11 +190,17 @@ def main(argv: list[str]) -> int:
     s.add_argument("--desktop", type=Path, default=DESKTOP)
     sub.add_parser("transcript").add_argument("fmt_dir", type=Path)
     sub.add_parser("finish").add_argument("projects", type=Path, nargs="+")
+    z = sub.add_parser("pauses")
+    z.add_argument("fmt_dir", type=Path)
+    z.add_argument("--auto", type=float, default=0)
+    z.add_argument("--at", nargs="*", default=[])
     a = ap.parse_args(argv)
     if a.cmd == "setup":
         setup(a.channel, a.jobs, a.speed, a.preset, a.desktop, ROOT / "projects")
     elif a.cmd == "transcript":
         transcript(a.fmt_dir)
+    elif a.cmd == "pauses":
+        add_pauses(a.fmt_dir, a.auto, a.at)
     else:
         for p in a.projects:
             finish(p)
