@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-06 Workspace cleanup (token savings)
+- docs/CLEANUP_PLAN.md: removed 2 merged agent worktrees (~500 MB) + 4 merged branches, Kaggle seedvc / indicf5 / video / hybrid experiments, docs/YPP_AUDIT, empty ui/dummy.json, old kaggle/.work logs.
+- `.ignore` + new `.claudeignore`: big libs (*.min.js, *geo.js), archives, venvs, caches, logs, media skipped by searches; `.gitignore`: worktrees, logs, root output/ + thumbnails_clean/.
+- STATUS.md 392 -> ~60 lines (history -> docs/STATUS_ARCHIVE_2026-11.md); CLAUDE.md commands -> docs/COMMANDS.md (fixed two paths broken by escape chars).
+- doctor prints the template count, not 1300+ names; timeline.js 472 -> 398 lines (render bar -> timeline_render.js); `find_project` error names the candidates for a bare number.
+
 ## 2026-12-06 Procedural SFX variety + sub drop at pauses
 - tools/sfx_gen.py (numpy + scipy, no samples, original): whoosh soft x4 / fast x3, pop x4, impact sub drop x3, tick x3 into _library/sfx (17 new; whoosh 3 -> 10, pop 1 -> 5); never overwrites. Sweep through 2-pole lowpass, centroid 1.6-3.5 kHz (first try 6-7.7 kHz was hiss).
 - Mix: a sub drop (sfx/impact, 12 LU under the narration) opens every documentary pause (pauses.json windows), with the music swell. Test mix (31 Knee narration + music, 40 s): -14.04 LUFS, -2.0 dBTP; <80 Hz band +22 dB in the pause; soft whoosh +3 dB over the voice band.

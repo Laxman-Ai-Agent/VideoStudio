@@ -190,7 +190,11 @@ def find_project(ref: str, projects_dir: Path = PROJECTS) -> Path:
     for d in project_dirs(projects_dir):
         if d.name == ref or project_key(d) == ref:
             return d
-    raise FileNotFoundError(f"project not found: {ref}")
+    hint = ""
+    if ref.isdigit():  # a bare serial is not an id (serials repeat across channels): name the candidates
+        hits = [d.name for d in project_dirs(projects_dir) if d.name.split("_", 1)[0] == ref]
+        hint = f" (a bare number is not a project id; use the folder name or date key: {', '.join(hits)})" if hits else ""
+    raise FileNotFoundError(f"project not found: {ref}{hint}")
 
 
 def hash_inputs(paths: list[Path], extra: str = "") -> str:

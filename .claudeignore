@@ -35,3 +35,4 @@ thumbnails_clean/
 *.png
 *.jpg
 *.webp
+docs/STATUS_ARCHIVE_*.md

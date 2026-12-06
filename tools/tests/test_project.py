@@ -167,6 +167,8 @@ def test_find_project_by_key_and_full_name(tmp_path):
     assert next_project_name(tmp_path, "X", datetime(2026, 11, 10)) == "02__10-NOV-2026__X"
     with pytest.raises(FileNotFoundError):
         find_project("01", tmp_path)                        # a bare serial is not a project id
+    with pytest.raises(FileNotFoundError, match="01__10-NOV-2026__AI_doctor"):
+        find_project("01", tmp_path)                        # ...but the error names the candidates
 
 
 def test_channel_folders_are_searched_and_sequenced(tmp_path):
