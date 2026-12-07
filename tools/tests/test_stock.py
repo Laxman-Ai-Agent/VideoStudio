@@ -70,3 +70,33 @@ def test_cut_args_user_agent_and_no_zero_seek():  # bug: Wikimedia 429 to ffmpeg
     args = stock.cut_args("https://u/a.ogv", 0, 8, Path("o.mp4"))
     assert "-ss" not in args and args[args.index("-user_agent") + 1] == stock.UA
     assert stock.safe(r"C:\x\o.mp4") == r"C:\x\o.mp4"
+
+
+def test_licence_name_refuses_nc_nd():
+    assert stock.licence_name("http://creativecommons.org/publicdomain/mark/1.0/") == "Public domain"
+    assert stock.licence_name("https://creativecommons.org/publicdomain/zero/1.0/") == "CC0"
+    assert stock.licence_name("http://creativecommons.org/licenses/by-sa/4.0/") == "CC BY-SA"
+    assert stock.licence_name("http://creativecommons.org/licenses/by-nc/3.0/") is None
+    assert stock.licence_name("http://creativecommons.org/licenses/by-nd/3.0/") is None
+    assert stock.licence_name("") is None
+
+
+def test_archive_clip_prefers_mp4():
+    meta = {"metadata": {"identifier": "x", "title": "T", "licenseurl": "http://creativecommons.org/publicdomain/mark/1.0/"},
+            "files": [{"name": "a.avi", "width": "768", "height": "576", "length": "10.2"},
+                      {"name": "a.mp4", "width": "640", "height": "480", "length": "10.2"}, {"name": "a.jpg"}]}
+    c = stock.archive_clip(meta, "16:9")
+    assert c["link"] == "https://archive.org/download/x/a.mp4" and c["duration"] == 10 and c["author"] == "Internet Archive"
+    meta["metadata"]["licenseurl"] = "http://creativecommons.org/licenses/by-nc/3.0/"
+    assert stock.archive_clip(meta, "16:9") is None
+
+
+def test_eso_search_and_page():
+    hit = '<div class="caption"><a href="/public/videos/eso2117b/"><span class="title">Black holes &amp; more</span>'
+    assert stock.ESO_HIT.findall(hit) == [("eso2117b", "Black holes &amp; more")]
+    full = "https://cdn.eso.org/videos/hd_1080p25_screen/eso2117b.mp4 " + "https://cdn.eso.org/videos/hd_and_apple/eso2117b.m4v"
+    assert stock.eso_clip("eso2117b", "t", full)["h"] == 1080  # bug: hd_and_apple is really 720p
+    page = ('x https://cdn.eso.org/videos/medium_podcast/eso2117b.mp4 y https://cdn.eso.org/videos/hd_and_apple/eso2117b.m4v'
+            ' <td>Duration:</td><td>1 m 05 s</td>')
+    c = stock.eso_clip("eso2117b", "Black holes &amp; more", page)
+    assert c["link"].endswith("hd_and_apple/eso2117b.m4v") and c["h"] == 720 and c["duration"] == 65 and c["title"] == "Black holes & more"

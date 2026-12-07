@@ -1,7 +1,7 @@
-r"""Free stock video clips for a project: Pexels, Pixabay (free API keys), NASA (public domain) and Wikimedia Commons
-(CC / public domain, licence per file; no key for these two).
+r"""Free stock video clips for a project. No key: NASA (public domain), Wikimedia Commons, Internet Archive (free
+licences per item, NC / ND refused), ESO (space, CC BY 4.0). Free API key: Pexels, Pixabay.
 
-    tools\.venv\Scripts\python.exe tools\stock.py find "black hole" [--src nasa|commons|pexels|pixabay|all] [--fmt 16:9|9:16] [--n 5]
+    tools\.venv\Scripts\python.exe tools\stock.py find "black hole" [--src nasa|commons|archive|eso|pexels|pixabay|all] [--fmt 16:9|9:16] [--n 5]
     tools\.venv\Scripts\python.exe tools\stock.py sheet "black hole" --pick N [--src ..]   # frames of clip N, to choose a cut
     tools\.venv\Scripts\python.exe tools\stock.py get PROJECT_DIR "black hole" --as hole_zoom [--pick N] [--from 42 --to 49]
         -> PROJECT_DIR/assets/stock/hole_zoom.mp4 + its licence / page / author in PROJECT_DIR/assets/sources.json
@@ -32,6 +32,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SECRETS = ROOT / "tools" / ".secrets"
 UA = "VideoStudio/0.1 (personal documentary pipeline)"
 TIMEOUT = 30
+VIDEO_EXT = (".mp4", ".m4v", ".mov", ".webm", ".ogv", ".mpeg", ".mpg", ".avi", ".mkv")
 MIN_SECONDS = 4  # shorter clips cannot hold a 5-7 s beat
 
 
@@ -131,6 +132,58 @@ def parse_commons(data: dict, fmt: str) -> list[dict]:
     return out
 
 
+def licence_name(url: str) -> str | None:
+    """Creative Commons URL -> short name; None for NC (monetized video = commercial) or ND (a cut is a derivative)."""
+    u = url.lower()
+    if "publicdomain" in u:
+        return "Public domain" if "zero" not in u else "CC0"
+    m = re.search(r"/licenses/([a-z-]+)/", u)
+    if not m or "nc" in m.group(1).split("-") or "nd" in m.group(1).split("-"):
+        return None
+    return "CC " + m.group(1).upper()
+
+
+def archive_clip(meta: dict, fmt: str) -> dict | None:
+    """Internet Archive item metadata -> its best video file (mp4 first, then any), free licence only."""
+    md = meta.get("metadata") or {}
+    lic = licence_name(md.get("licenseurl") or "")
+    if not lic:
+        return None
+    files = [f for f in meta.get("files", []) if str(f.get("name", "")).lower().endswith(VIDEO_EXT)]
+    for f in files:
+        f["w"], f["h"] = int(float(f.get("width") or 0)), int(float(f.get("height") or 0))
+        f["link"] = f"https://archive.org/download/{md.get('identifier')}/{f['name']}"
+    best = best_file([f for f in files if f["name"].lower().endswith(".mp4")], fmt) or best_file(files, fmt)
+    if not best:
+        return None
+    creator = md.get("creator") or "Internet Archive"
+    return clip("archive", md.get("identifier"), f"https://archive.org/details/{md.get('identifier')}",
+                creator if isinstance(creator, str) else ", ".join(creator), round(float(best.get("length") or 0)),
+                best["w"], best["h"], best["link"], lic, str(md.get("title") or ""))
+
+
+ESO_HIT = re.compile(r'class="caption"><a href="/public/videos/([a-z0-9]+)/"><span class="title">([^<]*)')
+ESO_FILES = (("hd_1080p25_screen", 1920, 1080), ("hd_and_apple", 1280, 720), ("medium_podcast", 640, 360))  # probed
+
+
+def eso_clip(vid: str, title: str, page: str) -> dict | None:
+    """An ESO video page -> its HD file (ESO media: CC BY 4.0, credit ESO)."""
+    for folder, w, h in ESO_FILES:
+        m = re.search(rf"https://cdn\.eso\.org/videos/{re.escape(folder)}/{vid}\.(?:mp4|m4v)", page)
+        if m:
+            d = re.search(r"Duration:</td><td>(?:(\d+) m )?(\d+) s", page)
+            dur = int(d.group(1) or 0) * 60 + int(d.group(2)) if d else 0
+            return clip("eso", vid, f"https://www.eso.org/public/videos/{vid}/", "ESO", dur, w, h, m.group(0),
+                        "CC BY 4.0", html.unescape(title))
+    return None
+
+
+def http_text(url: str) -> str:
+    req = urllib.request.Request(safe(url), headers={"User-Agent": UA})
+    with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
+        return r.read().decode("utf-8", "replace")
+
+
 def search(src: str, query: str, fmt: str, n: int) -> list[dict]:
     q = urllib.parse.quote(query)
     if src == "pexels":
@@ -146,6 +199,28 @@ def search(src: str, query: str, fmt: str, n: int) -> list[dict]:
         if not k:
             return []
         hits = parse_pixabay(http_json(f"https://pixabay.com/api/videos/?key={k}&q={q}&per_page=50&safesearch=true"), fmt)
+    elif src == "archive":
+        lic = "licenseurl:(*creativecommons* OR *publicdomain*)"  # full-text match pulls in junk: title / subject only
+        data = http_json("https://archive.org/advancedsearch.php?" + urllib.parse.urlencode(
+            {"q": f"(title:({query}) OR subject:({query})) AND mediatype:movies AND {lic}", "fl[]": "identifier",
+             "sort[]": "downloads desc", "rows": n * 3, "output": "json"}))
+        hits = []
+        for d in data["response"]["docs"]:
+            if len(hits) >= n:
+                break
+            c = archive_clip(http_json(f"https://archive.org/metadata/{d['identifier']}"), fmt)
+            if c:
+                hits.append(c)
+    elif src == "eso":
+        if fmt == "9:16":  # ESO publishes landscape only
+            return []
+        hits = []
+        for vid, title in ESO_HIT.findall(http_text(f"https://www.eso.org/public/videos/?search={q}"))[: n * 2]:
+            if len(hits) >= n:
+                break
+            c = eso_clip(vid, title, http_text(f"https://www.eso.org/public/videos/{vid}/"))
+            if c:
+                hits.append(c)
     elif src == "commons":
         hits = parse_commons(http_json(
             "https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrnamespace=6"
@@ -270,7 +345,7 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(usage=__doc__)
     ap.add_argument("cmd", choices=["find", "sheet", "get"])
     ap.add_argument("args", nargs="+")
-    ap.add_argument("--src", default="all", choices=["all", "nasa", "commons", "pexels", "pixabay"])
+    ap.add_argument("--src", default="all", choices=["all", "nasa", "commons", "archive", "eso", "pexels", "pixabay"])
     ap.add_argument("--fmt", default="16:9", choices=["16:9", "9:16"])
     ap.add_argument("--n", type=int, default=5)
     ap.add_argument("--as", dest="name")
@@ -279,7 +354,8 @@ def main(argv=None) -> int:
     ap.add_argument("--to", dest="end", type=float)
     ap.add_argument("--every", type=float, default=5, help="sheet: seconds between frames")
     a = ap.parse_args(argv)
-    srcs = ["pexels", "pixabay", "nasa", "commons"] if a.src == "all" else [a.src]
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")  # non-Latin titles crashed the cp1252 console
+    srcs = ["pexels", "pixabay", "nasa", "commons", "archive", "eso"] if a.src == "all" else [a.src]
     missing = [s for s in srcs if s in ("pexels", "pixabay") and not key(s)]
     if missing:
         print(f"no key for {missing} (tools/.secrets/<name>.key): skipped", file=sys.stderr)

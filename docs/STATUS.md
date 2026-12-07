@@ -6,7 +6,7 @@ metadata, sheet. Health Decode finals up to 31, Dark World up to 20. Per-project
 (read only the project you need, `grep -n`), `docs/CHANGELOG.md`, git log. Commands: `docs/COMMANDS.md`.
 
 ## Stock clips (2026-12-07) - DONE, keys pending
-- `tools/stock.py` (docs/COMMANDS.md): NASA + Wikimedia Commons work now (no key); Pixabay needs the user free API key in `tools/.secrets/pixabay.key`; Pexels paused new API keys (seen 2026-12-07), pexels.key only if they reopen. Use for 20-30% real motion per video.
+- `tools/stock.py` (docs/COMMANDS.md): no key: NASA, Wikimedia Commons, Internet Archive, ESO (space); Pixabay needs the user free API key in `tools/.secrets/pixabay.key`; Pexels paused new API keys (seen 2026-12-07), pexels.key only if they reopen. Use for 20-30% real motion per video.
 
 ## Fresh design check (2026-12-06) - DONE
 - QA `fresh design`: a new video's kit + scene code may share at most 10% with the last 3 videos (forks fail the final). Write each kit new; no fork scripts.

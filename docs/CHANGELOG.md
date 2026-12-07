@@ -1,6 +1,7 @@
 # Changelog
 
 ## 2026-12-07 Stock video clips
+- No-key sources added: Internet Archive (advancedsearch on title / subject only, licenseurl filter; CC NC / ND refused because a monetized cut is commercial + derivative) and ESO (search page + video page, CC BY 4.0, hd_1080p25_screen first: hd_and_apple is really 720p, test). Console prints non-Latin titles (utf-8).
 - Wikimedia Commons source (no key): free licences only (CC0 / CC BY / BY-SA / public domain), author from Artist; webm / ogv -> mp4, scaled to 1080. upload.wikimedia.org gives 429 to ffmpeg range reads and ffmpeg's own User-Agent: Commons files download once (429 retry ladder) and are cut locally; empty ffmpeg output now fails (tests). Pexels: new API keys paused (2026-12-07).
 - Cuts: `sheet` (contact sheet of a clip) + `get --from/--to` (ffmpeg input seek over HTTP: a 7 s cut of a 130 MB NASA video = 2.8 MB, 14 s, 1920x1080, muted); the span is logged as `cut` in sources.json.
 - tools/stock.py: `find` / `get` free clips from Pexels, Pixabay (API keys in tools/.secrets) and NASA (public domain, no key); best mp4 = smallest >= 1080 in the video's orientation; licence logged in assets/sources.json. Fix: NASA links with spaces quoted (test). DECISIONS 45.
