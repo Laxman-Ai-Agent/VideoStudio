@@ -113,7 +113,7 @@ def search(src: str, query: str, fmt: str, n: int) -> list[dict]:
         if not k:
             return []
         orient = "portrait" if fmt == "9:16" else "landscape"
-        data = http_json(f"https://api.pexels.com/videos/search?query={q}&orientation={orient}&per_page=30",
+        data = http_json(f"https://api.pexels.com/v1/videos/search?query={q}&orientation={orient}&per_page=30",
                          {"Authorization": k})
         hits = parse_pexels(data, fmt)
     elif src == "pixabay":
