@@ -1,6 +1,7 @@
-r"""Free stock video clips for a project: Pexels, Pixabay (free API keys) and NASA (public domain, no key).
+r"""Free stock video clips for a project: Pexels, Pixabay (free API keys), NASA (public domain) and Wikimedia Commons
+(CC / public domain, licence per file; no key for these two).
 
-    tools\.venv\Scripts\python.exe tools\stock.py find "black hole" [--src nasa|pexels|pixabay|all] [--fmt 16:9|9:16] [--n 5]
+    tools\.venv\Scripts\python.exe tools\stock.py find "black hole" [--src nasa|commons|pexels|pixabay|all] [--fmt 16:9|9:16] [--n 5]
     tools\.venv\Scripts\python.exe tools\stock.py sheet "black hole" --pick N [--src ..]   # frames of clip N, to choose a cut
     tools\.venv\Scripts\python.exe tools\stock.py get PROJECT_DIR "black hole" --as hole_zoom [--pick N] [--from 42 --to 49]
         -> PROJECT_DIR/assets/stock/hole_zoom.mp4 + its licence / page / author in PROJECT_DIR/assets/sources.json
@@ -13,12 +14,16 @@ search inside the pipeline). NASA items are public domain unless the page credit
 stdlib urllib only.
 """
 import argparse
+import html
 import json
+import re
 import os
 import shutil
 import subprocess
 import sys
 import tempfile
+import time
+import urllib.error
 import urllib.parse
 import urllib.request
 from pathlib import Path
@@ -36,8 +41,8 @@ def key(name: str) -> str:
 
 
 def safe(url: str) -> str:
-    """NASA links carry raw spaces; http.client refuses them."""
-    return urllib.parse.quote(url, safe=":/?&=%~#+,;@")
+    """NASA links carry raw spaces; http.client refuses them. Local paths pass unchanged."""
+    return urllib.parse.quote(url, safe=":/?&=%~#+,;@") if url.startswith("http") else url
 
 
 def http_json(url: str, headers: dict | None = None):
@@ -106,6 +111,26 @@ def parse_nasa(data: dict) -> list[dict]:
     return out
 
 
+COMMONS_OK = ("cc0", "cc by", "cc-by", "public domain", "pd")  # licences we may publish with credit
+
+
+def parse_commons(data: dict, fmt: str) -> list[dict]:
+    """Commons search hits (generator=search, prop=imageinfo): free licence + orientation only."""
+    out = []
+    for pg in sorted((data.get("query") or {}).get("pages", {}).values(), key=lambda x: x.get("index", 0)):
+        ii = (pg.get("imageinfo") or [{}])[0]
+        meta = ii.get("extmetadata") or {}
+        lic = (meta.get("LicenseShortName") or {}).get("value", "")
+        w, h = ii.get("width") or 0, ii.get("height") or 0
+        if not lic.lower().startswith(COMMONS_OK) or not w or (h > w) != (fmt == "9:16"):
+            continue
+        author = html.unescape(re.sub(r"<[^>]+>", "", (meta.get("Artist") or {}).get("value", ""))).strip()
+        out.append(clip("commons", pg.get("pageid", ""), ii.get("descriptionurl", ""), author or "Wikimedia Commons",
+                        round(ii.get("duration") or 0), w, h, ii.get("url", ""), lic,
+                        pg.get("title", "").removeprefix("File:")))
+    return out
+
+
 def search(src: str, query: str, fmt: str, n: int) -> list[dict]:
     q = urllib.parse.quote(query)
     if src == "pexels":
@@ -121,6 +146,11 @@ def search(src: str, query: str, fmt: str, n: int) -> list[dict]:
         if not k:
             return []
         hits = parse_pixabay(http_json(f"https://pixabay.com/api/videos/?key={k}&q={q}&per_page=50&safesearch=true"), fmt)
+    elif src == "commons":
+        hits = parse_commons(http_json(
+            "https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrnamespace=6"
+            f"&gsrlimit=40&gsrsearch={q}%20filetype%3Avideo&prop=imageinfo"
+            "&iiprop=url%7Csize%7Cmime%7Cextmetadata&iiextmetadatafilter=LicenseShortName%7CArtist"), fmt)
     else:
         hits = []
         for h in parse_nasa(http_json(f"https://images-api.nasa.gov/search?q={q}&media_type=video")):
@@ -145,15 +175,28 @@ def find(query: str, srcs: list[str], fmt: str, n: int) -> list[dict]:
 
 def download(url: str, dest: Path) -> None:
     dest.parent.mkdir(parents=True, exist_ok=True)
-    tmp = dest.with_suffix(".part")
+    tmp = dest.with_name(dest.name + ".part")
     req = urllib.request.Request(safe(url), headers={"User-Agent": UA})
-    with urllib.request.urlopen(req, timeout=120) as r, open(tmp, "wb") as f:
-        shutil.copyfileobj(r, f)
+    for wait in (5, 20, 60, None):  # Wikimedia answers 429 to bursts; one retry ladder, then give up
+        try:
+            with urllib.request.urlopen(req, timeout=120) as r, open(tmp, "wb") as f:
+                shutil.copyfileobj(r, f)
+            break
+        except urllib.error.HTTPError as e:
+            if e.code != 429 or wait is None:
+                raise
+            time.sleep(int(e.headers.get("Retry-After") or wait))
     tmp.replace(dest)
 
 
+def ua(url: str) -> list[str]:
+    """ffmpeg's -user_agent exists only for http inputs (a local file refuses the option)."""
+    return ["-user_agent", UA] if url.startswith("http") else []
+
+
 def probe(url: str) -> float:
-    out = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", safe(url)],
+    out = subprocess.run(["ffprobe", "-v", "error", *ua(url), "-show_entries", "format=duration", "-of", "csv=p=0",
+                          safe(url)],
                          capture_output=True, text=True).stdout
     try:
         return float(out.strip())
@@ -161,15 +204,23 @@ def probe(url: str) -> float:
         return 0.0
 
 
+FIT_1080 = "scale='if(gte(iw,ih),-2,min(iw,1080))':'if(gte(iw,ih),min(ih,1080),-2)'"
+
+
 def cut_args(url: str, start: float, end: float, dest: Path) -> list[str]:
-    return ["ffmpeg", "-y", "-v", "error", "-ss", f"{start:g}", "-to", f"{end:g}", "-i", safe(url), "-an",
-            "-c:v", "libx264", "-crf", "18", "-preset", "veryfast", "-pix_fmt", "yuv420p", "-movflags", "+faststart",
+    seek = ["-ss", f"{start:g}"] if start > 0 else []  # -ss 0 fails on some ogg files
+    # Wikimedia answers 429 to ffmpeg's own User-Agent; 4K sources are scaled to 1080 (35 MB -> ~6 MB per 7 s)
+    return ["ffmpeg", "-y", "-v", "error", *ua(url), *seek, "-to", f"{end:g}", "-i", safe(url), "-an",
+            "-vf", FIT_1080, "-c:v", "libx264", "-crf", "18", "-preset", "veryfast", "-pix_fmt", "yuv420p", "-movflags", "+faststart",
             str(dest)]
 
 
 def cut(url: str, start: float, end: float, dest: Path) -> None:
     dest.parent.mkdir(parents=True, exist_ok=True)
     subprocess.run(cut_args(url, start, end, dest), check=True)
+    if probe(str(dest)) <= 0:  # ffmpeg exits 0 with an empty file when the server refuses (e.g. HTTP 429)
+        dest.unlink(missing_ok=True)
+        raise SystemExit(f"cut failed, nothing written: {url}")
 
 
 def sheet_times(duration: float, every: float, most: int = 30) -> list[float]:
@@ -188,7 +239,7 @@ def sheet(h: dict, every: float) -> Path:
     with tempfile.TemporaryDirectory() as tmp:
         for i, t in enumerate(times):
             f = Path(tmp) / f"{i:03}.jpg"
-            subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", f"{t:g}", "-i", safe(h["link"]), "-frames:v", "1",
+            subprocess.run(["ffmpeg", "-y", "-v", "error", *ua(h["link"]), "-ss", f"{t:g}", "-i", safe(h["link"]), "-frames:v", "1",
                             "-vf", "scale=320:-2", str(f)], check=False)
             if f.exists():
                 im = Image.open(f).convert("RGB")
@@ -219,7 +270,7 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(usage=__doc__)
     ap.add_argument("cmd", choices=["find", "sheet", "get"])
     ap.add_argument("args", nargs="+")
-    ap.add_argument("--src", default="all", choices=["all", "nasa", "pexels", "pixabay"])
+    ap.add_argument("--src", default="all", choices=["all", "nasa", "commons", "pexels", "pixabay"])
     ap.add_argument("--fmt", default="16:9", choices=["16:9", "9:16"])
     ap.add_argument("--n", type=int, default=5)
     ap.add_argument("--as", dest="name")
@@ -228,13 +279,13 @@ def main(argv=None) -> int:
     ap.add_argument("--to", dest="end", type=float)
     ap.add_argument("--every", type=float, default=5, help="sheet: seconds between frames")
     a = ap.parse_args(argv)
-    srcs = ["pexels", "pixabay", "nasa"] if a.src == "all" else [a.src]
-    missing = [s for s in srcs if s != "nasa" and not key(s)]
+    srcs = ["pexels", "pixabay", "nasa", "commons"] if a.src == "all" else [a.src]
+    missing = [s for s in srcs if s in ("pexels", "pixabay") and not key(s)]
     if missing:
         print(f"no key for {missing} (tools/.secrets/<name>.key): skipped", file=sys.stderr)
     if a.cmd == "find":
         for i, h in enumerate(find(" ".join(a.args), srcs, a.fmt, a.n), 1):
-            print(f"{i:2} {h['src']:7} {h['w']}x{h['h']} {h['duration']:>3}s  {h['title'][:50]:50} {h['page']}")
+            print(f"{i:2} {h['src']:7} {h['w']}x{h['h']} {h['duration']:>3}s  {h['license'][:14]:14} {h['title'][:44]:44} {h['page']}")
         return 0
     if a.cmd == "sheet":
         hits = find(" ".join(a.args), srcs, a.fmt, max(a.n, a.pick))
@@ -256,12 +307,18 @@ def main(argv=None) -> int:
         return 1
     h = hits[a.pick - 1]
     rel = f"stock/{a.name}.mp4"
-    span = ""
-    if a.end is not None:
-        cut(h["link"], a.start, a.end, project / "assets" / rel)
-        span = f"{a.start:g}-{a.end:g} s"
+    span = f"{a.start:g}-{a.end:g} s" if a.end is not None else ""
+    dest = project / "assets" / rel
+    if h["src"] == "commons":
+        # upload.wikimedia.org rate-limits ffmpeg's many range requests (429): one plain download, cut locally
+        with tempfile.TemporaryDirectory() as tmp:
+            src = Path(tmp) / ("src" + Path(urllib.parse.urlparse(h["link"]).path).suffix)
+            download(h["link"], src)
+            cut(str(src), a.start or 0, a.end or probe(str(src)), dest)  # webm / ogv -> mp4 even when uncut
+    elif a.end is not None:
+        cut(h["link"], a.start, a.end, dest)
     else:
-        download(h["link"], project / "assets" / rel)
+        download(h["link"], dest)
     log_source(project, rel, h, span)
     print(f"assets/{rel}  {span or 'full clip'}  {h['license']}  {h['page']}")
     return 0

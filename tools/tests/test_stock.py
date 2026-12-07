@@ -51,3 +51,22 @@ def test_cut_args_seek_before_input_and_mute():
     args = stock.cut_args("https://x/a b.mp4", 42, 49, Path("o.mp4"))
     assert args.index("-ss") < args.index("-i")  # input seek: only the needed bytes are fetched
     assert "-an" in args and "https://x/a%20b.mp4" in args
+
+
+def test_parse_commons_free_licence_and_orientation():
+    def page(i, lic, w, h, artist="<a href='x'>Jane &amp; Co</a>"):
+        return {"pageid": i, "index": i, "title": f"File:c{i}.webm", "imageinfo": [{
+            "url": f"https://u/c{i}.webm", "descriptionurl": f"https://d/{i}", "width": w, "height": h, "duration": 12.4,
+            "extmetadata": {"LicenseShortName": {"value": lic}, "Artist": {"value": artist}}}]}
+    data = {"query": {"pages": {"2": page(2, "CC BY-SA 4.0", 1920, 1080), "1": page(1, "Public domain", 1280, 720),
+                                "3": page(3, "Fair use", 1920, 1080), "4": page(4, "CC0", 1080, 1920)}}}
+    got = stock.parse_commons(data, "16:9")
+    assert [g["id"] for g in got] == ["1", "2"]  # search order kept, fair use + tall dropped
+    assert got[1]["author"] == "Jane & Co" and got[1]["duration"] == 12
+    assert [g["id"] for g in stock.parse_commons(data, "9:16")] == ["4"]
+
+
+def test_cut_args_user_agent_and_no_zero_seek():  # bug: Wikimedia 429 to ffmpeg's UA, -ss 0 failed on ogg -> empty mp4
+    args = stock.cut_args("https://u/a.ogv", 0, 8, Path("o.mp4"))
+    assert "-ss" not in args and args[args.index("-user_agent") + 1] == stock.UA
+    assert stock.safe(r"C:\x\o.mp4") == r"C:\x\o.mp4"
