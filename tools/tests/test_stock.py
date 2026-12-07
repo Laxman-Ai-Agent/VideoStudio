@@ -39,3 +39,15 @@ def test_log_source_keeps_old_entries(tmp_path):
 def test_safe_quotes_spaces_only():  # bug: NASA manifest hrefs with spaces crashed urlopen
     assert stock.safe("https://a.b/video/Mars 2020/x~large.mp4?q=1") == "https://a.b/video/Mars%202020/x~large.mp4?q=1"
     assert stock.safe("https://a.b/x%20y") == "https://a.b/x%20y"
+
+
+def test_sheet_times_capped_for_long_videos():
+    assert stock.sheet_times(20, 5) == [0, 5, 10, 15]
+    assert len(stock.sheet_times(1800, 5)) == 30  # a 30 min briefing: 30 frames, not 360
+    assert stock.sheet_times(0, 5) == [0.0]
+
+
+def test_cut_args_seek_before_input_and_mute():
+    args = stock.cut_args("https://x/a b.mp4", 42, 49, Path("o.mp4"))
+    assert args.index("-ss") < args.index("-i")  # input seek: only the needed bytes are fetched
+    assert "-an" in args and "https://x/a%20b.mp4" in args

@@ -1,6 +1,7 @@
 # Changelog
 
 ## 2026-12-07 Stock video clips
+- Cuts: `sheet` (contact sheet of a clip) + `get --from/--to` (ffmpeg input seek over HTTP: a 7 s cut of a 130 MB NASA video = 2.8 MB, 14 s, 1920x1080, muted); the span is logged as `cut` in sources.json.
 - tools/stock.py: `find` / `get` free clips from Pexels, Pixabay (API keys in tools/.secrets) and NASA (public domain, no key); best mp4 = smallest >= 1080 in the video's orientation; licence logged in assets/sources.json. Fix: NASA links with spaces quoted (test). DECISIONS 45.
 
 ## 2026-12-06 Design pass before code

@@ -1,8 +1,11 @@
 r"""Free stock video clips for a project: Pexels, Pixabay (free API keys) and NASA (public domain, no key).
 
     tools\.venv\Scripts\python.exe tools\stock.py find "black hole" [--src nasa|pexels|pixabay|all] [--fmt 16:9|9:16] [--n 5]
-    tools\.venv\Scripts\python.exe tools\stock.py get PROJECT_DIR "black hole" --as hole_zoom [--src ..] [--pick N] [--fmt ..]
+    tools\.venv\Scripts\python.exe tools\stock.py sheet "black hole" --pick N [--src ..]   # frames of clip N, to choose a cut
+    tools\.venv\Scripts\python.exe tools\stock.py get PROJECT_DIR "black hole" --as hole_zoom [--pick N] [--from 42 --to 49]
         -> PROJECT_DIR/assets/stock/hole_zoom.mp4 + its licence / page / author in PROJECT_DIR/assets/sources.json
+           --from/--to: ffmpeg seeks inside the remote file (HTTP ranges), so a 7 s cut of a 130 MB NASA video
+           downloads only those seconds; the cut is re-encoded (exact frames) and muted (our narration plays).
 
 Keys (never in git): tools/.secrets/pexels.key, tools/.secrets/pixabay.key (or env PEXELS_API_KEY / PIXABAY_API_KEY).
 A source without a key is skipped. Run in a Claude session while planning scenes (DECISIONS 38: no keyword
@@ -13,7 +16,9 @@ import argparse
 import json
 import os
 import shutil
+import subprocess
 import sys
+import tempfile
 import urllib.parse
 import urllib.request
 from pathlib import Path
@@ -147,22 +152,81 @@ def download(url: str, dest: Path) -> None:
     tmp.replace(dest)
 
 
-def log_source(project: Path, rel: str, h: dict) -> None:
+def probe(url: str) -> float:
+    out = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", safe(url)],
+                         capture_output=True, text=True).stdout
+    try:
+        return float(out.strip())
+    except ValueError:
+        return 0.0
+
+
+def cut_args(url: str, start: float, end: float, dest: Path) -> list[str]:
+    return ["ffmpeg", "-y", "-v", "error", "-ss", f"{start:g}", "-to", f"{end:g}", "-i", safe(url), "-an",
+            "-c:v", "libx264", "-crf", "18", "-preset", "veryfast", "-pix_fmt", "yuv420p", "-movflags", "+faststart",
+            str(dest)]
+
+
+def cut(url: str, start: float, end: float, dest: Path) -> None:
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    subprocess.run(cut_args(url, start, end, dest), check=True)
+
+
+def sheet_times(duration: float, every: float, most: int = 30) -> list[float]:
+    """Frame times for a contact sheet: every N s, but never more than `most` frames (long briefings)."""
+    if duration <= 0:
+        return [0.0]
+    step = max(every, duration / most)
+    return [round(i * step, 1) for i in range(int(duration // step) + 1) if i * step < duration]
+
+
+def sheet(h: dict, every: float) -> Path:
+    from PIL import Image, ImageDraw
+    dur = probe(h["link"])
+    times = sheet_times(dur, every)
+    tiles = []
+    with tempfile.TemporaryDirectory() as tmp:
+        for i, t in enumerate(times):
+            f = Path(tmp) / f"{i:03}.jpg"
+            subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", f"{t:g}", "-i", safe(h["link"]), "-frames:v", "1",
+                            "-vf", "scale=320:-2", str(f)], check=False)
+            if f.exists():
+                im = Image.open(f).convert("RGB")
+                ImageDraw.Draw(im).text((6, 4), f"{t:g}s", fill="yellow")
+                tiles.append(im)
+    if not tiles:
+        raise SystemExit("no frames read")
+    cols, w, hgt = 6, tiles[0].width, tiles[0].height
+    out = Image.new("RGB", (cols * w, -(-len(tiles) // cols) * hgt))
+    for i, im in enumerate(tiles):
+        out.paste(im.resize((w, hgt)), ((i % cols) * w, (i // cols) * hgt))
+    dest = Path(tempfile.gettempdir()) / f"stock_sheet_{h['src']}_{abs(hash(h['id'])) % 10**8}.jpg"
+    out.save(dest, quality=85)
+    print(f"{dur:.0f} s, {len(tiles)} frames every {times[1] - times[0] if len(times) > 1 else 0:g} s -> {dest}")
+    return dest
+
+
+def log_source(project: Path, rel: str, h: dict, span: str = "") -> None:
     f = project / "assets" / "sources.json"
     data = json.loads(f.read_text("utf-8")) if f.exists() else {}
     data[rel] = {"license": h["license"], "url": h["page"], "author": h["author"], "source": h["src"]}
+    if span:
+        data[rel]["cut"] = span
     f.write_text(json.dumps(data, indent=1, ensure_ascii=False), "utf-8")
 
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(usage=__doc__)
-    ap.add_argument("cmd", choices=["find", "get"])
+    ap.add_argument("cmd", choices=["find", "sheet", "get"])
     ap.add_argument("args", nargs="+")
     ap.add_argument("--src", default="all", choices=["all", "nasa", "pexels", "pixabay"])
     ap.add_argument("--fmt", default="16:9", choices=["16:9", "9:16"])
     ap.add_argument("--n", type=int, default=5)
     ap.add_argument("--as", dest="name")
     ap.add_argument("--pick", type=int, default=1, help="1-based row of the find list")
+    ap.add_argument("--from", dest="start", type=float)
+    ap.add_argument("--to", dest="end", type=float)
+    ap.add_argument("--every", type=float, default=5, help="sheet: seconds between frames")
     a = ap.parse_args(argv)
     srcs = ["pexels", "pixabay", "nasa"] if a.src == "all" else [a.src]
     missing = [s for s in srcs if s != "nasa" and not key(s)]
@@ -172,6 +236,15 @@ def main(argv=None) -> int:
         for i, h in enumerate(find(" ".join(a.args), srcs, a.fmt, a.n), 1):
             print(f"{i:2} {h['src']:7} {h['w']}x{h['h']} {h['duration']:>3}s  {h['title'][:50]:50} {h['page']}")
         return 0
+    if a.cmd == "sheet":
+        hits = find(" ".join(a.args), srcs, a.fmt, max(a.n, a.pick))
+        if len(hits) < a.pick:
+            print(f"only {len(hits)} clip(s)")
+            return 1
+        sheet(hits[a.pick - 1], a.every)
+        return 0
+    if (a.start is None) != (a.end is None) or (a.end is not None and a.end <= a.start):
+        ap.error("--from and --to go together, --to after --from")
     if len(a.args) < 2 or not a.name:
         ap.error('get needs PROJECT_DIR "query" --as NAME')
     project, query = Path(a.args[0]), " ".join(a.args[1:])
@@ -183,9 +256,14 @@ def main(argv=None) -> int:
         return 1
     h = hits[a.pick - 1]
     rel = f"stock/{a.name}.mp4"
-    download(h["link"], project / "assets" / rel)
-    log_source(project, rel, h)
-    print(f"assets/{rel}  {h['w']}x{h['h']}  {h['license']}  {h['page']}")
+    span = ""
+    if a.end is not None:
+        cut(h["link"], a.start, a.end, project / "assets" / rel)
+        span = f"{a.start:g}-{a.end:g} s"
+    else:
+        download(h["link"], project / "assets" / rel)
+    log_source(project, rel, h, span)
+    print(f"assets/{rel}  {span or 'full clip'}  {h['license']}  {h['page']}")
     return 0
 
 
