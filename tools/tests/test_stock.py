@@ -1,0 +1,41 @@
+import json
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import stock  # noqa: E402
+
+
+def test_best_file_smallest_1080_in_orientation():
+    files = [{"w": 3840, "h": 2160, "link": "4k"}, {"w": 1920, "h": 1080, "link": "hd"},
+             {"w": 1280, "h": 720, "link": "720"}, {"w": 1080, "h": 1920, "link": "tall"}]
+    assert stock.best_file(files, "16:9")["link"] == "hd"
+    assert stock.best_file(files, "9:16")["link"] == "tall"
+    assert stock.best_file(files[2:3], "16:9")["link"] == "720"  # nothing >= 1080: the biggest
+    assert stock.best_file(files[3:], "16:9") is None
+
+
+def test_parsers_and_nasa_manifest():
+    px = {"videos": [{"id": 7, "url": "p", "duration": 9, "user": {"name": "A"},
+                      "video_files": [{"file_type": "video/mp4", "width": 1920, "height": 1080, "link": "L"}]}]}
+    assert stock.parse_pexels(px, "16:9")[0]["link"] == "L"
+    pb = {"hits": [{"id": 3, "pageURL": "u", "user": "B", "duration": 6,
+                    "videos": {"large": {"url": "X", "width": 1920, "height": 1080}, "tiny": {"url": "", "width": 0, "height": 0}}}]}
+    assert stock.parse_pixabay(pb, "16:9")[0]["license"] == "Pixabay Content License"
+    na = {"collection": {"items": [{"href": "m.json", "data": [{"nasa_id": "a b", "title": "T", "center": "JPL"}]}]}}
+    assert stock.parse_nasa(na)[0]["page"].endswith("a%20b")
+    assert stock.nasa_file(["http://x~orig.mp4", "http://x~large.mp4", "http://x.srt"]) == "https://x~large.mp4"
+    assert stock.nasa_file(["x.jpg"]) is None
+
+
+def test_log_source_keeps_old_entries(tmp_path):
+    (tmp_path / "assets").mkdir()
+    (tmp_path / "assets" / "sources.json").write_text('{"photos/a.jpg": {"license": "CC0", "url": "u"}}', "utf-8")
+    stock.log_source(tmp_path, "stock/x.mp4", {"license": "Pexels License", "page": "p", "author": "A", "src": "pexels"})
+    data = json.loads((tmp_path / "assets" / "sources.json").read_text("utf-8"))
+    assert set(data) == {"photos/a.jpg", "stock/x.mp4"}
+
+
+def test_safe_quotes_spaces_only():  # bug: NASA manifest hrefs with spaces crashed urlopen
+    assert stock.safe("https://a.b/video/Mars 2020/x~large.mp4?q=1") == "https://a.b/video/Mars%202020/x~large.mp4?q=1"
+    assert stock.safe("https://a.b/x%20y") == "https://a.b/x%20y"

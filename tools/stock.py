@@ -1,0 +1,193 @@
+r"""Free stock video clips for a project: Pexels, Pixabay (free API keys) and NASA (public domain, no key).
+
+    tools\.venv\Scripts\python.exe tools\stock.py find "black hole" [--src nasa|pexels|pixabay|all] [--fmt 16:9|9:16] [--n 5]
+    tools\.venv\Scripts\python.exe tools\stock.py get PROJECT_DIR "black hole" --as hole_zoom [--src ..] [--pick N] [--fmt ..]
+        -> PROJECT_DIR/assets/stock/hole_zoom.mp4 + its licence / page / author in PROJECT_DIR/assets/sources.json
+
+Keys (never in git): tools/.secrets/pexels.key, tools/.secrets/pixabay.key (or env PEXELS_API_KEY / PIXABAY_API_KEY).
+A source without a key is skipped. Run in a Claude session while planning scenes (DECISIONS 38: no keyword
+search inside the pipeline). NASA items are public domain unless the page credits a third party: read its title.
+stdlib urllib only.
+"""
+import argparse
+import json
+import os
+import shutil
+import sys
+import urllib.parse
+import urllib.request
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+SECRETS = ROOT / "tools" / ".secrets"
+UA = "VideoStudio/0.1 (personal documentary pipeline)"
+TIMEOUT = 30
+MIN_SECONDS = 4  # shorter clips cannot hold a 5-7 s beat
+
+
+def key(name: str) -> str:
+    f = SECRETS / f"{name}.key"
+    return os.environ.get(f"{name.upper()}_API_KEY") or (f.read_text("utf-8").strip() if f.exists() else "")
+
+
+def safe(url: str) -> str:
+    """NASA links carry raw spaces; http.client refuses them."""
+    return urllib.parse.quote(url, safe=":/?&=%~#+,;@")
+
+
+def http_json(url: str, headers: dict | None = None):
+    req = urllib.request.Request(safe(url), headers={"User-Agent": UA, **(headers or {})})
+    with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
+        return json.loads(r.read())
+
+
+def clip(src, id_, page, author, dur, w, h, link, lic, title=""):
+    return {"src": src, "id": str(id_), "page": page, "author": author, "duration": dur or 0,
+            "w": w or 0, "h": h or 0, "link": link, "license": lic, "title": title}
+
+
+def best_file(files: list[dict], fmt: str) -> dict | None:
+    """The smallest file that is still >= 1080 on its short side (else the biggest), in the wanted orientation."""
+    tall = fmt == "9:16"
+    ok = [f for f in files if f.get("link") and f.get("w") and f.get("h") and (f["h"] > f["w"]) == tall]
+    if not ok:
+        return None
+    short = lambda f: min(f["w"], f["h"])  # noqa: E731
+    big = [f for f in ok if short(f) >= 1080]
+    return min(big, key=short) if big else max(ok, key=short)
+
+
+def parse_pexels(data: dict, fmt: str) -> list[dict]:
+    out = []
+    for v in data.get("videos", []):
+        files = [{"w": f.get("width"), "h": f.get("height"), "link": f.get("link")}
+                 for f in v.get("video_files", []) if f.get("file_type") == "video/mp4"]
+        f = best_file(files, fmt)
+        if f:
+            out.append(clip("pexels", v["id"], v.get("url", ""), (v.get("user") or {}).get("name", ""),
+                            v.get("duration"), f["w"], f["h"], f["link"], "Pexels License"))
+    return out
+
+
+def parse_pixabay(data: dict, fmt: str) -> list[dict]:
+    out = []
+    for v in data.get("hits", []):
+        files = [{"w": f.get("width"), "h": f.get("height"), "link": f.get("url")} for f in (v.get("videos") or {}).values()]
+        f = best_file(files, fmt)
+        if f:
+            out.append(clip("pixabay", v["id"], v.get("pageURL", ""), v.get("user", ""), v.get("duration"),
+                            f["w"], f["h"], f["link"], "Pixabay Content License", v.get("tags", "")))
+    return out
+
+
+def nasa_file(manifest: list[str]) -> str | None:
+    """Best mp4 in a NASA asset manifest: ~orig is often huge ProRes-like; prefer ~large, then ~orig, ~medium."""
+    mp4 = [u for u in manifest if u.lower().endswith(".mp4")]
+    for tag in ("~large.mp4", "~orig.mp4", "~medium.mp4"):
+        hit = next((u for u in mp4 if u.endswith(tag)), None)
+        if hit:
+            return hit.replace("http://", "https://", 1)
+    return mp4[0].replace("http://", "https://", 1) if mp4 else None
+
+
+def parse_nasa(data: dict) -> list[dict]:
+    """Search hits without the file link (one manifest request per clip, done only for the ones shown)."""
+    out = []
+    for it in (data.get("collection") or {}).get("items", []):
+        d = (it.get("data") or [{}])[0]
+        nid = d.get("nasa_id", "")
+        out.append(clip("nasa", nid, f"https://images.nasa.gov/details/{urllib.parse.quote(nid)}",
+                        d.get("center", "NASA"), 0, 0, 0, it.get("href", ""), "Public domain (NASA)", d.get("title", "")))
+    return out
+
+
+def search(src: str, query: str, fmt: str, n: int) -> list[dict]:
+    q = urllib.parse.quote(query)
+    if src == "pexels":
+        k = key("pexels")
+        if not k:
+            return []
+        orient = "portrait" if fmt == "9:16" else "landscape"
+        data = http_json(f"https://api.pexels.com/videos/search?query={q}&orientation={orient}&per_page=30",
+                         {"Authorization": k})
+        hits = parse_pexels(data, fmt)
+    elif src == "pixabay":
+        k = key("pixabay")
+        if not k:
+            return []
+        hits = parse_pixabay(http_json(f"https://pixabay.com/api/videos/?key={k}&q={q}&per_page=50&safesearch=true"), fmt)
+    else:
+        hits = []
+        for h in parse_nasa(http_json(f"https://images-api.nasa.gov/search?q={q}&media_type=video")):
+            if len(hits) >= n:
+                break
+            link = nasa_file(http_json(h["link"])) if h["link"] else None
+            if link:
+                hits.append({**h, "link": link})
+    hits = [h for h in hits if not h["duration"] or h["duration"] >= MIN_SECONDS]
+    return hits[:n]
+
+
+def find(query: str, srcs: list[str], fmt: str, n: int) -> list[dict]:
+    hits = []
+    for s in srcs:
+        try:
+            hits += search(s, query, fmt, n)
+        except OSError as e:
+            print(f"  {s}: {e}", file=sys.stderr)
+    return hits
+
+
+def download(url: str, dest: Path) -> None:
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    tmp = dest.with_suffix(".part")
+    req = urllib.request.Request(safe(url), headers={"User-Agent": UA})
+    with urllib.request.urlopen(req, timeout=120) as r, open(tmp, "wb") as f:
+        shutil.copyfileobj(r, f)
+    tmp.replace(dest)
+
+
+def log_source(project: Path, rel: str, h: dict) -> None:
+    f = project / "assets" / "sources.json"
+    data = json.loads(f.read_text("utf-8")) if f.exists() else {}
+    data[rel] = {"license": h["license"], "url": h["page"], "author": h["author"], "source": h["src"]}
+    f.write_text(json.dumps(data, indent=1, ensure_ascii=False), "utf-8")
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(usage=__doc__)
+    ap.add_argument("cmd", choices=["find", "get"])
+    ap.add_argument("args", nargs="+")
+    ap.add_argument("--src", default="all", choices=["all", "nasa", "pexels", "pixabay"])
+    ap.add_argument("--fmt", default="16:9", choices=["16:9", "9:16"])
+    ap.add_argument("--n", type=int, default=5)
+    ap.add_argument("--as", dest="name")
+    ap.add_argument("--pick", type=int, default=1, help="1-based row of the find list")
+    a = ap.parse_args(argv)
+    srcs = ["pexels", "pixabay", "nasa"] if a.src == "all" else [a.src]
+    missing = [s for s in srcs if s != "nasa" and not key(s)]
+    if missing:
+        print(f"no key for {missing} (tools/.secrets/<name>.key): skipped", file=sys.stderr)
+    if a.cmd == "find":
+        for i, h in enumerate(find(" ".join(a.args), srcs, a.fmt, a.n), 1):
+            print(f"{i:2} {h['src']:7} {h['w']}x{h['h']} {h['duration']:>3}s  {h['title'][:50]:50} {h['page']}")
+        return 0
+    if len(a.args) < 2 or not a.name:
+        ap.error('get needs PROJECT_DIR "query" --as NAME')
+    project, query = Path(a.args[0]), " ".join(a.args[1:])
+    if not (project / "assets").is_dir():
+        ap.error(f"{project}: no assets/ folder")
+    hits = find(query, srcs, a.fmt, max(a.n, a.pick))
+    if len(hits) < a.pick:
+        print(f"only {len(hits)} clip(s) for {query!r}")
+        return 1
+    h = hits[a.pick - 1]
+    rel = f"stock/{a.name}.mp4"
+    download(h["link"], project / "assets" / rel)
+    log_source(project, rel, h)
+    print(f"assets/{rel}  {h['w']}x{h['h']}  {h['license']}  {h['page']}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-07 Stock video clips
+- tools/stock.py: `find` / `get` free clips from Pexels, Pixabay (API keys in tools/.secrets) and NASA (public domain, no key); best mp4 = smallest >= 1080 in the video's orientation; licence logged in assets/sources.json. Fix: NASA links with spaces quoted (test). DECISIONS 45.
+
 ## 2026-12-06 Design pass before code
 - my-editor/motion.md: design plan (work/design.md) + self-review before writing a kit, defaults to avoid, one main motion idea per scene; ideas adapted (own words) from anthropics/skills frontend-design (Apache 2.0). Stale 30% wording -> 10% + QA `fresh design`.
 
