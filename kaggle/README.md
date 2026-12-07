@@ -47,6 +47,7 @@ so ~20 s per image overall. Per run: ~160 s download + ~145 s load (setup ~5 min
 prompts: `kaggle\images.cmd kaggle\.worknimals.json` ([{id, prompt, aspect_ratio}], images to `.work/animals/`). Several projects in ONE run: `kaggle\zumba_batch.py OUT.json <proj>/work/kaggle_x.json ...` then `images.cmd OUT.json` (each item's `out` routes it to its project's assets/ai). Resume key = runner code + jobs (`.work/images_last_push.json`).
 
 ## GPU quota rules
+- Long `QUEUED`: check `kaggle\kg.cmd quota` first (weekly GPU hours, refresh time). Quota fine = Kaggle's shared T4 x2 queue (the only GPU shape now; P100 retired). Waits seen: 10 min to 3.8 h, 2026-12-07 over 5 h. Re-pushing loses the place in the queue.
 - Fail fast: the kernel checks inputs before installing or loading anything (a failed test cost ~27 s of GPU).
 - Models come from the CPU model kernel (no download on GPU time); pip installs take ~15 s.
 - One batch run for many audio files; skip files already done (content hash); save per file.
