@@ -1,0 +1,22 @@
+<!doctype html><html><head><meta charset="utf-8">
+<script src="gsap.min.js"></script><script src="scene.js"></script>
+<link rel="stylesheet" href="studio.css"><script src="studio.js"></script>
+<script src="gl.js"></script>
+<style>/* 32 Polamaradam pm_v08: V08 if the cough will not stop or breathing fails, see a doctor at once */</style></head><body>
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}">
+  <div id="stage"></div>
+</div>
+<script>
+  const { W, H, D, u, Q, tl, EZ, el, atmo, pic, say, kick, path, pin, lens, alarm, burst, scan, chip, endcard, zoom } = WK;
+  const T = (x) => Math.max(0, x - 48.7);
+  atmo();
+  pic("S11", { t: T(48.7), mv: "in", reveal: "rise" });
+  kick("<b>WARNING</b>", T(49.0), { c: Q.red, y: H * .06 });
+  chip("COUGH WON'T STOP", H * .17, T(49.2), { c: Q.red });
+  chip("CAN'T BREATHE", H * .23, T(50.6), { c: Q.red });
+  chip("SEE A DOCTOR · NOW", H * .29, T(52.6), { c: Q.lid });
+  scan(T(55.0));
+  say([[["దగ్గు", 49.012, 49.559, null], ["ఆగకపోయినా,", 49.589, 50.452, null]], [["ఊపిరి", 50.482, 51.029, null], ["అందకపోయినా", 51.059, 51.922, null], ["వెంటనే", 51.952, 52.563, null]], [["డాక్టర్", 52.593, 53.266, Q.red], ["దగ్గరికి", 53.296, 54.033, null], ["వెళ్ళండి.", 54.063, 54.862, null]]], T);
+  WK.done();
+</script>
+</body></html>

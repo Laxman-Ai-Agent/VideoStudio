@@ -1,0 +1,21 @@
+<!doctype html><html><head><meta charset="utf-8">
+<script src="gsap.min.js"></script><script src="scene.js"></script>
+<link rel="stylesheet" href="studio.css"><script src="studio.js"></script>
+<script src="gl.js"></script>
+<style>/* 32 Polamaradam pm_v04: V04 but talking or laughing while eating, the lid does not close properly */</style></head><body>
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}">
+  <div id="stage"></div>
+</div>
+<script>
+  const { W, H, D, u, Q, tl, EZ, el, atmo, pic, say, kick, path, pin, lens, alarm, burst, scan, chip, endcard, zoom } = WK;
+  const T = (x) => Math.max(0, x - 25.3);
+  atmo();
+  pic("S01", { t: T(25.3), mv: "up", reveal: "rise", until: T(28.4) });
+  kick("TALK + <b>LAUGH</b>", T(26.6), { c: Q.red, until: T(28.3) });
+  pic("S07", { t: T(28.4), mv: "in", reveal: "iris", ix: 45, iy: 35 });
+  pin("LID OPEN", .44, .34, T(28.8), { c: Q.red, side: -1 });
+  zoom(T(29.3), 2, { scale: 1.08 });
+  say([[["కానీ", 25.552, 26.037, null], ["తింటూ", 26.067, 26.614, null], ["మాట్లాడినా,", 26.644, 27.57, Q.red]], [["నవ్వినా...", 27.6, 28.463, Q.red]], [["ఆ", 28.493, 28.788, null], ["మూత", 28.818, 29.24, Q.lid], ["సరిగ్గా", 29.27, 29.943, null]], [["మూసుకోదు.", 29.973, 30.773, null]]], T);
+  WK.done();
+</script>
+</body></html>

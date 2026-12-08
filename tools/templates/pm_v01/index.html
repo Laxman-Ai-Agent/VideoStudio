@@ -1,0 +1,25 @@
+<!doctype html><html><head><meta charset="utf-8">
+<script src="gsap.min.js"></script><script src="scene.js"></script>
+<link rel="stylesheet" href="studio.css"><script src="studio.js"></script>
+<script src="gl.js"></script>
+<style>/* 32 Polamaradam pm_v01: V01 eating rice, suddenly chokes; people say someone remembered you, but the real reason is different */</style></head><body>
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}">
+  <div id="stage"></div>
+</div>
+<script>
+  const { W, H, D, u, Q, tl, EZ, el, atmo, pic, say, kick, path, pin, lens, alarm, burst, scan, chip, endcard, zoom } = WK;
+  const T = (x) => Math.max(0, x - 0.0);
+  chip("Educational · doctor సలహా తీసుకోండి", H * .93, T(0.2), { until: T(3.2) }).style.fontSize = u * 2.6 + "px";
+  atmo();
+  pic("S01", { t: T(0), mv: "in", until: T(2.5), depth: true });
+  pic("S02", { t: T(2.5), mv: "in", reveal: "iris", ix: 50, iy: 30, until: T(4.4) });
+  alarm(T(2.6), 2, .55);
+  kick("WHY?", T(2.8), { sub: "SUDDEN COUGH", c: Q.red, until: T(4.3) });
+  pic("S03", { t: T(4.4), mv: "out", reveal: "rise", until: T(9.3) });
+  kick("MYTH?", T(5.0), { sub: "SOMEONE REMEMBERED YOU", c: Q.lid, until: T(6.6) });
+  kick("REAL <b>REASON</b>", T(7.2), { c: Q.air });
+  scan(T(8.9));
+  say([[["అన్నం", 0.4, 0.948, null], ["తింటుంటే", 0.978, 1.714, null], ["ఒక్కసారిగా", 1.744, 2.607, null]], [["పొలమారింది...", 2.637, 3.689, Q.red]], [["ఎవరో", 4.519, 5.003, null], ["తలచుకున్నారు", 5.033, 6.022, null], ["అంటాం.", 6.052, 6.662, null]], [["కానీ", 6.692, 7.177, null], ["అసలు", 7.207, 7.691, Q.lid], ["కారణం", 7.721, 8.269, Q.lid]], [["వేరు!", 8.299, 8.847, null]]], T);
+  WK.done();
+</script>
+</body></html>

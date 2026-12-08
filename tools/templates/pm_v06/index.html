@@ -1,0 +1,24 @@
+<!doctype html><html><head><meta charset="utf-8">
+<script src="gsap.min.js"></script><script src="scene.js"></script>
+<link rel="stylesheet" href="studio.css"><script src="studio.js"></script>
+<script src="gl.js"></script>
+<style>/* 32 Polamaradam pm_v06: V06 the body rings an alarm and pushes it out with a strong cough */</style></head><body>
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}">
+  <div id="stage"></div>
+</div>
+<script>
+  const { W, H, D, u, Q, tl, EZ, el, atmo, pic, say, kick, path, pin, lens, alarm, burst, scan, chip, endcard, zoom } = WK;
+  const T = (x) => Math.max(0, x - 35.9);
+  atmo();
+  pic("S08", { t: T(35.9), mv: "in", reveal: "fade", until: T(39.7), depth: true });
+  alarm(T(37.3), 4, .6);
+  kick("<b>ALARM</b>", T(37.4), { c: Q.red, until: T(39.6) });
+  pic("S09", { t: T(39.7), mv: "up", reveal: "iris", ix: 50, iy: 55 });
+  burst(.5, .3, T(40.4), { n: 18 });
+  kick("<b>COUGH</b>", T(40.5), { c: Q.air });
+  path([[.5, .6], [.5, .45], [.5, .3], [.5, .14]], T(41.7), 1.0, { c: Q.air, ease: "power2.in" });
+  scan(T(43.4));
+  say([[["వెంటనే", 36.183, 36.794, null], ["శరీరం", 36.824, 37.372, null], ["అలారం", 37.402, 37.949, Q.red]], [["మోగిస్తుంది.", 37.979, 38.968, null]], [["బలమైన", 39.798, 40.345, null], ["దగ్గుతో", 40.375, 41.049, Q.air], ["దాన్ని", 41.079, 41.69, null]], [["బయటకు", 41.72, 42.267, null], ["తోసేస్తుంది.", 42.297, 43.286, null]]], T);
+  WK.done();
+</script>
+</body></html>

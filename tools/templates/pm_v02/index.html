@@ -1,0 +1,23 @@
+<!doctype html><html><head><meta charset="utf-8">
+<script src="gsap.min.js"></script><script src="scene.js"></script>
+<link rel="stylesheet" href="studio.css"><script src="studio.js"></script>
+<script src="gl.js"></script>
+<style>/* 32 Polamaradam pm_v02: V02 two paths in the throat: one for food (food pipe), one for air (windpipe) */</style></head><body>
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}">
+  <div id="stage"></div>
+</div>
+<script>
+  const { W, H, D, u, Q, tl, EZ, el, atmo, pic, say, kick, path, pin, lens, alarm, burst, scan, chip, endcard, zoom } = WK;
+  const T = (x) => Math.max(0, x - 9.3);
+  atmo();
+  pic("S04", { t: T(9.3), mv: "in", reveal: "fade", depth: true });
+  kick("TWO <b>PATHS</b>", T(10.8), { c: Q.lid, until: T(13.3) });
+  path([[.42, .3], [.5, .4], [.56, .52], [.58, .64]], T(13.6), 1.6, { c: Q.food });
+  pin("FOOD PIPE", .58, .58, T(14.9), { c: Q.food, side: 1 });
+  path([[.42, .3], [.45, .4], [.46, .52], [.45, .64]], T(16.7), 1.6, { c: Q.air });
+  pin("WINDPIPE", .45, .6, T(18.0), { c: Q.air, side: -1 });
+  scan(T(18.9));
+  say([[["మన", 9.677, 10.035, null], ["గొంతులో", 10.065, 10.739, null], ["రెండు", 10.769, 11.316, Q.lid]], [["దారులు", 11.346, 11.957, Q.lid], ["ఉంటాయి.", 11.987, 12.661, null]], [["ఒకటి", 13.491, 13.975, null], ["ఆహారానికి:", 14.005, 14.868, Q.food]], [["అన్నవాహిక.", 14.898, 15.76, Q.food]], [["ఇంకొకటి", 16.59, 17.264, null], ["గాలికి:", 17.294, 17.968, Q.air]], [["శ్వాసనాళం.", 17.998, 18.86, Q.air]]], T);
+  WK.done();
+</script>
+</body></html>

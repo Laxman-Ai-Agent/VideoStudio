@@ -1,0 +1,19 @@
+<!doctype html><html><head><meta charset="utf-8">
+<script src="gsap.min.js"></script><script src="scene.js"></script>
+<link rel="stylesheet" href="studio.css"><script src="studio.js"></script>
+<script src="gl.js"></script>
+<style>/* 32 Polamaradam pm_v07: V07 that is choking-cough: the defence that protects our lungs */</style></head><body>
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}">
+  <div id="stage"></div>
+</div>
+<script>
+  const { W, H, D, u, Q, tl, EZ, el, atmo, pic, say, kick, path, pin, lens, alarm, burst, scan, chip, endcard, zoom } = WK;
+  const T = (x) => Math.max(0, x - 43.8);
+  atmo();
+  pic("S10", { t: T(43.8), mv: "out", reveal: "fade", depth: true });
+  kick("A <b>DEFENCE</b>", T(44.6), { sub: "NOT A CURSE", c: Q.air, size: 9.6 });
+  pin("LUNGS SAFE", .5, .42, T(46.0), { c: Q.air, side: 1 });
+  say([[["అదే", 44.116, 44.538, null], ["పొలమారడం!", 44.568, 45.367, Q.lid]], [["మన", 45.397, 45.756, null], ["ఊపిరితిత్తులను", 45.786, 46.9, Q.air], ["కాపాడే", 46.93, 47.541, null]], [["రక్షణ.", 47.571, 48.182, Q.air]]], T);
+  WK.done();
+</script>
+</body></html>

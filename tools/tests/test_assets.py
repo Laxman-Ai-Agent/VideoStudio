@@ -45,6 +45,15 @@ def test_index_describes_once_and_keeps_description_on_rename(tmp_path):
     assert not calls  # same hash: not probed again
 
 
+def test_icon_pack_files_are_described_by_name(tmp_path):
+    lib = tmp_path / "_library"
+    (lib / "icons" / "lucide" / "icons").mkdir(parents=True)
+    (lib / "icons" / "lucide" / "icons" / "heart-pulse.svg").write_bytes(b"<svg/>")
+    idx = assets.update(lib, assets.index_path(lib), **NO_PROBE)
+    assert not assets.undescribed(idx)
+    assert next(iter(idx.assets.values())).description == "heart pulse icon"
+
+
 def test_resolve_order_template_missing(tmp_path):
     root, proj, lib = _setup(tmp_path)
     idx = assets.update(proj / "assets", assets.index_path(proj / "assets"), **NO_PROBE)

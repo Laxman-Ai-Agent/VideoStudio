@@ -106,6 +106,9 @@ def update(base: Path, index_path: Path, probe: Callable[[Path], dict] = probe,
                               size=st.st_size, mtime_ns=st.st_mtime_ns, **probe(p),
                               thumb=Path(os.path.relpath(t, base)).as_posix() if thumb(p, t) else "",
                               description=f"generated for scene {int(m[1])}" if m else "")
+    for e in fresh.values():  # icon packs (_library/icons/<pack>) are named by meaning: the name is the description
+        if not e.description.strip() and e.file.startswith("icons/"):
+            e.description = Path(e.file).stem.replace("-", " ").replace("_", " ") + " icon"
     idx.assets = fresh
     save(index_path, idx)
     return idx

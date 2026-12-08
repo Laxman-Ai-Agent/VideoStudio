@@ -1,0 +1,14 @@
+{
+ "name": "pm_v02",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 32 Polamaradam; reuse only when the user asks",
+  "kit": "gulp_kit",
+  "s0": "9.3"
+ },
+ "description": "V02 two paths in the throat: one for food (food pipe), one for air (windpipe)"
+}

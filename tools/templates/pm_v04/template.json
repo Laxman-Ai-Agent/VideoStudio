@@ -1,0 +1,14 @@
+{
+ "name": "pm_v04",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 32 Polamaradam; reuse only when the user asks",
+  "kit": "gulp_kit",
+  "s0": "25.3"
+ },
+ "description": "V04 but talking or laughing while eating, the lid does not close properly"
+}

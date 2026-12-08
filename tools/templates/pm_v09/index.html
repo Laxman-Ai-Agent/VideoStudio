@@ -1,0 +1,20 @@
+<!doctype html><html><head><meta charset="utf-8">
+<script src="gsap.min.js"></script><script src="scene.js"></script>
+<link rel="stylesheet" href="studio.css"><script src="studio.js"></script>
+<script src="gl.js"></script>
+<style>/* 32 Polamaradam pm_v09: V09 eat slowly, do not talk while eating; follow Health Decode */</style></head><body>
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}">
+  <div id="stage"></div>
+</div>
+<script>
+  const { W, H, D, u, Q, tl, EZ, el, atmo, pic, say, kick, path, pin, lens, alarm, burst, scan, chip, endcard, zoom } = WK;
+  const T = (x) => Math.max(0, x - 55.4);
+  atmo();
+  pic("S12", { t: T(55.4), mv: "out", reveal: "iris", ix: 50, iy: 40 });
+  chip("EAT SLOWLY", H * .08, T(55.8), { c: Q.lid });
+  chip("NO TALKING WHILE EATING", H * .14, T(57.3), { c: Q.air });
+  endcard(T(59.2));
+  say([[["నెమ్మదిగా", 55.692, 56.492, Q.lid], ["తినండి.", 56.522, 57.196, null]], [["తినేటప్పుడు", 57.226, 58.151, null], ["మాట్లాడకండి.", 58.181, 59.17, Q.red]]], T);
+  WK.done();
+</script>
+</body></html>

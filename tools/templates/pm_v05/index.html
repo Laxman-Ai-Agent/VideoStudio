@@ -1,0 +1,20 @@
+<!doctype html><html><head><meta charset="utf-8">
+<script src="gsap.min.js"></script><script src="scene.js"></script>
+<link rel="stylesheet" href="studio.css"><script src="studio.js"></script>
+<script src="gl.js"></script>
+<style>/* 32 Polamaradam pm_v05: V05 a single grain of rice slips into the air path */</style></head><body>
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}">
+  <div id="stage"></div>
+</div>
+<script>
+  const { W, H, D, u, Q, tl, EZ, el, atmo, pic, say, kick, path, pin, lens, alarm, burst, scan, chip, endcard, zoom } = WK;
+  const T = (x) => Math.max(0, x - 31.3);
+  atmo();
+  pic("S07", { t: T(31.3), mv: "in", reveal: "fade", depth: true });
+  path([[.5, .22], [.48, .36], [.46, .5], [.45, .64]], T(32.6), 2.2, { c: Q.air, r: 1.6 });
+  kick("WRONG <b>WAY</b>", T(34.5), { c: Q.red });
+  lens("S08", .5, .45, W * .76, H * .5, u * 18, T(33.7), { c: Q.red, z: 1.8 });
+  say([[["ఒక", 31.603, 31.961, null], ["చిన్న", 31.991, 32.539, null], ["మెతుకు", 32.569, 33.18, Q.food]], [["గాలి", 33.21, 33.694, null], ["దారిలోకి", 33.724, 34.461, Q.air], ["జారుతుంది!", 34.491, 35.353, Q.red]]], T);
+  WK.done();
+</script>
+</body></html>
