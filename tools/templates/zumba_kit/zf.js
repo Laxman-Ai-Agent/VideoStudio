@@ -36,8 +36,8 @@
   .zf-glow { position: absolute; border-radius: 50%; mix-blend-mode: screen; pointer-events: none; }
   .zf-flash { position: absolute; inset: 0; background: #fff6df; opacity: 0; z-index: 40; pointer-events: none; }
   /* captions (studio.js): lower-middle, dark pill, spoken word yellow (theme captions.style pop) */
-  .portrait .cap-page { font-size: ${u * 6.2}px; }
-  .cap-page { background: ${C.capbg || "rgba(11,19,43,0.72)"}; padding: ${u * .4}px ${u * 2.4}px ${u * .9}px; border-radius: ${u * 3}px; }`;
+  .portrait .cap-page { font-size: ${u * 6.2 * (P.cap || 1)}px; }  /* params.cap: caption scale per video (06/07: 0.5, user 2026-12-08) */
+  .cap-page { background: ${C.capbg || "rgba(11,19,43,0.72)"}; padding: ${u * .4 * (P.cap || 1)}px ${u * 2.4 * (P.cap || 1)}px ${u * .9 * (P.cap || 1)}px; border-radius: ${u * 3 * (P.cap || 1)}px; }`;
   document.head.append(css);
 
   const $ = (id) => document.getElementById(id);

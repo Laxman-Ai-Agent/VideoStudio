@@ -161,7 +161,7 @@ def finish(project: Path, auto_thumb: bool = True) -> Path:
         if not fin:
             raise SystemExit(f"no final video in {O}")
         if fin[0] != dst:
-            fin[0].rename(dst)
+            fin[0].replace(dst)  # a re-rendered final overwrites the older title-named one
         C = project / chan / up
         C.mkdir(parents=True, exist_ok=True)
         for f in ("description.txt", "metadata.json", "script.txt"):

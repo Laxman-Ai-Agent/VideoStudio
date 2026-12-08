@@ -15,5 +15,5 @@ edits in the sheet stay. Sheet only: Claude never posts to the channels.
 - Every sync also writes `<fmt>/output/description.txt` (3 titles, description, tags, Facebook, Instagram; `pipeline/desc_txt.py`).
 
 ## Shape
-`{"title", "description", "tags": [...], "products": [...], "facebook", "instagram", "pinned_comment", "title_options": [3 titles], "product_links": [...], "thumbnail_text": [{"main", "sub", "highlight", "visual"}]}`; the 9x16 file needs only
+`{"title", "description", "tags": [...], "products": [...], "facebook", "instagram", "pinned_comment", "title_options": [3 titles], "product_links": [...], "thumbnail_text": [{"main", "sub", "highlight", "visual", "bg_pos" (optional CSS background-position, e.g. "50% 100%" lifts the subject up)}]}`; the 9x16 file needs only
 title / description / tags. Products, captions and the pinned comment go in the 16x9 file.

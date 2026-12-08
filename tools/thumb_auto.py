@@ -76,7 +76,7 @@ def page(opt: dict, bg: str, theme: dict, w: int, h: int, font_css: str) -> str:
     portrait = h > w
     return f"""<!doctype html><html><head><meta charset="utf-8"><style>{font_css}
 html,body{{margin:0;width:{w}px;height:{h}px;overflow:hidden;background:#000}}
-.bg{{position:absolute;inset:0;background:url('{bg}') center/cover}}
+.bg{{position:absolute;inset:0;background:url('{bg}') {opt.get('bg_pos', 'center')}/cover}}
 .shade{{position:absolute;inset:0;background:linear-gradient({'0deg' if portrait else '90deg'},rgba(0,0,0,.88) 0%,rgba(0,0,0,.55) 45%,rgba(0,0,0,0) 75%)}}
 .txt{{position:absolute;left:{w * .05:.0f}px;{'bottom' if portrait else 'top'}:{h * (.06 if portrait else .12):.0f}px;width:{w * (.9 if portrait else .58):.0f}px;font-family:{stack};color:#fff}}
 .main{{font-weight:900;font-size:{w * (.115 if portrait else .085):.0f}px;line-height:1.15;text-shadow:0 6px 24px rgba(0,0,0,.8);-webkit-text-stroke:2px rgba(0,0,0,.6)}}

@@ -3,6 +3,8 @@
 ## 2026-12-08 Zumba 06 Energy Balance + 07 Happy Hormones (9:16 only)
 - Two shorts from Desktop input / input - 2: new themes (energy-scale, happy-chemistry), sequences ze_v01-07 / zh_v01-07 on zumba_kit, own music per video, 41 Kaggle stills in one run (H06 redone: logo on sneakers).
 - Both finals done (title-named mp4 + thumbnail + watermark). Rule: <= 5 pending stills go to output/images_pending.txt, the final does not wait; pipeline/pending.py no longer overwrites a hand-written list (test).
+- User notes: captions 50% smaller (zumba_kit params.cap, 0.5 on 06/07, old videos unchanged); 07 thumbnail subject lifted (thumb_auto option bg_pos, docs/UPLOAD_METADATA.md).
+- Fix: batch finish failed on Windows when a re-rendered final_*.mp4 met an older title-named video (rename -> replace, test).
 - Fix: tools/thumb_auto.py crashed printing Telugu option text on a cp1252 console (so batch finish left the thumbnail pending); stdout now utf-8.
 
 ## 2026-12-08 Anatomy prompt rules

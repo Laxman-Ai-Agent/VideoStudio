@@ -45,3 +45,13 @@ def test_finish_renames_and_writes_readme(tmp_path):
         assert (O / "Typhoid fever in Telugu.mp4").exists() and not (O / "final_16x9.mp4").exists()
         assert ("description" in readme) is not dw and "(pending)" in readme
         assert batch.finish(P, auto_thumb=False)  # second run: already renamed, still fine
+
+
+def test_finish_rerendered_final_replaces_title_video(tmp_path):
+    O = tmp_path / "Zumba Fitness" / "06__X__Energy" / "9x16" / "output"
+    O.mkdir(parents=True)
+    (O / "metadata.json").write_text(json.dumps({"title": "Energy"}), "utf-8")
+    (O / "Energy.mp4").write_bytes(b"old")
+    (O / "final_9x16.mp4").write_bytes(b"new")
+    batch.finish(O.parent.parent, auto_thumb=False)
+    assert (O / "Energy.mp4").read_bytes() == b"new" and not (O / "final_9x16.mp4").exists()
