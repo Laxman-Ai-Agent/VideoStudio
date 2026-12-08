@@ -28,6 +28,7 @@ import service  # noqa: E402
 
 FRONTEND = Path(__file__).resolve().parents[1] / "frontend"
 MAX_BODY = service.MAX_VIDEO + 2**20
+LOCAL_HOSTS = {"127.0.0.1", "localhost", "::1"}
 ASSET = re.compile(r"^/api/projects/([^/]+)/assets/([A-Za-z0-9_\-]+)(/prompt|/media|/upload|/replace/confirm|/replace/cancel)?$")
 
 
@@ -37,6 +38,18 @@ class Handler(BaseHTTPRequestHandler):
     def log_message(self, fmt, *args):  # quiet console; errors still print
         if len(args) > 1 and str(args[1])[:1] in "45":
             sys.stderr.write("  ui: " + fmt % args + "\n")
+
+    def parse_request(self):
+        """Refuse requests whose Host or Origin is not this machine: stops DNS rebinding and other sites' scripts."""
+        if not super().parse_request():
+            return False
+        hosts = [self.headers.get("Host") or ""]
+        if origin := self.headers.get("Origin"):
+            hosts.append(urllib.parse.urlparse(origin).netloc)
+        if all(urllib.parse.urlparse("//" + h).hostname in LOCAL_HOSTS for h in hosts):
+            return True
+        self._json({"error": "host not allowed"}, 403)
+        return False
 
     # ---- helpers ----
     def _json(self, data, status=200):

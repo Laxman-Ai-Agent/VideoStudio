@@ -5,6 +5,9 @@ Updated 2026-12-06. Pipeline: transcript (Kaggle Whisper + align_mms) -> fact ch
 metadata, sheet. Health Decode finals up to 31, Dark World up to 20. Per-project history: `docs/STATUS_ARCHIVE_2026-11.md`
 (read only the project you need, `grep -n`), `docs/CHANGELOG.md`, git log. Commands: `docs/COMMANDS.md`.
 
+## Security review (2026-12-08) - DONE
+- UI server: Host / Origin guard (403 for non-local). Nothing else found.
+
 ## Stock clips (2026-12-07) - DONE, keys pending
 - `tools/stock.py` (docs/COMMANDS.md): no key: NASA, Wikimedia Commons, Internet Archive, ESO (space); Pixabay needs the user free API key in `tools/.secrets/pixabay.key`; Pexels paused new API keys (seen 2026-12-07), pexels.key only if they reopen. Use for 20-30% real motion per video.
 

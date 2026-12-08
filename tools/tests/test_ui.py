@@ -351,3 +351,14 @@ def test_variations_are_listed_and_addressed(tmp_path, monkeypatch):
     assert service.pid_of(tmp_path / "03__10-NOV-2026__Topic" / "16x9") == "03__10-NOV-2026__Topic~16x9"
     with pytest.raises(service.NotFound):
         service.project_dir("10-NOV-2026__Topic~work")
+
+
+def test_foreign_host_or_origin_refused(api):
+    """DNS rebinding / another site's script: a non-local Host or Origin gets 403 and changes nothing."""
+    call, tmp = api
+    assert call("GET", "/api/projects")[0] == 200
+    assert call("GET", "/api/projects", headers={"Origin": "http://127.0.0.1:8790"})[0] == 200
+    assert call("GET", "/api/projects", headers={"Host": "evil.example:8790"})[0] == 403
+    assert call("DELETE", "/api/projects/01", headers={"Origin": "https://evil.example"})[0] == 403
+    assert call("POST", "/api/projects/01/render", headers={"Origin": "null"})[0] == 403
+    assert (tmp / "01__10-NOV-2026__Alpha").is_dir()

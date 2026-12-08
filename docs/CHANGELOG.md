@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-08 Security review
+- Review of the repo: no tracked secrets (.env, kaggle.json, tokens ignored), no injectable shell calls, path checks in the UI server hold.
+- Fix: ui/backend/server.py refused nothing by Host / Origin, so a web page open in the browser (or DNS rebinding) could call the localhost API (start renders, delete projects, read files). parse_request now answers 403 unless Host and Origin are 127.0.0.1 / localhost / ::1 (test_ui).
+
 ## 2026-12-07 Stock video clips
 - No-key sources added: Internet Archive (advancedsearch on title / subject only, licenseurl filter; CC NC / ND refused because a monetized cut is commercial + derivative) and ESO (search page + video page, CC BY 4.0, hd_1080p25_screen first: hd_and_apple is really 720p, test). Console prints non-Latin titles (utf-8).
 - Wikimedia Commons source (no key): free licences only (CC0 / CC BY / BY-SA / public domain), author from Artist; webm / ogv -> mp4, scaled to 1080. upload.wikimedia.org gives 429 to ffmpeg range reads and ffmpeg's own User-Agent: Commons files download once (429 retry ladder) and are cut locally; empty ffmpeg output now fails (tests). Pexels: new API keys paused (2026-12-07).
