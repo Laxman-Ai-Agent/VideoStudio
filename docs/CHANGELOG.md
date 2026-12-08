@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-08 Anatomy prompt rules
+- docs/STYLE.md "Anatomy prompts"; img_qc lint flags lay anatomy words and cutaways without a sagittal cross-section (test added).
+
 ## 2026-12-08 Security review
 - Review of the repo: no tracked secrets (.env, kaggle.json, tokens ignored), no injectable shell calls, path checks in the UI server hold.
 - Fix: ui/backend/server.py refused nothing by Host / Origin, so a web page open in the browser (or DNS rebinding) could call the localhost API (start renders, delete projects, read files). parse_request now answers 403 unless Host and Origin are 127.0.0.1 / localhost / ::1 (test_ui).

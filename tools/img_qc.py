@@ -69,6 +69,10 @@ def narration_for(still: Path) -> str:
 
 SUFFIX = "Pure visual imagery completely free of any letters, numbers, symbols, labels, watermarks, or frames."
 WRITING = r"\b(signs?|signboards?|labels?|charts?|graphs?|titles?|posters?|banners?|newspapers?|book pages?|packaging|text)\b"
+# anatomy (32 Polamaradam: "food pipe"/"windpipe" drew hoses out of the chin, "flap" drew a spoon)
+LAY_ANATOMY = r"\b(food ?pipe|wind ?pipe|air ?pipe|pipes?|tubes?|hoses?|funnels?|spoons?|flaps?)\b"
+MEDICAL = r"\b(medical|anatom\w*|cutaway|cross[- ]section|organs?)\b"
+SECTION = r"\b(sagittal|cross[- ]section|midline section)\b"
 COLLAGE = r"\b(split[- ]screen|collage|grid of|diptych|triptych|panels|side[- ]by[- ]side)\b"
 
 
@@ -81,6 +85,11 @@ def lint(job: Path) -> dict:
             faults.append(f"writing as subject: '{m.group(0)}'")
         if m := re.search(COLLAGE, p, re.I):
             faults.append(f"not one frame: '{m.group(0)}'")
+        if re.search(MEDICAL, p, re.I):
+            if m := re.search(LAY_ANATOMY, p, re.I):
+                faults.append(f"lay anatomy word: '{m.group(0)}' (use esophagus / trachea / epiglottis)")
+            if re.search(r"\bcutaway\b", p, re.I) and not re.search(SECTION, p, re.I):
+                faults.append("cutaway without 'sagittal cross-section' (organs get drawn outside the body)")
         if not p.rstrip().endswith(SUFFIX):
             faults.append("missing the no-text suffix")
         if faults:

@@ -101,3 +101,14 @@ narration, assets and scene length; never every effect on every scene. Merges wi
   newspaper, banner, packaging. Show the physical thing or an abstract shape (glow, waveform, structure) instead.
 - Every prompt ends with: "Pure visual imagery completely free of any letters, numbers, symbols, labels, watermarks, or frames."
 - Check before the Kaggle push: `img_qc.py lint JOB.json` (wording only, no model).
+
+### Anatomy prompts (learned from 32 Polamaradam, 2026-12-08)
+- Real terms only: esophagus, trachea, larynx, pharynx, epiglottis, bronchi, alveoli. Never "food pipe", "windpipe",
+  "tube", "pipe", "flap": the model draws hoses, straws and spoons sticking out of the chin.
+- Inside views = "medical illustration, sagittal cross-section of a human head and neck in profile, organs inside
+  the body". A bare "cutaway" pulls organs outside the face.
+- Colour-coding goes on tissue, not material: "soft pink tissue tinted cyan", never "glossy / plastic / glass / amber".
+- One anatomy subject and one action per frame (only the throat junction, or only the lungs). No mouth + rice + lungs
+  together; no rays or particles unless the scene is about them.
+- If the shape must be exact, use a reference diagram (image-to-image), not text alone.
+- `img_qc.py lint` refuses lay words and a cutaway without "sagittal cross-section" in medical prompts.

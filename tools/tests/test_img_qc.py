@@ -101,6 +101,18 @@ def test_lint_prompt_rules(tmp_path):
     assert img_qc.subject(ok) == "A lone lighthouse on black rocks, deep navy void, subject on the right third"
 
 
+def test_lint_anatomy_rules(tmp_path):
+    good = ("Medical illustration, sagittal cross-section of a human head and neck in profile, trachea in front of "
+            "the esophagus, epiglottis folded over the larynx. " + img_qc.SUFFIX)
+    items = [{"id": "g", "prompt": good},
+             {"id": "p", "prompt": "Side cutaway of the throat, food pipe behind the windpipe, medical render. " + img_qc.SUFFIX}]
+    job = tmp_path / "j.json"
+    job.write_text(json.dumps(items), "utf-8")
+    bad = img_qc.lint(job)
+    assert set(bad) == {"p"} and bad["p"][0].startswith("lay anatomy word: 'food pipe'")
+    assert any("sagittal" in f for f in bad["p"])
+
+
 def test_soft_still_fails(monkeypatch):
     sharp = Image.new("L", (64, 64), 0)
     sharp.paste(255, (0, 0, 32, 64))

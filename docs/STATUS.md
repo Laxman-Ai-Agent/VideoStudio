@@ -5,6 +5,9 @@ Updated 2026-12-06. Pipeline: transcript (Kaggle Whisper + align_mms) -> fact ch
 metadata, sheet. Health Decode finals up to 31, Dark World up to 20. Per-project history: `docs/STATUS_ARCHIVE_2026-11.md`
 (read only the project you need, `grep -n`), `docs/CHANGELOG.md`, git log. Commands: `docs/COMMANDS.md`.
 
+## Anatomy prompt rules (2026-12-08) - DONE
+- STYLE.md "Anatomy prompts" + img_qc lint (lay words, cutaway without sagittal). 32 S04-S10 prompts still old, not re-pushed (user: no Kaggle now).
+
 ## Security review (2026-12-08) - DONE
 - UI server: Host / Origin guard (403 for non-local). Nothing else found.
 
