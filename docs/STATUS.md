@@ -7,7 +7,7 @@ metadata, sheet. Health Decode finals up to 31, Dark World up to 20. Per-project
 
 
 ## Zumba 06 + 07 shorts (2026-12-08)
-- 06 Energy Balance: FINAL done (title-named mp4 + thumbnail, Zumba_Fitness_Channel README). 07 Happy Hormones: preview QA PASS; final waits for the H06 redo (Kaggle queue), then scene 2 re-render + final + finish.
+- 06 Energy Balance: FINAL done (title-named mp4 + thumbnail, Zumba_Fitness_Channel README). 07 Happy Hormones: FINAL done (H06 = the user's own image; the Kaggle redo was dropped). New rule: <= 5 pending stills -> output/images_pending.txt, never wait (pending.py keeps a hand list).
 
 ## Anatomy prompt rules (2026-12-08) - DONE
 - STYLE.md "Anatomy prompts" + img_qc lint (lay words, cutaway without sagittal). 32 S04-S10 prompts still old, not re-pushed (user: no Kaggle now).

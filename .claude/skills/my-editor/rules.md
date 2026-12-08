@@ -39,3 +39,6 @@ Creative rules from the user's corrections. Newest last. Format: date · rule ·
 ## 2026-11-29
 - 2026-11-29 · Every video max 10% alike the earlier videos (identity.py MAX_SIMILAR 0.10, was 30%) · ("30% vundi kada adhi 10% ki pettu")
 - 2026-11-29 · Background music = own original track composed fresh per video (code synth, no samples / library / third-party music) -> topic music.mp3 · ("background music vundali without copyright music own ga kottagaaa")
+
+## 2026-12-08
+- 2026-12-08 · Never hold a final for a few images: if 5 or fewer stills are pending (redo / failed), write their prompts to <fmt>/output/images_pending.txt and finish the final with what is there; the user generates them by hand and Claude re-renders only those scenes later · ("okka image kosam intha wait cheyata correct kaduu ... 5lopu imges pending vunte output folder peding prompt text lo pedite nenu manugla danni genrate chesi istanuuu")
