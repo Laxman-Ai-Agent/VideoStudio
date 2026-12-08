@@ -1,0 +1,13 @@
+{
+ "name": "zh_v07_cta",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Zumba 07; reuse only when the user asks",
+  "kit": "zumba_kit"
+ },
+ "description": "shot 22: which workout's brain science next? write in the comments; follow the page for more explanations"
+}

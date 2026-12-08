@@ -1,0 +1,13 @@
+{
+ "name": "zh_v03_reward",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Zumba 07; reuse only when the user asks",
+  "kit": "zumba_kit"
+ },
+ "description": "shots 10-13: second DOPAMINE: liked it -> brain remembers 'again!' = REWARD SIGNAL, the inner pull back to class"
+}

@@ -1,0 +1,35 @@
+<!doctype html><html><head><meta charset="utf-8">
+<script src="gsap.min.js"></script><script src="scene.js"></script>
+<link rel="stylesheet" href="studio.css"><script src="studio.js"></script>
+<script src="zf.js"></script>
+<style>/* Zumba 06 ze_v02_scale: shot 6: this is ENERGY BALANCE: energy coming IN vs going OUT, a scale (trasu) */</style></head><body>
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}">
+  <div id="stage"></div>
+</div>
+<script>
+  const { W, H, D, V, u, K, tl, E, R, $, mk, place, out, show, svg, run, canvas, cell, atmo, motes, shot, enter, dim, big, tag, callout, ripple, glow, thru, flash, cam } = ZF;
+  const T = (x) => Math.max(0, x - 12.3);
+  function beam(x, y, w, t, o = {}) { const e = place(mk("div", "zf-fx"), x, y); e.style.zIndex = 17; const hw = w / 2, ph = w * .2, c = o.c || K.yl;
+    const pan = (sx, col, lab) => `<g class="pan" data-x="${sx}"><line x1="${sx}" y1="0" x2="${sx - w * .09}" y2="${ph}" stroke="${c}" stroke-width="${u * .35}"/><line x1="${sx}" y1="0" x2="${sx + w * .09}" y2="${ph}" stroke="${c}" stroke-width="${u * .35}"/>` +
+      `<path d="M${sx - w * .13} ${ph} Q${sx} ${ph + w * .09} ${sx + w * .13} ${ph} Z" fill="${col}" style="filter:drop-shadow(0 0 ${u * 1.4}px ${col})"/>` +
+      `<text x="${sx}" y="${ph + w * .16}" text-anchor="middle" font-family="Barlow Condensed" font-weight="800" font-size="${u * 5.2}" fill="${col}" letter-spacing="2">${lab}</text></g>`;
+    e.innerHTML = svg(1, 1, `<path d="M${-w * .07} ${w * .62} L${w * .07} ${w * .62} L${u * .8} ${u * 2} L${-u * .8} ${u * 2} Z" fill="${c}" opacity=".85"/>` +
+      `<g class="arm"><rect x="${-hw}" y="${-u * .5}" width="${w}" height="${u}" rx="${u * .5}" fill="${c}" style="filter:drop-shadow(0 0 ${u}px ${c})"/>` +
+      pan(-hw, K.co, o.l || "IN") + pan(hw, K.cy, o.r || "OUT") + `</g><circle r="${u * 1.6}" fill="${K.bg}" stroke="${c}" stroke-width="${u * .5}"/>`);
+    const arm = e.querySelector(".arm"), pans = e.querySelectorAll(".pan");
+    show(e, t, { opacity: 0, y: -u * 6 }, .5, E.snap);
+    e.tilt = (t2, deg, d = .9) => { tl.to(arm, { rotation: -deg, svgOrigin: "0 0", duration: d, ease: "elastic.out(1,.45)" }, t2);
+      pans.forEach((p) => tl.to(p, { rotation: deg, svgOrigin: `${p.dataset.x} 0`, duration: d, ease: "elastic.out(1,.45)" }, t2)); };
+    if (o.until) out(e, o.until); return e; }
+
+  atmo({ a: .7 });
+  const a = shot("E06", { t: 0, d: 6.8, mv: "push", a: .6, in: "fade", fy: .7 });
+  dim(a, T(12.4), null, .4);
+  big("ENERGY<br>BALANCE", T(12.8), { y: H * .07, size: 16, c: K.yl, g: K.co });
+  const bm = beam(W * .5, H * .36, W * .7, T(14.1), { l: "IN", r: "OUT" });
+  bm.tilt(T(15.2), 14, .8); bm.tilt(T(16.4), -14, .8); bm.tilt(T(17.5), 0, 1.1);
+  glow(W * .5, H * .36, u * 20, T(17.6), { c: K.yl, a: .35 });
+  motes({ n: 30 });
+  ZF.done();
+</script>
+</body></html>

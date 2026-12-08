@@ -1,0 +1,13 @@
+{
+ "name": "zh_v01_stress",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Zumba 07; reuse only when the user asks",
+  "kit": "zumba_kit"
+ },
+ "description": "shots 1-5: office + home stress -> Zumba class -> an hour later you walk out light: HAPPY HORMONES made in the brain"
+}

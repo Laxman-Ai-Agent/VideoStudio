@@ -1,0 +1,13 @@
+{
+ "name": "ze_v04_refill",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Zumba 06; reuse only when the user asks",
+  "kit": "zumba_kit"
+ },
+ "description": "shots 10-13: class over -> empty glycogen, body wants to refill -> hunger rises; evening bajji cart, one fried plate = the hour of work back"
+}

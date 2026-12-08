@@ -1,0 +1,13 @@
+{
+ "name": "ze_v03_burn",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Zumba 06; reuse only when the user asks",
+  "kit": "zumba_kit"
+ },
+ "description": "shots 7-9: 1 hour Zumba burns about 300-600 kcal; muscles take it first from GLYCOGEN (stored fuel), then from FAT cells"
+}

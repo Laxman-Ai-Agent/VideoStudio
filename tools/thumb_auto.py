@@ -146,6 +146,7 @@ def make(fmt_dir: Path, job: Path | None = None, pick: int = 1) -> list[Path]:
 
 
 def main() -> int:
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")  # Telugu option text on a cp1252 console crashed the print
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("fmt_dir", type=Path)
     ap.add_argument("--job", type=Path)

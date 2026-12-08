@@ -1,0 +1,13 @@
+{
+ "name": "zh_v05_novelty",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Zumba 07; reuse only when the user asks",
+  "kit": "zumba_kit"
+ },
+ "description": "shots 17-19: gym = same machine, same move again and again -> bored; Zumba: new song = new steps, brain keeps getting novelty -> workout turns fun, not a chore"
+}

@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-08 Zumba 06 Energy Balance + 07 Happy Hormones (9:16 only)
+- Two shorts from Desktop input / input - 2: new themes (energy-scale, happy-chemistry), sequences ze_v01-07 / zh_v01-07 on zumba_kit, own music per video, 41 Kaggle stills in one run (H06 redone: logo on sneakers).
+- Fix: tools/thumb_auto.py crashed printing Telugu option text on a cp1252 console (so batch finish left the thumbnail pending); stdout now utf-8.
+
 ## 2026-12-08 Anatomy prompt rules
 - docs/STYLE.md "Anatomy prompts"; img_qc lint flags lay anatomy words and cutaways without a sagittal cross-section (test added).
 

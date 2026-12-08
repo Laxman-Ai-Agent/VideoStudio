@@ -1,0 +1,13 @@
+{
+ "name": "zh_v06_calm",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Zumba 07; reuse only when the user asks",
+  "kit": "zumba_kit"
+ },
+ "description": "shots 20-21: WHO: regular physical activity lowers stress and anxiety; the after-class calm is not imagination, it is brain chemistry"
+}

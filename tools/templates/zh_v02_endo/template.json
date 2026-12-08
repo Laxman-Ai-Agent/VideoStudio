@@ -1,0 +1,13 @@
+{
+ "name": "zh_v02_endo",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Zumba 07; reuse only when the user asks",
+  "kit": "zumba_kit"
+ },
+ "description": "shots 6-9: music beat + feet move -> brain makes natural chemicals; first ENDORPHINS: cut pain, give calm"
+}

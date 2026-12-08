@@ -1,0 +1,13 @@
+{
+ "name": "ze_v02_scale",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Zumba 06; reuse only when the user asks",
+  "kit": "zumba_kit"
+ },
+ "description": "shot 6: this is ENERGY BALANCE: energy coming IN vs going OUT, a scale (trasu)"
+}

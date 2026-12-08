@@ -1,0 +1,45 @@
+<!doctype html><html><head><meta charset="utf-8">
+<script src="gsap.min.js"></script><script src="scene.js"></script>
+<link rel="stylesheet" href="studio.css"><script src="studio.js"></script>
+<script src="zf.js"></script>
+<style>/* Zumba 07 zh_v02_endo: shots 6-9: music beat + feet move -> brain makes natural chemicals; first ENDORPHINS: cut pain, give calm */</style></head><body>
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}">
+  <div id="stage"></div>
+</div>
+<script>
+  const { W, H, D, V, u, K, tl, E, R, $, mk, place, out, show, svg, run, canvas, cell, atmo, motes, shot, enter, dim, big, tag, callout, ripple, glow, thru, flash, cam } = ZF;
+  const T = (x) => Math.max(0, x - 8.7);
+  function eq(y, t, until, s = 1, o = {}) { const n = 14, bw = W * .8 / n, h = o.h || u * 18, bars = [];
+    for (let i = 0; i < n; i++) { const b = place(mk("div", "zf-fx"), W * .1 + i * bw + bw * .15, y, bw * .7, h); Object.assign(b.style, { zIndex: 17, transformOrigin: "50% 100%", borderRadius: u + "px",
+        background: `linear-gradient(0deg, ${i % 2 ? K.co : K.am}, ${K.yl})`, boxShadow: `0 0 ${u * 1.5}px ${K.co}` }); bars.push(b); gsap.set(b, { scaleY: .1, opacity: 0 }); tl.to(b, { opacity: 1, duration: .2 }, t); }
+    for (let k = t; k < until - .2; k += .25) bars.forEach((b, i) => tl.to(b, { scaleY: .15 + .85 * R(i + k * 10, s), duration: .2, ease: "power2.out" }, k));
+    bars.forEach((b) => out(b, until)); return bars; }
+
+  function bubble(x, y, text, t, o = {}) { const c = o.c || K.co, r = o.r || u * 15, e = place(mk("div", "zf-fx"), x - r, y - r, r * 2, r * 2); e.style.zIndex = 19;
+    const hx = [...Array(6)].map((_, i) => `${r + r * .55 * Math.cos(i * 1.047)},${r + r * .55 * Math.sin(i * 1.047)}`).join(" ");
+    e.innerHTML = svg(r * 2, r * 2, `<circle cx="${r}" cy="${r}" r="${r * .96}" fill="${c}22" stroke="${c}" stroke-width="${u * .5}" style="filter:drop-shadow(0 0 ${u * 2}px ${c})"/><polygon class="hx" points="${hx}" fill="none" stroke="${c}" stroke-width="${u * .45}"/>` +
+      [...Array(6)].map((_, i) => `<circle cx="${r + r * .55 * Math.cos(i * 1.047)}" cy="${r + r * .55 * Math.sin(i * 1.047)}" r="${u * .9}" fill="${K.ink}"/>`).join(""));
+    const lb = place(mk("div", "zf-tag", e, text), 0, r * 2 + u); Object.assign(lb.style, { left: "50%", transform: "translateX(-50%)" }); lb.style.setProperty("--c", c);
+    tl.fromTo(e, { opacity: 0, scale: .2, y: u * 20 }, { opacity: 1, scale: 1, y: 0, duration: .6, ease: E.pop, immediateRender: true }, t);
+    tl.to(e.querySelector(".hx"), { rotation: 60, svgOrigin: `${r} ${r}`, duration: 3, ease: "none" }, t);
+    tl.to(e, { y: -u * 3, duration: 1.2, yoyo: true, repeat: 3, ease: E.soft }, t + .6); if (o.until) out(e, o.until); return e; }
+
+  atmo({ a: .5 });
+  const a = shot("H06", { t: 0, d: 2.3, mv: "panR", in: "cut", until: T(10.9) });
+  tag("MUSIC BEAT", T(8.8), { align: "center", y: H * .07, c: K.yl, until: T(10.85) });
+  eq(H * .2, T(9.0), T(10.85), 3);
+  const b = shot("H07", { t: T(10.9), d: 2.6, mv: "dive", a: .35, in: "thru", until: T(13.4) });
+  thru(T(10.9), { c: "#FBCFE8" });
+  dim(b, T(11.2), null, .3);
+  big("NATURAL<br>CHEMICALS", T(11.6), { y: H * .12, size: 13, c: K.ink, g: K.co, until: T(13.35) });
+  const c = shot("H08", { t: T(13.4), d: 1.9, mv: "push", in: "cut", until: T(15.2) });
+  tag("#1", T(13.4), { align: "center", y: H * .06, c: K.ink, size: 6, until: T(15.15) });
+  bubble(W * .5, H * .26, "ENDORPHINS", T(13.9), { c: K.co, until: T(15.15) });
+  const d = shot("H09", { t: T(15.2), d: 3.1, mv: "pull", in: "fade" });
+  dim(d, T(15.2), null, .3);
+  const row = (txt, c, y, s) => { const e = place(mk("div", "zf-big", null, txt), 0, y); e.style.fontSize = u * 13 + "px"; e.style.setProperty("--c", c); e.style.setProperty("--g", c); show(e, T(s), { opacity: 0, x: -W * .4 }, .45, E.snap); };
+  row("PAIN ▼", K.cy, H * .12, 15.3); row("CALM ▲", K.co, H * .24, 16.2);
+  motes({ n: 28 });
+  ZF.done();
+</script>
+</body></html>

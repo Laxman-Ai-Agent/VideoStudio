@@ -1,0 +1,34 @@
+<!doctype html><html><head><meta charset="utf-8">
+<script src="gsap.min.js"></script><script src="scene.js"></script>
+<link rel="stylesheet" href="studio.css"><script src="studio.js"></script>
+<script src="zf.js"></script>
+<style>/* Zumba 06 ze_v06_keep: shots 17-18: so what does Zumba do? it stops the lost weight from coming back; simply: DIET to lose, WORKOUT to keep it there */</style></head><body>
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}">
+  <div id="stage"></div>
+</div>
+<script>
+  const { W, H, D, V, u, K, tl, E, R, $, mk, place, out, show, svg, run, canvas, cell, atmo, motes, shot, enter, dim, big, tag, callout, ripple, glow, thru, flash, cam } = ZF;
+  const T = (x) => Math.max(0, x - 58.1);
+  atmo({ a: .6 });
+  const a = shot("E17", { t: 0, d: 7.1, mv: "rise", in: "iris", fy: .4, until: T(65.1) });
+  dim(a, T(58.2), null, .35);
+  big("ZUMBA'S<br>JOB?", T(59.3), { y: H * .12, size: 16, c: K.yl, g: K.co, until: T(60.5) });
+  big("KEEPS IT<br>OFF", T(61.4), { y: H * .12, size: 17, c: K.cy, g: K.cy, until: T(65.05) });
+  /* lock: weight arrow tries to climb back and hits a bar */
+  const ln = place(mk("div", "zf-fx"), W * .2, H * .44, W * .6, u * 1); Object.assign(ln.style, { background: K.cy, boxShadow: `0 0 ${u * 2}px ${K.cy}`, zIndex: 17 }); show(ln, T(62.6), { opacity: 0, scaleX: 0 }, .4, E.snap);
+  const ar = place(mk("div", "zf-big", null, "▲"), 0, H * .52); ar.style.fontSize = u * 12 + "px"; ar.style.setProperty("--c", K.co);
+  show(ar, T(62.2), { opacity: 0 }, .2); tl.to(ar, { y: -H * .055, duration: .35, ease: "power2.in", yoyo: true, repeat: 3 }, T(62.6)); out(ln, T(65.05)); out(ar, T(65.05));
+  const b = shot("E18", { t: T(65.1), d: 6.6, mv: "push", a: .5, in: "cut" });
+  dim(b, T(65.2), null, .5);
+  tag("SIMPLY", T(65.2), { align: "center", y: H * .06, c: K.ink });
+  const card = (y, l, r, c, s) => { const e = place(mk("div", "zf-fx"), W * .07, y, W * .86, u * 15); Object.assign(e.style, { zIndex: 18, borderRadius: u * 3 + "px", background: K.panel, border: `${u * .5}px solid ${c}`,
+      display: "flex", alignItems: "center", justifyContent: "space-between", padding: `0 ${u * 4}px`, boxSizing: "border-box", font: `400 ${u * 8}px var(--font-head)`, color: c, boxShadow: `0 0 ${u * 3}px ${c}55` });
+    e.innerHTML = `<span>${l}</span><span style="color:${K.ink};font-size:.7em">→</span><span>${r}</span>`; show(e, T(s), { opacity: 0, x: -W * .3 }, .5, E.snap); return e; };
+  card(H * .15, "DIET", "LOSE", K.co, 66.4);
+  const wk = card(H * .33, "WORKOUT", "KEEP", K.cy, 68.3);
+  tl.to(wk, { scale: 1.08, boxShadow: `0 0 ${u * 6}px ${K.cy}`, duration: .25, yoyo: true, repeat: 1, ease: E.soft }, T(70.4));
+  glow(W * .5, H * .33 + u * 7.5, u * 22, T(70.4), { c: K.cy, a: .35 });
+  motes({ n: 26 });
+  ZF.done();
+</script>
+</body></html>

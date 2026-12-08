@@ -1,0 +1,13 @@
+{
+ "name": "ze_v07_cta",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Zumba 06; reuse only when the user asks",
+  "kit": "zumba_kit"
+ },
+ "description": "shot 19: which topic next? tell in the comments; follow the page for more such facts"
+}
