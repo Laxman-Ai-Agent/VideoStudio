@@ -8,11 +8,15 @@ from pathlib import Path
 
 from .project import project_key, ref, upload_target
 
+MANUAL = "IMAGES PENDING"  # first words of a hand-written list (user rule 2026-12-08: <= 5 stills, user makes them)
+
 
 def write(va, project: Path) -> Path | None:
     out = project / "output" / "images_pending.txt"
     todo = [a for a in va.assets if a.status in ("prompt_ready", "needed", "failed")]
     num = ref(project) if "x" in project.name else (project_key(project) or project.name)
+    if not todo and out.exists() and out.read_text("utf-8").startswith(MANUAL):
+        return out  # Claude's hand list of Kaggle stills to redo (written sequences have no assets here): keep it
     if not todo:  # keep the file (user wants the prompts to stay): list every prompt as a reference
         done = [a for a in va.assets if a.prompt.text]
         lines = [f"ALL IMAGES ARE IN: {project.name}  (nothing pending; {len(done)} prompts kept for reference/re-generation)", ""]

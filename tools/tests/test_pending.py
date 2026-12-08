@@ -19,3 +19,12 @@ def test_pending_list_has_prompt_path_and_steps_then_stays_as_reference(tmp_path
     assert "a wall of scans" in t and str(p / "drop" / "A004.png") in t and "studio.cmd assets 10" in t and "6.1-9.8s" in t
     g = pending.write(_va("validated"), p)
     assert g == f and "ALL IMAGES ARE IN" in g.read_text("utf-8") and "a wall of scans" in g.read_text("utf-8")
+
+
+def test_hand_written_pending_list_is_not_overwritten(tmp_path):
+    p = tmp_path / "10_X"
+    (p / "output").mkdir(parents=True)
+    f = p / "output" / "images_pending.txt"
+    f.write_text("IMAGES PENDING: 1 (9x16)\nH06 prompt ...\n", "utf-8")
+    pending.write(_va("validated"), p)
+    assert f.read_text("utf-8").startswith("IMAGES PENDING") and "H06 prompt" in f.read_text("utf-8")
