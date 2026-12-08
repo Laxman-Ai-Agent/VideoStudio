@@ -36,9 +36,23 @@
   .zf-glow { position: absolute; border-radius: 50%; mix-blend-mode: screen; pointer-events: none; }
   .zf-flash { position: absolute; inset: 0; background: #fff6df; opacity: 0; z-index: 40; pointer-events: none; }
   /* captions (studio.js): lower-middle, dark pill, spoken word yellow (theme captions.style pop) */
-  .portrait .cap-page { font-size: ${u * 6.2 * (P.cap || 1)}px; }  /* params.cap: caption scale per video (06/07: 0.5, user 2026-12-08) */
+  .portrait .cap-page { font-size: ${u * 6.2 * (P.cap || 1)}px; }  /* params.cap: caption scale per video (06/07: 0.6, user 2026-12-08) */
   .cap-page { background: ${C.capbg || "rgba(11,19,43,0.72)"}; padding: ${u * .4 * (P.cap || 1)}px ${u * 2.4 * (P.cap || 1)}px ${u * .9 * (P.cap || 1)}px; border-radius: ${u * 3 * (P.cap || 1)}px; }`;
   document.head.append(css);
+  /* params.cap videos: centre the caption ink in its box (Telugu fonts have a deep descent, so equal padding sits the
+     letters high). Measures the caption font's ink vs its line box and sets top / bottom padding (user 2026-12-08). */
+  if (P.cap) {
+    const fix = () => { const pr = document.createElement("div"); pr.className = "portrait"; pr.style.cssText = "position:absolute;visibility:hidden";
+      const pg = document.createElement("div"); pg.className = "cap-page"; pg.textContent = "x"; pr.append(pg); document.documentElement.append(pr);
+      const cs = getComputedStyle(pg), fs = parseFloat(cs.fontSize), lh = parseFloat(cs.lineHeight) || fs * 1.35; pr.remove();
+      const g = document.createElement("canvas").getContext("2d"); g.font = `${cs.fontWeight} ${fs}px ${cs.fontFamily}`;
+      const m = g.measureText("కొత్తదనం దొరుకుతూనే Brain ప్పుడు"), lead = (lh - m.fontBoundingBoxAscent - m.fontBoundingBoxDescent) / 2;
+      const d = lead + m.fontBoundingBoxAscent + (m.actualBoundingBoxDescent - m.actualBoundingBoxAscent) / 2 - lh / 2;  /* + = ink below the line centre */
+      const base = u * .65 * P.cap, st = document.createElement("style");
+      st.textContent = `.cap-page { padding-top: ${Math.max(0, base - d)}px !important; padding-bottom: ${Math.max(0, base + d)}px !important; }`;
+      document.head.append(st); };
+    fix(); if (document.fonts) document.fonts.ready.then(fix);
+  }
 
   const $ = (id) => document.getElementById(id);
   const mk = (tag, cls, parent, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html !== undefined) e.innerHTML = html; (parent || $("stage")).append(e); return e; };
