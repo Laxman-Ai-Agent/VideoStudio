@@ -57,6 +57,9 @@ header{display:flex;align-items:center;justify-content:space-between;margin:0 -2
 .kq svg{animation:p 1.4s infinite}
 .err{color:var(--red);font-size:12.5px}
 .empty{display:grid;place-items:center;color:var(--dim);height:100%}
+/* narrow screens: 7 cards do not fit in one row -> two rows (4 + 3) */
+@media (max-width:1600px){#stages{grid-template-columns:repeat(4,1fr);grid-template-rows:1fr 1fr;gap:1.6vh 1.2vw;padding:2.2vh 2vw}
+  .st{grid-template-rows:36% auto 1fr}.ico svg{width:min(64px,9vh);height:min(64px,9vh)}.st h3{padding-top:1.2vh}.body{padding:1.4vh 1.2vw;gap:1vh}}
 </style>
 </head>
 <body>
