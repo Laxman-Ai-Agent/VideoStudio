@@ -52,12 +52,11 @@ drop/ -> 1 ingest -> 2 transcribe (+align) -> 3 plan -> theme -> visual assets (
 - Layout check (`pipeline/layout.py`): `hyperframes inspect` on each built preview scene (4 samples, ~8 s, cached in `.layout.json` by render key) -> "layout: text hidden under an image ..." scene warnings in the Timeline.
 - `assets/generated` and `assets/processed` are not in the asset index (the JSON describes them).
 
-## Visual Assets dashboard (ui/)
-- `ui/backend/` (Python standard library `http.server`, localhost only) + `ui/frontend/` (plain HTML/CSS/JS modules, no build, no npm). Start: `studio.cmd ui` (default http://127.0.0.1:8790, next free port if busy).
-- No second database: `service.py` reads the project's `visual-assets.json` on every request, changes only the asked asset id and saves through `pipeline.visual` (atomic). Found / missing comes from the files on disk.
-- API: list projects, one project's assets, one asset, `PUT .../prompt`, `POST .../upload` (raw body + `X-Filename`, `?replace=1`), `/files/<pid>/<path>` previews (path-checked, Range for video).
-- Detail view: narration (from the transcript), context (Claude), scene; framing / trim (`AssetMedia`) re-process from the original upload; Replace keeps the current file until the candidate (`assets/generated/pending/`, preview in `assets/processed/pending/`) is confirmed and validated; every change goes to the asset's `history`.
-- Uploads: png / jpg / jpeg / webp (50 MB), mp4 / mov / webm (1 GB) -> `assets/generated/<ID>_<time>.<ext>` (never overwritten); then `visual.sync` processes and validates exactly like `studio.cmd assets`. An asset that already has a file is only replaced with `?replace=1` (Replace button + confirm).
+## Live render dashboard (ui/)
+- `ui/dashboard.py` (stdlib `http.server`, 127.0.0.1 only) + `ui/index.html` (one file, no build). Start: `studio.cmd ui` (http://127.0.0.1:8790). 100vh, no scroll; replaced the old Visual Assets + Timeline UI on 2026-12-10.
+- Reads only: every `work/state.json` (format folders 16x9 / 9x16; a parent state is skipped when format folders have one) and `work/live.json`, written by `run_stage` (`mark_live`: stage running now, run start). No database, no writes to projects.
+- Four buckets per video: Planning (theme, plan, storyboard), Images (index, library_index, resolve, prepare), Audio (transcribe, align), Render (render, assemble, both finals, qa). Running render % = rendered scene clips / scenes. ETA = median stage seconds across all past runs.
+- System metrics: RAM (GlobalMemoryStatusEx), CPU per core, GPU (busiest 3D engine), shared GPU memory, disk and network from one streaming `typeperf` process. Filmstrip = 240 px thumbnails of the project's own images (path-checked). Card click opens `output/`.
 
 ## Per-video theme
 - Presets in `tools/themes/<name>.json` (tech, history, horror, war, education, documentary, space, health, finance, paper, dark). Add a preset = add a file with `keywords`.

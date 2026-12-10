@@ -1,5 +1,6 @@
 """Project folders, atomic writes and stage checkpoints (resume without repeating work)."""
 import hashlib
+import json
 import os
 import re
 import shutil
@@ -233,9 +234,11 @@ def run_stage(project: Path, name: str, inputs: list[Path], outputs: list[Path],
         return False
 
     t0 = time.monotonic()
+    mark_live(project, name)
     try:
         fn()
     except Exception as e:
+        mark_live(project, None)
         state.stages[name] = StageRecord(status="failed", inputs_hash=key, finished_at=datetime.now(),
                                          seconds=round(time.monotonic() - t0, 2),
                                          error=f"{type(e).__name__}: {e}")
@@ -245,4 +248,24 @@ def run_stage(project: Path, name: str, inputs: list[Path], outputs: list[Path],
     state.stages[name] = StageRecord(status="done", inputs_hash=key, finished_at=datetime.now(),
                                      seconds=round(time.monotonic() - t0, 2))
     save_state(project, state)
+    mark_live(project, None)
     return True
+
+
+def mark_live(project: Path, stage: str | None) -> None:
+    """work/live.json: the stage running now (None between stages), read by the live dashboard (studio.cmd ui).
+
+    run_started carries over while stages follow within 10 min, so the dashboard can show a run's elapsed time.
+    """
+    f = project / "work" / "live.json"
+    now = time.time()
+    try:
+        prev = json.loads(f.read_text("utf-8"))
+        run_started = prev["run_started"] if now - prev["updated"] < 600 else now
+    except (OSError, ValueError, KeyError):
+        run_started = now
+    try:
+        atomic_write(f, json.dumps({"stage": stage, "stage_started": now if stage else None,
+                                    "run_started": run_started, "updated": now}))
+    except OSError:
+        pass  # the dashboard is optional; never fail a stage over it

@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-10 Live render dashboard replaces the old UI
+- Deleted ui/backend + ui/frontend (Visual Assets, Timeline editor) and their tests (test_ui.py, timeline/edit_math tests in test_edits.py).
+- New ui/dashboard.py + ui/index.html (stdlib, no new library): live per-video stage progress from state.json + work/live.json (new `mark_live` in run_stage), ETA from median stage times, Windows system metrics via typeperf. Tests: tools/tests/test_dashboard.py.
+
 ## 2026-12-08 Zumba 06 Energy Balance + 07 Happy Hormones (9:16 only)
 - Two shorts from Desktop input / input - 2: new themes (energy-scale, happy-chemistry), sequences ze_v01-07 / zh_v01-07 on zumba_kit, own music per video, 41 Kaggle stills in one run (H06 redone: logo on sneakers).
 - Both finals done (title-named mp4 + thumbnail + watermark). Rule: <= 5 pending stills go to output/images_pending.txt, the final does not wait; pipeline/pending.py no longer overwrites a hand-written list (test).

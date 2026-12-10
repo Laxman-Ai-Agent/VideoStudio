@@ -32,7 +32,7 @@ def write(va, project: Path) -> Path | None:
              f"  1. Kaggle (automatic): kaggle/images.cmd {num}   -> downloads them into the drop folder above",
              f"     (or generate them yourself from the prompts below and drop the files there)",
              f"  2. studio.cmd assets {num}              -> matches the files, processes them, updates the timeline",
-             f"  3. Check the timeline:  studio.cmd ui   (http://127.0.0.1:8790, Timeline page)",
+             f"  3. Watch it render:     studio.cmd ui   (http://127.0.0.1:8790, live dashboard)",
              f"  4. studio.cmd run {num} --format 9:16   -> re-renders only the scenes that got images (preview)",
              f"  5. After you approve:  studio.cmd run {num} --final --format 9:16", "", "=" * 70]
     for a in todo:

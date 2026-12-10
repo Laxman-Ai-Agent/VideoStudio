@@ -12,7 +12,6 @@ from pipeline import edits
 from pipeline import render as rnd
 from pipeline.contracts import Brand, Resolved, ScenePlan
 
-MATH = Path(__file__).resolve().parents[2] / "ui" / "frontend" / "edit_math.js"
 
 
 def test_clean_clamps_and_save_replaces_one_scene(tmp_path):
@@ -66,47 +65,7 @@ def test_edit_changes_only_its_scene_key_and_reaches_the_build(tmp_path):
     assert nine[0].key != base[0].key and "manual" not in json.dumps([pl for _, pl in ov(None)[1]])
 
 
-def _node(js):
-    return json.loads(subprocess.run(["node", "-e", f"const M=require({json.dumps(str(MATH))});console.log(JSON.stringify({js}))"],
-                                     capture_output=True, text=True, check=True).stdout)
-
-
 @pytest.mark.skipif(not shutil.which("node"), reason="node missing")
-def test_transform_math():
-    r = _node("M.resize({x:100,y:100,w:200,h:100,rot:0},'se',{x:500,y:400},false)")
-    assert (r["x"], r["y"], r["w"], r["h"]) == (100, 100, 400, 300)  # opposite corner stays
-    r = _node("M.resize({x:100,y:100,w:200,h:100,rot:0},'se',{x:500,y:150},true)")
-    assert r["w"] / r["h"] == pytest.approx(2) and r["x"] == 100
-    r = _node("M.resize({x:100,y:100,w:200,h:100,rot:90},'e',{x:150,y:400},false)")  # rotated: anchor (west edge) stays put
-    c = _node("M.bounds(M.resize({x:100,y:100,w:200,h:100,rot:90},'e',{x:150,y:400},false))")
-    assert r["w"] > 200 and c["t"] == pytest.approx(150 - 100 + 0, abs=60)
-    assert _node("M.rotate({x:0,y:0,w:100,h:100,rot:0},{x:100,y:50},15)")["rot"] == 90
-    assert _node("M.rotate({x:0,y:0,w:100,h:100,rot:0},{x:50,y:-50},0)")["rot"] == 0
-    a = _node("M.align({x:300,y:300,w:100,h:50,rot:0},'right',1920,1080)")
-    assert a["x"] == 1820 and a["y"] == 300
-    a = _node("M.align({x:300,y:300,w:100,h:50,rot:0},'middle',1920,1080)")
-    assert a["y"] == 515
-    f = _node("M.fit({x:0,y:0,w:100,h:200,rot:30},1920,1080)")
-    assert (f["h"], f["rot"], f["y"]) == (1080, 0, 0) and f["x"] == pytest.approx((1920 - 540) / 2)
-    s = _node("M.scaleTo({x:100,y:100,w:200,h:100,rot:0},50,{w:200,h:100})")
-    assert (s["w"], s["h"], s["x"], s["y"]) == (100, 50, 150, 125)
-    assert _node("M.hit({x:0,y:0,w:100,h:20,rot:90},{x:50,y:60})") is True  # rotated box covers (50,60)
-    assert _node("M.hit({x:0,y:0,w:100,h:20,rot:0},{x:50,y:60})") is False
-    b = _node("M.toFrac({x:960,y:540,w:192,h:108,rot:5},1920,1080,{})")
-    assert b == {"x": 0.5, "y": 0.5, "w": 0.1, "h": 0.1, "rot": 5}
-
-
-@pytest.mark.skipif(not shutil.which("node"), reason="node missing")
-def test_timeline_scripts_parse_and_load_in_order():
-    ui = MATH.parent
-    for f in ("timeline.js", "timeline_live.js", "timeline_edit.js", "timeline_panel.js", "edit_math.js"):
-        subprocess.run(["node", "--check", str(ui / f)], check=True)
-    html = (ui / "timeline.html").read_text("utf-8")
-    order = [html.index(f'src="{f}"') for f in ("timeline.js", "timeline_live.js", "edit_math.js", "timeline_edit.js", "timeline_panel.js")]
-    assert order == sorted(order) and 'id="assets"' in html and "timeline_edit.css" in html
-    assert all(t in (ui / "timeline_panel.js").read_text("utf-8") for t in ("Scene Details", "Visual Edit", "Animation", "Effects", "Fit & Align"))
-
-
 def test_scene_thumbnail_is_cached_by_render_key(tmp_path, monkeypatch):
     from pipeline import preview
     calls = []
@@ -160,7 +119,7 @@ def test_render_key_does_not_depend_on_the_python_process(tmp_path):
             "          fonts={'telugu': 'Gidugu', 'heading': 'Anton', 'script': 'Caveat'})\n"
             "s = {'id': 1, 'start': 0, 'end': 1, 'narration': 'x', 'visual_type': 'text', 'query': 'q'}\n"
             "print(rnd.plan_jobs(ScenePlan(scenes=[s]), Resolved(scenes=[{'id': 1, 'status': 'template'}]), b, '16:9', Path('.'), Path('o'), False)[0].key)\n")
-    root = MATH.parents[2]
+    root = Path(__file__).resolve().parents[2]
     keys = {subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, cwd=root,
                            env={**__import__("os").environ, "PYTHONHASHSEED": seed}).stdout.strip() for seed in ("1", "2", "3", "4")}
     assert len(keys) == 1 and "" not in keys

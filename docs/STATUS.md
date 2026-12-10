@@ -6,6 +6,9 @@ metadata, sheet. Health Decode finals up to 31, Dark World up to 20. Per-project
 (read only the project you need, `grep -n`), `docs/CHANGELOG.md`, git log. Commands: `docs/COMMANDS.md`.
 
 
+## Live render dashboard (2026-12-10) - DONE
+- Old UI (Visual Assets + Timeline editor, ui/backend + ui/frontend) deleted. New `ui/dashboard.py` + `ui/index.html`: one dark 100vh screen, 3 job cards (4 stage buckets, elapsed / ETA, real image filmstrip), RAM / GPU / CPU cores / disk / network, event ticker. `run_stage` writes `work/live.json`. Asset upload / prompt editing in a browser is gone (use drop/ + `studio.cmd assets NN`).
+
 ## Zumba 06 + 07 shorts (2026-12-08)
 - 06 Energy Balance: FINAL done (title-named mp4 + thumbnail, Zumba_Fitness_Channel README). 07 Happy Hormones: FINAL done (H06 = the user's own image; the Kaggle redo was dropped). New rule: <= 5 pending stills -> output/images_pending.txt, never wait (pending.py keeps a hand list).
 
