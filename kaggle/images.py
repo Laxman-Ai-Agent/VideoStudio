@@ -14,7 +14,7 @@ import shutil
 import time
 from pathlib import Path
 
-from run import USER, WORK, find_project, kg, wait
+from run import NOTE, USER, WORK, find_project, kg, wait
 
 HERE = Path(__file__).resolve().parent
 KERNEL = f"{USER}/videostudio-images"
@@ -100,6 +100,11 @@ def main() -> int:
         shutil.copy(HERE / "kernels" / "images" / "kernel-metadata.json", k)
         print("  " + kg("kernels", "push", "-p", str(k)).strip().splitlines()[-1])
         MARKER.write_text(key, encoding="utf-8")
+    counts: dict[str, int] = {}
+    for j in jobs:  # images per destination folder, so the dashboard can say "32 / 36" while Kaggle works
+        f = str(dests[j["id"]][0]) if j["id"] in dests else str(a.out or p)
+        counts[f] = counts.get(f, 0) + 1
+    NOTE.update(kind="images", projects=counts)
     t0 = time.monotonic()
     wait("kernel", ["kernels", "status", KERNEL], ("COMPLETE",), ("ERROR", "CANCEL"))
     print(f"  kernel finished in {time.monotonic() - t0:.0f} s (wall clock, includes queue)")

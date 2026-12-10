@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-10 Dashboard redesign: video tabs + six stages
+- User reference: minimal tabs (Video 1-4, Long/Short, %) and six icon stage cards; hardware metrics, filmstrip and ticker removed. kaggle/run.py wait() writes .work/status_<kind>.json (images.py adds per-folder job counts) for the Kaggle queue badge. Tests rewritten.
+
 ## 2026-12-10 Live render dashboard replaces the old UI
 - Deleted ui/backend + ui/frontend (Visual Assets, Timeline editor) and their tests (test_ui.py, timeline/edit_math tests in test_edits.py).
 - New ui/dashboard.py + ui/index.html (stdlib, no new library): live per-video stage progress from state.json + work/live.json (new `mark_live` in run_stage), ETA from median stage times, Windows system metrics via typeperf. Tests: tools/tests/test_dashboard.py.

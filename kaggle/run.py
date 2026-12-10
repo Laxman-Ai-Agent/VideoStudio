@@ -34,9 +34,25 @@ def kg(*args: str, check: bool = True) -> str:
     return r.stdout + r.stderr
 
 
+NOTE: dict = {}  # {"kind": "transcribe" | "images", "projects": {folder: job count}}; set before wait()
+
+
+def note(s: str) -> None:
+    """.work/status_<kind>.json: the kernel's state for the live dashboard (ui/), which shows a Kaggle queue badge."""
+    state = next((x for x in ("QUEUED", "RUNNING", "COMPLETE", "ERROR", "CANCEL") if x in s.upper()), "UNKNOWN")
+    try:
+        WORK.mkdir(exist_ok=True)
+        (WORK / f"status_{NOTE['kind']}.json").write_text(json.dumps(
+            {**NOTE, "state": state, "updated": time.time()}), encoding="utf-8")
+    except OSError:
+        pass  # the dashboard is optional
+
+
 def wait(what: str, cmd: list[str], done: tuple[str, ...], bad: tuple[str, ...]) -> str:
     while True:
         s = kg(*cmd, check=False)
+        if NOTE:
+            note(s)
         if any(x in s for x in done):
             return s
         if any(x in s for x in bad):
@@ -120,6 +136,7 @@ def main(refs: list[str]) -> int:
             jobs[key], projects[key] = audio, p
     if not jobs:
         return 0
+    NOTE.update(kind="transcribe", projects={str(p): 1 for p in projects.values()})
     out = resume(jobs)
     if out is None:
         upload_audio(jobs)
