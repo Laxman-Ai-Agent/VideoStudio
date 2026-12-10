@@ -2,6 +2,8 @@ r"""kaggle\images.cmd NN [A010 A023 ...] [--out DIR] [--force]  |  kaggle\images
 Generate AI image assets of a project with Z-Image-Turbo (Apache-2.0) on Kaggle GPU -> projects/NN/work/generated/<id>.png (processed into assets/, then deleted),
 so `studio.cmd assets NN` picks them up unchanged. A topic with variations (03_Topic/16x9, /9x16): one run for all of them. Default ids: every asset with a prompt and method ai_generate
 that has no file yet (no `file` in visual-assets.json and nothing in work/generated/). --force regenerates anyway.
+Assets-first channels (ASSETS_FIRST, The Dark World): an asset whose scenes resolve already filled with a free, sharp real
+asset (work/resolved.json) is skipped, so run `studio.cmd run NN` up to resolve before the push.
 --out DIR writes DIR/<id>.png instead of work/generated/ (test runs). prompts.json = free prompts; an item with "out" (+ "name") is written to that folder (one run for several projects)
 ([{"id", "prompt", "aspect_ratio"}]), images go to the folder next to it named like the file. Weights are downloaded inside the GPU run.
 A rerun with the same ids resumes the previous Kaggle run instead of starting a new GPU run.
@@ -25,6 +27,46 @@ SIZES = {"16:9": (1344, 768), "9:16": (768, 1344), "1:1": (864, 1152),  # square
          "3:4": (864, 1152), "3:2": (1216, 832), "2:3": (832, 1216)}
 
 
+# Channels whose videos use real, copyright-free assets first; AI images only for scenes those leave uncovered.
+# Every other channel (Health Decode, Zumba ...) keeps AI images for every ai_generate asset.
+ASSETS_FIRST = {"The Dark World"}
+FREE = ("cc0", "public domain", "pexels", "pixabay", "unsplash", "cc by")  # cc by / by-sa: credits.txt names the author
+NOT_FREE = ("nc", "nd", "copyright", "all rights", "editorial")
+MIN_SIDE = 720  # px, shorter side of a still that may stand in for an AI image (1080p finals)
+
+
+def free_license(lic: str) -> bool:
+    """'' = the user's own file or an earlier AI still; otherwise a known free licence without NC / ND."""
+    words = set(re.split(r"[^a-z0-9]+", lic.lower()))
+    if any(w in words for w in ("nc", "nd")) or any(x in lic.lower() for x in NOT_FREE[2:]):
+        return False
+    return not lic or any(x in lic.lower() for x in FREE)
+
+
+def big_enough(f: Path) -> bool:
+    if f.suffix.lower() not in (".png", ".jpg", ".jpeg", ".webp"):
+        return f.exists()  # ponytail: clips / shots are trusted as they are; probe resolution if weak clips slip in
+    try:
+        from PIL import Image
+        with Image.open(f) as im:
+            return min(im.size) >= MIN_SIDE
+    except (OSError, ImportError):
+        return False
+
+
+def covered_scenes(p: Path, root: Path) -> set[int]:
+    """Scenes resolve filled with a real asset (own / library / downloaded) that is free to use and sharp enough."""
+    f = p / "work" / "resolved.json"
+    if not f.exists():
+        return set()
+    out = set()
+    for r in json.loads(f.read_text("utf-8")).get("scenes", []):
+        if r.get("status") in ("project", "library", "downloaded") and r.get("asset") and free_license(r.get("license", "")) \
+                and "copyright" not in Path(r["asset"]).parts and big_enough(root / r["asset"]):
+            out.add(r["id"])
+    return out
+
+
 def clean_prompt(text: str) -> str:
     """Z-Image draws a size written in the prompt ("768x1344") as text in the picture: the size goes in width / height only."""
     return re.sub(r"\s*,?\s*\d{3,4}\s*[x×X]\s*\d{3,4}", "", text)
@@ -36,6 +78,8 @@ def pick(p: Path, ids: list[str], force: bool) -> list[dict]:
     if missing:
         raise SystemExit(f"unknown asset ids: {sorted(missing)}")
     jobs = []
+    first = not ids and any(part in ASSETS_FIRST for part in p.parts)
+    done = covered_scenes(p, HERE.parent) if first else set()
     for a in assets:
         pr = a.get("prompt") or {}
         if ids and a["id"] not in ids or not ids and a.get("method") != "ai_generate" or not pr.get("text"):
@@ -44,6 +88,9 @@ def pick(p: Path, ids: list[str], force: bool) -> list[dict]:
             continue  # presenter shots need the reference photo (ChatGPT image): the user makes them, Z-Image cannot
         if not ids and not force and (a.get("file") or any(f for d in ("drop", "work/generated") for f in (p / d).glob(a["id"] + ".*"))):
             print(f"  {a['id']}: has a file already, skipped (--force to regenerate)")
+            continue
+        if first and a.get("scenes") and set(a["scenes"]) <= done:
+            print(f"  {a['id']}: scenes {a['scenes']} already have a free real asset, no AI image (assets-first channel)")
             continue
         w, h = SIZES.get(pr.get("aspect_ratio"), SIZES["16:9"])
         jobs.append({"id": a["id"], "prompt": clean_prompt(pr["text"]), "width": w, "height": h})

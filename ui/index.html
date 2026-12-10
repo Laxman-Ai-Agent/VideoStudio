@@ -42,7 +42,7 @@ header{display:flex;align-items:center;justify-content:space-between;margin:0 -2
 .bar{height:5px;background:#22324a;border-radius:4px;overflow:hidden}
 .bar i{display:block;height:100%;border-radius:4px;background:var(--green);transition:width .8s}
 .bar.run i{background:linear-gradient(90deg,#3b82f6,var(--cyan))}
-#flow{position:relative;display:grid;grid-template-columns:repeat(9,1fr);grid-auto-rows:1fr;gap:3.2vh 1.5vw;padding:3vh 2vw 1vh;min-height:0}
+#flow{position:relative;display:grid;grid-template-columns:repeat(10,1fr);grid-auto-rows:1fr;gap:3.2vh 1.5vw;padding:3vh 2vw 1vh;min-height:0}
 #wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
 #wires path{fill:none;stroke:#2a3a52;stroke-width:2}
 #wires path.done{stroke:#22c55e99}
@@ -130,7 +130,7 @@ const GROUP = {audio: ["#22d3ee", "transcribe", "Audio"], plan: ["#60a5fa", "pla
 I.qc = sv('<circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5M8 10.5l2 2 3.5-4"/>', 1.8);
 const SUM = [["script", "Script"], ["transcribe", "Whisper"], ["plan", "Planning"], ["stock", "Stock assets"], ["ai", "AI images"],
   ["preview", "480p preview"], ["final", "Final 1080p"]];
-const COLS = 9;
+const COLS = 10;
 function place(i) { const r = Math.floor(i / COLS), c = i % COLS; return [r + 1, r % 2 ? COLS - c : c + 1]; }  // snake rows
 function panel() {
   const v = D.videos.find(x => x.id === SEL);

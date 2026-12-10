@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-10 Assets first for Dark World
+- kaggle/images.py: ASSETS_FIRST channels (The Dark World) skip AI images for scenes resolve already filled with a free (no NC / ND / copyright), >= 720 px real asset; Health Decode / Zumba unchanged (AI). Test: kaggle/test_assets_first.py.
+- Dashboard: asset boxes Your images / clips / Screenshots / Match scenes / Missing -> AI list (29 steps, 10 per row), explanations in ui/steps.js.
+
 ## 2026-12-10 Dashboard: every step as connected boxes
 - Panel = 7-pill summary + all 26 steps of a video (ingest .. metadata, 9 QC steps dashed) as small boxes in a snake flow with SVG connectors (active link animates). Status from state.json, live.json, qa.json, final_done.json, metadata.json, *.ok files, Kaggle status.
 

@@ -47,7 +47,7 @@ def test_six_stages_kaggle_queue_and_stale_parent(tmp_path):
     assert x["kaggle"]["images"] == {"state": "QUEUED", "jobs": 1} and x["kaggle"]["transcribe"] is None
     assert x["pct"]["preview"] == 0 and x["elapsed"] == 100 and x["eta"] > 0
     steps = {s["key"]: s for s in x["steps"]}
-    assert len(x["steps"]) == 26 and sum(s["qc"] for s in x["steps"]) == 9
+    assert len(x["steps"]) == 29 and sum(s["qc"] for s in x["steps"]) == 9
     assert steps["kaggle_img"]["state"] == "active" and steps["kaggle_img"]["note"] == "3 / 4 stills"
     assert steps["resolve"]["state"] == "done" and steps["render"]["state"] == "waiting"
 
@@ -55,7 +55,7 @@ def test_six_stages_kaggle_queue_and_stale_parent(tmp_path):
 def test_step_of_maps_pipeline_stages():
     assert dashboard.step_of("render_9x16_final") == "render_final" and dashboard.step_of("assemble_16x9") == "assemble"
     assert dashboard.step_of("qa") == "qa_prev" and dashboard.step_of("qa", True) == "qa_final"
-    assert dashboard.step_of("library_index") == "index" and dashboard.step_of("shots_a") == "shots"
+    assert dashboard.step_of("library_index") == "index" and dashboard.step_of("shots_a") == "clips"
 
 
 def test_render_progress_counts_scene_clips(tmp_path):

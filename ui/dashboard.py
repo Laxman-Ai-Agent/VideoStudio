@@ -17,6 +17,7 @@ KAGGLE = ROOT / "kaggle" / ".work"
 PAGE = Path(__file__).with_name("index.html")
 PORT = 8790
 IMG_EXT = {".png", ".jpg", ".jpeg", ".webp"}
+ASSETS_FIRST = {"The Dark World"}  # same rule as kaggle/images.py: real free assets first, AI only for gaps
 STAGES = ("script", "transcribe", "plan", "stock", "ai", "preview", "final")
 
 
@@ -46,8 +47,10 @@ def step_of(stage: str, final_rendered: bool = False) -> str:
     """Pipeline stage name -> dashboard step key (render_16x9_final -> render_final, library_index -> index)."""
     if stage.startswith(("render_", "assemble_")):
         return stage.split("_")[0] + ("_final" if stage.endswith("_final") else "")
-    if stage.startswith(("shots_", "capture")):
-        return "shots"
+    if stage.startswith("shots_"):
+        return "clips"
+    if stage == "capture":
+        return "screens"
     if stage == "qa":
         return "qa_final" if final_rendered else "qa_prev"
     return "index" if stage == "library_index" else stage
@@ -127,6 +130,15 @@ def video(v: Path, st: dict, live: dict | None, med: dict, kag: list[dict], now:
     overall = round(sum(pct.values()) / len(pct), 1)
 
     w, out = v / "work", v / "output"
+    own = [f for d in {topic / "assets", v / "assets"} if d.is_dir() for f in d.rglob("*")
+           if f.is_file() and not {"ai", "processed", "generated", "pending"} & set(f.relative_to(d).parts[:-1])]
+    own_img = sum(f.suffix.lower() in IMG_EXT and not f.name.startswith("scene_") for f in own)
+    own_clip = sum(f.suffix.lower() in (".mp4", ".mov", ".webm", ".mkv") for f in own)
+    screens = sum(f.suffix.lower() in IMG_EXT and f.name.startswith("scene_") for f in own)
+    res = (read_json(w / "resolved.json", {}) or {}).get("scenes", [])
+    real = sum(r.get("status") in ("project", "library", "downloaded") for r in res)
+    missing = sum(r.get("status") == "missing" for r in res)
+    first = any(part in ASSETS_FIRST for part in topic.parts)
     qa = read_json(w / "qa.json", {}) or {}
     qa_ok = bool(qa.get("files")) and all(f.get("passed") for f in qa["files"])
     flag = lambda b: 1.0 if b else 0.0  # noqa: E731
@@ -141,14 +153,17 @@ def video(v: Path, st: dict, live: dict | None, med: dict, kag: list[dict], now:
         ("theme", "Theme", "plan", False, frac(("theme",)), ""),
         ("plan", "Scene plan", "plan", False, frac(("plan",)), f"{scenes} scenes" if scenes else ""),
         ("brief", "Asset brief", "plan", False, flag((v / "visual-assets.json").exists() or ai_n), ""),
+        ("own_images", "Your images", "img", False, flag(own_img or "index" in done), f"{own_img} files"),
+        ("clips", "Your clips / shots", "img", False, flag(own_clip or "index" in done), f"{own_clip} clips"),
+        ("screens", "Screenshots", "img", False, flag(screens or "capture" in done or "index" in done), f"{screens} pages"),
+        ("index", "Index (CLIP)", "img", False, frac(("index", "library_index")), ""),
+        ("describe", "Asset check", "qc", True, flag("resolve" in done), ""),
+        ("resolve", "Match scenes", "img", False, frac(("resolve",)), f"{real} / {len(res)} real" if res else ""),
+        ("missing", "Missing → AI list", "img", False, flag("resolve" in done),
+         (f"{missing} scenes need AI" if first else "AI channel: all AI") if res else ""),
         ("lint", "Prompt lint", "qc", True, flag(ai_n or iq or "prepare" in done), ""),
         ("kaggle_img", "AI images (Kaggle)", "img", False, ai, f"{ai_n}{' / ' + str(ai_n + iq['jobs']) if iq else ''} stills"),
         ("sheet", "Image QC sheet", "qc", True, flag((w / "qc.jpg").exists() or "prepare" in done), ""),
-        ("shots", "Capture / shots", "img", False,
-         1.0 if any(n.startswith(("shots_", "capture")) for n in done) or "index" in done else 0.0, ""),
-        ("index", "Index (CLIP)", "img", False, frac(("index", "library_index")), f"{real_n} stock" if real_n else ""),
-        ("describe", "Asset check", "qc", True, flag("resolve" in done), ""),
-        ("resolve", "Resolve", "img", False, frac(("resolve",)), ""),
         ("storyboard", "Storyboard", "plan", False, frac(("storyboard",)), ""),
         ("prepare", "Prepare", "img", False, frac(("prepare",)), ""),
         ("precheck", "Precheck (pacing, hook)", "qc", True, flag(rendered or (w / "pacing.ok").exists()), ""),
