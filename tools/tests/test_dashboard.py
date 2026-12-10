@@ -75,3 +75,14 @@ def test_run_stage_writes_live_marker(tmp_path):
     run_stage(tmp_path, "plan", [], [], lambda: seen.append(json.loads((tmp_path / "work" / "live.json").read_text())))
     after = json.loads((tmp_path / "work" / "live.json").read_text())
     assert seen[0]["stage"] == "plan" and after["stage"] is None and after["run_started"] == seen[0]["run_started"]
+
+
+def test_every_step_has_an_explanation(tmp_path):
+    """Clicking a box shows ui/steps.js text: every step key the backend sends must have one."""
+    import re
+    info = set(re.findall(r"^\s{2}(\w+): \[", (UI / "steps.js").read_text("utf-8"), re.M))
+    v = tmp_path / "P"
+    (v / "work").mkdir(parents=True)
+    (v / "work" / "state.json").write_text(json.dumps({"stages": {}}))
+    keys = {s["key"] for s in dashboard.snapshot(tmp_path, kag_dir=tmp_path / "none")["videos"][0]["steps"]}
+    assert keys == info

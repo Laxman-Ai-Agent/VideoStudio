@@ -218,6 +218,8 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         if self.path == "/":
             return self._send(PAGE.read_bytes(), "text/html; charset=utf-8")
+        if self.path == "/steps.js":
+            return self._send(PAGE.with_name("steps.js").read_bytes(), "text/javascript; charset=utf-8")
         if self.path == "/api/live":
             return self._send(json.dumps(snapshot()).encode(), "application/json")
         self._send(b"not found", "text/plain", 404)

@@ -69,6 +69,20 @@ header{display:flex;align-items:center;justify-content:space-between;margin:0 -2
 .legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
 .err{color:var(--red);font-size:12.5px;padding:0 2vw 1vh}
 .empty{display:grid;place-items:center;color:var(--dim);height:100%}
+.node{cursor:pointer}.node:hover{border-color:#3b5170}
+#info{position:fixed;inset:0;background:#0009;display:none;place-items:center;z-index:9}
+#info.on{display:grid}
+.card{width:min(560px,90vw);background:var(--panel);border:1px solid #34465f;border-radius:14px;padding:22px 24px;display:flex;flex-direction:column;gap:14px;
+  box-shadow:0 20px 60px #000a}
+.card .hd{display:flex;align-items:center;gap:10px}
+.card .hd svg{width:28px;height:28px;color:var(--gc)}
+.card .hd h3{font-size:20px;flex:1}
+.card .x{cursor:pointer;color:var(--dim);font-size:22px;line-height:1;background:none;border:0}
+.card p{font-size:15px;line-height:1.6}
+.card .ex{background:var(--card);border-left:3px solid var(--gc);border-radius:6px;padding:10px 12px;font-size:14px;color:#cfd8e3}
+.card .ex b{display:block;font-size:11px;letter-spacing:.06em;color:var(--dim);margin-bottom:4px}
+.card .st{display:flex;gap:10px;color:var(--dim);font-size:13px;border-top:1px solid var(--line);padding-top:12px}
+.card .st b{color:var(--text)}
 </style>
 </head>
 <body>
@@ -79,6 +93,8 @@ header{display:flex;align-items:center;justify-content:space-between;margin:0 -2
 </header>
 <nav id="tabs"></nav>
 <main id="panel"><div class="empty">connecting…</div></main>
+<div id="info"></div>
+<script src="/steps.js"></script>
 <script>
 const $ = id => document.getElementById(id);
 const sv = (d, w = 1.6) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
@@ -152,6 +168,22 @@ function wires() {  // connectors between consecutive steps: straight along a ro
   svg.innerHTML = d;
 }
 window.addEventListener("resize", () => D && wires());
+let OPEN = null;  // index of the step whose explanation is open (kept while the panel re-renders)
+const STATE_TE = {done: "పూర్తయింది ✓", active: "ఇప్పుడు నడుస్తోంది", partial: "కొంత అయింది", waiting: "ఇంకా మొదలవ్వలేదు", failed: "Fail అయింది ✕"};
+function info() {
+  const v = D && D.videos.find(x => x.id === SEL), s = v && OPEN !== null && v.steps[OPEN];
+  if (!s) { $("info").className = ""; return; }
+  const g = GROUP[s.group], [what, ex] = (window.STEP_INFO || {})[s.key] || ["", ""];
+  $("info").className = "on";
+  $("info").innerHTML = `<div class="card" style="--gc:${g[0]}"><div class="hd">${s.qc ? I.qc : I[g[1]]}<h3>${OPEN + 1}. ${s.label}</h3>
+    ${s.qc ? '<span class="qctag">QC</span>' : ""}<button class="x" title="Close">×</button></div>
+    <p>${what}</p><div class="ex"><b>EXAMPLE</b>${ex}</div>
+    <div class="st"><span>Status: <b>${STATE_TE[s.state]}${s.state === "active" || s.state === "partial" ? " · " + s.pct + "%" : ""}</b></span>
+    ${s.note ? `<span>· ${s.note}</span>` : ""}<span style="margin-left:auto">${g[2]}</span></div></div>`;
+}
+$("panel").addEventListener("click", e => { const n = e.target.closest(".node"); if (n) { OPEN = +n.dataset.i; info(); } });
+$("info").addEventListener("click", e => { if (e.target.id === "info" || e.target.closest(".x")) { OPEN = null; info(); } });
+document.addEventListener("keydown", e => { if (e.key === "Escape") { OPEN = null; info(); } });
 function header() {
   const v = D.videos.find(x => x.id === SEL), dt = Date.now() / 1000 - T0;
   if (!v) { $("hinfo").innerHTML = ""; return; }
@@ -167,7 +199,7 @@ async function poll() {
     const changed = JSON.stringify(j.videos) !== JSON.stringify(D && D.videos);
     D = j; T0 = Date.now() / 1000;
     if (!D.videos.some(v => v.id === SEL)) SEL = (D.videos[0] || {}).id;
-    if (changed) { tabs(); panel(); }
+    if (changed) { tabs(); panel(); if (OPEN !== null) info(); }
   } catch (e) { $("hinfo").textContent = "server offline"; }
 }
 poll(); setInterval(poll, 1000); setInterval(() => D && header(), 1000);
