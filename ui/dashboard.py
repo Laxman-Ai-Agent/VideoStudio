@@ -42,6 +42,17 @@ def read_json(f: Path, default=None):
         return default
 
 
+def step_of(stage: str, final_rendered: bool = False) -> str:
+    """Pipeline stage name -> dashboard step key (render_16x9_final -> render_final, library_index -> index)."""
+    if stage.startswith(("render_", "assemble_")):
+        return stage.split("_")[0] + ("_final" if stage.endswith("_final") else "")
+    if stage.startswith(("shots_", "capture")):
+        return "shots"
+    if stage == "qa":
+        return "qa_final" if final_rendered else "qa_prev"
+    return "index" if stage == "library_index" else stage
+
+
 def find_videos(base: Path = PROJECTS) -> list[Path]:
     """Every folder with work/state.json; a project split into 16x9/ 9x16 keeps an old top-level state: skipped."""
     out = []
@@ -115,6 +126,50 @@ def video(v: Path, st: dict, live: dict | None, med: dict, kag: list[dict], now:
     pct = {k: round(x * 100, 1) for k, x in pct.items()}
     overall = round(sum(pct.values()) / len(pct), 1)
 
+    w, out = v / "work", v / "output"
+    qa = read_json(w / "qa.json", {}) or {}
+    qa_ok = bool(qa.get("files")) and all(f.get("passed") for f in qa["files"])
+    flag = lambda b: 1.0 if b else 0.0  # noqa: E731
+    rendered = f"render_{d}" in done or f"render_{d}_final" in done
+    # every step of `studio run` + the Kaggle / QC / publish steps around it: (key, label, group, qc, fraction, note)
+    steps = [
+        ("ingest", "Ingest", "audio", False, flag("ingest" in done or "transcribe" in done), ""),
+        ("transcribe", "Whisper (Kaggle)", "audio", False, 1.0 if "transcribe" in done else t * 2 if t < .5 else 1.0, ""),
+        ("align", "Align (MMS)", "audio", False, flag("align" in done), ""),
+        ("fact", "Fact check", "qc", True, flag((w / "fact_check.ok").exists() or (w / "fact_check.md").exists()
+                                                 or "plan" in done), ""),
+        ("theme", "Theme", "plan", False, frac(("theme",)), ""),
+        ("plan", "Scene plan", "plan", False, frac(("plan",)), f"{scenes} scenes" if scenes else ""),
+        ("brief", "Asset brief", "plan", False, flag((v / "visual-assets.json").exists() or ai_n), ""),
+        ("lint", "Prompt lint", "qc", True, flag(ai_n or iq or "prepare" in done), ""),
+        ("kaggle_img", "AI images (Kaggle)", "img", False, ai, f"{ai_n}{' / ' + str(ai_n + iq['jobs']) if iq else ''} stills"),
+        ("sheet", "Image QC sheet", "qc", True, flag((w / "qc.jpg").exists() or "prepare" in done), ""),
+        ("shots", "Capture / shots", "img", False,
+         1.0 if any(n.startswith(("shots_", "capture")) for n in done) or "index" in done else 0.0, ""),
+        ("index", "Index (CLIP)", "img", False, frac(("index", "library_index")), f"{real_n} stock" if real_n else ""),
+        ("describe", "Asset check", "qc", True, flag("resolve" in done), ""),
+        ("resolve", "Resolve", "img", False, frac(("resolve",)), ""),
+        ("storyboard", "Storyboard", "plan", False, frac(("storyboard",)), ""),
+        ("prepare", "Prepare", "img", False, frac(("prepare",)), ""),
+        ("precheck", "Precheck (pacing, hook)", "qc", True, flag(rendered or (w / "pacing.ok").exists()), ""),
+        ("layout", "Layout QA", "qc", True, flag(rendered or (w / "layout_qa.ok").exists()), ""),
+        ("render", "Render 480p", "render", False, prev if prev < 1 else 1.0, f"{prev_clips} / {scenes}" if scenes else ""),
+        ("assemble", "Assemble preview", "render", False, frac((f"assemble_{d}",)), ""),
+        ("qa_prev", "QA preview", "qc", True, flag(f"assemble_{d}" in done and ("qa" in done or fin > 0)), ""),
+        ("render_final", "Render 1080p", "render", False, fin if fin < 1 else 1.0, f"{fin_clips} / {scenes}" if scenes else ""),
+        ("assemble_final", "Assemble final", "render", False, frac((f"assemble_{d}_final",)), ""),
+        ("qa_final", "QA final", "qc", True, flag(qa.get("mode") == "final" and qa_ok), ""),
+        ("finish", "Title, thumb, watermark", "pub", False, flag((w / "final_done.json").exists()), ""),
+        ("metadata", "Metadata + desc check", "pub", True, flag((out / "metadata.json").exists()), ""),
+    ]
+    run_key = step_of(running, f"render_{d}_final" in done) if running else None
+    bad = {step_of(n, f"render_{d}_final" in done) for n in failed} if not running else set()
+    steps = [{"key": k, "label": lab, "group": g, "qc": qc, "pct": round(min(f, 1) * 100),
+              "state": ("failed" if k in bad or k == "qa_final" and qa.get("mode") == "final" and not qa_ok
+                        else "done" if f >= 1 else "active" if k == run_key or (k == "kaggle_img" and iq)
+                        or (k == "transcribe" and tq) else "partial" if f > 0 else "waiting"),
+              "note": note} for k, lab, g, qc, f, note in steps]
+
     remaining = [n for n in ("transcribe", "align", "theme", "plan", "storyboard", "index", "resolve", "prepare",
                              f"render_{d}", f"assemble_{d}", f"render_{d}_final", f"assemble_{d}_final") if n not in done]
     eta = sum(med.get(norm(n), 30) for n in remaining)
@@ -126,7 +181,7 @@ def video(v: Path, st: dict, live: dict | None, med: dict, kag: list[dict], now:
             "num": topic.name.split("__")[0] if "__" in topic.name else "", "fmt": fmt or "16x9",
             "long": (fmt or "16x9") == "16x9", "status": status, "stage": running, "pct": pct, "overall": overall,
             "error": next((stages[n].get("error") for n in failed), None) if failed and not running else None,
-            "kaggle": {"transcribe": tq, "images": iq}, "scenes": scenes, "ai_n": ai_n, "real_n": real_n,
+            "kaggle": {"transcribe": tq, "images": iq}, "steps": steps, "scenes": scenes, "ai_n": ai_n, "real_n": real_n,
             "preview_clips": prev_clips, "final_clips": fin_clips,
             "elapsed": round(now - live["run_started"]) if status == "running" and live and live.get("run_started") else 0, "eta": round(eta) if status != "done" else 0,
             "last": max(fin_t + [live.get("updated", 0) if live else 0], default=0)}

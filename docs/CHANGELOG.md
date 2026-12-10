@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-10 Dashboard: every step as connected boxes
+- Panel = 7-pill summary + all 26 steps of a video (ingest .. metadata, 9 QC steps dashed) as small boxes in a snake flow with SVG connectors (active link animates). Status from state.json, live.json, qa.json, final_done.json, metadata.json, *.ok files, Kaggle status.
+
 ## 2026-12-10 Dashboard redesign: video tabs + six stages
 - User reference: minimal tabs (Video 1-4, Long/Short, %) and six icon stage cards; hardware metrics, filmstrip and ticker removed. kaggle/run.py wait() writes .work/status_<kind>.json (images.py adds per-folder job counts) for the Kaggle queue badge. Tests rewritten.
 

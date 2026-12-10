@@ -53,7 +53,7 @@ drop/ -> 1 ingest -> 2 transcribe (+align) -> 3 plan -> theme -> visual assets (
 - `assets/generated` and `assets/processed` are not in the asset index (the JSON describes them).
 
 ## Live pipeline dashboard (ui/)
-- `ui/dashboard.py` (stdlib `http.server`, 127.0.0.1 only) + `ui/index.html` (one file, no build). Start: `studio.cmd ui` (http://127.0.0.1:8790). 100vh, no scroll, no hardware stats: one tab per video (up to 4, running first, Long 16:9 / Short 9:16, overall %), the chosen tab shows six icon stages.
+- `ui/dashboard.py` (stdlib `http.server`, 127.0.0.1 only) + `ui/index.html` (one file, no build). Start: `studio.cmd ui` (http://127.0.0.1:8790). 100vh, no scroll, no hardware stats: one tab per video (up to 4, running first, Long 16:9 / Short 9:16, overall %), the chosen tab shows a 7-pill summary and every step (26, 9 of them QC) as small boxes in a connected snake flow.
 - Stages: Script (input/ or output/ script.txt), Whisper (whisper.json = 50%, align done = 100%), Planning (theme, plan, storyboard), Google / Stock assets (index, library_index, resolve) and AI Images (stills in assets/ai vs the Kaggle job count) as two cards, 480p preview and Final 1080p (rendered scene clips / scenes, 100% once assembled).
 - Reads only: `work/state.json`, `work/live.json` (written by `run_stage` / `mark_live`), and `kaggle/.work/status_<kind>.json` (written by `kaggle/run.py` `wait()` while a kernel is QUEUED / RUNNING -> "Kaggle queue" badge). ETA = median stage seconds across all past runs.
 

@@ -7,7 +7,7 @@ metadata, sheet. Health Decode finals up to 31, Dark World up to 20. Per-project
 
 
 ## Live render dashboard (2026-12-10) - DONE
-- Old UI (Visual Assets + Timeline editor) deleted. New `ui/dashboard.py` + `ui/index.html` (second design, user reference): minimal 100vh, video tabs + seven icon stages (Script, Whisper, Planning, Stock assets, AI images, 480p, Final), Kaggle queue badge from `kaggle/.work/status_*.json`; no hardware stats. `run_stage` writes `work/live.json`. Asset upload / prompt editing in a browser is gone (use drop/ + `studio.cmd assets NN`).
+- Old UI (Visual Assets + Timeline editor) deleted. New `ui/dashboard.py` + `ui/index.html` (second design, user reference): minimal 100vh, video tabs + 7-pill summary + all 26 steps (9 QC) as small connected boxes, Kaggle queue badge from `kaggle/.work/status_*.json`; no hardware stats. `run_stage` writes `work/live.json`. Asset upload / prompt editing in a browser is gone (use drop/ + `studio.cmd assets NN`).
 
 ## Zumba 06 + 07 shorts (2026-12-08)
 - 06 Energy Balance: FINAL done (title-named mp4 + thumbnail, Zumba_Fitness_Channel README). 07 Happy Hormones: FINAL done (H06 = the user's own image; the Kaggle redo was dropped). New rule: <= 5 pending stills -> output/images_pending.txt, never wait (pending.py keeps a hand list).
