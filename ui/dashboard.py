@@ -17,7 +17,7 @@ KAGGLE = ROOT / "kaggle" / ".work"
 PAGE = Path(__file__).with_name("index.html")
 PORT = 8790
 IMG_EXT = {".png", ".jpg", ".jpeg", ".webp"}
-STAGES = ("script", "transcribe", "plan", "images", "preview", "final")
+STAGES = ("script", "transcribe", "plan", "stock", "ai", "preview", "final")
 
 
 def norm(stage: str) -> str:
@@ -111,7 +111,7 @@ def video(v: Path, st: dict, live: dict | None, med: dict, kag: list[dict], now:
     prev, prev_clips = render(d, d)
     fin, fin_clips = render(f"{d}_final", f"{d}_final")
     pct = {"script": 1.0 if script or "plan" in done else 0.0, "transcribe": t,
-           "plan": frac(("theme", "plan", "storyboard")), "images": (stock + ai) / 2, "preview": prev, "final": fin}
+           "plan": frac(("theme", "plan", "storyboard")), "stock": stock, "ai": ai, "preview": prev, "final": fin}
     pct = {k: round(x * 100, 1) for k, x in pct.items()}
     overall = round(sum(pct.values()) / len(pct), 1)
 
@@ -126,7 +126,7 @@ def video(v: Path, st: dict, live: dict | None, med: dict, kag: list[dict], now:
             "num": topic.name.split("__")[0] if "__" in topic.name else "", "fmt": fmt or "16x9",
             "long": (fmt or "16x9") == "16x9", "status": status, "stage": running, "pct": pct, "overall": overall,
             "error": next((stages[n].get("error") for n in failed), None) if failed and not running else None,
-            "kaggle": {"transcribe": tq, "images": iq}, "scenes": scenes, "ai_n": ai_n, "stock_pct": round(stock * 100), "ai_pct": round(ai * 100), "real_n": real_n,
+            "kaggle": {"transcribe": tq, "images": iq}, "scenes": scenes, "ai_n": ai_n, "real_n": real_n,
             "preview_clips": prev_clips, "final_clips": fin_clips,
             "elapsed": round(now - live["run_started"]) if status == "running" and live and live.get("run_started") else 0, "eta": round(eta) if status != "done" else 0,
             "last": max(fin_t + [live.get("updated", 0) if live else 0], default=0)}

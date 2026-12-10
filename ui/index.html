@@ -34,7 +34,7 @@ header{display:flex;align-items:center;justify-content:space-between;margin:0 -2
 #panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;display:grid;grid-template-rows:auto 1fr;min-height:0}
 #panel h2{font-size:24px;font-weight:700;padding:2.4vh 2vw;border-bottom:1px solid var(--line)}
 #panel h2 small{color:var(--dim);font-weight:500;font-size:15px;margin-left:10px}
-#stages{display:grid;grid-template-columns:repeat(6,1fr);gap:1.3vw;padding:3vh 2vw;min-height:0}
+#stages{display:grid;grid-template-columns:repeat(7,1fr);gap:1.1vw;padding:3vh 2vw;min-height:0}
 .st{background:var(--card);border:1px solid var(--line);border-radius:12px;display:grid;grid-template-rows:42% auto 1fr;min-height:0;overflow:hidden}
 .st.active{border-color:#22d3ee66}
 .ico{display:grid;place-items:center;border-bottom:1px solid var(--line);background:#182537}
@@ -74,11 +74,10 @@ const I = {
   script: sv('<path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M8 12h6M8 15h4M8 18h3"/><path d="m14 19 5.5-5.5 1.5 1.5L15.5 20.5 14 21z"/>', 1.3),
   transcribe: sv('<path d="M3 10v4M6 7v10M9 4v16M12 8v8M15 10v4"/><rect x="17" y="6" width="4" height="9" rx="2"/><path d="M16 13a3 3 0 0 0 6 0M19 16v3M17 19h4"/>', 1.3),
   plan: sv('<rect x="3" y="3" width="5" height="4" rx="1"/><rect x="10" y="3" width="5" height="4" rx="1"/><rect x="8" y="10" width="8" height="4" rx="1"/><rect x="3" y="17" width="5" height="4" rx="1"/><rect x="16" y="17" width="5" height="4" rx="1"/><path d="M5.5 7v5H8M16 12h2.5v5M5.5 14v3M12 14l2 2.5-2 2.5-2-2.5z"/>', 1.3),
-  images: sv('<rect x="3" y="6" width="14" height="12" rx="1.5"/><circle cx="8" cy="10" r="1.5"/><path d="m3 16 4-4 4 4 2-2 4 4M19 9v10a1 1 0 0 1-1 1H7"/><path d="M19.5 2.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z"/>', 1.3),
+  stock: sv('<rect x="3" y="6" width="14" height="12" rx="1.5"/><circle cx="8" cy="10" r="1.5"/><path d="m3 16 4-4 4 4 2-2 4 4M19 9v10a1 1 0 0 1-1 1H7"/>', 1.3),
+  ai: sv('<path d="M10 3l1.8 4.7 4.7 1.8-4.7 1.8L10 16l-1.8-4.7L3.5 9.5l4.7-1.8z"/><path d="M18 13l1 2.5 2.5 1-2.5 1-1 2.5-1-2.5-2.5-1 2.5-1z"/><path d="M18 3l.6 1.4 1.4.6-1.4.6L18 7l-.6-1.4L16 5l1.4-.6z"/>', 1.3),
   preview: sv('<rect x="3" y="4" width="16" height="12" rx="1.5"/><path d="m10 8 4 2-4 2z"/><path d="M3 19h6"/><circle cx="7" cy="19" r="1"/><rect x="13" y="16.5" width="9" height="5" rx="1"/><text x="17.5" y="20.3" font-size="3.6" text-anchor="middle" fill="currentColor" stroke="none" font-weight="700">480p</text>', 1.3),
   final: sv('<rect x="4" y="3" width="14" height="16" rx="1.5"/><path d="M7 3v16M15 3v12M4 7h3M4 11h3M4 15h3M15 7h3M15 11h3"/><path d="m10 8 3 2-3 2z"/><rect x="12" y="16.5" width="10" height="5" rx="1"/><text x="17" y="20.3" font-size="3.6" text-anchor="middle" fill="currentColor" stroke="none" font-weight="700">1080p</text>', 1.3),
-  stock: sv('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>', 1.6),
-  ai: sv('<path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/>', 1.6),
   kaggle: sv('<circle cx="12" cy="12" r="2"/><path d="M8.5 8.5a5 5 0 0 0 0 7M15.5 8.5a5 5 0 0 1 0 7M5.6 5.6a9 9 0 0 0 0 12.8M18.4 5.6a9 9 0 0 1 0 12.8"/>', 1.6),
   long: sv('<rect x="2" y="6" width="20" height="12" rx="2"/>', 2), short: sv('<rect x="7" y="2" width="10" height="20" rx="2"/>', 2),
 };
@@ -108,7 +107,7 @@ function stage(v, key, title, inner, extra = "") {
     ${inner || ""}${extra}</div></div>`;
 }
 const stageOf = s => /^(transcribe|align)/.test(s) ? "transcribe" : /^(theme|plan|storyboard)/.test(s) ? "plan"
-  : /^(index|library_index|resolve|prepare|shots|capture)/.test(s) ? "images" : /^(render|assemble)_.*_final/.test(s) ? "final"
+  : /^(index|library_index|resolve|shots|capture)/.test(s) ? "stock" : /^prepare/.test(s) ? "ai" : /^(render|assemble)_.*_final/.test(s) ? "final"
   : /^(render|assemble)/.test(s) ? "preview" : "";
 const rendering = (p, n, total) => p > 0 && p < 100
   ? `<div class="row"><span class="dotr"></span><span><b>Rendering</b>Scene ${n} / ${total}</span></div>` : "";
@@ -116,15 +115,13 @@ function panel() {
   const v = D.videos.find(x => x.id === SEL);
   if (!v) { $("panel").innerHTML = `<div class="empty">No videos with a pipeline state yet.</div>`; return; }
   const i = D.videos.indexOf(v) + 1, k = v.kaggle || {};
-  const img = v.pct.images, stockP = v.stock_pct, aiP = v.ai_pct;
-  const images = `<div class="row">${I.stock}<span><b>Google / Stock assets</b>${stockP}% · ${v.real_n} sourced</span></div>
-    <div class="row">${I.ai}<span><b>AI images</b>${aiP}% · ${v.ai_n}${k.images ? " / " + (v.ai_n + k.images.jobs) : ""} generated</span></div>
-    ${kq(k.images, "AI")}<div class="pr"><big class="n">${Math.round(img)}%</big>${img >= 100 ? CHECK : ""}</div><div class="bar"><i style="width:${img}%"></i></div>`;
+  const sub = t => `<div class="row"><span>${t}</span></div>`;
   $("panel").innerHTML = `<h2>Video ${i} (${v.long ? "Long Video" : "Short Video"} · ${v.fmt.replace("x", ":")}) — <span class="n">${v.overall.toFixed(0)}%</span><small>${v.title}</small></h2>
   <div id="stages">${stage(v, "script", "Script")}
   ${stage(v, "transcribe", "Whisper Transcription", "", kq(k.transcribe, "Whisper"))}
   ${stage(v, "plan", "Planning &amp; Transitions")}
-  ${stage(v, "images", "Image Assets &amp; AI Generation", images)}
+  ${stage(v, "stock", "Google / Stock Assets", "", sub(`${v.real_n} sourced`))}
+  ${stage(v, "ai", "AI Images", "", sub(`${v.ai_n}${k.images ? " / " + (v.ai_n + k.images.jobs) : ""} generated`) + kq(k.images, "AI"))}
   ${stage(v, "preview", "480p Preview Render", "", rendering(v.pct.preview, v.preview_clips, v.scenes))}
   ${stage(v, "final", "Final Render (1080p)", "", rendering(v.pct.final, v.final_clips, v.scenes))}
   </div>${v.error ? `<div class="err" style="padding:0 2vw 2vh">⚠ ${v.error}</div>` : ""}`;

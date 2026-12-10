@@ -43,7 +43,7 @@ def test_six_stages_kaggle_queue_and_stale_parent(tmp_path):
     x = snap["videos"][0]
     assert (x["title"], x["num"], x["fmt"], x["long"], x["status"]) == ("My Topic", "03", "16x9", True, "running")
     assert x["pct"]["script"] == 100 and x["pct"]["transcribe"] == 100 and x["pct"]["plan"] == 100
-    assert x["stock_pct"] == 100 and x["ai_pct"] == 75 and x["pct"]["images"] == 87.5  # 3 of 4 stills, 1 on Kaggle
+    assert x["pct"]["stock"] == 100 and x["pct"]["ai"] == 75  # 3 of 4 stills, 1 still on Kaggle
     assert x["kaggle"]["images"] == {"state": "QUEUED", "jobs": 1} and x["kaggle"]["transcribe"] is None
     assert x["pct"]["preview"] == 0 and x["elapsed"] == 100 and x["eta"] > 0
 
