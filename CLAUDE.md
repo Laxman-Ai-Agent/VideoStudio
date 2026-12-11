@@ -33,3 +33,8 @@ Talk to the user in Telugu (technical terms in English). Docs and code stay in E
 - Long runs (renders, downloads) in the background; do not poll.
 - Every .md and code file stays under 450 lines. Split a module before it grows past that (e.g. `visual.py` + `visual_media.py`).
 - Huge data files (`map.js`, `lottie.min.js`, lock files, fixtures) are listed in `.ignore` so searches skip them; never open them.
+
+## YouTube Monetization & Unique Video Design Rules
+1. **Zero Template Reuse (Prevent Repetitive Content Issues):** Never reuse, copy, or import previous video templates, layouts, color palettes, or scene components. Every single video must look visually distinct and built from scratch to avoid YouTube "repetitive content" or "mass-produced content" monetization flags.
+2. **Script-Driven Custom Visuals:** Read the full script/audio transcript first and design custom animations, visual metaphors, kinetic typography, diagrams, and camera movements tailored specifically to each scene's topic, mood, and pacing.
+3. **Varied Pacing & High Documentary Quality:** Avoid repetitive generic cards, static slides, or predictable scene structures. Vary visual layouts, transitions, and composition dynamically across every video so each upload feels genuinely handcrafted and original.
