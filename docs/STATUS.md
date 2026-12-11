@@ -1,10 +1,17 @@
 # Status
 
-Updated 2026-12-08. Pipeline: transcript (Kaggle Whisper + align_mms) -> fact check -> scenes -> assets brief -> Kaggle stills + image QC
+Updated 2026-12-11. Pipeline: transcript (Kaggle Whisper + align_mms) -> fact check -> scenes -> assets brief -> Kaggle stills + image QC
 -> precheck / pacing / hook / layout QA -> render (HyperFrames, depth parallax) -> mix (own music, SFX, -14 LUFS) -> QA -> finals,
-metadata, sheet. Health Decode finals up to 31, Dark World up to 20. Per-project history: `docs/STATUS_ARCHIVE_2026-11.md`
+metadata, sheet. Health Decode finals up to 31, Dark World up to 22. Per-project history: `docs/STATUS_ARCHIVE_2026-11.md`
 (read only the project you need, `grep -n`), `docs/CHANGELOG.md`, git log. Commands: `docs/COMMANDS.md`.
 
+
+## Dark World 21 Pyramid_Void + 22 Cabin_Pressure (2026-12-11) - FINALS DONE
+- Both pairs (16:9 + 9:16) final, title-named mp4 + thumbnail, metadata (desc_check PASS), publishing LONG/SHORT, sheet synced.
+- 21: void_kit (muon rain, emulsion-plate develop, pyramid section with shafts/void/corridor), pv_ sequences; 16x9 transcript from 3 Kaggle Whisper parts (one 6 s gap failed whole-file) + Claude-corrected script + align_mms.
+- 22: hull_kit (window panes, air dots, altitude ladder), cp_ sequences.
+- Learned: topic-folder theme.json (`"preset"` + overrides) is what keeps a manual look; work/theme.json alone is overwritten by the auto theme. 9x16 folders need `--format 9:16`. Final QA fails on identity > 10 % (preview only warns): tune theme motion / title_style / colours before the final.
+- sources.txt has NEEDS REVIEW lines (Djedi paper, Miatello reading, Comet report link, ISA, IATA) for a human check.
 
 ## Live render dashboard (2026-12-10) - DONE
 - Old UI (Visual Assets + Timeline editor) deleted. New `ui/dashboard.py` + `ui/index.html` (second design, user reference): minimal 100vh, video tabs + 7-pill summary + all 29 steps (9 QC) as small connected boxes, Kaggle queue badge from `kaggle/.work/status_*.json`; no hardware stats. `run_stage` writes `work/live.json`. Asset upload / prompt editing in a browser is gone (use drop/ + `studio.cmd assets NN`).

@@ -1,5 +1,6 @@
 # Changelog
 
+- 2026-12-11: Dark World 21 Pyramid_Void (void_kit, pv_) and 22 Cabin_Pressure (hull_kit, cp_) finals, both formats; publishing packages; themes moved to topic-folder theme.json overrides.
 ## 2026-12-10 Assets first for Dark World
 - kaggle/images.py: ASSETS_FIRST channels (The Dark World) skip AI images for scenes resolve already filled with a free (no NC / ND / copyright), >= 720 px real asset; Health Decode / Zumba unchanged (AI). Test: kaggle/test_assets_first.py.
 - Dashboard: asset boxes Your images / clips / Screenshots / Match scenes / Missing -> AI list (29 steps, 10 per row), explanations in ui/steps.js.
