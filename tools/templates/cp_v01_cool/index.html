@@ -14,7 +14,7 @@
   const T = (x) => Math.max(0, sh(x) - 0);
   sky({ band: .3, y: .7, air: 60 });
   const w = pane("S01", [W * .06, H * .3, W * .88, H * .44], 0, { in: "rise", d: .5, label: "35,000 FT" });
-  stencil("35,000 <b>FT</b>", .3, { align: "center", y: H * .15, size: 13, until: T(5.0) });
+  stencil("35,000 <b>FT</b>", .3, { align: "center", y: H * .15, size: 13, until: T(3.0) });
   num(15, -54, T(3.2), { align: "center", y: H * .15, unit: "°C", c: K.fr, d: 1.2, size: 22, until: T(5.0) });
   air(w.box, T(2.6), { keys: [[0, 20]], max: 30, c: K.fr, r: .45, z: 11, until: T(10.0) });
   stencil("NOT <b>HEATING</b>", T(8.6), { align: "center", y: H * .15, size: 12, c: K.ht, until: T(10.0) });

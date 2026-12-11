@@ -14,6 +14,7 @@
   const T = (x) => Math.max(0, sh(x) - 263.5);
   open(0, { square: true });
   sky({ band: .2, y: .8, air: 20 });
+  cam(0, 7, { scale: 1.06 });
   stencil("THE <b>SQUARE</b> WINDOW", 0.4, { align: "center", y: H * .4, size: 11, until: T(257.3) });
   full("L20", T(258.0), { mv: "push", until: T(263.4) });
   num(1900, 1954, T(258.1), { x: W * .06, y: H * .1, c: K.ap, raw: true, d: 1, until: T(263.4) });
