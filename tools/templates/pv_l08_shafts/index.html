@@ -1,0 +1,26 @@
+<!doctype html><html><head><meta charset="utf-8">
+<script src="gsap.min.js"></script><script src="scene.js"></script>
+<link rel="stylesheet" href="studio.css"><script src="studio.js"></script>
+<script>window.WK_AR = {"L14": 1.75, "L24": 1.75};</script>
+<script src="vk.js"></script><script src="vk2.js"></script>
+<style>/* 21 Pyramid_Void pv_l08_shafts: chapter: the thin shafts; two from the King's room, two from the middle room; about 20 cm wide, not even an arm fits; robots sent in */</style></head><body>
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}">
+  <div id="stage"></div>
+</div>
+<script>
+  const { W, H, D, V, u, K, tl, EZ, add, box, fade, each, ground, rain, plate, shift, bleed, scan, carve, te, read, note, seal, rows, cam, flash,
+          section, fan, hist, line, svg, sh, ink } = WK;
+  const PZ = [[45.53, 3.0], [112.945, 3.0], [200.1, 4.0], [266.93, 3.0]], psh = (x) => x + PZ.filter((p) => p[0] <= x + 1e-6).reduce((a, p) => a + p[1], 0);
+  const T = (x) => Math.max(0, psh(x) - 115.9);
+  ground({ n: 26 });
+  bleed("L14", 0, { mv: "sink", until: 3.2 });
+  carve("THE <em>THIN SHAFTS</em>", 0.3, { align: "center", y: H * .4, size: 11, until: 3.1 });
+  scan(3.0);
+  section([W * .02, H * .1, W * .56, H * .82], T(113.5), { at: { shell: T(113.5), pass: T(113.8), gallery: T(114.0), king: T(116.2), queen: T(117.3), shaft: T(116.6) } });
+  read("SHAFTS", 0, 4, T(118.5), { c: K.mu, x: W * .64, y: H * .12, until: T(120.1) });
+  read("WIDTH", 0, 20, T(121.1), { unit: "CM", c: K.mu, x: W * .64, y: H * .12, until: T(126.0) });
+  note("NOT EVEN AN ARM FITS", W * .64, H * .4, T(122.2), { c: K.ls, until: T(126.0) });
+  plate("L24", [W * .6, H * .22, W * .36, H * .5], T(126.1), { cap: "SEND A ROBOT", from: "lift" });
+  WK.done();
+</script>
+</body></html>

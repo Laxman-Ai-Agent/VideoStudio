@@ -1,0 +1,13 @@
+{
+ "name": "pv_l13_bigvoid",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 21 Pyramid_Void; reuse only when the user asks",
+  "kit": "void_kit"
+ },
+ "description": "like a hospital x-ray, but the light comes from the sky; November 2017: above the Grand Gallery a big void at least 30 m long, the Big Void; first big inner structure found since the Middle Ages; three teams, same result"
+}

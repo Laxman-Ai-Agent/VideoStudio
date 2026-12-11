@@ -1,0 +1,13 @@
+{
+ "name": "pv_l09_door",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 21 Pyramid_Void; reuse only when the user asks",
+  "kit": "void_kit"
+ },
+ "description": "1993 Gantenbrink's robot climbed 65 m up a middle-room shaft to a small limestone door with two copper pins; 2002 camera found another stone; 2011 Djedi saw red marks read as 121 cubits"
+}

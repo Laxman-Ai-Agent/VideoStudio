@@ -1,0 +1,13 @@
+{
+ "name": "pv_l05_gallery",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 21 Pyramid_Void; reuse only when the user asks",
+  "kit": "void_kit"
+ },
+ "description": "the Grand Gallery: a long tall rising stone tunnel, about 47 m long, over 8.5 m high; walls step in seven times to about a metre at the top"
+}

@@ -18,7 +18,7 @@
     const sw = Math.max(1.5, u * .28), stone = K.ls, room = (x0, y0, x1, y1, c) => sh(s, "path", { d: `M${P(x0, y0)} L${P(x1, y0)} L${P(x1, y1)} L${P(x0, y1)} Z`, fill: (c || stone) + "33", stroke: c || stone, "stroke-width": sw });
     const shell = sh(s, "path", { d: `M${P(-1.06, 0)} L${P(0, 1)} L${P(1.06, 0)} Z`, fill: K.gr + "aa", stroke: stone, "stroke-width": sw * 1.4, "stroke-linejoin": "round" });
     const ground = sh(s, "path", { d: `M${P(-1.5, 0)} L${P(1.5, 0)}`, stroke: stone + "70", "stroke-width": sw, "stroke-dasharray": `${u} ${u * .6}` });
-    ink(shell, A.shell ?? t, 1.4); pop(ground, A.shell ?? t);
+    pop(s, A.shell ?? t, .3); ink(shell, A.shell ?? t, 1.4); pop(ground, A.shell ?? t);
     const parts = {};
     const pass = sh(s, "path", { d: `M${P(-.86, .12)} L${P(-.05, -.2)} M${P(-.6, .017)} L${P(-.35, .15)} M${P(-.35, .15)} L${P(-.02, .15)}`, fill: "none", stroke: stone, "stroke-width": sw });
     parts.pass = pass; ink(pass, A.pass ?? t + .8, 1.2);
@@ -28,6 +28,10 @@
     const sub = room(-.1, -.24, .06, -.2); parts.sub = sub; pop(sub, A.sub ?? t + 1.4, .6);
     if (lab) { const tg = (k, x, y, txt, c) => { if (A[k] == null) return; const [px, py] = p(x, y); note(txt, Math.min(W - u * 22, Math.max(u * 2, px)), py, A[k] + .3, { c: c || K.ls, size: V ? 2.6 : 1.9, until, z: (o.z ?? 12) + 2 }); };
       tg("king", .14, .37, "KING'S CHAMBER", K.au); tg("queen", .07, .2, "QUEEN'S", K.ls); tg("gallery", -.62, .32, "GRAND GALLERY", K.au); tg("sub", .1, -.18, "UNDERGROUND", K.ls); }
+    if (A.shaft != null) { const L = (x0, y0, x1, y1) => `M${P(x0, y0)} L${P(x1, y1)}`, ks = sh(s, "path", { d: L(-.01, .33, -.42, .6) + L(.1, .33, .44, .585), fill: "none", stroke: K.mu, "stroke-width": sw * .8 });
+      const qs = sh(s, "path", { d: L(-.04, .17, -.3, .4) + L(.04, .17, .3, .4), fill: "none", stroke: K.mu, "stroke-width": sw * .8, "stroke-dasharray": `${u * .5} ${u * .35}` }); parts.shaft = [ks, qs]; ink(ks, A.shaft, 1.2); ink(qs, A.shaft + .5, 1.2);
+      if (A.door != null) { const [dx, dy] = p(.3, .4), dr = sh(s, "rect", { x: dx - u * .5, y: dy - u * .9, width: u * 1, height: u * 1.8, fill: K.vd }); parts.door = dr; pop(dr, A.door, .4); if (lab) note("DOOR  65 M", Math.min(W - u * 22, dx + u * 1.5), dy - u * 2, A.door + .3, { c: K.vd, size: V ? 2.6 : 1.9, until, z: (o.z ?? 12) + 2 }); } }
+    if (A.relief != null) { for (let i = 0; i < 5; i++) { const y = .355 + i * .018, r = sh(s, "path", { d: `M${P(-.005, y)} L${P(.095, y)}`, stroke: K.au, "stroke-width": sw * 1.1 }); pop(r, A.relief + i * .15, .4); } }
     if (A.void != null) { const vd = sh(s, "path", { d: `M${P(-.3, .44)} L${P(-.02, .6)} L${P(-.02, .65)} L${P(-.3, .49)} Z`, fill: K.vd + "40", stroke: K.vd, "stroke-width": sw * 1.2, "stroke-dasharray": `${u * .8} ${u * .5}` });
       parts.void = vd; pop(vd, A.void, .8); tl.to(vd, { attr: { "fill-opacity": .4 }, opacity: .55, duration: .9, yoyo: true, repeat: Math.max(1, Math.floor(((until ?? D) - A.void) / 1.8) * 2 - 1), ease: EZ.soft }, A.void + .8);
       if (lab) { const [px, py] = p(-.36, .62); note("THE VOID  30 M+", px - u * 18, py - u * 2, A.void + .4, { c: K.vd, size: V ? 2.8 : 2.1, until, z: (o.z ?? 12) + 2 }); } }
