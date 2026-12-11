@@ -1,0 +1,13 @@
+{
+ "name": "cp_l09_valve",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 22 Cabin_Pressure; reuse only when the user asks",
+  "kit": "hull_kit"
+ },
+ "description": "won't the plane swell? no: air also leaves through the outflow valve at the rear underside; a controller trims it; air replaced every 2-3 min"
+}

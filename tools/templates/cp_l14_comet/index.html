@@ -1,0 +1,35 @@
+<!doctype html><html><head><meta charset="utf-8">
+<script src="gsap.min.js"></script><script src="scene.js"></script>
+<link rel="stylesheet" href="studio.css"><script src="studio.js"></script>
+<script>window.WK_AR = {"L20": 1.75, "L23": 1.75, "L21": 1.75};</script>
+<script src="hk.js"></script><script src="hk2.js"></script>
+<style>/* 22 Cabin_Pressure cp_l14_comet: chapter: the square window; 1954 de Havilland Comet jets crashed; investigation; pressure cycles fatigued the metal at square window corners; since then round windows */</style></head><body>
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}">
+  <div id="stage"></div>
+</div>
+<script>
+  const { W, H, D, V, u, K, tl, E, $, mk, at, src, fit, out, run, sky, pane, move, full, open, stencil, tel, num, tag, stamp, list, cam, flash,
+          air, alti, hull, flow, gauge, cycle, split, crack, dive, draw, sv, el } = WK;
+  const PZ = [[56.05, 3.0], [92.45, 3.0], [207.15, 3.0], [254.52, 4.0], [277.51, 3.0]], sh = (x) => x + PZ.filter((p) => p[0] <= x + 1e-6).reduce((a, p) => a + p[1], 0);
+  const T = (x) => Math.max(0, sh(x) - 263.5);
+  open(0, { square: true });
+  sky({ band: .2, y: .8, air: 20 });
+  stencil("THE <b>SQUARE</b> WINDOW", 0.4, { align: "center", y: H * .4, size: 11, until: T(257.3) });
+  full("L20", T(258.0), { mv: "push", until: T(263.4) });
+  num(1900, 1954, T(258.1), { x: W * .06, y: H * .1, c: K.ap, raw: true, d: 1, until: T(263.4) });
+  stencil("DE HAVILLAND <b>COMET</b>", T(259.7), { x: W * .06, y: H * .44, size: 8, until: T(263.4) });
+  tag("FIRST JET AIRLINER", W * .06, H * .6, T(260.9), { c: K.cr, until: T(263.4) });
+  stamp("CRASHED", W * .08, H * .7, T(262.2), { c: K.ht, until: T(263.4) });
+  pane("L23", [W * .04, H * .1, W * .5, H * .64], T(263.4), { in: "iris", label: "INVESTIGATION", until: T(271.5) });
+  const sq = [W * .62, H * .2, H * .5, H * .5];
+  crack(sq, T(265.6), { crack: T(269.9), round: T(275.6) });
+  air(sq, T(266.0), { keys: [[0, 30], [.8, 220], [1.6, 30], [2.4, 220], [3.2, 30], [4, 220]], max: 220, c: K.cr, z: 21, until: T(270.4) });
+  tag("FILL. EMPTY. REPEAT.", W * .62, H * .74, T(266.8), { c: K.cr, until: T(271.5) });
+  tag("CORNERS CRACK", W * .62, H * .84, T(270.4), { c: K.ht, until: T(275.5) });
+  pane("L21", [W * .04, H * .1, W * .5, H * .64], T(271.5), { in: "iris", until: T(277.4) });
+  stencil("METAL <b>FATIGUE</b>", T(272.9), { x: W * .06, y: H * .78, size: 9, c: K.ht, until: T(275.5) });
+  stencil("SINCE THEN: <b>ROUND</b>", T(275.6), { x: W * .06, y: H * .78, size: 9, c: K.ok });
+  cam(T(263.4), 14, { scale: 1.03 });
+  WK.done();
+</script>
+</body></html>

@@ -1,0 +1,13 @@
+{
+ "name": "cp_l13_fumes",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 22 Cabin_Pressure; reuse only when the user asks",
+  "kit": "hull_kit"
+ },
+ "description": "the bleed air debate: unions and some crew say oil fumes reach cabin air; EASA tests found very low levels; aerotoxic syndrome not recognised"
+}

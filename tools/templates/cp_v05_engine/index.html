@@ -1,0 +1,27 @@
+<!doctype html><html><head><meta charset="utf-8">
+<script src="gsap.min.js"></script><script src="scene.js"></script>
+<link rel="stylesheet" href="studio.css"><script src="studio.js"></script>
+<script>window.WK_AR = {"S02": 0.5714, "S07": 0.5714, "S06": 0.5714};</script>
+<script src="hk.js"></script><script src="hk2.js"></script>
+<style>/* 22 Cabin_Pressure cp_v05_engine: the real story: the fresh air we breathe passed through the engine once; the Boeing 787 drops engine air for electric compressors */</style></head><body>
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}">
+  <div id="stage"></div>
+</div>
+<script>
+  const { W, H, D, V, u, K, tl, E, $, mk, at, src, fit, out, run, sky, pane, move, full, open, stencil, tel, num, tag, stamp, list, cam, flash,
+          air, alti, hull, flow, gauge, cycle, split, crack, dive, draw, sv, el } = WK;
+  const PZ = [], sh = (x) => x + PZ.filter((p) => p[0] <= x + 1e-6).reduce((a, p) => a + p[1], 0);
+  const T = (x) => Math.max(0, sh(x) - 49.2);
+  open(0);
+  sky({ band: .3, y: .7, air: 40 });
+  stencil("THE REAL <b>STORY</b>", T(49.3), { align: "center", y: H * .15, size: 12, until: T(53.7) });
+  pane("S02", [W * .06, H * .25, W * .88, H * .2], T(50.2), { in: "left", until: T(53.7) });
+  pane("S07", [W * .06, H * .53, W * .88, H * .22], T(51.0), { in: "right", until: T(53.7) });
+  flow([[W * .5, H * .45], [W * .42, H * .49], [W * .5, H * .53]], T(51.6), { c: [K.ht, K.cr], until: T(53.7) });
+  tag("YOUR AIR WENT THROUGH THE ENGINE", W * .07, H * .45, T(52.0), { c: K.ap, size: 3.9, until: T(53.7) });
+  full("S06", T(53.7), { mv: "rise" });
+  stencil("BOEING <b>787</b>", T(54.2), { align: "center", y: H * .15, size: 14 });
+  stamp("ELECTRIC", W * .26, H * .66, T(56.7), { c: K.fr, size: 9 });
+  WK.done();
+</script>
+</body></html>

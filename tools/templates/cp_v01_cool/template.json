@@ -1,0 +1,13 @@
+{
+ "name": "cp_v01_cool",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 22 Cabin_Pressure; reuse only when the user asks",
+  "kit": "hull_kit"
+ },
+ "description": "35,000 ft, -54 C outside; but the plane works hard to cool the air, not heat it"
+}

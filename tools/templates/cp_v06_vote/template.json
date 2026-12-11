@@ -1,0 +1,13 @@
+{
+ "name": "cp_v06_vote",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 22 Cabin_Pressure; reuse only when the user asks",
+  "kit": "hull_kit"
+ },
+ "description": "old way or electric for every plane? comment and follow"
+}

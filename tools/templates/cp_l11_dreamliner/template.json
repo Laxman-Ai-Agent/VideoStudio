@@ -1,0 +1,13 @@
+{
+ "name": "cp_l11_dreamliner",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 22 Cabin_Pressure; reuse only when the user asks",
+  "kit": "hull_kit"
+ },
+ "description": "Boeing 787 Dreamliner dropped bleed air: electric compressors pull outside air straight in; composite body; cabin at 6,000 ft, more humidity"
+}

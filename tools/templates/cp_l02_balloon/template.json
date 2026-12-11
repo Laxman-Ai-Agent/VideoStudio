@@ -1,0 +1,13 @@
+{
+ "name": "cp_l02_balloon",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 22 Cabin_Pressure; reuse only when the user asks",
+  "kit": "hull_kit"
+ },
+ "description": "pressurisation: air packed in at higher pressure, cabin pressurization, like a balloon from inside; FAA sets the limit"
+}

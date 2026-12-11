@@ -1,0 +1,27 @@
+<!doctype html><html><head><meta charset="utf-8">
+<script src="gsap.min.js"></script><script src="scene.js"></script>
+<link rel="stylesheet" href="studio.css"><script src="studio.js"></script>
+<script>window.WK_AR = {"L24": 1.75, "L25": 1.75};</script>
+<script src="hk.js"></script><script src="hk2.js"></script>
+<style>/* 22 Cabin_Pressure cp_l13_fumes: the bleed air debate: unions and some crew say oil fumes reach cabin air; EASA tests found very low levels; aerotoxic syndrome not recognised */</style></head><body>
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}">
+  <div id="stage"></div>
+</div>
+<script>
+  const { W, H, D, V, u, K, tl, E, $, mk, at, src, fit, out, run, sky, pane, move, full, open, stencil, tel, num, tag, stamp, list, cam, flash,
+          air, alti, hull, flow, gauge, cycle, split, crack, dive, draw, sv, el } = WK;
+  const PZ = [[56.05, 3.0], [92.45, 3.0], [207.15, 3.0], [254.52, 4.0], [277.51, 3.0]], sh = (x) => x + PZ.filter((p) => p[0] <= x + 1e-6).reduce((a, p) => a + p[1], 0);
+  const T = (x) => Math.max(0, sh(x) - 246.0);
+  open(0);
+  sky({ band: .3, y: .7, air: 30 });
+  stencil("THE BLEED AIR <b>DEBATE</b>", T(237.1), { align: "center", y: H * .4, size: 9, until: T(239.2) });
+  split(T(239.2), { labels: ["UNIONS + CREW", "EASA TESTS"], cols: [K.ht, K.fr], until: T(254.4) });
+  pane("L24", [W * .05, H * .2, W * .4, H * .48], T(239.6), { in: "left", until: T(254.4) });
+  tag("OIL FUMES IN CABIN AIR?", W * .06, H * .74, T(241.8), { c: K.ht, until: T(254.4) });
+  pane("L25", [W * .55, H * .2, W * .4, H * .48], T(245.7), { in: "right", until: T(254.4) });
+  tag("VERY LOW LEVELS FOUND", W * .56, H * .74, T(249.3), { c: K.fr, until: T(254.4) });
+  stamp("AEROTOXIC SYNDROME: NOT RECOGNISED", W * .2, H * .84, T(251.0), { c: K.ap, size: 4.2, rot: -2, until: T(254.4) });
+  cam(T(239.2), 15, { scale: 1.025 });
+  WK.done();
+</script>
+</body></html>

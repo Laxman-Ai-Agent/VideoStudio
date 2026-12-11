@@ -1,0 +1,13 @@
+{
+ "name": "cp_l05_ooty",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 22 Cabin_Pressure; reuse only when the user asks",
+  "kit": "hull_kit"
+ },
+ "description": "cabin held at hill pressure: FAA not above 8,000 ft, most 6,000-8,000 ft; flying at 35,000 but the body feels Ooty"
+}

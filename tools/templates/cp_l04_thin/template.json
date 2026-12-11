@@ -1,0 +1,13 @@
+{
+ "name": "cp_l04_thin",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 22 Cabin_Pressure; reuse only when the user asks",
+  "kit": "hull_kit"
+ },
+ "description": "chapter: the air up there; at 35,000 ft pressure is about a quarter of sea level; every breath thin; no extra oxygen = no consciousness"
+}

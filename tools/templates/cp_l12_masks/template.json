@@ -1,0 +1,13 @@
+{
+ "name": "cp_l12_masks",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 22 Cabin_Pressure; reuse only when the user asks",
+  "kit": "hull_kit"
+ },
+ "description": "chapter: when something goes wrong; cabin thin as 14,000 ft -> masks drop; chemical generator (sodium chlorate) gets hot, 12-20 min; bag may stay flat; pilots dive to ~10,000 ft"
+}

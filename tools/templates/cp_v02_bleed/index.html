@@ -1,0 +1,27 @@
+<!doctype html><html><head><meta charset="utf-8">
+<script src="gsap.min.js"></script><script src="scene.js"></script>
+<link rel="stylesheet" href="studio.css"><script src="studio.js"></script>
+<script>window.WK_AR = {"S02": 0.5714};</script>
+<script src="hk.js"></script><script src="hk2.js"></script>
+<style>/* 22 Cabin_Pressure cp_v02_bleed: thin air, not enough oxygen; the jet engine compressor squeezes outside air; some goes to the cabin = bleed air */</style></head><body>
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}">
+  <div id="stage"></div>
+</div>
+<script>
+  const { W, H, D, V, u, K, tl, E, $, mk, at, src, fit, out, run, sky, pane, move, full, open, stencil, tel, num, tag, stamp, list, cam, flash,
+          air, alti, hull, flow, gauge, cycle, split, crack, dive, draw, sv, el } = WK;
+  const PZ = [], sh = (x) => x + PZ.filter((p) => p[0] <= x + 1e-6).reduce((a, p) => a + p[1], 0);
+  const T = (x) => Math.max(0, sh(x) - 11.3);
+  open(0);
+  sky({ band: .3, y: .7, air: 40 });
+  air([0, H * .14, W, H * .6], T(11.4), { keys: [[0, 120], [1.4, 18]], max: 120, c: K.fr, r: .5, until: T(16.7) });
+  stencil("THIN <b>AIR</b>", T(12.4), { align: "center", y: H * .3, size: 16, c: K.fr, until: T(16.7) });
+  tag("NOT ENOUGH OXYGEN", W * .2, H * .5, T(15.6), { c: K.ht, size: 5, until: T(16.7) });
+  const e = pane("S02", [W * .06, H * .26, W * .88, H * .46], T(16.8), { in: "iris", label: "COMPRESSOR", until: T(25.0) });
+  air(e.box, T(18.6), { keys: [[0, 30], [1.5, 260]], max: 260, c: K.ht, z: 11, drift: [0, -.6], until: T(20.8) });
+  stencil("SQUEEZED", T(19.4), { align: "center", y: H * .15, size: 13, c: K.ht, until: T(20.8) });
+  flow([[W * .3, H * .66], [W * .5, H * .58], [W * .72, H * .48], [W * .8, H * .3]], T(20.9), { c: [K.ht, K.cr], nodes: [[3, "CABIN", T(22.0), K.cr]], until: T(25.0) });
+  stencil("BLEED <b>AIR</b>", T(23.4), { align: "center", y: H * .15, size: 15 });
+  WK.done();
+</script>
+</body></html>

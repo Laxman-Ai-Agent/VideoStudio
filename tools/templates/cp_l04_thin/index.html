@@ -1,0 +1,30 @@
+<!doctype html><html><head><meta charset="utf-8">
+<script src="gsap.min.js"></script><script src="scene.js"></script>
+<link rel="stylesheet" href="studio.css"><script src="studio.js"></script>
+<script>window.WK_AR = {"L04": 1.75, "L26": 1.75};</script>
+<script src="hk.js"></script><script src="hk2.js"></script>
+<style>/* 22 Cabin_Pressure cp_l04_thin: chapter: the air up there; at 35,000 ft pressure is about a quarter of sea level; every breath thin; no extra oxygen = no consciousness */</style></head><body>
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}">
+  <div id="stage"></div>
+</div>
+<script>
+  const { W, H, D, V, u, K, tl, E, $, mk, at, src, fit, out, run, sky, pane, move, full, open, stencil, tel, num, tag, stamp, list, cam, flash,
+          air, alti, hull, flow, gauge, cycle, split, crack, dive, draw, sv, el } = WK;
+  const PZ = [[56.05, 3.0], [92.45, 3.0], [207.15, 3.0], [254.52, 4.0], [277.51, 3.0]], sh = (x) => x + PZ.filter((p) => p[0] <= x + 1e-6).reduce((a, p) => a + p[1], 0);
+  const T = (x) => Math.max(0, sh(x) - 56.0);
+  open(0);
+  sky({ band: .3, y: .7, air: 30 });
+  full("L04", 0, { mv: "pull", until: T(59.0) });
+  stencil("THE AIR <b>UP THERE</b>", 0.4, { align: "center", y: H * .4, size: 11, until: T(58.9) });
+  const a = pane("L26", [W * .05, H * .18, W * .42, H * .52], T(59.0), { in: "rise", label: "SEA LEVEL", until: T(72.7) });
+  const b = pane("L04", [W * .53, H * .18, W * .42, H * .52], T(59.6), { in: "rise", label: "35,000 FT", until: T(72.7) });
+  air(a.box, T(61.4), { keys: [[0, 0], [1.2, 300]], max: 300, c: K.cr, z: 12, until: T(72.7) });
+  air(b.box, T(62.8), { keys: [[0, 0], [1.2, 75]], max: 75, c: K.fr, z: 12, until: T(72.7) });
+  stencil("ONLY <b>1/4</b>", T(63.2), { x: W * .55, y: H * .74, size: 9, c: K.fr, until: T(68.5) });
+  tag("EVERY BREATH: THIN", W * .06, H * .76, T(65.0), { c: K.fr, until: T(72.7) });
+  tel("అదనపు <b>ఆక్సిజన్</b> లేకుండా…", T(68.7), { x: W * .55, y: H * .76, size: 7, until: T(72.7) });
+  stamp("BLACKOUT", W * .64, H * .06, T(71.4), { c: K.ht, until: T(72.7) });
+  cam(T(59), 13, { scale: 1.04 });
+  WK.done();
+</script>
+</body></html>
