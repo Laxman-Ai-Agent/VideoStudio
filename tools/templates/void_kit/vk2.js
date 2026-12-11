@@ -50,7 +50,7 @@
   }
   /* hist: muon hit counts per direction bin in box b; bins o.n; the excess bins o.bump [i0, i1] rise in magenta at o.bt */
   function hist(b, t, o = {}) {
-    const s = svg(b, o.z ?? 14, o.host), n = o.n || 24, bw = b[2] / n, base = [];
+    const s = svg(b, o.z ?? 14, o.host), n = o.n || 24, bw = b[2] / n, base = []; pop(s, t, .3);
     for (let i = 0; i < n; i++) base.push(.35 + .25 * Math.sin(i * .5) * Math.sin(i * .21 + 1) + (WK.rand() - .5) * .12);
     sh(s, "path", { d: `M0 ${b[3]} H${b[2]}`, stroke: K.ls, "stroke-width": Math.max(1, u * .2) });
     base.forEach((v, i) => { const hb = b[3] * Math.max(.08, v), r = sh(s, "rect", { x: i * bw + bw * .12, y: b[3] - hb, width: bw * .76, height: hb, fill: K.mu, opacity: .75 });

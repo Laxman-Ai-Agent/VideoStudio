@@ -40,8 +40,8 @@
   .v-te { font: 400 ${TS}px/1.3 var(--font); color: ${K.ink}; white-space: nowrap; text-shadow: 0 ${u * .3}px ${u * 1.6}px #0e0d0a; }
   .v-te em { font-style: normal; color: var(--c, ${K.mu}); }
   .v-rd { position: absolute; z-index: 30; white-space: nowrap; color: ${K.ink}; }
-  .v-rd .k { font: 400 ${RD}px var(--font-script); letter-spacing: .25em; color: var(--c, ${K.mu}); display: block; margin-bottom: ${u * 1.6}px; line-height: 1; }
-  .v-rd .v { font: 700 ${u * (V ? 17 : 13)}px/.9 var(--font-script); letter-spacing: .02em; }
+  .v-rd .k { font: 400 ${RD}px var(--font-script); letter-spacing: .25em; color: var(--c, ${K.mu}); display: block; margin-bottom: ${u * 2.6}px; line-height: 1; }
+  .v-rd .v { font: 700 ${u * (V ? 17 : 13)}px/.9 var(--font-script); letter-spacing: .02em; line-height: 1.05; }
   .v-rd .v small { font-size: .32em; margin-left: .3em; color: var(--c, ${K.mu}); }
   .v-nt { position: absolute; z-index: 32; font: 400 ${RD * 1.05}px var(--font-script); letter-spacing: .18em; color: ${K.ink}; white-space: nowrap; padding: ${u * .5}px ${u * 1.1}px; }
   .v-nt i { position: absolute; width: ${u * 1.1}px; height: ${u * 1.1}px; border: 0 solid var(--c, ${K.mu}); }

@@ -15,7 +15,7 @@
   ground({ rain: false });
   bleed("L08", 0, { mv: "deep", until: 4.2 });
   carve("SEEING <em>INSIDE STONE</em>", 0.3, { align: "center", y: H * .4, size: 10, until: 4.1 });
-  scan(4.0);
+  flash(4.0, .6);
   bleed("L08", T(203.6), { mv: "sink", until: T(211.3) });
   carve("<em>MUONS</em>", T(207.8), { x: W * .06, y: H * .12, size: 12, c: K.mu, until: T(211.3) });
   rain([0, 0, W, H], T(209.9), { n: 120, z: 8, until: T(215.4) });

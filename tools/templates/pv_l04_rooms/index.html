@@ -15,7 +15,7 @@
   ground({ n: 30 });
   bleed("L03", 0, { mv: "creep", until: 3.2 });
   carve("THREE <em>ROOMS</em>", 0.3, { align: "center", y: H * .4, size: 11, until: 3.1 });
-  scan(3.0);
+  flash(3.0, .6);
   const s = section([W * .02, H * .1, W * .56, H * .82], T(45.9), { at: { shell: T(45.9), pass: T(46.6), gallery: T(64.1), sub: T(50.0), queen: T(56.9), king: T(60.3) } });
   read("DEPTH", 0, 27, T(52.4), { unit: "M", c: K.ls, x: W * .62, y: H * .12, until: T(56.8) });
   plate("L06", [W * .6, H * .36, W * .36, H * .44], T(54.9), { cap: "UNFINISHED PIT", until: T(56.8) });

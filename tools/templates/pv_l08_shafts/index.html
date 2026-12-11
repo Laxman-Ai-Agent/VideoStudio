@@ -15,7 +15,7 @@
   ground({ n: 26 });
   bleed("L14", 0, { mv: "sink", until: 3.2 });
   carve("THE <em>THIN SHAFTS</em>", 0.3, { align: "center", y: H * .4, size: 11, until: 3.1 });
-  scan(3.0);
+  flash(3.0, .6);
   section([W * .02, H * .1, W * .56, H * .82], T(113.5), { at: { shell: T(113.5), pass: T(113.8), gallery: T(114.0), king: T(116.2), queen: T(117.3), shaft: T(116.6) } });
   read("SHAFTS", 0, 4, T(118.5), { c: K.mu, x: W * .64, y: H * .12, until: T(120.1) });
   read("WIDTH", 0, 20, T(121.1), { unit: "CM", c: K.mu, x: W * .64, y: H * .12, until: T(126.0) });
