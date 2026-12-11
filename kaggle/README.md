@@ -64,3 +64,9 @@ Same 7 Mythology prompts (J12, K01-K12), 1344x768, seed 42; page `kaggle/.work/c
 fp32 activations with scaled fp16 GGUF matmuls, no NaN) needed the transformer split over both T4s (blocks 0-29 cuda:0, 30-59 cuda:1; one GPU hit OOM at 15.0 GB):
 ~138 s per image, one at a time, ~1312 s run (setup ~345 s). Z-Image-Turbo: ~38 s per image per GPU, both GPUs in parallel (~535 s run).
 Look: Qwen follows the prompt better (details such as the tear drop, Ravana's arms/swords, Sita, crowd) and is sharper; Z-Image is softer, more filmic, misses small details.
+
+## Lip-sync presenter on Kaggle T4 (Point Nemo test, 2026-12-10)
+`kaggle\lipsync.cmd <project folder> [9x16]`: needs `<fmt>/work/lipsync/image.png` (3:4 head+shoulders crop, face big) + `audio.wav` (16 kHz mono).
+Kernel `kernels/lipsync`: Sonic (SVD-XT, fp16, min_resolution 576, 25 steps, RIFE to 25 fps) then GFPGAN v1.4 2x (weight 0.5).
+Output `<fmt>/work/lipsync/out/` sonic_raw.mp4 + sonic_gfpgan.mp4 + report.json. Sonic is NON-COMMERCIAL (CC BY-NC-SA 4.0).
+Single photo needs Sonic-type models; MuseTalk / LatentSync only re-mouth an existing video (a still stays frozen).
