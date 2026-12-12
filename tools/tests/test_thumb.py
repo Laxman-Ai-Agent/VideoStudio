@@ -28,3 +28,15 @@ def test_double_sparkle_is_peeled():
         a = np.roll(np.pad(alpha, thumb.PAD), shift, 1)[..., None]
         seen = seen * (1 - a) + 255 * a
     assert np.abs(thumb.remove_sparkle(seen, alpha) - bg).max() < 8
+
+
+def test_small_sparkle_on_1500_wide_art(tmp_path):
+    from PIL import Image
+
+    name, x, y, n = thumb.SMALL[(1500, 2000)]
+    a = np.asarray(Image.open(thumb.ASSETS / f"{name}.png"), float)[..., None] / 255
+    art = np.full((2000, 1500, 3), 40.0)
+    art[y:y + n, x:x + n] = 40 * (1 - a) + 255 * a
+    Image.fromarray(art.round().astype(np.uint8)).save(tmp_path / "a.png")
+    out = np.asarray(thumb.clean(tmp_path / "a.png"), float)[300:1600]
+    assert np.abs(out - 40).max() < 8

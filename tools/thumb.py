@@ -18,6 +18,8 @@ ASSETS = Path(__file__).parent / "thumb_assets"
 BOXES = {(1493, 2000): ("sparkle_34", 1354, 1858, 96), (1500, 2000): ("sparkle_34", 1360, 1859, 96),
          (2000, 1116): ("sparkle_169", 1876, 992, 86),
          (896, 1200): ("sparkle_34s", 769, 1071, 57)}
+# some 1500x2000 images carry only a small sparkle instead
+SMALL = {(1500, 2000): ("sparkle_34m", 1373, 1872, 51)}
 PAD, MIN_GAIN = 24, 2.0
 DEBUG = bool(os.environ.get("THUMB_DEBUG"))
 
@@ -111,9 +113,12 @@ def clean(src: Path) -> Image.Image:
     size = img.shape[1::-1]
     if size not in BOXES:
         sys.exit(f"unknown thumbnail size {size}: add its watermark box to BOXES")
-    name, x, y, n = BOXES[size]
-    alpha = np.asarray(Image.open(ASSETS / f"{name}.png"), float) / 255
-    box = slice(y - PAD, y + n + PAD), slice(x - PAD, x + n + PAD)
+    fits = []
+    for name, x, y, n in [BOXES[size], *([SMALL[size]] if size in SMALL else [])]:
+        alpha = np.asarray(Image.open(ASSETS / f"{name}.png"), float) / 255
+        box = slice(y - PAD, y + n + PAD), slice(x - PAD, x + n + PAD)
+        fits.append((find_layer(img[box], [np.pad(alpha, PAD)])[0], box, alpha))
+    _, box, alpha = max(fits, key=lambda f: f[0])
     img[box] = remove_sparkle(img[box], alpha)
     out = Image.fromarray(np.round(img).astype(np.uint8))
     if size[1] > size[0]:  # 3:4 art, centred on black 1080x1920
