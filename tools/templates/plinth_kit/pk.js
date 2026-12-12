@@ -65,6 +65,7 @@
       d.style.left = (half && !port ? (spot[0] === "L" ? .25 : .76) * X - w / 2 : mid ? (X - w) / 2 : spot[0] === "r" ? X - mx - w - (port ? 0 : m * 6) : mx) + "px"; d.style.top = (half && port ? (spot[0] === "L" ? .3 : .74) * Y - hh / 2 : spot[1] === "t" ? my : spot[1] === "m" || half ? (Y - hh) / 2 : Y - my - hh) + "px"; });
     const sl = d.querySelector(".sl"); if (sl) ff(sl, { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: .35, ease: "power3.inOut" }, a);
     d.querySelectorAll(".ln>div").forEach((x, i) => ff(x, { yPercent: 115, rotation: 3, transformOrigin: "0 100%" }, { yPercent: 0, rotation: 0, duration: .55, ease: "expo.out" }, a + .06 + i * .1)); if (tl) ff(tl, { opacity: 0, y: m * 3 }, { opacity: 1, y: 0, duration: .4, ease: "power3.out" }, a + .25);
+    ff(d, { visibility: "hidden" }, { visibility: "visible", duration: .01 }, a); // masked lines must not count as shown before a (layout QA)
     return leave(d, b);
   }
   // silent chapter: level number in outline, title hoisted line by line
