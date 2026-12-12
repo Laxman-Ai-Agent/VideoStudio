@@ -52,12 +52,12 @@
   const CAMS = { in: [{ scale: 1.02 }, { scale: 1.15 }], out: [{ scale: 1.17 }, { scale: 1.02 }], east: [{ xPercent: -3.5, scale: 1.08 }, { xPercent: 3.5, scale: 1.08 }], west: [{ xPercent: 3.5, scale: 1.08 }, { xPercent: -3.5, scale: 1.08 }],
                  down: [{ yPercent: 3.5, scale: 1.08 }, { yPercent: -3.5, scale: 1.08 }], up: [{ yPercent: -3.5, scale: 1.08 }, { yPercent: 3.5, scale: 1.08 }], roll: [{ rotation: -1.6, scale: 1.1 }, { rotation: 1.4, scale: 1.16 }] };
   const DARK = { l: `linear-gradient(90deg,#010c0cf0,#010c0c99 34%,transparent 66%)`, r: `linear-gradient(270deg,#010c0cf0,#010c0c99 34%,transparent 66%)`, b: `linear-gradient(0deg,#010c0cf2,#010c0c90 30%,transparent 58%)`,
-                 t: `linear-gradient(180deg,#010c0cee,#010c0c80 30%,transparent 58%)`, all: `radial-gradient(ellipse at 50% 50%,#010c0cb0,#010c0cd8)`, no: `radial-gradient(ellipse at 50% 46%,transparent 52%,#010c0ca8)` };
+                 t: `linear-gradient(180deg,#010c0cee,#010c0c80 30%,transparent 58%)`, all: `radial-gradient(ellipse at 50% 50%,#010c0c88,#010c0cbc)`, no: `radial-gradient(ellipse at 50% 46%,transparent 52%,#010c0ca8)` };
   const CUTS = ["hit", "pull", "focus", "sink", "hit", "flare", "reel"], camOrder = ["in", "east", "out", "down", "west", "up"]; let turn = 0, level = 3;
   function plate(key, from, to, o = {}) {
     const d = add("plate"), r = o.r || [0, 0, W, H], i = names.indexOf(key), end = Math.min(to ?? LEN, LEN), span = Math.max(.6, end - from); box(d, r); d.style.zIndex = o.z ?? 3; level++;
     const ph = add("ph", null, d); if (i >= 0 && urls[i]) ph.style.backgroundImage = `url("${urls[i]}")`; else add("na", key, d);
-    if (o.pos) ph.style.backgroundPosition = o.pos; if (o.lum) ph.style.filter = `brightness(${o.lum})`;
+    if (o.pos) ph.style.backgroundPosition = o.pos; { const b = (o.lum || 1) * (/^[LS]/.test(key) ? 1.4 : 1); if (b !== 1) ph.style.filter = `brightness(${b})`; } /* the AI stills are night-dark: lifted */
     add("gr", null, d); add("sc", null, d).style.background = DARK[o.dark || "no"];
     const move = CAMS[o.cam || camOrder[turn % camOrder.length]], cut = from <= .02 && !o.cut ? "open" : o.cut || CUTS[turn % CUTS.length]; turn++;
     film.fromTo(ph, { ...move[0] }, { ...move[1], duration: span + .5, ease: "none", ...now }, from);
@@ -101,7 +101,7 @@
 
   /* chapter: the silent moment; huge title over a darkened still while the music takes over */
   function chapter(small, big, from, to) {
-    const d = add("chap"); add("sm", small, d); const b = add("bi", big, d), l = add("ln", null, d); split(b); settle(() => { [...d.children].forEach((c) => { c.style.fontSize = ""; }); fitTo(d, W * .9); }); d.style.zIndex = 41;
+    const d = add("chap"); add("sm", small, d); const b = add("bi", big, d), l = add("ln", null, d); split(b); settle(() => { [...d.children].forEach((c) => { c.style.fontSize = ""; }); fitTo(d, W * .8); }); d.style.zIndex = 41;
     film.fromTo(d.firstChild, { opacity: 0, y: -q * 4 }, { opacity: 1, y: 0, duration: .6, ease: "power3.out", ...now }, from + .15);
     film.fromTo(b.querySelectorAll("i"), { opacity: 0, scale: 1.9, filter: `blur(${q * 2}px)` }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: .6, ease: "expo.out", stagger: .035, ...now }, from + .1);
     film.fromTo(b, { letterSpacing: "0em" }, { letterSpacing: ".05em", duration: Math.max(1, to - from), ease: "none", ...now }, from);
