@@ -6,6 +6,14 @@ metadata, sheet. Health Decode finals up to 31, Dark World up to 22. Per-project
 (read only the project you need, `grep -n`), `docs/CHANGELOG.md`, git log. Commands: `docs/COMMANDS.md`.
 
 
+## IN PROGRESS: Dark World 23 Undersea_Cables + 24 Burj_Khalifa (2026-12-12, stopped at the usage limit)
+- Source: scriprt writing/script-system/dark-world/scripts 048 + 049 (copied, originals untouched). Spoken text = `11labs/*.txt`, NOT script.txt (input/script.txt already replaced; old one = script_before_11labs.txt). 048 long audio has no closing CTA.
+- USER BRIEF: many images, full-screen + half-screen images with big text ON them, Hollywood look, visual change every ~2 s, good audible background music, AI images where no real photo is found.
+- Done: projects, voice, theme.json (23 petrol + laser green; 24 orange-teal), AI prompts (94), Commons search results in `<project>/work/commons/*.json + sheets` (`scripts/commons_search.py`).
+- Running when stopped: align_mms (if 24 has no work/transcript.json or 23 16x9 has 738 words, rerun script_to_json.py -> align_mms -> batch.py transcript), Kaggle stills (`kaggle\images.cmd kaggle\.work\dw23_24.json` resumes; output assets/ai).
+- Next: check transcripts; download picked Commons photos to assets/real (R01..) + sources; image QC; pauses; NEW kits tether_kit (uc_) and plinth_kit (bj_), sequences, own music; 480p -> QC -> finals, thumbnails, metadata, publishing, sheet.
+- Photo picks by index: cab1 10 16 21 26 23 25 31 32; cab2 2 5 12 13 17 18 26 62 64 72 74 83 100 104; burj 0 1 5 9 10 12 13 14 15 16 17 19 20 21 22 25 27 29 30 39 46 57 58 63; burj2 2 13 15 22 30 32 36 40 41 59 57 94 101 63 84. cab3 / burj3 not looked at yet.
+
 ## Dark World 21 Pyramid_Void + 22 Cabin_Pressure (2026-12-11) - FINALS DONE
 - Both pairs (16:9 + 9:16) final, title-named mp4 + thumbnail, metadata (desc_check PASS), publishing LONG/SHORT, sheet synced.
 - 21: void_kit (muon rain, emulsion-plate develop, pyramid section with shafts/void/corridor), pv_ sequences; 16x9 transcript from 3 Kaggle Whisper parts (one 6 s gap failed whole-file) + Claude-corrected script + align_mms.
