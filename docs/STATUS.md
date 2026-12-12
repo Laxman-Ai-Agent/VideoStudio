@@ -11,13 +11,11 @@ metadata, sheet. Health Decode finals up to 31, Dark World up to 22. Per-project
 - 25: transcripts, pauses, theme, trail_kit + hm_ sequences (18 + 7), own music, 54 real photos (no SA), metadata (desc_check PASS) done. `scripts/publish.py all` after the finals writes publishing LONG / SHORT.
 - Images: `kaggle/.work/dw25_26.json` (74) runs after the 23/24 job. Then: QC sheet, redo, `scripts/make_sequences.py <fmt>`, `scripts/frames.py <fmt>`, 480p, `--final`, thumbnails, sheet.
 
-## IN PROGRESS: Dark World 23 Undersea_Cables + 24 Burj_Khalifa (2026-12-12, stopped at the usage limit)
-- Source: scriprt writing/script-system/dark-world/scripts 048 + 049 (copied, originals untouched). Spoken text = `11labs/*.txt`, NOT script.txt (input/script.txt already replaced; old one = script_before_11labs.txt). 048 long audio has no closing CTA.
-- USER BRIEF: many images, full-screen + half-screen images with big text ON them, Hollywood look, visual change every ~2 s, good audible background music, AI images where no real photo is found.
-- Done: projects, voice, theme.json (23 petrol + laser green; 24 orange-teal), AI prompts (94), Commons search results in `<project>/work/commons/*.json + sheets` (`scripts/commons_search.py`).
-- Running when stopped: align_mms (if 24 has no work/transcript.json or 23 16x9 has 738 words, rerun script_to_json.py -> align_mms -> batch.py transcript), Kaggle stills (`kaggle\images.cmd kaggle\.work\dw23_24.json` resumes; output assets/ai).
-- Next: check transcripts; download picked Commons photos to assets/real (R01..) + sources; image QC; pauses; NEW kits tether_kit (uc_) and plinth_kit (bj_), sequences, own music; 480p -> QC -> finals, thumbnails, metadata, publishing, sheet.
-- Photo picks by index: cab1 10 16 21 26 23 25 31 32; cab2 2 5 12 13 17 18 26 62 64 72 74 83 100 104; burj 0 1 5 9 10 12 13 14 15 16 17 19 20 21 22 25 27 29 30 39 46 57 58 63; burj2 2 13 15 22 30 32 36 40 41 59 57 94 101 63 84. cab3 / burj3 not looked at yet.
+## Dark World 23 Undersea_Cables + 24 Burj_Khalifa (2026-12-12) - FINALS
+- Four videos (16:9 + 9:16 each). Kits `tether_kit` (uc_) and `plinth_kit` (bj_); subscribe + bell press = `viz_lib/subscribe.js`. Sequences: `<project>/scripts/make_sequences.py <fmt>`, music `make_music.py`, check frames `qa_frames.mjs`.
+- `23/scripts/publish.py` writes metadata, credits, fact sources and publishing/LONG|SHORT for both; `23/scripts/thumbs.py <folder>` draws the four thumbnails.
+- Photos: only PD / CC0 / CC BY (no CC BY-SA), every CC BY photo has author + page + licence link in the description. 94 Kaggle stills, about 10 faulty ones replaced by other pictures.
+- Learned: kit changes need the preview copies refreshed before `qa_frames.mjs` (`work/preview/<fmt>/scene_*/`); headless Chrome times out while a 1080p render runs, so draw thumbnails after it.
 
 ## Dark World 21 Pyramid_Void + 22 Cabin_Pressure (2026-12-11) - FINALS DONE
 - Both pairs (16:9 + 9:16) final, title-named mp4 + thumbnail, metadata (desc_check PASS), publishing LONG/SHORT, sheet synced.
