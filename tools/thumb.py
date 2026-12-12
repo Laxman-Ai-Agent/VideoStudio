@@ -15,7 +15,8 @@ from scipy import ndimage
 
 ASSETS = Path(__file__).parent / "thumb_assets"
 # ponytail: fixed sparkle box per source size; a new size needs a new entry + alpha png.
-BOXES = {(1493, 2000): ("sparkle_34", 1354, 1858, 96), (2000, 1116): ("sparkle_169", 1876, 992, 86),
+BOXES = {(1493, 2000): ("sparkle_34", 1354, 1858, 96), (1500, 2000): ("sparkle_34", 1360, 1859, 96),
+         (2000, 1116): ("sparkle_169", 1876, 992, 86),
          (896, 1200): ("sparkle_34s", 769, 1071, 57)}
 PAD, MIN_GAIN = 24, 2.0
 DEBUG = bool(os.environ.get("THUMB_DEBUG"))
