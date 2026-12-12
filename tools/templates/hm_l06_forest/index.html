@@ -1,0 +1,28 @@
+<!doctype html>
+<!-- 25 Out_Of_Africa hm_l06_forest: chapter; hills, rain, forest in pieces, trees far apart, two legs -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="tr.js"></script><script src="tr_draw.js"></script><script src="subscribe.js"></script>
+<script>
+  const Z = 3;
+  const T = (x) => Math.max(0, x - 64.82);
+  const { D, P, ash, gap, ground, layer, line, say, still, u } = TR;
+  still("R46", 0, T(68), { go: "pull", dim: "half", by: "fade" });
+  still("R46", T(68), T(69.8), { go: "push", dim: "w", by: "stamp" });
+  still("L09", T(69.8), T(71.9), { go: "left", dim: "e", by: "brush" });
+  still("L10", T(71.9), T(74.2), { go: "rise", dim: "s", by: "bands" });
+  still("R45", T(74.2), T(76.1), { go: "right", dim: "s", by: "crack" });
+  still("L11", T(76.1), T(78.5), { go: "push", dim: "n", by: "brushL" });
+  still("L12", T(78.5), T(81.1), { go: "left", dim: "w", by: "bed" });
+  still("R44", T(81.1), D, { go: "push", dim: "half", by: "brush" });
+  ash(50);
+  layer("chapter two", "THE FOREST *BREAKS*", .15, Z);
+  say({ big: "HILLS|_ROSE_", tel: "కొండలు పైకి లేచాయి" }, T(68.15), T(69.7), "w", 19);
+  say({ big: "THE RAIN|*MOVED*", tel: "వర్షం పడే తీరు మారింది" }, T(70), T(71.8), "e", 16);
+  say({ big: "FOREST IN *PIECES*", tel: "దట్టమైన అడవి ముక్కలుగా" }, T(72.1), T(74.1), "s", 14);
+  say({ big: "_GRASSLAND_ BETWEEN", tel: "మధ్యలో పచ్చిక మైదానాలు" }, T(74.4), T(76), "s", 13);
+  gap(.55, .16, .74, T(76.3), T(78.4), "tree to tree");
+  say({ big: "FARTHER APART", tel: "చెట్ల మధ్య దూరం పెరిగింది" }, T(76.8), T(78.4), "n", 12);
+  say({ tag: "it may have helped", big: "TO WALK|ON *TWO* LEGS", tel: "రెండు కాళ్లపై నడక" }, T(78.7), T(81), "w", 14);
+  say({ big: "A _HYPOTHESIS_,|NOT PROOF", tel: "ఇది ఒక హైపోథిసిస్ మాత్రమే" }, T(81.2), null, "c", 14);
+  TR.done();
+</script></body></html>

@@ -1,0 +1,26 @@
+<!doctype html>
+<!-- 25 Out_Of_Africa hm_l11_tools: stone tools: Lomekwi 3.3, Ethiopia 2.6 million years -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="tr.js"></script><script src="tr_draw.js"></script><script src="subscribe.js"></script>
+<script>
+  const Z = 0;
+  const T = (x) => Math.max(0, x - 140.55);
+  const { D, P, ash, core, ground, line, say, still, u } = TR;
+  still("L22", T(140.55), T(142.4), { go: "push", dim: "w", by: "stamp" });
+  still("R36", T(142.4), T(144), { go: "push", dim: "half", by: "ring" });
+  still("R47", T(144), T(145.7), { go: "left", dim: "s", by: "brush" });
+  still("L23", T(145.7), T(147.3), { go: "right", dim: "s", by: "bands" });
+  still("R53", T(147.3), T(148.9), { go: "push", dim: "half", by: "crack" });
+  still("L22", T(148.9), T(150.4), { go: "pull", dim: "half", by: "brush" });
+  still("R50", T(150.4), D, { go: "push", dim: "w", by: "bed" });
+  ash(50);
+  say({ tag: "next came", big: "*TOOLS*", tel: "పనిముట్లు వచ్చాయి" }, T(140.7), T(142.3), "w", 26);
+  say({ tag: "Kenya", big: "LOMEKWI", tel: "కెన్యాలోని లోమెక్వి" }, T(142.6), T(143.9), "c", 18);
+  core([[T(144.1), 3.3, "3.3 million"], [T(149), 2.6, "2.6 million"]], T(144), null);
+  say({ big: "_3.3_ MILLION|YEARS", tel: "33 లక్షల ఏళ్ల క్రితం" }, T(144.15), T(145.6), "w", 17);
+  say({ big: "*STONE* TOOLS", tel: "రాతి పనిముట్లు" }, T(145.85), T(147.2), "sw", 16);
+  say({ tag: "then", big: "_ETHIOPIA_", tel: "ఇథియోపియా" }, T(147.45), T(148.8), "c", 18);
+  say({ big: "*2.6* MILLION", tel: "26 లక్షల ఏళ్ల క్రితం" }, T(149.05), T(150.3), "c", 18);
+  say({ big: "SHARPER,|*BETTER*", tel: "ఇంకా మెరుగైనవి" }, T(150.55), null, "w", 16);
+  TR.done();
+</script></body></html>

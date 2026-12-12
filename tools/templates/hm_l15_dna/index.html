@@ -1,0 +1,23 @@
+<!doctype html>
+<!-- 25 Out_Of_Africa hm_l15_dna: two percent Neanderthal; they met -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="tr.js"></script><script src="tr_draw.js"></script><script src="subscribe.js"></script>
+<script>
+  const Z = 0;
+  const T = (x) => Math.max(0, x - 194.8);
+  const { D, P, ash, count, ground, helix, line, say, still, u } = TR;
+  still("L32", T(194.8), T(197.4), { go: "hold", dim: "half", by: "brush" });
+  still("L32", T(197.4), T(200.4), { go: "push", dim: "half", by: "stamp", lum:.5  });
+  still("R21", T(200.4), T(202), { go: "push", dim: "w", by: "crack" });
+  still("L30", T(202), T(204), { go: "push", dim: "s", by: "bands" });
+  still("R51", T(204), T(205.2), { go: "rise", dim: "w", by: "brush" });
+  still("L30", T(205.2), D, { go: "pull", dim: "half", by: "brushL" });
+  ash(35);
+  say({ tag: "outside Africa", big: "LOOK INSIDE|OUR _DNA_", tel: "ఆఫ్రికా బయటి మనుషుల డి. ఎన్. ఏ." }, T(195), T(197.3), "c", 13);
+  helix(T(197.4), T(199.5), T(200.3), .52);
+  count(2, "roughly", T(199.5), T(200.35), { post: "%", y: .06, size: 24, run: .4 });
+  say({ big: "FROM|*NEANDERTHALS*", tel: "నియాండర్తల్స్ నుండి" }, T(200.55), T(201.9), "w", 12);
+  say({ big: "SO THEY *MET*", tel: "అంటే, దారిలో కలిశారు" }, T(202.2), T(203.9), "s", 16);
+  say({ big: "ANOTHER|_HUMAN_ KIND", tel: "వేరే మానవ జాతి" }, T(204.15), null, "w", 14);
+  TR.done();
+</script></body></html>

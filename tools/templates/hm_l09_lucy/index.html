@@ -1,0 +1,23 @@
+<!doctype html>
+<!-- 25 Out_Of_Africa hm_l09_lucy: Lucy, Ethiopia 1974, 3.2 million years, walked on two legs, shorter than us -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="tr.js"></script><script src="tr_draw.js"></script><script src="subscribe.js"></script>
+<script>
+  const Z = 0;
+  const T = (x) => Math.max(0, x - 108.8);
+  const { D, P, ash, count, ground, line, say, still, u } = TR;
+  still("R53", T(108.8), T(110.4), { go: "push", dim: "half", by: "brush" });
+  still("L17", T(110.4), T(111.6), { go: "left", dim: "s", by: "crack" });
+  still("R13", T(111.6), T(113.35), { go: "push", dim: "w", by: "bands", deep:1  });
+  still("R15", T(113.35), T(116), { go: "right", dim: "half", by: "bed" });
+  still("L18", T(116), T(118), { go: "push", dim: "w", by: "brushL" });
+  still("R14", T(118), D, { go: "rise", dim: "w", by: "brush" });
+  ash(50);
+  count(1974, "", T(109), T(110.3), { raw: 1, start: 1900, y: .3, size: 40 });
+  say({ big: "_ETHIOPIA_", tel: "ఇథియోపియా" }, T(110.5), T(111.5), "s", 18);
+  say({ tag: "meet", big: "*LUCY*", tel: "లూసీ" }, T(111.7), T(113.3), "w", 30);
+  count(3.2, "million years ago", T(113.6), T(115.9), { dec: 1, y: .3, size: 34 });
+  say({ big: "SHE WALKED ON|*TWO* LEGS", tel: "రెండు కాళ్లపై నడిచేది" }, T(116.2), T(117.9), "w", 14);
+  say({ tag: "but", big: "SHORTER|THAN _US_", tel: "ఇప్పటి మనుషుల కంటే పొట్టి" }, T(118.15), null, "w", 16);
+  TR.done();
+</script></body></html>

@@ -1,0 +1,13 @@
+{
+ "name": "hm_l09_lucy",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 25 Out_Of_Africa; reuse only when the user asks",
+  "kit": "trail_kit"
+ },
+ "description": "Lucy, Ethiopia 1974, 3.2 million years, walked on two legs, shorter than us"
+}

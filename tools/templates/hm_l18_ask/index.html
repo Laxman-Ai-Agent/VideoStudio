@@ -1,0 +1,23 @@
+<!doctype html>
+<!-- 25 Out_Of_Africa hm_l18_ask: which road to your place? comment, like, subscribe and bell press -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="tr.js"></script><script src="tr_draw.js"></script><script src="subscribe.js"></script>
+<script>
+  const Z = 0;
+  const T = (x) => Math.max(0, x - 238.6);
+  const { D, P, ash, ground, journey, line, say, still, u } = TR;
+  still("L37", T(241.3), T(244.1), { go: "push", dim: "w", by: "brush" });
+  still("L40", T(244.1), T(245.7), { go: "left", dim: "w", by: "crack" });
+  still("L39", T(245.7), T(248), { go: "push", dim: "w", by: "bands" });
+  still("L25", T(248), T(249.9), { go: "right", dim: "half", by: "bed" });
+  still("R35", T(249.9), D, { go: "push", dim: "half", by: "ring" });
+  journey("R41", 0, T(241.3), [[0, 46, 14, 3.1], [T(241.2), 70, 18, 3.6]], [{ t: T(238.8), run: 2.2, pts: [[39, 4], [43.3, 12.6], [52, 17], [61, 24], [70, 22], [77, 14]], size: 5, tone: P.blood }, { t: T(239.3), run: 2, pts: [[33, 27], [40, 33], [50, 35], [60, 33], [70, 31], [77, 25]], size: 5, tone: P.sky }], { z: 2 });
+  ash(50);
+  say({ big: "COAST OR _LAND?_", tel: "ఆ చిన్న గుంపు ఏ దారిలో వచ్చింది?" }, T(239), T(241.2), "s", 12);
+  say({ tag: "your guess", big: "WHICH ROAD TO|*YOUR* PLACE?", tel: "మీ ప్రాంతానికి ఏ దారిలో?" }, T(241.5), T(244), "w", 12);
+  say({ big: "WRITE IT IN|*COMMENTS*", tel: "మీ అభిప్రాయం రాయండి" }, T(244.3), T(245.6), "w", 14);
+  say({ big: "I READ _THEM_", tel: "నేను చదువుతాను" }, T(245.9), T(247.9), "w", 15);
+  say({ big: "LIKED IT? PRESS *LIKE*", tel: "వీడియో నచ్చితే ఒక లైక్" }, T(248.1), T(248.7), "s", 10);
+  WKSub(ground, line, T(248.8), { y: .5, text: "మన కథల కోసం సబ్‌స్క్రైబ్" });
+  TR.done();
+</script></body></html>

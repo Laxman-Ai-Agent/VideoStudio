@@ -1,0 +1,22 @@
+<!doctype html>
+<!-- 25 Out_Of_Africa hm_l02_split: six to seven million years ago, in Africa, one line becomes two -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="tr.js"></script><script src="tr_draw.js"></script><script src="subscribe.js"></script>
+<script>
+  const Z = 0;
+  const T = (x) => Math.max(0, x - 8.4);
+  const { D, P, ash, count, fork, ground, line, say, still, u } = TR;
+  still("R30", T(8.4), T(10.6), { go: "push", dim: "e", by: "ring", lum:1.1  });
+  still("R07", T(10.6), T(12.8), { go: "right", dim: "n", by: "bands" });
+  still("L03", T(12.8), T(15), { go: "rise", dim: "w", by: "brush" });
+  still("L05", T(15), T(19.3), { go: "push", dim: "half", by: "bed" });
+  still("R44", T(19.3), T(20.9), { go: "left", dim: "w", by: "brushL" });
+  still("L10", T(20.9), D, { go: "fall", dim: "s", by: "crack" });
+  ash(50);
+  say({ big: "IN _AFRICA_", tel: "ఆఫ్రికాలో మొదలైన కథ" }, T(8.7), T(10.5), "se", 15);
+  count(7, "million years ago", T(10.75), T(12.7), { pre: "6 - ", y: .14, size: 27 });
+  say({ tag: "one ancestor", big: "*ONE*|FAMILY", tel: "ఒకే పూర్వీకుడు" }, T(12.95), T(14.9), "w", 18);
+  fork(T(14.9), T(15.5), T(19.2), { a: "CHIMPANZEES", b: "HUMANS", mid: .64, end: .26, gap: 2.2 });
+  say({ tag: "the question", big: "WHY ONLY|*AFRICA?*", tel: "అంతా ఆఫ్రికాలోనే ఎందుకు?" }, T(19.5), null, "w", 17);
+  TR.done();
+</script></body></html>

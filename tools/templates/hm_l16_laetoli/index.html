@@ -1,0 +1,29 @@
+<!doctype html>
+<!-- 25 Out_Of_Africa hm_l16_laetoli: chapter; Laetoli footprints kept in ash for 3.6 million years -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="tr.js"></script><script src="tr_draw.js"></script><script src="subscribe.js"></script>
+<script>
+  const Z = 3;
+  const T = (x) => Math.max(0, x - 206.1);
+  const { D, P, ash, count, ground, layer, line, say, steps, still, u } = TR;
+  still("R25", 0, T(209.3), { go: "push", dim: "half", by: "fade" });
+  still("L33", T(209.3), T(211.6), { go: "push", dim: "n", by: "stamp" });
+  still("R16", T(211.6), T(214.1), { go: "rise", dim: "e", by: "brush" });
+  still("L19", T(214.1), T(216.6), { go: "right", dim: "w", by: "bands" });
+  still("L34", T(216.6), T(218.3), { go: "push", dim: "n", by: "bed" });
+  still("L35", T(218.3), T(220.6), { go: "left", dim: "s", by: "crack" });
+  still("R16", T(220.6), T(222.4), { go: "fall", dim: "half", by: "brush", lum:.7  });
+  still("L33", T(222.4), T(225), { go: "rise", dim: "n", by: "brushL" });
+  still("R09", T(225), D, { go: "push", dim: "half", by: "bands" });
+  ash(100, .1);
+  layer("where I stopped", "THE *FOOTPRINTS*", .15, Z);
+  say({ big: "ONE _WALK_", tel: "నేను చదివి ఆగిపోయిన చోటు" }, T(209.4), T(211.5), "n", 17);
+  say({ tag: "Tanzania", big: "*LAETOLI*", tel: "లేటోలి అడుగుజాడలు" }, T(211.8), T(214), "e", 18);
+  count(3.6, "million years ago", T(214.3), T(216.5), { dec: 1, x: .07, y: .28, size: 34 });
+  say({ big: "LIKE WET *CEMENT*", tel: "తడి సిమెంట్ మీద నడిచినట్టు" }, T(216.8), T(218.2), "n", 14);
+  say({ big: "FRESH VOLCANIC *ASH*", tel: "అగ్నిపర్వత బూడిదపై" }, T(218.5), T(220.5), "s", 12);
+  steps([[.1, .9], [.3, .62], [.55, .5], [.9, .2]], T(220.6), T(222.4), { n: 11, run: 1.3, size: 13 });
+  say({ tag: "my view", big: "A SMALL WALK,|KEPT FOR _US_", tel: "ఒక చిన్న నడక, మన కోసం" }, T(222.6), T(224.9), "n", 12);
+  say({ big: "*WONDERFUL*", tel: "ఇది చాలా గొప్ప విషయం" }, T(225.2), null, "c", 20);
+  TR.done();
+</script></body></html>

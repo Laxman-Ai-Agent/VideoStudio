@@ -1,0 +1,22 @@
+<!doctype html>
+<!-- 25 Out_Of_Africa hm_l03_cousin: common ancestor explained: two cousins, one grandfather -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="tr.js"></script><script src="tr_draw.js"></script><script src="subscribe.js"></script>
+<script>
+  const Z = 0;
+  const T = (x) => Math.max(0, x - 22.15);
+  const { D, P, ash, fork, ground, line, say, still, u } = TR;
+  still("L05", T(22.15), T(24), { go: "push", dim: "half", by: "stamp" });
+  still("L03", T(24), T(27.2), { go: "drift", dim: "w", by: "brush" });
+  still("L04", T(27.2), T(29.3), { go: "push", dim: "w", by: "bed" });
+  still("R02", T(29.3), T(31.3), { go: "left", dim: "s", by: "brushL" });
+  still("L05", T(31.3), D, { go: "pull", dim: "half", by: "crack" });
+  ash(40);
+  say({ tag: "the name for it", big: "COMMON *ANCESTOR*", tel: "కామన్ యాన్సెస్టర్" }, T(22.3), T(23.9), "c", 15);
+  say({ big: "ONE OLD PARENT,|TWO *SPECIES*", tel: "రెండు వేర్వేరు జాతుల మూలం ఒకటే" }, T(24.2), T(27.1), "w", 12);
+  say({ tag: "think of it like this", big: "TWO COUSINS,|ONE _GRANDPA_", tel: "కజిన్స్‌కి ఒకే తాతయ్య" }, T(27.3), T(29.2), "w", 13);
+  say({ big: "BORN FROM A COUSIN? *NO*", tel: "కజిన్ తన కజిన్ నుండి పుట్టడు" }, T(29.4), T(31.2), "s", 12);
+  fork(T(31.3), T(31.9), null, { a: "COUSIN 1", b: "COUSIN 2", mid: .62, end: .27, gap: .3 });
+  say({ big: "SAME FAMILY,|OTHER *BRANCH*", tel: "ఒకే కుటుంబం, వేర్వేరు కొమ్మలు" }, T(32.75), null, "s", 9);
+  TR.done();
+</script></body></html>

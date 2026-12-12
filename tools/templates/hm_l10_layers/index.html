@@ -1,0 +1,28 @@
+<!doctype html>
+<!-- 25 Out_Of_Africa hm_l10_layers: chapter; how age is read: ash, lake mud, the newspaper pile -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="tr.js"></script><script src="tr_draw.js"></script><script src="subscribe.js"></script>
+<script>
+  const Z = 3;
+  const T = (x) => Math.max(0, x - 119.71);
+  const { D, P, ash, beds, ground, layer, line, say, still, u } = TR;
+  still("R37", 0, T(122.9), { go: "pull", dim: "half", by: "fade" });
+  still("R13", T(122.9), T(125.8), { go: "push", dim: "e", by: "stamp" });
+  still("R27", T(125.8), T(126.9), { go: "push", dim: "s", by: "crack" });
+  still("L19", T(126.9), T(128.1), { go: "right", dim: "w", by: "brush" });
+  still("R47", T(128.1), T(129.4), { go: "left", dim: "s", by: "bands" });
+  still("L20", T(129.4), T(131), { go: "push", dim: "half", by: "bed" });
+  still("L21", T(131), T(133.9), { go: "push", dim: "w", by: "brush" });
+  still("L20", T(133.9), T(136.8), { go: "hold", dim: "half", by: "crack", lum:.5  });
+  still("R08", T(136.8), D, { go: "right", dim: "half", by: "brushL", lum:.6 });
+  ash(90, .2);
+  layer("chapter four", "HOW *OLD?*", .15, Z);
+  say({ big: "WHO COUNTED|THE _YEARS?_", tel: "ఇన్ని లక్షల ఏళ్లు ఎలా లెక్కపెడతారు?" }, T(123.1), T(125.7), "e", 12);
+  say({ big: "VOLCANIC *ASH*", tel: "అగ్నిపర్వతాల బూడిద" }, T(126), T(128), "s", 15);
+  say({ big: "LAKE _MUD_", tel: "సరస్సు మట్టి" }, T(128.2), T(129.3), "s", 18);
+  beds(T(129.4), T(130.95), { run: 1.2, h: .09, y: .88, w: .5 });
+  say({ tag: "like your attic", big: "A PILE OF OLD|*NEWSPAPERS*", tel: "అటకపై పాత న్యూస్‌పేపర్ల కట్ట" }, T(131.2), T(133.8), "w", 12);
+  beds(T(133.9), null, { run: .8, h: .095, y: .87, w: .44, x: .4, old: [T(134.2), "oldest at the bottom"], fresh: [T(135.4), "newest on top"], find: [T(137.6), 2] });
+  say({ tel: "ఏ పొరలో దొరికిందో, అదే దాని వయసు" }, T(137.8), null, "n");
+  TR.done();
+</script></body></html>

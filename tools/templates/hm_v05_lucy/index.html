@@ -1,0 +1,22 @@
+<!doctype html>
+<!-- 25 Out_Of_Africa hm_v05_lucy: evidence in the ground: Lucy, Ethiopia 1974 -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="tr.js"></script><script src="tr_draw.js"></script><script src="subscribe.js"></script>
+<script>
+  const Z = 0;
+  const T = (x) => Math.max(0, x - 41.45);
+  const { D, P, ash, card, count, ground, line, say, still, u } = TR;
+  still("S08", T(41.45), T(43.6), { go: "push", dim: "s", by: "brush" });
+  still("R15", T(43.6), T(45.2), { go: "left", dim: "half", by: "bands" });
+  still("R13", T(45.2), T(48.1), { go: "push", dim: "s", by: "crack" });
+  still("R13", T(48.1), T(51), { go: "pull", dim: "half", by: "stamp", lum:.7  });
+  still("S07", T(51), D, { go: "right", dim: "s", by: "bed" });
+  ash(40);
+  say({ tag: "the evidence", big: "IN THE|*GROUND*", tel: "సాక్ష్యం నేలలోనే ఉంది" }, T(41.6), T(43.5), "s", 18);
+  count(1974, "Ethiopia", T(43.7), T(45.1), { start: 1900, y: .3, size: 34, raw: 1 });
+  say({ big: "HER NAME:|*LUCY*", tel: "లూసీ అస్థిపంజరం" }, T(45.4), T(48), "s", 20);
+  card("R12", .5, .38, .5, T(48.2), T(50.9), { name: "Lucy's bones", tilt: -2 });
+  say({ big: "_3.2_ MILLION|YEARS OLD", tel: "32 లక్షల ఏళ్ల క్రితం" }, T(48.6), T(50.9), "s", 12);
+  say({ big: "SHE *WALKED*", tel: "రెండు కాళ్లపై నడిచేది" }, T(51.1), null, "s", 16);
+  TR.done();
+</script></body></html>

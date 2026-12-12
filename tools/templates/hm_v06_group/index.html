@@ -1,0 +1,17 @@
+<!doctype html>
+<!-- 25 Out_Of_Africa hm_v06_group: a small group leaves Africa -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="tr.js"></script><script src="tr_draw.js"></script><script src="subscribe.js"></script>
+<script>
+  const Z = 0;
+  const T = (x) => Math.max(0, x - 52.4);
+  const { D, P, ash, ground, journey, line, say, still, u } = TR;
+  still("S09", T(52.4), T(54.2), { go: "push", dim: "s", by: "brush" });
+  journey("R41", T(54.2), T(59), [[T(54.2), 34, 8, 8.5], [T(58.6), 58, 16, 6.4]], [{ t: T(54.8), run: 3.4, pts: [[37, 2], [41, 9], [44, 14], [52, 18], [60, 23], [72, 21], [79, 15]], name: "a possible route", left: 1, dy: 12 }], { glide: 4 });
+  still("S12", T(58.95), D, { go: "rise", dim: "half", by: "bands" });
+  ash(45);
+  say({ big: "THEN THEY|*LEFT*", tel: "ఆ తర్వాత ప్రయాణం మొదలైంది" }, T(52.6), T(54.1), "s", 18);
+  say({ tag: "a small group", big: "70,000 TO|50,000 _YEARS_|AGO", tel: "70 నుండి 50 వేల ఏళ్ల క్రితం" }, T(54.4), T(58.8), "n", 13);
+  say({ big: "OUTSIDE AFRICA,|MOST ARE THEIR|*DESCENDANTS*", tel: "చాలామంది ఆ గుంపు వారసులే" }, T(59.1), null, "c", 12);
+  TR.done();
+</script></body></html>

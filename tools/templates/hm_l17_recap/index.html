@@ -1,0 +1,26 @@
+<!doctype html>
+<!-- 25 Out_Of_Africa hm_l17_recap: looking back: one branch of an old tree, kept alive by changing land, sent to the world -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="tr.js"></script><script src="tr_draw.js"></script><script src="subscribe.js"></script>
+<script>
+  const Z = 0;
+  const T = (x) => Math.max(0, x - 226.9);
+  const { D, P, ash, fork, ground, line, say, still, u } = TR;
+  still("L02", T(226.9), T(228.4), { go: "push", dim: "half", by: "brush" });
+  still("R01", T(228.4), T(230), { go: "pull", dim: "half", by: "crack", lum:.7  });
+  still("L05", T(230), T(233.4), { go: "push", dim: "half", by: "bands" });
+  still("L08", T(233.4), T(234.8), { go: "right", dim: "s", by: "bed" });
+  still("R46", T(234.8), T(236), { go: "left", dim: "w", by: "brush" });
+  still("L36", T(236), T(237.2), { go: "push", dim: "w", by: "brushL" });
+  still("L38", T(237.2), D, { go: "rise", dim: "n", by: "bands" });
+  ash(50);
+  say({ big: "LOOKING _BACK_", tel: "వెనక్కి తిరిగి చూస్తే" }, T(227), T(228.3), "c", 16);
+  say({ big: "*NOT* FROM APES", tel: "మనం కోతి నుండి కాదు" }, T(228.55), T(229.9), "c", 17);
+  fork(T(230), T(230.6), T(233.3), { a: "CHIMPANZEES", b: "US", mid: .66, end: .27, gap: .9 });
+  say({ tel: "ఒకే పూర్వీకుడి నుండి విడిపోయిన కొమ్మ" }, T(231.6), T(233.3), "s");
+  say({ big: "MOVING *LAND*", tel: "మారుతున్న నేల" }, T(233.6), T(234.7), "s", 17);
+  say({ big: "CHANGING|_CLIMATE_", tel: "మారుతున్న వాతావరణం" }, T(235), T(235.9), "w", 16);
+  say({ big: "THE BRANCH|*HELD*", tel: "కొమ్మను నిలబెట్టాయి" }, T(236.2), T(237.1), "w", 17);
+  say({ big: "TO THE WHOLE *WORLD*", tel: "ప్రపంచమంతా పంపించాయి" }, T(237.35), null, "n", 13);
+  TR.done();
+</script></body></html>

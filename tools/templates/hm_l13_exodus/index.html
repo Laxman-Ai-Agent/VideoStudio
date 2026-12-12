@@ -1,0 +1,26 @@
+<!doctype html>
+<!-- 25 Out_Of_Africa hm_l13_exodus: chapter; the small group leaves; earlier exits that did not last -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="tr.js"></script><script src="tr_draw.js"></script><script src="subscribe.js"></script>
+<script>
+  const Z = 3.2;
+  const T = (x) => Math.max(0, x - 163.61);
+  const { D, P, ash, ground, journey, layer, line, say, still, u } = TR;
+  still("R38", 0, T(167), { go: "drift", dim: "half", by: "fade" });
+  still("L32", T(167), T(168.8), { go: "push", dim: "w", by: "stamp" });
+  still("L25", T(168.8), T(171.4), { go: "right", dim: "n", by: "brush" });
+  still("L26", T(171.4), T(172.4), { go: "push", dim: "w", by: "bands" });
+  ash(50);
+  layer("chapter five", "THE BIG *JOURNEY*", .15, Z);
+  say({ tag: "genetics says", big: "IT IS IN|OUR _DNA_", tel: "జెనెటిక్స్ పరిశోధనల ప్రకారం" }, T(167.2), T(168.7), "w", 15);
+  say({ big: "70,000 TO *50,000*|YEARS AGO", tel: "70 వేల నుండి 50 వేల ఏళ్ల క్రితం" }, T(169), T(171.3), "n", 12);
+  say({ big: "A SMALL|*GROUP*", tel: "ఒక చిన్న గుంపు" }, T(171.55), T(172.5), "w", 17);
+  journey("R41", T(172.3), null, [[T(172.3), 36, 8, 3.4], [T(176.3), 62, 18, 2.1], [T(178.8), 32, 33, 5.2]], [
+    { t: T(172.6), run: 3.2, pts: [[38, 3], [41, 8], [43.3, 12.6], [50, 16], [58, 22], [68, 25], [76, 17], [81, 13]], size: 4.6, name: "a possible route", left: 1, dy: 9 },
+    { t: T(175), run: 1.6, pts: [[81, 13], [92, 21], [101, 14], [106, 0], [118, -8], [131, -13]], size: 4.2 },
+    { t: T(177.4), run: 1.2, pts: [[32, 22], [32.6, 27], [33.6, 30.4], [35, 32.7]], tone: P.sky, size: 4.4, name: "Misliya", dies: T(181) },
+    { t: T(178.9), run: 1.2, pts: [[35, 32.7], [36.4, 36.6], [30, 38.6], [26, 40.4], [22.4, 36.7]], tone: P.sky, size: 4.4, name: "Apidima", left: 1, dies: T(181) }], { glide: 2.4 });
+  say({ big: "OUTSIDE AFRICA, MOST ARE|THEIR *DESCENDANTS*", tel: "ఆఫ్రికా బయట ఉన్న చాలామంది ఆ గుంపు వారసులే" }, T(174.3), T(176.8), "s", 9);
+  say({ tag: "earlier attempts", big: "DID NOT *LAST*", tel: "ఎక్కువ కాలం నిలవలేదు" }, T(180.7), null, "s", 11);
+  TR.done();
+</script></body></html>

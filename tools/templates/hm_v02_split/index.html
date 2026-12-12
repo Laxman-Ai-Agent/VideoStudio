@@ -1,0 +1,19 @@
+<!doctype html>
+<!-- 25 Out_Of_Africa hm_v02_split: one ancestor in Africa, two roads -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="tr.js"></script><script src="tr_draw.js"></script><script src="subscribe.js"></script>
+<script>
+  const Z = 0;
+  const T = (x) => Math.max(0, x - 7.5);
+  const { D, P, ash, count, fork, ground, line, say, still, u } = TR;
+  still("R30", T(7.5), T(9.9), { go: "push", dim: "s", by: "ring", lum:1.1  });
+  still("S03", T(9.9), T(12.4), { go: "rise", dim: "s", by: "bed" });
+  still("S02", T(12.4), D, { go: "push", dim: "half", by: "brush" });
+  ash(40);
+  count(7, "million years ago", T(7.9), T(9.8), { start: 0, pre: "6 - ", y: .16, size: 26 });
+  say({ tel: "60 నుండి 70 లక్షల ఏళ్ల క్రితం, ఆఫ్రికా" }, T(8.1), T(9.8), "s");
+  say({ tag: "one ancestor", big: "*ONE*|FAMILY", tel: "ఒకే పూర్వీకుడు" }, T(10.1), T(12.3), "s", 19);
+  fork(T(12.4), T(13.2), null, { a: "CHIMPS", b: "HUMANS", mid: .64, end: .4, y: .95, gap: 1.9 });
+  say({ big: "TWO *ROADS*", tel: "రెండు దారులు" }, T(12.6), null, "n", 14);
+  TR.done();
+</script></body></html>

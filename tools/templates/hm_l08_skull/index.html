@@ -1,0 +1,29 @@
+<!doctype html>
+<!-- 25 Out_Of_Africa hm_l08_skull: chapter; Sahelanthropus from Chad, the hole under the skull, still argued -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="tr.js"></script><script src="tr_draw.js"></script><script src="subscribe.js"></script>
+<script>
+  const Z = 3;
+  const T = (x) => Math.max(0, x - 89.31);
+  const { D, P, ash, count, ground, layer, line, mark, say, still, u } = TR;
+  still("L17", 0, T(92.5), { go: "drift", dim: "half", by: "fade" });
+  still("L17", T(92.5), T(94.6), { go: "push", dim: "w", by: "stamp" });
+  still("L16", T(94.6), T(96.3), { go: "right", dim: "n", by: "bands" });
+  still("R10", T(96.3), T(98.5), { go: "push", dim: "e", by: "crack" });
+  still("R10", T(98.5), T(100.8), { go: "pull", dim: "e", by: "brush", lum:.8  });
+  still("L15", T(100.8), T(103.2), { go: "push", dim: "w", by: "bed" });
+  still("L12", T(103.2), T(105.6), { go: "right", dim: "s", by: "brush" });
+  still("R11", T(105.6), T(107.2), { go: "left", dim: "half", by: "bands", lum:.6  });
+  still("R10", T(107.2), D, { go: "push", dim: "half", by: "ring" });
+  ash(60);
+  layer("chapter three", "THE *EVIDENCE*", .15, Z);
+  say({ big: "*FOSSILS*|REMEMBER", tel: "సాక్ష్యం ఫాసిల్స్‌లో ఉంది" }, T(92.7), T(94.5), "w", 17);
+  say({ tag: "2001", big: "CHAD, _AFRICA_", tel: "చాడ్‌లో దొరికిన పుర్రె" }, T(94.8), T(96.2), "n", 15);
+  say({ big: "SAHELAN-|*THROPUS*", tel: "సహెలాంత్రోపస్" }, T(96.4), T(98.4), "e", 14);
+  count(7, "million years old, roughly", T(98.6), T(100.7), { x: .56, y: .3, size: 34 });
+  mark(.5, .5, 13, "spinal cord hole", T(101.7), T(103.1), .2, -.26);
+  say({ big: "THE HOLE IS|*UNDERNEATH*", tel: "వెన్నుపాము రంధ్రం కింద ఉంది" }, T(101), T(103.1), "sw", 11);
+  say({ big: "A HINT: IT STOOD *UPRIGHT*", tel: "నిటారుగా నడిచిందనే సూచన" }, T(103.4), T(105.5), "s", 11);
+  say({ tag: "but", big: "NOT EVERYONE|_AGREES_", tel: "శాస్త్రవేత్తలు అందరూ ఒప్పుకోలేదు" }, T(105.8), null, "c", 16);
+  TR.done();
+</script></body></html>

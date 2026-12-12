@@ -1,0 +1,23 @@
+<!doctype html>
+<!-- 25 Out_Of_Africa hm_l04_blanket: chapter; under East Africa; a blanket pulled from both sides -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="tr.js"></script><script src="tr_draw.js"></script><script src="subscribe.js"></script>
+<script>
+  const Z = 3.2;
+  const T = (x) => Math.max(0, x - 34.48);
+  const { D, P, ash, ground, layer, line, say, still, u } = TR;
+  still("R05", 0, T(37.9), { go: "drift", dim: "half", by: "fade" });
+  still("R04", T(37.9), T(40.2), { go: "right", dim: "s", by: "brush" });
+  still("R08", T(40.2), T(42.7), { go: "push", dim: "w", by: "bands" });
+  still("L06", T(42.7), T(46.7), { go: "push", dim: "s", by: "crack" });
+  still("L07", T(46.7), T(49.2), { go: "right", dim: "n", by: "bed" });
+  still("L07", T(49.2), D, { go: "push", dim: "n", by: "stamp", pos:0 });
+  ash(60);
+  layer("chapter one", "UNDER THE *GROUND*", .15, Z);
+  say({ tag: "where did it split?", big: "EAST *AFRICA*", tel: "ఆ కొమ్మలు విడిపోయిన చోటు" }, T(38), T(40.1), "sw", 15);
+  say({ big: "LOOK|_BELOW_", tel: "నేల కిందకు వెళ్దాం" }, T(40.4), T(42.6), "w", 18);
+  say({ tag: "imagine", big: "A THICK BLANKET,|PULLED *BOTH* WAYS", tel: "ఇద్దరు రెండు వైపుల నుండి లాగితే" }, T(43), T(46.6), "sw", 11);
+  say({ big: "_VALLEYS_ OPEN", tel: "మధ్యలో లోయలు" }, T(47), T(49.1), "n", 15);
+  say({ big: "*FOLDS* RISE", tel: "కొన్ని చోట్ల మడతలు పైకి" }, T(49.4), null, "n", 16);
+  TR.done();
+</script></body></html>

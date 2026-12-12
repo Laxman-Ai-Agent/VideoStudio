@@ -1,0 +1,13 @@
+{
+ "name": "hm_l11_tools",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 25 Out_Of_Africa; reuse only when the user asks",
+  "kit": "trail_kit"
+ },
+ "description": "stone tools: Lomekwi 3.3, Ethiopia 2.6 million years"
+}

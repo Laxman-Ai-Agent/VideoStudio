@@ -1,0 +1,13 @@
+{
+ "name": "hm_v03_cousin",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 25 Out_Of_Africa; reuse only when the user asks",
+  "kit": "trail_kit"
+ },
+ "description": "common ancestor = cousins with one grandfather"
+}

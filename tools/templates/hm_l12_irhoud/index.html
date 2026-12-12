@@ -1,0 +1,24 @@
+<!doctype html>
+<!-- 25 Out_Of_Africa hm_l12_irhoud: Jebel Irhoud: a modern face, an old brain shape -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="tr.js"></script><script src="tr_draw.js"></script><script src="subscribe.js"></script>
+<script>
+  const Z = 0;
+  const T = (x) => Math.max(0, x - 151.8);
+  const { D, P, ash, count, crania, ground, line, mark, say, still, u } = TR;
+  still("R28", T(151.8), T(154.4), { go: "push", dim: "half", by: "brush" });
+  still("L17", T(154.4), T(156.4), { go: "right", dim: "w", by: "bands" });
+  still("L24", T(156.4), T(157.8), { go: "left", dim: "w", by: "crack" });
+  still("L24", T(157.8), T(159.8), { go: "push", dim: "e", by: "bed", lum:1.1  });
+  still("R05", T(159.8), T(161.8), { go: "push", dim: "half", by: "brushL", lum:.5  });
+  still("R42", T(161.8), D, { go: "push", dim: "half", by: "crack", lum:1.5 });
+  ash(45);
+  mark(.13, .17, 5, "Morocco", T(152.8), T(154.3), .12, .14);
+  say({ tag: "2017", big: "JEBEL *IRHOUD*", tel: "మొరాకోలోని జెబెల్ ఇర్హౌడ్" }, T(152), T(154.3), "se", 13);
+  count(300000, "years old, roughly", T(154.6), T(157.7), { x: .07, y: .3, size: 25, max: .6 });
+  say({ big: "FACE:|_LIKE US_", tel: "ముఖం ఇప్పటి మనిషిలా" }, T(158), T(159.7), "e", 17);
+  crania(T(159.85), T(160.4), T(161.7), { x: .77, y: .44 });
+  say({ big: "BRAIN SHAPE:|*OLD*", tel: "మెదడు ఆకారం మాత్రం పాతది" }, T(159.95), T(161.7), "w", 15);
+  say({ big: "AND NOW...", tel: "ఇక పెద్ద ప్రయాణం" }, T(161.9), null, "c", 14);
+  TR.done();
+</script></body></html>

@@ -1,0 +1,29 @@
+<!doctype html>
+<!-- 25 Out_Of_Africa hm_l14_green: green Sahara opens the gate; the 2025 Nature study: they learned every climate first -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="tr.js"></script><script src="tr_draw.js"></script><script src="subscribe.js"></script>
+<script>
+  const Z = 0;
+  const T = (x) => Math.max(0, x - 182.4);
+  const { D, P, ash, ground, line, say, still, u } = TR;
+  still("R29", T(182.4), T(183.7), { go: "push", dim: "half", by: "crack" });
+  still("L27", T(183.7), T(185.1), { go: "right", dim: "w", by: "brush" });
+  still("R52", T(185.1), T(186.9), { go: "left", dim: "half", by: "bands" });
+  still("R28", T(186.9), T(189.2), { go: "push", dim: "half", by: "ring" });
+  still("L18", T(189.2), T(190.8), { go: "drift", dim: "w", by: "brushL" });
+  still("L11", T(190.8), T(191.9), { go: "right", dim: "w", by: "bed" });
+  still("L10", T(191.9), T(192.8), { go: "left", dim: "s", by: "brush" });
+  still("R29", T(192.8), T(193.6), { go: "right", dim: "s", by: "crack" });
+  still("L29", T(193.6), D, { go: "push", dim: "half", by: "bands" });
+  ash(40);
+  say({ big: "THE SAHARA WAS", tel: "సహారా ఎడారి" }, T(182.5), T(183.6), "c", 14);
+  say({ big: "_GREEN_", tel: "పచ్చగా మారిన కాలాలు" }, T(183.8), T(185), "w", 28);
+  say({ big: "THE ROADS *OPENED*", tel: "దారులు చాలాసార్లు తెరుచుకున్నాయి" }, T(185.2), T(186.8), "c", 13);
+  say({ tag: "Nature journal, 2025", big: "A NEW _STUDY_", tel: "నేచర్ జర్నల్ స్టడీ" }, T(187.1), T(189.1), "c", 16);
+  say({ big: "BEFORE|*LEAVING*", tel: "బయటికి వెళ్ళే ముందే" }, T(189.35), T(190.7), "w", 17);
+  say({ big: "DRY _PLAINS_" }, T(190.9), T(191.8), "w", 15);
+  say({ big: "WET _FOREST_" }, T(192), T(192.7), "s", 15);
+  say({ big: "HOT _DESERT_" }, T(192.9), T(193.5), "s", 15);
+  say({ big: "THEY LEARNED|*ALL* OF THEM", tel: "అన్నిట్లో బతకడం నేర్చుకున్నారు" }, T(193.7), null, "c", 14);
+  TR.done();
+</script></body></html>

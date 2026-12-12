@@ -1,0 +1,13 @@
+{
+ "name": "hm_l02_split",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 25 Out_Of_Africa; reuse only when the user asks",
+  "kit": "trail_kit"
+ },
+ "description": "six to seven million years ago, in Africa, one line becomes two"
+}

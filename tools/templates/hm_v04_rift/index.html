@@ -1,0 +1,25 @@
+<!doctype html>
+<!-- 25 Out_Of_Africa hm_v04_rift: why Africa: ground pulled apart, rain moves, forest breaks, walking helps -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="tr.js"></script><script src="tr_draw.js"></script><script src="subscribe.js"></script>
+<script>
+  const Z = 0;
+  const T = (x) => Math.max(0, x - 26.0);
+  const { D, P, ash, gap, ground, line, say, still, u } = TR;
+  still("R30", T(26), T(28.5), { go: "push", dim: "s", by: "ring", lum:1.1  });
+  still("S05", T(28.5), T(30.9), { go: "fall", dim: "half", by: "crack" });
+  still("R46", T(30.9), T(32.7), { go: "push", dim: "half", by: "bed", lum:.8  });
+  still("R26", T(32.7), T(34.2), { go: "left", dim: "n", by: "brush" });
+  still("S06", T(34.2), T(37), { go: "rise", dim: "n", by: "bands" });
+  still("R44", T(37), T(38.6), { go: "push", dim: "n", by: "brushL" });
+  still("S07", T(38.6), D, { go: "left", dim: "s", by: "bed" });
+  ash(45);
+  say({ tag: "the question", big: "WHY|*AFRICA?*", tel: "ఆఫ్రికాలోనే ఎందుకు?" }, T(26.1), T(28.3), "s", 20);
+  say({ big: "THE GROUND|MOVED *APART*", tel: "నేల పొరలు దూరం జరిగాయి" }, T(28.7), T(30.8), "n", 14);
+  say({ big: "MOUNTAINS|_ROSE_", tel: "కొండలు పైకి లేచాయి" }, T(31), T(32.5), "n", 17);
+  say({ big: "THE _RAIN_|CHANGED", tel: "వర్షం తీరు మారింది" }, T(32.8), T(34.1), "n", 16);
+  say({ big: "FOREST TO|*GRASSLAND*", tel: "అడవుల మధ్య పచ్చిక మైదానాలు" }, T(34.4), T(36.8), "n", 15);
+  gap(.6, .25, .8, T(37.1), T(38.5), "trees far apart");
+  say({ tag: "an idea, not proof", big: "WALK ON|*TWO* LEGS", tel: "రెండు కాళ్లపై నడక ఉపయోగపడిందా?" }, T(38.7), null, "s", 17);
+  TR.done();
+</script></body></html>
