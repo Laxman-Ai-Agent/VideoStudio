@@ -1,0 +1,21 @@
+<!doctype html>
+<!-- 24 Burj_Khalifa bj_l15_limit: a thousand metres? Jeddah Tower, unfinished; nobody knows the limit -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="pk.js"></script><script src="pk_wind.js"></script><script src="subscribe.js"></script>
+<script>
+  const PZ = [[47.27, 3], [74.72, 3], [117.39, 3], [162.74, 3], [192.97, 3.2], [230.71, 3], [317.74, 2.6]], Z = 0, T = (x) => Math.max(0, x + PZ.reduce((a, [p, n]) => a + (p <= x + .001 ? n : 0), 0) - 272.2);
+  const { alti, count, end, host, pal, sand, shot, time, title } = PK;
+  shot("L27", T(254.0), T(255.6), { cam: "rise", dark: "b", cut: "steps" });
+  shot("L30", T(255.6), T(257.5), { cam: "push", dark: "b", cut: "zoom" });
+  shot("R26", T(257.5), T(259.0), { cam: "rise", dark: "b", cut: "lift" });
+  shot("R50", T(259.0), T(260.0), { cam: "push", dark: "b", cut: "steps2" });
+  shot("R51", T(260.0), T(261.6), { cam: "rise", dark: "b", cut: "zoom" });
+  shot("L18", T(261.6), end, { cam: "push", dark: "m", cut: "lift", dim:.6 });
+  sand(1.4);
+  alti(828, 1000, T(254.2), T(257.4), 2.4);
+  count(1000, T(254.6), T(257.4), { u: "METRES?", x: .06, y: .5, size: 40, from: 828 });
+  title("Saudi Arabia", ["JEDDAH", "<b>TOWER</b>"], "జెద్దా టవర్", T(257.7), T(259.7), "lb", 19);
+  title("", "NOT <b>FINISHED</b>", "ఇంకా పూర్తి కాలేదు", T(259.9), T(261.5), "lb", 17);
+  title("how high can it go?", "NOBODY <i>KNOWS YET</i>", "ఇప్పటికీ పూర్తిగా పరీక్షించలేదు", T(261.8), null, "cm", 16);
+  PK.close();
+</script></body></html>

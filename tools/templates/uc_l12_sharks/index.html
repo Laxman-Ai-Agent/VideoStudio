@@ -1,0 +1,24 @@
+<!doctype html>
+<!-- 23 Undersea_Cables uc_l12_sharks: true, but: Canary Islands, 1,900 m down, and a sliver of the total -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="tk.js"></script><script src="tk_line.js"></script><script src="subscribe.js"></script>
+<script>
+  const PZ = [[45.31, 3.2], [74.26, 3], [128.73, 3], [163.85, 3], [195.32, 3], [220.75, 3.4], [288.98, 5.0]], Z = 0, T = (x) => Math.max(0, x + PZ.reduce((a, [p, n]) => a + (p <= x + .001 ? n : 0), 0) - 194.3);
+  const { INK, LEN, deck, figure, film, pin, plate, q, tally, water, words } = TK;
+  plate("L18", T(182.1), T(184.1), { cam: "in", dark: "l", cut: "hit" });
+  plate("R39", T(184.1), T(186.0), { cam: "in", dark: "l", cut: "flare" });
+  plate("L05", T(186.0), T(187.6), { cam: "down", dark: "all", cut: "sink", lum:.6  });
+  plate("L31", T(187.6), T(190.0), { cam: "in", dark: "l", cut: "focus" });
+  plate("R04", T(190.0), T(191.3), { cam: "in", dark: "r", cut: "pull", pos:"30% 40%"  });
+  plate("L09", T(191.3), T(192.2), { cam: "in", dark: "r", cut: "hit" });
+  plate("R31", T(192.2), LEN, { cam: "west", dark: "all", cut: "sink", lum:.55 });
+  water();
+  words({ h: "THE BITES WERE <b>REAL</b>", e: "కరిచిన సంఘటనలు నిజమే" }, T(182.2), T(184.0), "bl", 13);
+  pin(.5, .45, -.16, -.2, "Canary Islands", T(184.6), T(186.0));
+  words({ k: "early 1980s", h: "<b>NEAR AFRICA</b>" }, T(184.3), T(185.9), "bl", 12);
+  figure(1900, "M DEEP", T(186.2), T(189.9), { y: .34, size: 32, dur: 1.6 });
+  words({ h: "NEW <b>DESIGN</b>", e: "ఆ తర్వాత డిజైన్ మార్చారు" }, T(190.2), T(192.0), "rh", 14);
+  tally(T(192.3) - 1.2, null, [.06, .56, .88, .3]);
+  words({ k: "of all faults", h: "SHARKS: A <b>SLIVER</b>", e: "సొరచేపల వాటా చాలా చిన్నది" }, T(192.5), null, "tl", 16);
+  TK.end();
+</script></body></html>

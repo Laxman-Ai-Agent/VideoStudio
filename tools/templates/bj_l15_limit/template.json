@@ -1,0 +1,13 @@
+{
+ "name": "bj_l15_limit",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 24 Burj_Khalifa; reuse only when the user asks",
+  "kit": "plinth_kit"
+ },
+ "description": "a thousand metres? Jeddah Tower, unfinished; nobody knows the limit"
+}

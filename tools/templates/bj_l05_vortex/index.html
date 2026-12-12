@@ -1,0 +1,22 @@
+<!doctype html>
+<!-- 24 Burj_Khalifa bj_l05_vortex: streamlines pass a round tower, whirls leave it left, right, left, and push it sideways -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="pk.js"></script><script src="pk_wind.js"></script><script src="subscribe.js"></script>
+<script>
+  const PZ = [[47.27, 3], [74.72, 3], [117.39, 3], [162.74, 3], [192.97, 3.2], [230.71, 3], [317.74, 2.6]], Z = 0, T = (x) => Math.max(0, x + PZ.reduce((a, [p, n]) => a + (p <= x + .001 ? n : 0), 0) - 62.6);
+  const { end, host, pal, shot, time, title, wind } = PK;
+  shot("R20", T(59.6), T(65.9), { cam: "push", dark: "m", cut: "steps", dim:.6  });
+  shot("L26", T(65.9), T(69.1), { cam: "rise", dark: "m", cut: "zoom", dim:.55  });
+  shot("R44", T(69.1), T(70.6), { cam: "orbit", dark: "b", cut: "lift" });
+  shot("R45", T(70.6), T(71.9), { cam: "push", dark: "b", cut: "zoom" });
+  shot("R46", T(71.9), T(73.2), { cam: "right", dark: "b", cut: "steps2" });
+  shot("L04", T(73.2), end, { cam: "push", dark: "b", cut: "lift" });
+  wind(T(59.6), T(65.9), { x: .28, r: 12 });
+  title("seen from above", "WIND HITS THE <b>TOWER</b>", "గాలి భవనాన్ని తాకినప్పుడు", T(59.8), T(62.6), "lt", 10);
+  title("behind it", "LEFT. <i>RIGHT.</i> LEFT.", "సుడులు ఒకసారి ఇటు, ఒకసారి అటు", T(62.9), T(65.8), "lt", 12);
+  wind(T(65.9), T(69.0), { x: .28, r: 12, arrow: true });
+  title("in one rhythm", "IT GETS <b>PUSHED</b>", "లయలో పక్కకు నెడుతూ ఊపుతాయి", T(66.1), T(68.9), "lt", 12);
+  title("real clouds behind an island", "<b>VORTICES</b>", "వోర్టిసెస్", T(69.3), T(71.8), "lb", 22);
+  title("", "SMALL <i>WHIRLWINDS</i>", "చిన్న గాలి సుడిగుండాలు", T(72.0), null, "lb", 14);
+  PK.close();
+</script></body></html>

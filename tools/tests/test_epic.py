@@ -66,3 +66,11 @@ def test_sfx_cues_are_laid_at_scene_starts():
     out = lay_cues(bed, [(1.0, "war_drum_hit"), (2.0, "unknown")])
     assert out.shape == bed.shape and np.abs(out[:, :SR]).max() == 0 and np.abs(out[:, SR:SR * 2]).max() > .1
     assert all(np.isfinite(f(SR)).all() and len(f(SR)) > SR // 2 for f in CUES.values())
+
+
+def test_scene_cues_play_at_their_exact_time(tmp_path):
+    from pipeline.assemble import sfx_cues
+    d = tmp_path / "sfx" / "bell"
+    d.mkdir(parents=True)
+    (d / "b.wav").write_bytes(b"x")
+    assert sfx_cues([(1, 10.0, "motion_graphic", {"cues": [[2.5, "bell"], [3, "missing"]]})], tmp_path) == [(12.5, d / "b.wav")]

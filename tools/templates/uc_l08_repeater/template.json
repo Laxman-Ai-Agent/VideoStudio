@@ -1,0 +1,13 @@
+{
+ "name": "uc_l08_repeater",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 23 Undersea_Cables; reuse only when the user asks",
+  "kit": "tether_kit"
+ },
+ "description": "a beam that dies with distance, three repeaters lift it, 10,000 volts from the beach"
+}

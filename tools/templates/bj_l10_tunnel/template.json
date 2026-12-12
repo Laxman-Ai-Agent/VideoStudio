@@ -1,0 +1,13 @@
+{
+ "name": "bj_l10_tunnel",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 24 Burj_Khalifa; reuse only when the user asks",
+  "kit": "plinth_kit"
+ },
+ "description": "two years in a Canadian wind tunnel; the final height fixed after work began"
+}

@@ -1,0 +1,38 @@
+<!doctype html>
+<!-- 23 Undersea_Cables uc_l13_repair: silent title in the storm; locate, grab, splice; under 70 ships, 45 days -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="tk.js"></script><script src="tk_line.js"></script><script src="subscribe.js"></script>
+<script>
+  const PZ = [[45.31, 3.2], [74.26, 3], [128.73, 3], [163.85, 3], [195.32, 3], [220.75, 3.4], [288.98, 5.0]], Z = 3, T = (x) => Math.max(0, x + PZ.reduce((a, [p, n]) => a + (p <= x + .001 ? n : 0), 0) - 207.52);
+  const { INK, LEN, chapter, deck, figure, film, fleet, pin, plate, q, wait, water, words } = TK;
+  plate("R41", 0, Z * .5, { cam: "in", dark: "all", cut: "open" });
+  plate("L22", Z * .5, T(195.5), { cam: "in", dark: "all", cut: "flare" });
+  plate("L22", T(195.5), T(197.2), { cam: "out", dark: "b", cut: "hit" });
+  plate("L31", T(197.2), T(198.8), { cam: "down", dark: "l", cut: "sink" });
+  plate("R40", T(198.8), T(200.5), { cam: "in", dark: "b", cut: "hit" });
+  plate("L32", T(200.5), T(202.0), { cam: "in", dark: "b", cut: "pull" });
+  plate("L29", T(202.0), T(203.4), { cam: "in", dark: "all", cut: "focus", lum:.7  });
+  plate("R14", T(203.4), T(204.8), { cam: "in", dark: "t", cut: "hit" });
+  plate("L19", T(204.8), T(206.1), { cam: "in", dark: "l", cut: "sink" });
+  plate("L20", T(206.1), T(207.6), { cam: "in", dark: "l", cut: "hit" });
+  plate("R20", T(207.6), T(208.5), { cam: "east", dark: "b", cut: "pull" });
+  plate("L33", T(208.5), T(209.8), { cam: "in", dark: "b", cut: "reel" });
+  plate("L21", T(209.8), T(211.2), { cam: "in", dark: "r", cut: "hit" });
+  plate("R38", T(211.2), T(212.3), { cam: "in", dark: "l", cut: "pull" });
+  plate("L12", T(212.3), T(213.9), { cam: "in", dark: "b", cut: "sink" });
+  plate("R15", T(213.9), T(217.6), { cam: "in", dark: "all", cut: "focus", lum:.45  });
+  plate("R40", T(217.6), LEN, { cam: "west", dark: "all", cut: "hit", lum:.4 });
+  water();
+  chapter("thousands of metres down", "HOW DO YOU <b>FIX IT?</b>", 0, Z);
+  words({ h: "A CUT ON THE <u>SEA FLOOR</u>", e: "అడుగున తెగిన తీగను ఎలా?" }, T(195.7), T(200.3), "bl", 12);
+  words({ k: "step 1", h: "FIND THE <b>FAULT</b>", e: "లోపం ఎక్కడ ఉందో కనిపెడుతుంది" }, T(200.6), T(203.2), "bl", 15);
+  pin(.62, .62, .12, -.2, "fault here", T(202.2), T(203.3), INK.alarm);
+  words({ k: "step 2", h: "<b>GRAPNEL</b>", e: "కొక్కెం లాంటి గ్రాప్నెల్" }, T(203.5), T(206.0), "bl", 16);
+  words({ h: "OR A <b>ROBOT</b>", e: "నీటి అడుగున పనిచేసే రోబో" }, T(206.2), T(208.4), "bl", 16);
+  words({ k: "step 3", h: "CUT. <b>JOIN.</b> LOWER.", e: "కొత్త కేబుల్ అతికించి మళ్లీ నీళ్లలోకి" }, T(209.9), T(213.7), "bl", 14);
+  figure(70, "SHIPS", T(214.2), T(217.4), { y: .1, size: 30, pre: "< ", v0: 99, tone: INK.buoy });
+  fleet(T(214.3), T(217.5), [.08, .46, .84, .42]);
+  words({ k: "before the repair even starts", h: "<u>45 DAYS</u>", e: "సగటున నెలన్నర" }, T(217.8), null, "lh", 18);
+  wait(T(217.9), null, [.52, .16, .42, .66], 2);
+  TK.end();
+</script></body></html>

@@ -1,0 +1,21 @@
+<!doctype html>
+<!-- 24 Burj_Khalifa bj_l08_stool: a three-legged stool on rough ground; views and shade -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="pk.js"></script><script src="pk_wind.js"></script><script src="subscribe.js"></script>
+<script>
+  const PZ = [[47.27, 3], [74.72, 3], [117.39, 3], [162.74, 3], [192.97, 3.2], [230.71, 3], [317.74, 2.6]], Z = 0, T = (x) => Math.max(0, x + PZ.reduce((a, [p, n]) => a + (p <= x + .001 ? n : 0), 0) - 110.0);
+  const { end, host, pal, sand, shot, time, title } = PK;
+  shot("L07", T(104.0), T(105.7), { cam: "push", dark: "b", cut: "lift" });
+  shot("R60", T(105.7), T(107.9), { cam: "orbit", dark: "l", cut: "zoom" });
+  shot("L25", T(107.9), T(110.4), { cam: "rise", dark: "b", cut: "steps" });
+  shot("L24", T(110.4), T(112.0), { cam: "push", dark: "b", cut: "lift" });
+  shot("R43", T(112.0), T(114.0), { cam: "right", dark: "b", cut: "zoom" });
+  shot("L28", T(114.0), T(115.6), { cam: "rise", dark: "b", cut: "steps2" });
+  shot("L23", T(115.6), end, { cam: "left", dark: "b", cut: "lift" });
+  sand(.6);
+  title("same idea at home", ["THREE LEGS", "<b>NEVER WOBBLE</b>"], "ఎగుడుదిగుడు నేల మీద కూడా కదలదు", T(104.2), T(107.8), "lb", 13);
+  title("", ["THREE WINGS", "<i>HOLD IT TIGHT</i>"], "భవనాన్ని బలంగా పట్టుకుంటాయి", T(108.1), T(110.2), "lb", 13);
+  title("bonus 1", "A <b>VIEW</b> FOR EVERYONE", "ప్రతి ఇంటికీ బయటి వ్యూ", T(110.6), T(113.8), "lb", 13);
+  title("bonus 2", "WINGS GIVE <i>SHADE</i>", "ఒక రెక్క ఇంకో రెక్కకు నీడ", T(114.2), null, "lb", 13);
+  PK.close();
+</script></body></html>

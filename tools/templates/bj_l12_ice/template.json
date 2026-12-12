@@ -1,0 +1,13 @@
+{
+ "name": "bj_l12_ice",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 24 Burj_Khalifa; reuse only when the user asks",
+  "kit": "plinth_kit"
+ },
+ "description": "silence, then the reveal: ice; 45 degrees, night pours, curd in the fridge"
+}

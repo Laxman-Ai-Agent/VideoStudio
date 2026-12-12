@@ -1,0 +1,13 @@
+{
+ "name": "uc_l01_phone",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 23 Undersea_Cables; reuse only when the user asks",
+  "kit": "tether_kit"
+ },
+ "description": "from the phone up to the satellites, then down through the sea to one black line"
+}

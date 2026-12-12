@@ -47,6 +47,6 @@ def test_apply_shifts_audio_words_scenes_and_reapplies(tmp_path):
 def test_music_swell_in_the_mix(monkeypatch):
     monkeypatch.setattr("pipeline.assemble.loudness", lambda f: -20.0)
     e = swell_expr([(1.0, 4.0), (6.0, 8.0)])
-    assert e.startswith("1+1.500*max(clip(") and "(t-6.0)/0.6" in e
+    assert e.startswith("1+3.000*max(clip(") and "(t-6.0)/0.6" in e
     _, graph = mix_graph(-14.0, 10.0, __import__("pathlib").Path(__file__), [], [(1.0, 4.0)])
-    assert "volume='1+1.500*clip(" in graph and ":eval=frame[mus]" in graph
+    assert "volume='1+3.000*clip(" in graph and ":eval=frame[mus]" in graph

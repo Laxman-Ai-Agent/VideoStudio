@@ -1,0 +1,24 @@
+<!doctype html>
+<!-- 23 Undersea_Cables uc_l17_weak: opinion: the weak point is the small fleet; question, subscribe and bell press -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="tk.js"></script><script src="tk_line.js"></script><script src="subscribe.js"></script>
+<script>
+  const PZ = [[45.31, 3.2], [74.26, 3], [128.73, 3], [163.85, 3], [195.32, 3], [220.75, 3.4], [288.98, 5.0]], Z = 0, T = (x) => Math.max(0, x + PZ.reduce((a, [p, n]) => a + (p <= x + .001 ? n : 0), 0) - 297.7);
+  const { INK, LEN, deck, film, fleet, plate, q, water, words } = TK;
+  plate("L09", T(279.1), T(280.6), { cam: "in", dark: "b", cut: "hit" });
+  plate("L03", T(280.6), T(282.3), { cam: "east", dark: "b", cut: "pull" });
+  plate("R03", T(282.3), T(283.9), { cam: "in", dark: "b", cut: "hit" });
+  plate("R15", T(283.9), T(285.2), { cam: "in", dark: "all", cut: "focus", lum:.45  });
+  plate("R23", T(285.2), T(286.2), { cam: "in", dark: "all", cut: "sink", lum:.7  });
+  plate("L22", T(286.2), T(287.0), { cam: "in", dark: "b", cut: "hit" });
+  plate("R40", T(287.0), T(288.9), { cam: "in", dark: "all", cut: "pull", lum:.45  });
+  plate("L34", T(288.9), LEN, { cam: "in", dark: "all", cut: "flare", lum:.7 });
+  water();
+  words({ k: "my view", h: "THE CABLE IS <b>NOT</b> WEAK", e: "అసలు బలహీనత తీగలు కాదు" }, T(279.3), T(282.2), "bl", 13);
+  words({ h: "THE <u>FLEET</u> IS", e: "బాగుచేసే ఓడలు చాలా తక్కువ" }, T(282.4), T(283.8), "bl", 16);
+  fleet(T(283.9), T(285.2), [.08, .3, .84, .46], .5);
+  words({ h: "MANY CUTS <u>AT ONCE?</u>", e: "ఒకేసారి చాలా తీగలు తెగితే?" }, T(285.4), T(286.9), "bl", 14);
+  words({ h: "45 DAYS OF <u>SILENCE</u>", e: "నెలన్నర ఎదురుచూపే అసలు సమస్య" }, T(287.1), T(288.8), "c", 15);
+  WKSub(deck, film, T(288.9) + .1, { y: .56, text: "ఇలాంటి మరిన్ని నిజాల కోసం" });
+  TK.end();
+</script></body></html>

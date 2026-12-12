@@ -16,7 +16,7 @@ MUSIC_UNDER, SFX_UNDER, POP_UNDER = 12.0, 10.0, 16.0  # LU below the narration b
 IMPACT_UNDER = 12.0  # sub drop at a documentary pause: felt, under the music swell (tools/sfx_gen.py makes them)
 # user 2026-12-03: music was inaudible at 18 LU + ratio 8; now low but heard under speech
 DUCK = "sidechaincompress=threshold=0.05:ratio=3:attack=30:release=500"
-SWELL = 2.5  # x music level in a documentary pause (+8 dB: "music rises", user 2026-12-03)
+SWELL = 4.0  # x music level in a documentary pause (+12 dB = narration level; user 2026-12-12: text without voice -> strong music)
 POP_GAP = 1.5  # s: at most one data pop per 1.5 s, none near a cut
 AUDIO_EXT = {".mp3", ".wav", ".m4a", ".aac", ".ogg", ".flac"}
 SFX_LEAD = 0.15  # a whoosh starts slightly before the cut
@@ -96,6 +96,8 @@ def sfx_cues(scenes: list[tuple[int, float, str, dict]], library: Path,
     for k, (a, _) in enumerate(pauses):
         if f := pick("impact", k):
             cues.append((a + 0.05, f))
+    for sid, start, _, params in scenes:  # exact cues of a written scene: params.cues = [[seconds in the scene, "click" | "bell" | "impact" ...]]
+        cues += [(start + float(t), f) for t, kind in params.get("cues", []) if (f := pick(kind, 0))]
     last = -POP_GAP
     for sid, start, _, params in scenes:
         html = templates / str(params.get("code")) / "index.html" if templates and params.get("code") else None
@@ -139,7 +141,7 @@ def mix_graph(narration_lufs: float | None, length: float, music: Path | None,
     first = 2 + (1 if music else 0)
     for i, (t, f) in enumerate(sfx):
         inputs += ["-i", str(f)]
-        under = {"pop": POP_UNDER, "impact": IMPACT_UNDER}.get(f.parent.name, SFX_UNDER)
+        under = {"pop": POP_UNDER, "impact": IMPACT_UNDER, "click": 4.0, "bell": 7.0}.get(f.parent.name, SFX_UNDER)
         parts.append(f"[{first + i}:a]aresample=48000,volume={_gain(base - under, f)}dB,"
                      f"adelay={int(t * 1000)}:all=1[s{i}]")
         mixin.append(f"[s{i}]")

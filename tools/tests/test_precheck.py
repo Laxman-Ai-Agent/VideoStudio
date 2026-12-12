@@ -62,7 +62,7 @@ def test_sfx_gen_makes_original_sounds_once(tmp_path):
     import sfx_gen
     from scipy.io import wavfile
     made = sfx_gen.write(tmp_path)
-    assert {f.parent.name for f in made} == {"whoosh", "pop", "impact", "click"} and len(made) == 17
+    assert {f.parent.name for f in made} == {"whoosh", "pop", "impact", "click", "bell"} and len(made) == 19
     sr, a = wavfile.read(made[0])
     assert sr == 48000 and a.shape[1] == 2 and 0.5 < abs(a).max() / 32767 < 0.75
     assert sfx_gen.write(tmp_path) == []  # never overwrites

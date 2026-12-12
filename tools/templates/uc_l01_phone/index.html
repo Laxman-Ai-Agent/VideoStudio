@@ -1,0 +1,25 @@
+<!doctype html>
+<!-- 23 Undersea_Cables uc_l01_phone: from the phone up to the satellites, then down through the sea to one black line -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="tk.js"></script><script src="tk_line.js"></script><script src="subscribe.js"></script>
+<script>
+  const PZ = [[45.31, 3.2], [74.26, 3], [128.73, 3], [163.85, 3], [195.32, 3], [220.75, 3.4], [288.98, 5.0]], Z = 0, T = (x) => Math.max(0, x + PZ.reduce((a, [p, n]) => a + (p <= x + .001 ? n : 0), 0) - 0);
+  const { INK, LEN, deck, film, jolt, plate, pulse, q, water, words } = TK;
+  plate("L01", 0, T(1.4), { cam: "in", dark: "r", cut: "open" });
+  plate("R34", T(1.4), T(2.7), { cam: "east", dark: "r", cut: "pull", pos:"50% 100%"  });
+  plate("L02", T(2.7), T(4.2), { cam: "out", dark: "b", cut: "flare" });
+  plate("R45", T(4.2), T(5.6), { cam: "west", dark: "b", cut: "hit" });
+  plate("L05", T(5.6), T(7.2), { cam: "down", dark: "t", cut: "sink" });
+  plate("L29", T(7.2), T(8.9), { cam: "in", cut: "focus" });
+  plate("L03", T(8.9), T(11.4), { cam: "east", dark: "t", cut: "sink" });
+  plate("L04", T(11.4), LEN, { cam: "in", dark: "no", cut: "flare" });
+  water();
+  words({ k: "you press play", h: "WHERE IS IT <b>COMING FROM?</b>", e: "ఈ వీడియో ఎక్కడి నుంచి వస్తోంది?" }, .25, T(2.55), "rh", 9);
+  words({ h: "THE <u>SKY?</u>", e: "శాటిలైట్స్ నుంచా?" }, T(2.8), T(5.4), "bl", 17);
+  jolt(T(5.6), INK.glow);
+  words({ h: "NO. LOOK <b>DOWN</b>" }, T(5.75), T(8.7), "tc", 16);
+  pulse([[-.05, .62], [.2, .7], [.45, .64], [.7, .74], [1.05, .66]], T(8.9), T(11.4), { n: 8 });
+  words({ k: "the sea floor", h: "ONE LINE IN THE <b>DARK</b>", e: "సముద్రం అడుగున వేసిన తీగలు" }, T(9.1), T(11.3), "tl", 12);
+  words({ h: "<b>LIGHT</b> UNDER THE OCEAN" }, T(11.5), null, "c", 13);
+  TK.end();
+</script></body></html>

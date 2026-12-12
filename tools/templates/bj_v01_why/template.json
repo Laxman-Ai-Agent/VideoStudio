@@ -1,0 +1,13 @@
+{
+ "name": "bj_v01_why",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 24 Burj_Khalifa; reuse only when the user asks",
+  "kit": "plinth_kit"
+ },
+ "description": "828 metres against the desert wind; the answer is a letter"
+}

@@ -1,0 +1,13 @@
+{
+ "name": "uc_l15_baltic",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 23 Undersea_Cables; reuse only when the user asks",
+  "kit": "tether_kit"
+ },
+ "description": "the Baltic from space, two sides split the frame, no clear proof"
+}

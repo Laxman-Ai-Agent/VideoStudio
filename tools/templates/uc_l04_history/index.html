@@ -1,0 +1,32 @@
+<!doctype html>
+<!-- 23 Undersea_Cables uc_l04_history: silent title over the storm painting; 1858 fails, 1866 works -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="tk.js"></script><script src="tk_line.js"></script><script src="subscribe.js"></script>
+<script>
+  const PZ = [[45.31, 3.2], [74.26, 3], [128.73, 3], [163.85, 3], [195.32, 3], [220.75, 3.4], [288.98, 5.0]], Z = 3.2, T = (x) => Math.max(0, x + PZ.reduce((a, [p, n]) => a + (p <= x + .001 ? n : 0), 0) - 45.31);
+  const { INK, LEN, chapter, deck, figure, film, jolt, plate, q, water, words } = TK;
+  plate("R13", 0, Z * .45, { cam: "in", dark: "all", cut: "open" });
+  plate("R08", Z * .45, T(45.4), { cam: "east", dark: "all", cut: "flare" });
+  plate("R10", T(45.4), T(46.8), { cam: "west", dark: "b", cut: "hit" });
+  plate("R09", T(46.8), T(47.9), { cam: "in", dark: "b", cut: "pull" });
+  plate("R05", T(47.9), T(49.6), { cam: "east", dark: "b", cut: "hit" });
+  plate("L35", T(49.6), T(51.2), { cam: "in", dark: "b", cut: "sink" });
+  plate("R11", T(51.2), T(52.6), { cam: "in", dark: "t", cut: "hit" });
+  plate("R47", T(52.6), T(53.9), { cam: "out", dark: "l", cut: "pull" });
+  plate("R12", T(53.9), T(55.3), { cam: "in", dark: "l", cut: "focus" });
+  plate("R43", T(55.3), T(56.6), { cam: "in", dark: "all", cut: "hit", lum:.7  });
+  plate("R09", T(56.6), T(58.2), { cam: "west", dark: "b", cut: "flare" });
+  plate("R07", T(58.2), T(59.4), { cam: "in", dark: "b", cut: "reel" });
+  plate("R10", T(59.4), LEN, { cam: "out", dark: "b", cut: "hit" });
+  water(30);
+  chapter("the first wire", "<b>1858</b>", 0, Z);
+  words({ k: "timeline", h: "A STORY OF <b>168</b> YEARS" }, T(45.5), T(47.8), "bl", 12);
+  figure(1858, "", T(48.0), T(51.0), { plain: true, v0: 1700, size: 34, x: .05, y: .36 });
+  words({ e: "అట్లాంటిక్ అడుగున మొదటి టెలిగ్రాఫ్ కేబుల్" }, T(49.6), T(52.4), "bl");
+  words({ k: "dot . dash . dot", h: "MESSAGES BY <b>WIRE</b>" }, T(52.6), T(53.8), "bl", 12);
+  jolt(T(55.2));
+  words({ h: "DEAD IN <u>WEEKS</u>", e: "కొన్ని వారాలకే ఆగిపోయింది" }, T(54.0), T(56.4), "lh", 15);
+  figure(1866, "", T(56.8), T(59.2), { plain: true, v0: 1858, size: 34, x: .05, y: .36 });
+  words({ h: "THIS ONE <b>WORKED</b>", e: "సక్సెస్‌ఫుల్‌గా పనిచేసింది" }, T(59.4), null, "bl", 15);
+  TK.end();
+</script></body></html>

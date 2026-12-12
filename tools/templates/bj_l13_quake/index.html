@@ -1,0 +1,23 @@
+<!doctype html>
+<!-- 24 Burj_Khalifa bj_l13_quake: the doubt: an earthquake; low to moderate zone, tested anyway, the concrete core -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="pk.js"></script><script src="pk_wind.js"></script><script src="subscribe.js"></script>
+<script>
+  const PZ = [[47.27, 3], [74.72, 3], [117.39, 3], [162.74, 3], [192.97, 3.2], [230.71, 3], [317.74, 2.6]], Z = 0, T = (x) => Math.max(0, x + PZ.reduce((a, [p, n]) => a + (p <= x + .001 ? n : 0), 0) - 232.1);
+  const { end, host, pal, quake, shake, shot, time, title } = PK;
+  shot("R62", T(216.9), T(218.5), { cam: "orbit", dark: "b", cut: "steps" });
+  shot("L17", T(218.5), T(220.4), { cam: "push", dark: "b", cut: "zoom" });
+  shot("R15", T(220.4), T(222.2), { cam: "push", dark: "b", cut: "lift" });
+  shot("R34", T(222.2), T(223.5), { cam: "left", dark: "b", cut: "steps2" });
+  shot("R29", T(223.5), T(226.2), { cam: "right", dark: "m", cut: "zoom", dim:.6  });
+  shot("L12", T(226.2), T(227.8), { cam: "rise", dark: "b", cut: "lift" });
+  shot("L19", T(227.8), T(229.1), { cam: "rise", dark: "b", cut: "steps" });
+  shot("R32", T(229.1), end, { cam: "push", dark: "b", cut: "zoom" });
+  shake(T(218.6), T(220.2), 1);
+  title("a doubt", "IF THE <b>EARTH</b> SHAKES?", "మరి భూకంపం వస్తే?", T(217.1), T(220.2), "lb", 14);
+  title("Dubai", ["LOW TO", "<i>MODERATE</i> ZONE"], "తక్కువ నుంచి మధ్యస్థ స్థాయి", T(220.6), T(223.3), "lb", 14);
+  quake(T(223.5), T(226.1), .5);
+  title("still", "TESTED FOR <b>QUAKES</b>", "భూకంప పరీక్షలు కూడా చేశారు", T(223.7), T(226.0), "lb", 13);
+  title("the protection", ["A STRONG", "<b>CONCRETE CORE</b>"], "బలమైన కాంక్రీట్ కోర్", T(226.4), null, "lb", 14);
+  PK.close();
+</script></body></html>

@@ -1,0 +1,26 @@
+<!doctype html>
+<!-- 23 Undersea_Cables uc_l09_ship: silent title with the ship; tanks full of coiled cable; paying out over the stern -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="tk.js"></script><script src="tk_line.js"></script><script src="subscribe.js"></script>
+<script>
+  const PZ = [[45.31, 3.2], [74.26, 3], [128.73, 3], [163.85, 3], [195.32, 3], [220.75, 3.4], [288.98, 5.0]], Z = 3, T = (x) => Math.max(0, x + PZ.reduce((a, [p, n]) => a + (p <= x + .001 ? n : 0), 0) - 134.93);
+  const { INK, LEN, chapter, deck, film, plate, q, water, words } = TK;
+  plate("R01", 0, Z * .5, { cam: "in", dark: "all", cut: "open" });
+  plate("L12", Z * .5, T(128.8), { cam: "out", dark: "all", cut: "flare" });
+  plate("R03", T(128.8), T(130.4), { cam: "east", dark: "b", cut: "hit" });
+  plate("L32", T(130.4), T(131.7), { cam: "in", dark: "b", cut: "pull" });
+  plate("R02", T(131.7), T(133.4), { cam: "west", dark: "t", cut: "hit" });
+  plate("L13", T(133.4), T(135.0), { cam: "in", dark: "l", cut: "sink" });
+  plate("R06", T(135.0), T(136.7), { cam: "in", dark: "l", cut: "hit" });
+  plate("R01", T(136.7), T(138.4), { cam: "west", dark: "b", cut: "reel" });
+  plate("R41", T(138.4), T(140.4), { cam: "in", dark: "b", cut: "focus" });
+  plate("L12", T(140.4), T(142.0), { cam: "in", dark: "l", cut: "hit" });
+  plate("R07", T(142.0), LEN, { cam: "in", dark: "r", cut: "pull" });
+  water();
+  chapter("step by step", "LAYING THE <b>LINE</b>", 0, Z);
+  words({ k: "step 1", h: "CABLE <b>SHIPS</b>", e: "ప్రత్యేకమైన కేబుల్ షిప్స్" }, T(129.0), T(133.2), "bl", 16);
+  words({ h: "GIANT <b>TANKS</b>", e: "చుట్టలుగా నింపుతారు" }, T(133.5), T(136.6), "bl", 16);
+  words({ k: "step 2", h: "A FEW KM AN <b>HOUR</b>", e: "నెమ్మదిగా వెళ్తూ" }, T(136.8), T(140.2), "bl", 13);
+  words({ h: "DOWN IT <b>GOES</b>", e: "వెనక నుంచి సముద్రంలోకి" }, T(140.5), null, "bl", 15);
+  TK.end();
+</script></body></html>

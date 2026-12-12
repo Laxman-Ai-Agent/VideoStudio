@@ -1,0 +1,34 @@
+<!doctype html>
+<!-- 24 Burj_Khalifa bj_l11_pit: silent level title in the pit; raft, 192 piles, 43 metres, concrete to 156, steel spire, 606 m pump -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="pk.js"></script><script src="pk_wind.js"></script><script src="subscribe.js"></script>
+<script>
+  const PZ = [[47.27, 3], [74.72, 3], [117.39, 3], [162.74, 3], [192.97, 3.2], [230.71, 3], [317.74, 2.6]], Z = 3, T = (x) => Math.max(0, x + PZ.reduce((a, [p, n]) => a + (p <= x + .001 ? n : 0), 0) - 171.74);
+  const { alti, count, end, host, level, pal, piles, sand, shot, thump, time, title } = PK;
+  shot("R08", 0, Z * .5, { cam: "drop", dark: "m", cut: "dusk" });
+  shot("L10", Z * .5, T(163.1), { cam: "push", dark: "m", cut: "zoom" });
+  shot("L11", T(163.1), T(165.0), { cam: "push", dark: "b", cut: "lift" });
+  shot("R02", T(165.0), T(167.0), { cam: "orbit", dark: "b", cut: "steps" });
+  shot("L10", T(167.0), T(182.3), { cam: "drop", dark: "m", cut: "zoom", dim:.45  });
+  shot("R07", T(182.3), T(184.0), { cam: "rise", dark: "b", cut: "steps2" });
+  shot("R09", T(184.0), T(186.1), { cam: "push", dark: "b", cut: "lift" });
+  shot("L22", T(186.1), T(188.1), { cam: "rise", dark: "b", cut: "zoom" });
+  shot("L20", T(188.1), T(190.3), { cam: "push", dark: "l", cut: "steps" });
+  shot("R17", T(190.3), end, { cam: "right", dark: "b", cut: "lift" });
+  sand(.5);
+  level("04", "now go under the ground", ["UNDER", "<b>YOUR FEET</b>"], Z);
+  alti(0, -50, T(163.3), T(177.0), 9);
+  count(3.7, T(165.2), T(168.9), { u: "M THICK", x: .06, y: .46, size: 42, d: 1 });
+  title("", "", "ఒక భారీ కాంక్రీట్ స్లాబ్", T(167.0), T(168.9), "lb");
+  piles(T(167.2), T(182.2), T(167.4), T(169.4));
+  count(192, T(169.6), T(172.6), { u: "PILES", x: .06, y: .5, size: 40 });
+  title("each one", ["1.5 M WIDE", "<b>43 M DEEP</b>"], "లోతు దాదాపు నలభై మూడు మీటర్లు", T(172.9), T(177.6), "lm", 13);
+  title("that is", ["A <b>14-FLOOR</b>", "BUILDING, BURIED"], "పద్నాలుగు అంతస్తుల భవనం అంత లోతు", T(178.0), T(182.1), "lm", 10);
+  count(156, T(182.6), T(185.9), { u: "FLOORS OF CONCRETE", x: .06, y: .5, size: 32 });
+  alti(0, 606, T(182.6), T(191.0), 6);
+  title("on top", "A <i>STEEL</i> SPIRE", "దాని పైన స్టీల్ శిఖరం", T(186.3), T(187.9), "lb", 15);
+  count(606, T(188.3), T(191.0), { u: "M, PUMPED UP", x: .06, y: .46, size: 38 });
+  thump(T(191.3));
+  title("at that time", "WORLD <b>RECORD</b>", "ప్రపంచ రికార్డ్", T(191.3), null, "lb", 18);
+  PK.close();
+</script></body></html>

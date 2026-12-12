@@ -1,0 +1,13 @@
+{
+ "name": "uc_v01_notsky",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 23 Undersea_Cables; reuse only when the user asks",
+  "kit": "tether_kit"
+ },
+ "description": "phone, satellite crossed out, the line on the sea floor, 99 percent"
+}

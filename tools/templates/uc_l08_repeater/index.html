@@ -1,0 +1,22 @@
+<!doctype html>
+<!-- 23 Undersea_Cables uc_l08_repeater: a beam that dies with distance, three repeaters lift it, 10,000 volts from the beach -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="tk.js"></script><script src="tk_line.js"></script><script src="subscribe.js"></script>
+<script>
+  const PZ = [[45.31, 3.2], [74.26, 3], [128.73, 3], [163.85, 3], [195.32, 3], [220.75, 3.4], [288.98, 5.0]], Z = 0, T = (x) => Math.max(0, x + PZ.reduce((a, [p, n]) => a + (p <= x + .001 ? n : 0), 0) - 118.9);
+  const { INK, LEN, deck, fade, figure, film, jolt, plate, q, water, words } = TK;
+  plate("L29", T(112.7), T(121.0), { cam: "in", dark: "all", cut: "sink", lum:.45  });
+  plate("L16", T(121.0), T(124.4), { cam: "in", dark: "l", cut: "hit" });
+  plate("L27", T(124.4), T(126.0), { cam: "east", dark: "l", cut: "pull" });
+  plate("L36", T(126.0), LEN, { cam: "in", dark: "l", cut: "flare" });
+  water(40);
+  fade(T(112.9), T(120.9), [T(117.4), T(118.7), T(119.9)], .6);
+  words({ k: "thousands of km", h: "DOES THE LIGHT <u>FADE?</u>", e: "వెలుగు మసకబారదా?" }, T(113.0), T(115.6), "tl", 13);
+  words({ h: "<u>YES.</u>", e: "కచ్చితంగా మసకబారుతుంది" }, T(115.7), T(117.1), "tl", 20);
+  words({ k: "a boost every", h: "50 - 100 <b>KM</b>", e: "ప్రతి 50 నుంచి 100 కిలోమీటర్లకు" }, T(117.3), T(120.9), "tl", 18);
+  words({ k: "makes the light strong again", h: "THE <b>REPEATER</b>", e: "రిపీటర్" }, T(121.1), T(124.2), "bl", 18);
+  words({ h: "POWER FROM THE <b>SHORE</b>", e: "తీరం నుంచే కరెంట్" }, T(124.5), T(125.9), "bl", 13);
+  jolt(T(126.1), INK.glow);
+  figure(10000, "VOLTS", T(126.2), null, { x: .05, y: .34, size: 32, dur: .9 });
+  TK.end();
+</script></body></html>

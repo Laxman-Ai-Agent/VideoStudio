@@ -1,0 +1,13 @@
+{
+ "name": "uc_l04_history",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 23 Undersea_Cables; reuse only when the user asks",
+  "kit": "tether_kit"
+ },
+ "description": "silent title over the storm painting; 1858 fails, 1866 works"
+}

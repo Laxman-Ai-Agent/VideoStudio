@@ -1,0 +1,21 @@
+<!doctype html>
+<!-- 24 Burj_Khalifa bj_l07_core: six-sided core, three wings lean on each other: the buttressed core -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="pk.js"></script><script src="pk_wind.js"></script><script src="subscribe.js"></script>
+<script>
+  const PZ = [[47.27, 3], [74.72, 3], [117.39, 3], [162.74, 3], [192.97, 3.2], [230.71, 3], [317.74, 2.6]], Z = 0, T = (x) => Math.max(0, x + PZ.reduce((a, [p, n]) => a + (p <= x + .001 ? n : 0), 0) - 93.0);
+  const { end, host, pal, plan, shot, thump, time, title } = PK;
+  shot("L19", T(87.0), T(92.6), { cam: "rise", dark: "m", cut: "steps", dim:.5  });
+  shot("R03", T(92.6), T(95.7), { cam: "push", dark: "m", cut: "zoom", dim:.45  });
+  shot("R62", T(95.7), T(97.8), { cam: "orbit", dark: "b", cut: "lift" });
+  shot("L19", T(97.8), end, { cam: "back", dark: "m", cut: "steps2", dim:.45 });
+  plan(T(87.0), T(95.6), T(87.2), T(90.0), T(92.8), { x: .72, r: 36 });
+  title("in the middle", ["SIX-SIDED", "<b>CORE</b>"], "ఆరు పక్కలున్న బలమైన కోర్", T(87.2), T(89.8), "lm", 14);
+  title("around it", ["THREE", "<i>WINGS</i>"], "మూడు వైపులా మూడు రెక్కలు", T(90.0), T(92.5), "lm", 18);
+  title("every wing", ["HOLDS THE", "<b>OTHER TWO</b>"], "మిగతా రెండు రెక్కలకు ఆసరా", T(92.8), T(95.5), "lm", 13);
+  thump(T(95.8));
+  title("the name of this design", ["BUTTRESSED", "<b>CORE</b>"], "బట్రెస్డ్ కోర్", T(95.8), T(97.7), "lb", 18);
+  plan(T(98.2), null, T(98.2), T(98.4), T(99.6), { x: .72, r: 36 });
+  title("wings support wings", ["THE CORE", "<i>STANDS FIRM</i>"], "మధ్య స్తంభం బలంగా నిలుస్తుంది", T(98.6), null, "lm", 13);
+  PK.close();
+</script></body></html>

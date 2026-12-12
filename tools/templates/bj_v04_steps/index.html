@@ -1,0 +1,17 @@
+<!doctype html>
+<!-- 24 Burj_Khalifa bj_v04_steps: setbacks; a new width at every height; the whirls cannot line up -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="pk.js"></script><script src="pk_wind.js"></script><script src="subscribe.js"></script>
+<script>
+  const PZ = [[69.34, 3.2]], Z = 0, T = (x) => Math.max(0, x + PZ.reduce((a, [p, n]) => a + (p <= x + .001 ? n : 0), 0) - 26.5);
+  const { end, host, pal, shot, time, title, tower } = PK;
+  shot("S05", T(26.5), T(28.0), { cam: "rise", dark: "b", cut: "steps" });
+  shot("S01", T(28.0), T(30.9), { cam: "push", dark: "m", cut: "zoom", dim:.45  });
+  shot("R33", T(30.9), T(34.0), { cam: "right", dark: "m", cut: "lift", dim:.45  });
+  shot("R56", T(34.0), end, { cam: "push", dark: "m", cut: "steps2", dim:.45 });
+  title("going up", ["IT STEPS", "<b>BACK</b>"], "మెలిక మెట్ల లాగా తగ్గుతాయి", T(26.7), T(30.8), "cb", 22);
+  tower(T(28.0), T(37.0), T(28.1), T(31.0), { x: .5, y0: .64, h: .54, w: 24, d: 2.6 });
+  title("every height", ["A NEW", "<i>WIDTH</i>"], "వేరే వెడల్పు ఎదురవుతుంది", T(31.1), T(33.8), "cb", 24);
+  title("the swirls", ["CANNOT", "<b>TEAM UP</b>"], "కలిసి ఊపలేవు", T(34.1), null, "cb", 22);
+  PK.close();
+</script></body></html>

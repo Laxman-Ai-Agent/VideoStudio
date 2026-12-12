@@ -57,6 +57,11 @@ def sounds() -> dict[str, list[tuple[str, np.ndarray]]]:
         out["impact"].append((f"gen_impact_sub_{k + 1}.wav", tone(d, f0, f1, d / 3, 0.35, 40 + k)))
     for k, f0 in enumerate([2800, 3600, 2200]):
         out["click"].append((f"gen_tick_{k + 1}.wav", tone(0.05, f0, f0 * 0.8, 0.008, 0.05, 50 + k)))
+    ring = sum(a * np.pad(tone(1.6, f, f, d, 0.02, 60 + i), ((int(o * SR), int((0.14 - o) * SR)), (0, 0)))  # two quick strikes
+               for o in (0.0, 0.14) for i, (f, a, d) in enumerate([(1568, 1, .42), (3136, .45, .3), (4710, .22, .16), (2350, .3, .35)]))
+    out["bell"] = [("gen_bell_1.wav", ring)]
+    press = np.concatenate([tone(0.07, 1900, 700, 0.010, 0.6, 70), tone(0.09, 1300, 500, 0.012, 0.35, 71)])
+    out["click"].insert(0, ("gen_button_press.wav", press))
     return out
 
 

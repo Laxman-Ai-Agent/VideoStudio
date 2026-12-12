@@ -1,0 +1,21 @@
+<!doctype html>
+<!-- 24 Burj_Khalifa bj_v01_why: 828 metres against the desert wind; the answer is a letter -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="pk.js"></script><script src="pk_wind.js"></script><script src="subscribe.js"></script>
+<script>
+  const PZ = [[69.34, 3.2]], Z = 0, T = (x) => Math.max(0, x + PZ.reduce((a, [p, n]) => a + (p <= x + .001 ? n : 0), 0) - 0);
+  const { alti, count, end, host, pal, sand, shot, thump, time, title } = PK;
+  shot("S01", 0, T(1.2), { cam: "rise", dark: "b", cut: "dusk" });
+  shot("S09", T(1.2), T(3.1), { cam: "push", dark: "b", cut: "steps" });
+  shot("R55", T(3.1), T(4.0), { cam: "left", dark: "b", cut: "zoom" });
+  shot("S02", T(4.0), T(4.8), { cam: "push", dark: "b", cut: "lift" });
+  shot("S10", T(4.8), T(6.3), { cam: "rise", dark: "b", cut: "steps2" });
+  shot("S03", T(6.3), end, { cam: "orbit", dark: "b", cut: "zoom" });
+  sand(1.6);
+  count(828, .15, T(3.0), { u: "M", y: .6, size: 46, t: 1.2 });
+  alti(0, 828, T(.3), T(3.0), 1.8);
+  title("desert wind", ["WHY NO", "<b>SWAY?</b>"], "ఎందుకు ఊగిపోదు?", T(3.2), T(6.2), "cb", 23);
+  thump(T(6.3));
+  title("the answer", ["IT IS A", "<b>Y</b>"], "వై ఆకారం", T(6.4), null, "cb", 28);
+  PK.close();
+</script></body></html>

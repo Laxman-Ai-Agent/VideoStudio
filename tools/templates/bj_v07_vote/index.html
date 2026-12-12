@@ -1,0 +1,20 @@
+<!doctype html>
+<!-- 24 Burj_Khalifa bj_v07_vote: shape or ball, comment, follow with subscribe and bell press -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="pk.js"></script><script src="pk_wind.js"></script><script src="subscribe.js"></script>
+<script>
+  const PZ = [[69.34, 3.2]], Z = 0, T = (x) => Math.max(0, x + PZ.reduce((a, [p, n]) => a + (p <= x + .001 ? n : 0), 0) - 62.5);
+  const { end, half, host, pal, sand, shot, time, title } = PK;
+  shot("R33", T(62.5), T(66.2), { cam: "push", dark: "m", cut: "dusk", dim:.5  });
+  shot("R36", T(66.2), T(67.2), { cam: "push", dark: "m", cut: "zoom", dim:.6  });
+  shot("S10", T(67.2), T(69.0), { cam: "rise", dark: "m", cut: "steps", dim:.6  });
+  shot("R40", T(69.0), end, { cam: "push", dark: "m", cut: "zoom", dim:.55 });
+  sand(1.2);
+  half("S05", "l", T(62.5), T(66.1), { cam: "rise" });
+  title("", ["SMART", "<i>SHAPE?</i>"], "తెలివైన ఆకారమా?", T(62.7), T(66.0), "Lm", 17);
+  half("S08", "r", T(64.1), T(66.1), { cam: "push" });
+  title("", ["HEAVY", "<b>BALL?</b>"], "బరువైన స్టీల్ బంతా?", T(64.3), T(66.0), "Rm", 17);
+  title("", "<b>COMMENT</b>", "కామెంట్‌లో చెప్పండి", T(66.3), T(67.1), "cm", 24);
+  WKSub(host, time, T(67.3), { y: .5, text: "టెక్ వింతల కోసం" });
+  PK.close();
+</script></body></html>

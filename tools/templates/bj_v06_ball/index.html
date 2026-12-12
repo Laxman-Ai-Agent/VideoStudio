@@ -1,0 +1,21 @@
+<!doctype html>
+<!-- 24 Burj_Khalifa bj_v06_ball: Taipei 101 swings a 660-tonne ball; the Burj just turns the wind -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="pk.js"></script><script src="pk_wind.js"></script><script src="subscribe.js"></script>
+<script>
+  const PZ = [[69.34, 3.2]], Z = 0, T = (x) => Math.max(0, x + PZ.reduce((a, [p, n]) => a + (p <= x + .001 ? n : 0), 0) - 50.9);
+  const { count, damper, end, host, pal, shot, time, title } = PK;
+  shot("R48", T(50.9), T(52.4), { cam: "rise", dark: "b", cut: "steps" });
+  shot("R22", T(52.4), T(54.4), { cam: "push", dark: "b", cut: "zoom" });
+  shot("S08", T(54.4), T(56.4), { cam: "push", dark: "b", cut: "lift" });
+  shot("R25", T(56.4), T(58.1), { cam: "rise", dark: "m", cut: "steps2", dim:.45  });
+  shot("S09", T(58.1), T(59.8), { cam: "push", dark: "b", cut: "zoom" });
+  shot("S10", T(59.8), T(60.8), { cam: "rise", dark: "b", cut: "steps" });
+  shot("S01", T(60.8), end, { cam: "push", dark: "b", cut: "lift" });
+  title("Taiwan", ["TAIPEI", "<b>101</b>"], "తైపీ వన్ ఓ వన్", T(51.1), T(53.0), "cb", 26);
+  count(660, T(53.2), T(56.2), { u: "T", y: .64, size: 46 });
+  damper(T(56.4), T(58.1), T(56.5), { x: .5, h: .7 });
+  title("", ["DOES NOT", "<b>FIGHT</b>"], "గాలితో పోరాడదు", T(58.3), T(60.6), "cb", 24);
+  title("", ["TURNS THE", "<i>WIND</i>"], "గాలి దారిని మారుస్తుంది", T(60.9), null, "cb", 23);
+  PK.close();
+</script></body></html>

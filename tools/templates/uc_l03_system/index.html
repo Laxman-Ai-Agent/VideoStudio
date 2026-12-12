@@ -1,0 +1,28 @@
+<!doctype html>
+<!-- 23 Undersea_Cables uc_l03_system: the routes light up over the night Earth; three questions on three pictures; the ship -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="tk.js"></script><script src="tk_line.js"></script><script src="subscribe.js"></script>
+<script>
+  const PZ = [[45.31, 3.2], [74.26, 3], [128.73, 3], [163.85, 3], [195.32, 3], [220.75, 3.4], [288.98, 5.0]], Z = 0, T = (x) => Math.max(0, x + PZ.reduce((a, [p, n]) => a + (p <= x + .001 ? n : 0), 0) - 26.7);
+  const { INK, LEN, deck, figure, film, plate, q, water, words, world } = TK;
+  world("R23", 0, T(30.5), [[-74, 40, -9, 39, T(26.9)], [-5, 50, -70, 43, T(27.2)], [72.8, 19, 43, 12, T(27.5)], [43, 12, 32, 30, T(27.8)], [32, 30, 5, 43, T(28.1)], [80, 13, 104, 1, T(28.4)], [104, 1, 114, 22, T(28.7)], [114, 22, 140, 35, T(29.0)], [140, 35, 179, 42, T(29.3)], [-38, -4, -9, 38, T(29.6)]], [40, 22, 1.5], [10, 18, 1.18]);
+  plate("L34", T(30.5), T(32.6), { cam: "in", dark: "l", cut: "flare" });
+  plate("R30", T(32.6), T(34.5), { cam: "west", dark: "b", cut: "hit" });
+  plate("L12", T(34.5), T(36.0), { cam: "in", dark: "b", cut: "pull" });
+  plate("R17", T(36.0), T(37.7), { cam: "down", dark: "l", cut: "focus" });
+  plate("L07", T(37.7), T(39.1), { cam: "in", dark: "l", cut: "hit" });
+  plate("L04", T(39.1), T(40.6), { cam: "out", dark: "b", cut: "flare" });
+  plate("L22", T(40.6), T(42.2), { cam: "in", dark: "l", cut: "hit" });
+  plate("R01", T(42.2), T(43.9), { cam: "east", dark: "b", cut: "sink" });
+  plate("L32", T(43.9), LEN, { cam: "in", dark: "no", cut: "pull" });
+  water();
+  figure(600, "+ SYSTEMS", T(28.7), T(30.4), { y: .62, size: 24 });
+  figure(1400000, "KM", T(30.7), T(34.3), { y: .3, size: 27, x: .05 });
+  words({ e: "దాదాపు పద్నాలుగు లక్షల కిలోమీటర్లు" }, T(31.6), T(34.3), "bl");
+  words({ k: "question 1", h: "HOW IS IT <b>LAID?</b>", e: "అంత లోతులో ఎలా వేస్తారు?" }, T(34.7), T(37.5), "bl", 14);
+  words({ k: "question 2", h: "HOW DOES <b>GLASS</b> CARRY VIDEO?", e: "గాజు దారం వీడియోను ఎలా మోస్తుంది?" }, T(37.9), T(40.4), "bl", 12);
+  words({ k: "question 3", h: "AND IF IT <u>SNAPS?</u>", e: "తీగ తెగిపోతే?" }, T(40.7), T(42.1), "bl", 14);
+  words({ h: "COME <b>ABOARD</b>", e: "ఓడతో పాటు ప్రయాణిద్దాం" }, T(42.3), T(45.2), "tl", 14);
+  WKSub(deck, film, T(42.3), { y: .84, size: .72, k: .72, bg: false, until: T(45.25) });
+  TK.end();
+</script></body></html>

@@ -1,0 +1,31 @@
+<!doctype html>
+<!-- 24 Burj_Khalifa bj_l14_ball: silent level title; shape on one side, the 660-tonne ball on the other, then how it works -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="pk.js"></script><script src="pk_wind.js"></script><script src="subscribe.js"></script>
+<script>
+  const PZ = [[47.27, 3], [74.72, 3], [117.39, 3], [162.74, 3], [192.97, 3.2], [230.71, 3], [317.74, 2.6]], Z = 3, T = (x) => Math.max(0, x + PZ.reduce((a, [p, n]) => a + (p <= x + .001 ? n : 0), 0) - 245.91);
+  const { count, damper, end, half, host, level, pal, sand, shot, time, title } = PK;
+  shot("R25", 0, Z * .5, { cam: "rise", dark: "m", cut: "dusk" });
+  shot("R01", Z * .5, T(231.0), { cam: "push", dark: "m", cut: "zoom" });
+  shot("R48", T(231.0), T(233.0), { cam: "rise", dark: "b", cut: "lift" });
+  shot("R41", T(233.0), T(241.3), { cam: "push", dark: "m", cut: "steps", dim:.5  });
+  shot("R49", T(241.3), T(243.2), { cam: "push", dark: "b", cut: "zoom" });
+  shot("R25", T(243.2), T(244.5), { cam: "rise", dark: "b", cut: "lift" });
+  shot("R21", T(244.5), T(246.2), { cam: "push", dark: "b", cut: "steps2" });
+  shot("R22", T(246.2), T(247.8), { cam: "right", dark: "b", cut: "zoom" });
+  shot("R23", T(247.8), T(249.8), { cam: "left", dark: "b", cut: "lift" });
+  shot("R48", T(249.8), end, { cam: "rise", dark: "m", cut: "steps", dim:.45 });
+  sand(.5);
+  level("06", "two ways to stop a sway", ["SHAPE <i>OR</i>", "<b>WEIGHT?</b>"], Z);
+  title("in the whole world", "ONLY <b>TWO</b> MAIN WAYS", "ప్రధానంగా రెండు దారులు", T(231.2), T(234.6), "lb", 13);
+  half("L27", "l", T(234.8), T(241.3), { cam: "rise" });
+  title("SOM, Bill Baker", "<i>SHAPE</i>", "ఆకారమే గాలిని కంట్రోల్ చేయాలి", T(235.0), T(241.2), "Lm", 18);
+  half("R22", "r", T(239.2), T(241.3), { cam: "push", dim: .45 });
+  title("", "NO MACHINE", "బరువైన యంత్రం అవసరం లేదు", T(239.4), T(241.2), "Rm", 10);
+  title("Taiwan", "TAIPEI <b>101</b>", "తైపీ వన్ ఓ వన్", T(241.5), T(244.3), "lb", 19);
+  count(660, T(244.6), T(247.6), { u: "TONNES", x: .06, y: .52, size: 42 });
+  title("its name", ["TUNED MASS", "<b>DAMPER</b>"], "ట్యూన్డ్ మాస్ డ్యాంపర్", T(248.0), T(249.7), "lb", 16);
+  damper(T(249.8), null, T(250.8), { x: .72 });
+  title("it swings", ["THE <b>OTHER</b>", "WAY"], "ఎదురుగా ఊగి కదలికలను తగ్గిస్తుంది", T(250.0), null, "lm", 17);
+  PK.close();
+</script></body></html>

@@ -1,0 +1,28 @@
+<!doctype html>
+<!-- 24 Burj_Khalifa bj_l04_enemy: silent level title in the storm; not the earthquake, the wind -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="pk.js"></script><script src="pk_wind.js"></script><script src="subscribe.js"></script>
+<script>
+  const PZ = [[47.27, 3], [74.72, 3], [117.39, 3], [162.74, 3], [192.97, 3.2], [230.71, 3], [317.74, 2.6]], Z = 3, T = (x) => Math.max(0, x + PZ.reduce((a, [p, n]) => a + (p <= x + .001 ? n : 0), 0) - 47.27);
+  const { end, host, level, pal, quake, sand, shake, shot, thump, time, title } = PK;
+  shot("R64", 0, Z * .5, { cam: "push", dark: "m", cut: "dusk" });
+  shot("R55", Z * .5, T(47.5), { cam: "left", dark: "m", cut: "zoom" });
+  shot("R37", T(47.5), T(49.4), { cam: "rise", dark: "b", cut: "lift" });
+  shot("L20", T(49.4), T(51.7), { cam: "push", dark: "b", cut: "steps" });
+  shot("R29", T(51.7), T(53.3), { cam: "right", dark: "b", cut: "zoom" });
+  shot("L06", T(53.3), T(54.8), { cam: "push", dark: "l", cut: "steps2" });
+  shot("L30", T(54.8), T(56.2), { cam: "orbit", dark: "b", cut: "lift" });
+  shot("R54", T(56.2), T(58.4), { cam: "left", dark: "b", cut: "zoom" });
+  shot("L17", T(58.4), end, { cam: "push", dark: "m", cut: "tilt" });
+  sand(2);
+  level("01", "every tall tower has one", ["THE REAL", "<b>ENEMY</b>"], Z);
+  title("who is it?", "NOT WHAT YOU <b>THINK</b>", "అసలు శత్రువు ఎవరు?", T(47.7), T(51.5), "lb", 13);
+  quake(T(51.7), T(53.3), .36);
+  shake(T(51.8), T(52.9), .7);
+  title("most people say", "<b>EARTHQUAKE</b>", "భూకంపం", T(51.8), T(53.2), "lb", 17);
+  title("Bill Baker's answer", "TOWERS ARE SHAPED BY", "ఎత్తైన టవర్స్‌ని నిర్ణయించేది", T(53.5), T(56.0), "lb", 10);
+  thump(T(56.8));
+  title("", "<i>WIND</i>", "గాలి", T(56.8), T(58.3), "lb", 42);
+  title("", "NOT QUAKES", "భూకంపాలు కాదు", T(58.5), null, "cm", 18);
+  PK.close();
+</script></body></html>

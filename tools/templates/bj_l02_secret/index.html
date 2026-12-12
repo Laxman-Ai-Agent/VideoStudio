@@ -1,0 +1,27 @@
+<!doctype html>
+<!-- 24 Burj_Khalifa bj_l02_secret: 163 floors, 4 January 2010, a secret ingredient in the concrete, the engineer's notes -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="pk.js"></script><script src="pk_wind.js"></script><script src="subscribe.js"></script>
+<script>
+  const PZ = [[47.27, 3], [74.72, 3], [117.39, 3], [162.74, 3], [192.97, 3.2], [230.71, 3], [317.74, 2.6]], Z = 0, T = (x) => Math.max(0, x + PZ.reduce((a, [p, n]) => a + (p <= x + .001 ? n : 0), 0) - 17.0);
+  const { alti, count, end, host, pal, sand, shot, time, title } = PK;
+  shot("R40", T(17.0), T(18.6), { cam: "rise", dark: "b", cut: "lift" });
+  shot("R35", T(18.6), T(20.8), { cam: "left", dark: "b", cut: "zoom" });
+  shot("R36", T(20.8), T(22.2), { cam: "push", dark: "b", cut: "steps" });
+  shot("R13", T(22.2), T(23.4), { cam: "orbit", dark: "l", cut: "tilt" });
+  shot("L08", T(23.4), T(25.2), { cam: "push", dark: "b", cut: "steps2" });
+  shot("R30", T(25.2), T(26.7), { cam: "right", dark: "m", cut: "zoom" });
+  shot("L09", T(26.7), T(28.0), { cam: "push", dark: "m", cut: "lift" });
+  shot("L32", T(28.0), T(29.4), { cam: "back", dark: "m", cut: "zoom" });
+  shot("L06", T(29.4), T(31.2), { cam: "push", dark: "l", cut: "steps" });
+  shot("L05", T(31.2), T(33.0), { cam: "orbit", dark: "l", cut: "zoom" });
+  shot("R11", T(33.0), end, { cam: "right", dark: "b", cut: "lift" });
+  sand(.7);
+  count(163, T(17.2), T(20.6), { u: "FLOORS", x: .06, y: .5, size: 44 });
+  alti(0, 828, T(18.4), T(20.7), 1.8);
+  title("opened", ["4 JAN", "<b>2010</b>"], "రెండు వేల పది జనవరి నాలుగు", T(21.0), T(23.2), "lb", 20);
+  title("inside the concrete", "A <b>SECRET</b> INGREDIENT", "ఎవరూ ఊహించని పదార్థం", T(23.6), T(26.5), "lb", 13);
+  title("", "<b>? ? ?</b>", "వీడియో ముగిసేలోపు చెప్తాను", T(26.8), T(29.2), "cm", 34);
+  title("chief structural engineer, SOM", ["BILL", "<b>BAKER</b>"], "ఆయన పంచుకున్న వివరాలతో", T(29.6), T(34.8), "lb", 19);
+  PK.close();
+</script></body></html>

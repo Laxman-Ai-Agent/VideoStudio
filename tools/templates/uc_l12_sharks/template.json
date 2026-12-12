@@ -1,0 +1,13 @@
+{
+ "name": "uc_l12_sharks",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for 23 Undersea_Cables; reuse only when the user asks",
+  "kit": "tether_kit"
+ },
+ "description": "true, but: Canary Islands, 1,900 m down, and a sliver of the total"
+}
