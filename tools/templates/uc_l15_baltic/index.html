@@ -11,12 +11,12 @@
   plate("L10", T(258.6), T(260), { cam: "in", dark: "l", cut: "hit" });
   plate("L22", T(260), T(261.3), { cam: "in", dark: "b", cut: "hit" });
   plate("L25", T(261.3), T(271.2), { cam: "in", dark: "all", cut: "sink", lum:.5  });
-  plate("L26", T(271.2), T(273.2), { cam: "in", dark: "all", cut: "flare", lum:.55  });
+  plate("L22", T(271.2), T(273.2), { cam: "in", dark: "all", cut: "flare", lum:.55  });
   plate("R18", T(273.2), LEN, { cam: "out", dark: "all", cut: "focus", lum:.5 });
   water(40);
   words({ k: "2023 - 2025", h: "THE <b>BALTIC</b>", e: "బాల్టిక్ సముద్రం" }, T(255.2), T(258.5), "bl", 20);
   words({ h: "CABLE AFTER <u>CABLE</u>", e: "చాలా కేబుల్స్ తెగిపోయాయి" }, T(258.7), T(261.1), "bl", 14);
-  side("L26", "L", T(261.3), T(271.2), { dark: "b", cam: "in" });
+  side("L10", "L", T(261.3), T(271.2), { dark: "b", cam: "in" });
   words({ k: "some officials", h: "<u>ON PURPOSE</u>", e: "కావాలనే లంగర్లు లాగారు" }, T(261.6), T(271.1), "lh", 9);
   side("R53", "R", T(265.4), T(268.4), { dark: "b", cam: "west" });
   side("R54", "R", T(268.4), T(271.2), { dark: "b", cam: "in" });

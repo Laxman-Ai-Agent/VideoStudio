@@ -6,12 +6,12 @@
   const Z = 0;
   const T = (x) => Math.max(0, x - 0);
   const { alti, count, end, host, pal, sand, shot, thump, time, title } = PK;
-  shot("S01", 0, T(1.2), { cam: "rise", dark: "b", cut: "dusk" });
+  shot("R41", 0, T(1.2), { cam: "rise", dark: "b", cut: "dusk" });
   shot("S09", T(1.2), T(3.1), { cam: "push", dark: "b", cut: "steps" });
   shot("R55", T(3.1), T(4), { cam: "left", dark: "b", cut: "zoom" });
   shot("S02", T(4), T(4.8), { cam: "push", dark: "b", cut: "lift" });
   shot("S10", T(4.8), T(6.3), { cam: "rise", dark: "b", cut: "steps2" });
-  shot("S03", T(6.3), end, { cam: "orbit", dark: "b", cut: "zoom" });
+  shot("L28", T(6.3), end, { cam: "orbit", dark: "b", cut: "zoom" });
   sand(1.6);
   count(828, .15, T(3), { u: "M", y: .6, size: 46, t: 1.2 });
   alti(0, 828, T(0.3), T(3), 1.8);

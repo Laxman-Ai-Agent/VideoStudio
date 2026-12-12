@@ -6,14 +6,14 @@
   const Z = 0;
   const T = (x) => Math.max(0, x - 97.8);
   const { INK, LEN, deck, figure, film, jolt, plate, q, water, words } = TK;
-  plate("L29", T(97.8), T(99.4), { cam: "down", dark: "l", cut: "sink" });
+  plate("L31", T(97.8), T(99.4), { cam: "down", dark: "l", cut: "sink" });
   plate("R44", T(99.4), T(103.7), { cam: "in", dark: "l", cut: "hit" });
   plate("S05", T(103.7), T(106.4), { cam: "in", dark: "r", cut: "pull" });
   plate("L22", T(106.4), T(108), { cam: "in", dark: "r", cut: "focus" });
   plate("L09", T(108), T(109.5), { cam: "in", dark: "r", cut: "hit" });
   plate("L27", T(109.5), T(111.3), { cam: "east", dark: "b", cut: "sink" });
   plate("L09", T(111.3), T(113.1), { cam: "out", dark: "l", cut: "hit" });
-  plate("R11", T(113.1), T(114.7), { cam: "in", dark: "t", cut: "pull" });
+  plate("S05", T(113.1), T(114.7), { cam: "in", dark: "t", cut: "pull" });
   plate("L10", T(114.7), T(116.7), { cam: "in", dark: "l", cut: "hit" });
   plate("L11", T(116.7), LEN, { cam: "west", dark: "b", cut: "pull" });
   water();

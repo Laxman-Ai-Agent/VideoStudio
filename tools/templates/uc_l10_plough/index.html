@@ -6,15 +6,15 @@
   const Z = 0;
   const T = (x) => Math.max(0, x - 152.5);
   const { INK, LEN, bed, deck, film, plate, pulse, q, water, words } = TK;
-  plate("L14", T(152.5), T(155.3), { cam: "in", dark: "b", cut: "hit" });
+  plate("R17", T(152.5), T(155.3), { cam: "in", dark: "b", cut: "hit" });
   plate("L05", T(155.3), T(157), { cam: "down", dark: "all", cut: "focus", lum:.5  });
   plate("R36", T(157), T(158.2), { cam: "east", dark: "b", cut: "hit" });
   plate("L15", T(158.2), T(159.1), { cam: "in", dark: "b", cut: "pull" });
-  plate("L14", T(159.1), T(160.7), { cam: "west", dark: "t", cut: "hit" });
+  plate("L20", T(159.1), T(160.7), { cam: "west", dark: "t", cut: "hit" });
   plate("L05", T(160.7), T(166.2), { cam: "in", dark: "all", cut: "focus", lum:.5  });
   plate("L31", T(166.2), T(168.1), { cam: "in", dark: "all", cut: "sink", lum:.7  });
   plate("L03", T(168.1), T(169.5), { cam: "east", dark: "t", cut: "focus" });
-  plate("L29", T(169.5), T(171.3), { cam: "in", dark: "t", cut: "hit" });
+  plate("L16", T(169.5), T(171.3), { cam: "in", dark: "t", cut: "hit" });
   plate("L03", T(171.3), LEN, { cam: "west", dark: "t", cut: "reel" });
   water(70);
   words({ k: "near the shore", h: "AN UNDERWATER <b>PLOUGH</b>", e: "నాగలి లాంటి యంత్రం" }, T(152.7), T(155.2), "bl", 13);
