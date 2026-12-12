@@ -6,6 +6,11 @@ metadata, sheet. Health Decode finals up to 31, Dark World up to 22. Per-project
 (read only the project you need, `grep -n`), `docs/CHANGELOG.md`, git log. Commands: `docs/COMMANDS.md`.
 
 
+## IN PROGRESS: Dark World 25 Out_Of_Africa + 26 Jezero_Leopard_Rock (2026-12-12)
+- Source: scriprt writing scripts 005 (25) and 010 (26), copied. 26 has NO narration mp3: prompts + 59 real photos ready, scenes wait for the user's `16x9/script.mp3` + `9x16/short.mp3`.
+- 25: transcripts, pauses, theme, trail_kit + hm_ sequences (18 + 7), own music, 54 real photos (no SA), metadata (desc_check PASS) done. `scripts/publish.py all` after the finals writes publishing LONG / SHORT.
+- Images: `kaggle/.work/dw25_26.json` (74) runs after the 23/24 job. Then: QC sheet, redo, `scripts/make_sequences.py <fmt>`, `scripts/frames.py <fmt>`, 480p, `--final`, thumbnails, sheet.
+
 ## IN PROGRESS: Dark World 23 Undersea_Cables + 24 Burj_Khalifa (2026-12-12, stopped at the usage limit)
 - Source: scriprt writing/script-system/dark-world/scripts 048 + 049 (copied, originals untouched). Spoken text = `11labs/*.txt`, NOT script.txt (input/script.txt already replaced; old one = script_before_11labs.txt). 048 long audio has no closing CTA.
 - USER BRIEF: many images, full-screen + half-screen images with big text ON them, Hollywood look, visual change every ~2 s, good audible background music, AI images where no real photo is found.
