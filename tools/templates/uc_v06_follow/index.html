@@ -3,13 +3,14 @@
 <html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
 <body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="tk.js"></script><script src="tk_line.js"></script><script src="subscribe.js"></script>
 <script>
-  const PZ = [[61.89, 3.4]], Z = 0, T = (x) => Math.max(0, x + PZ.reduce((a, [p, n]) => a + (p <= x + .001 ? n : 0), 0) - 58.4);
+  const Z = 0;
+  const T = (x) => Math.max(0, x - 58.4);
   const { INK, LEN, deck, film, plate, pulse, q, water, words } = TK;
   plate("S14", T(58.4), T(60.1), { cam: "in", dark: "all", cut: "hit", lum:.6  });
   plate("S03", T(60.1), T(61.8), { cam: "in", dark: "all", cut: "flare", lum:.6  });
   plate("L34", T(61.8), LEN, { cam: "in", dark: "all", cut: "flare", lum:.7 });
   water(60);
-  words({ h: "TELL ME IN THE<br><b>COMMENTS</b>", e: "మీ అభిప్రాయం రాయండి" }, T(58.5), T(60.0), "c", 16);
+  words({ h: "TELL ME IN THE<br><b>COMMENTS</b>", e: "మీ అభిప్రాయం రాయండి" }, T(58.5), T(60), "c", 16);
   pulse([[.2, -.05], [.4, .2], [.3, .45], [.6, .7], [.5, 1.05]], T(60.1), null, { n: 8 });
   WKSub(deck, film, T(60.2), { y: .5, text: "సముద్ర రహస్యాల కోసం" });
   TK.end();

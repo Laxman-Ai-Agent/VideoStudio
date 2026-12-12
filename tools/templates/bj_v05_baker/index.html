@@ -3,14 +3,15 @@
 <html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
 <body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="pk.js"></script><script src="pk_wind.js"></script><script src="subscribe.js"></script>
 <script>
-  const PZ = [[69.34, 3.2]], Z = 0, T = (x) => Math.max(0, x + PZ.reduce((a, [p, n]) => a + (p <= x + .001 ? n : 0), 0) - 37.1);
+  const Z = 0;
+  const T = (x) => Math.max(0, x - 37.1);
   const { end, host, pal, sand, shot, time, title } = PK;
   shot("S06", T(37.1), T(39.7), { cam: "push", dark: "b", cut: "steps" });
   shot("S11", T(39.7), T(41.1), { cam: "rise", dark: "b", cut: "zoom" });
   shot("S12", T(41.1), T(42.6), { cam: "push", dark: "b", cut: "lift" });
   shot("S04", T(42.6), T(44.1), { cam: "push", dark: "b", cut: "steps2" });
-  shot("S07", T(44.1), T(46.0), { cam: "rise", dark: "b", cut: "zoom" });
-  shot("R57", T(46.0), T(47.6), { cam: "left", dark: "b", cut: "lift" });
+  shot("S07", T(44.1), T(46), { cam: "rise", dark: "b", cut: "zoom" });
+  shot("R57", T(46), T(47.6), { cam: "left", dark: "b", cut: "lift" });
   shot("R59", T(47.6), T(49.4), { cam: "push", dark: "b", cut: "steps" });
   shot("R28", T(49.4), end, { cam: "right", dark: "b", cut: "zoom" });
   sand(.8);

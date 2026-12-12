@@ -3,27 +3,28 @@
 <html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
 <body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="tk.js"></script><script src="tk_line.js"></script><script src="subscribe.js"></script>
 <script>
-  const PZ = [[45.31, 3.2], [74.26, 3], [128.73, 3], [163.85, 3], [195.32, 3], [220.75, 3.4], [288.98, 5.0]], Z = 3.4, T = (x) => Math.max(0, x + PZ.reduce((a, [p, n]) => a + (p <= x + .001 ? n : 0), 0) - 235.95);
+  const Z = 3.4;
+  const T = (x) => Math.max(0, x - 235.95);
   const { INK, LEN, chapter, deck, film, jolt, plate, pulse, q, water, words } = TK;
   plate("R28", 0, Z * .4, { cam: "in", dark: "all", cut: "open" });
-  plate("L23", Z * .4, T(220.9), { cam: "in", dark: "all", cut: "flare" });
-  plate("R21", T(220.9), T(222.6), { cam: "in", dark: "l", cut: "hit" });
-  plate("R30", T(222.6), T(225.1), { cam: "east", dark: "b", cut: "pull" });
-  plate("L23", T(225.1), T(226.6), { cam: "in", dark: "l", cut: "hit" });
-  plate("R29", T(226.6), T(228.0), { cam: "in", dark: "b", cut: "flare" });
-  plate("L23", T(228.0), T(229.0), { cam: "west", dark: "l", cut: "hit" });
-  plate("R21", T(229.0), T(231.9), { cam: "out", dark: "all", cut: "sink", lum:.6  });
-  plate("L22", T(231.9), T(232.8), { cam: "in", dark: "l", cut: "hit" });
-  plate("L24", T(232.8), T(234.5), { cam: "in", dark: "b", cut: "focus" });
-  plate("L24", T(234.5), LEN, { cam: "west", dark: "l", cut: "hit" });
+  plate("L23", Z * .4, T(239.5), { cam: "in", dark: "all", cut: "flare" });
+  plate("R21", T(239.5), T(241.2), { cam: "in", dark: "l", cut: "hit" });
+  plate("R30", T(241.2), T(243.7), { cam: "east", dark: "b", cut: "pull" });
+  plate("L23", T(243.7), T(245.2), { cam: "in", dark: "l", cut: "hit" });
+  plate("R29", T(245.2), T(246.6), { cam: "in", dark: "b", cut: "flare" });
+  plate("L23", T(246.6), T(247.6), { cam: "west", dark: "l", cut: "hit" });
+  plate("R21", T(247.6), T(250.5), { cam: "out", dark: "all", cut: "sink", lum:.6  });
+  plate("L22", T(250.5), T(251.4), { cam: "in", dark: "l", cut: "hit" });
+  plate("L24", T(251.4), T(253.1), { cam: "in", dark: "b", cut: "focus" });
+  plate("L24", T(253.1), LEN, { cam: "west", dark: "l", cut: "hit" });
   water(50);
   chapter("15 january 2022", "<u>TONGA</u>", 0, Z);
-  words({ k: "South Pacific", h: "ONLY <b>ONE</b> LINE", e: "ఒక్క కేబుల్ మీదే ఆధారం" }, T(221.1), T(225.0), "bl", 16);
-  jolt(T(228.0)); jolt(T(228.5), INK.buoy);
-  words({ k: "Hunga Tonga", h: "THE SEA <u>EXPLODES</u>", e: "అగ్నిపర్వతం బద్దలైంది" }, T(225.4), T(228.9), "bl", 14);
-  pulse([[-.05, .72], [.22, .6], [.5, .52], [.78, .62], [1.05, .5]], T(229.0), T(232.0), { jacket: true, n: 7, cutAt: T(231.4) });
-  jolt(T(231.5));
-  words({ h: "THE ONLY LINK: <u>CUT</u>", e: "ఒకే ఒక్క కేబుల్ తెగిపోయింది" }, T(230.4), T(232.7), "tl", 13);
-  words({ h: "OFFLINE FOR <u>WEEKS</u>", e: "వారాల పాటు దాదాపు ఇంటర్నెట్ లేదు" }, T(233.0), null, "bl", 14);
+  words({ k: "South Pacific", h: "ONLY <b>ONE</b> LINE", e: "ఒక్క కేబుల్ మీదే ఆధారం" }, T(239.7), T(243.6), "bl", 16);
+  jolt(T(246.6)); jolt(T(247.1), INK.buoy);
+  words({ k: "Hunga Tonga", h: "THE SEA <u>EXPLODES</u>", e: "అగ్నిపర్వతం బద్దలైంది" }, T(244), T(247.5), "bl", 14);
+  pulse([[-.05, .72], [.22, .6], [.5, .52], [.78, .62], [1.05, .5]], T(247.6), T(250.6), { jacket: true, n: 7, cutAt: T(250) });
+  jolt(T(250.1));
+  words({ h: "THE ONLY LINK: <u>CUT</u>", e: "ఒకే ఒక్క కేబుల్ తెగిపోయింది" }, T(249), T(251.3), "tl", 13);
+  words({ h: "OFFLINE FOR <u>WEEKS</u>", e: "వారాల పాటు దాదాపు ఇంటర్నెట్ లేదు" }, T(251.6), null, "bl", 14);
   TK.end();
 </script></body></html>

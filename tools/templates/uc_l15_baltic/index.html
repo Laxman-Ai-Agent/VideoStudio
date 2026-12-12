@@ -3,23 +3,24 @@
 <html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
 <body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="tk.js"></script><script src="tk_line.js"></script><script src="subscribe.js"></script>
 <script>
-  const PZ = [[45.31, 3.2], [74.26, 3], [128.73, 3], [163.85, 3], [195.32, 3], [220.75, 3.4], [288.98, 5.0]], Z = 0, T = (x) => Math.max(0, x + PZ.reduce((a, [p, n]) => a + (p <= x + .001 ? n : 0), 0) - 255.0);
+  const Z = 0;
+  const T = (x) => Math.max(0, x - 255.0);
   const { INK, LEN, deck, film, plate, q, side, water, words } = TK;
-  plate("R18", T(236.4), T(238.2), { cam: "in", dark: "l", cut: "flare", pos:"50% 40%"  });
-  plate("R42", T(238.2), T(240.0), { cam: "east", dark: "b", cut: "pull" });
-  plate("L10", T(240.0), T(241.4), { cam: "in", dark: "l", cut: "hit" });
-  plate("L22", T(241.4), T(242.7), { cam: "in", dark: "b", cut: "hit" });
-  plate("L25", T(242.7), T(252.6), { cam: "in", dark: "all", cut: "sink", lum:.5  });
-  plate("L26", T(252.6), T(254.6), { cam: "in", dark: "all", cut: "flare", lum:.55  });
-  plate("R18", T(254.6), LEN, { cam: "out", dark: "all", cut: "focus", lum:.5 });
+  plate("R18", T(255), T(256.8), { cam: "in", dark: "l", cut: "flare", pos:"50% 40%"  });
+  plate("R42", T(256.8), T(258.6), { cam: "east", dark: "b", cut: "pull" });
+  plate("L10", T(258.6), T(260), { cam: "in", dark: "l", cut: "hit" });
+  plate("L22", T(260), T(261.3), { cam: "in", dark: "b", cut: "hit" });
+  plate("L25", T(261.3), T(271.2), { cam: "in", dark: "all", cut: "sink", lum:.5  });
+  plate("L26", T(271.2), T(273.2), { cam: "in", dark: "all", cut: "flare", lum:.55  });
+  plate("R18", T(273.2), LEN, { cam: "out", dark: "all", cut: "focus", lum:.5 });
   water(40);
-  words({ k: "2023 - 2025", h: "THE <b>BALTIC</b>", e: "బాల్టిక్ సముద్రం" }, T(236.6), T(239.9), "bl", 20);
-  words({ h: "CABLE AFTER <u>CABLE</u>", e: "చాలా కేబుల్స్ తెగిపోయాయి" }, T(240.1), T(242.5), "bl", 14);
-  side("L26", "L", T(242.7), T(252.6), { dark: "b", cam: "in" });
-  words({ k: "some officials", h: "<u>ON PURPOSE</u>", e: "కావాలనే లంగర్లు లాగారు" }, T(243.0), T(252.5), "lh", 9);
-  side("R41", "R", T(246.8), T(249.8), { dark: "b", cam: "west" });
-  side("R42", "R", T(249.8), T(252.6), { dark: "b", cam: "in" });
-  words({ k: "other investigators", h: "<b>ACCIDENTS</b>", e: "తుఫానులు, పాత ఓడలు" }, T(247.2), T(252.5), "rh", 9);
-  words({ h: "NO CLEAR <b>PROOF</b>", e: "స్పష్టమైన రుజువు లేదు" }, T(253.0), null, "c", 20);
+  words({ k: "2023 - 2025", h: "THE <b>BALTIC</b>", e: "బాల్టిక్ సముద్రం" }, T(255.2), T(258.5), "bl", 20);
+  words({ h: "CABLE AFTER <u>CABLE</u>", e: "చాలా కేబుల్స్ తెగిపోయాయి" }, T(258.7), T(261.1), "bl", 14);
+  side("L26", "L", T(261.3), T(271.2), { dark: "b", cam: "in" });
+  words({ k: "some officials", h: "<u>ON PURPOSE</u>", e: "కావాలనే లంగర్లు లాగారు" }, T(261.6), T(271.1), "lh", 9);
+  side("R41", "R", T(265.4), T(268.4), { dark: "b", cam: "west" });
+  side("R42", "R", T(268.4), T(271.2), { dark: "b", cam: "in" });
+  words({ k: "other investigators", h: "<b>ACCIDENTS</b>", e: "తుఫానులు, పాత ఓడలు" }, T(265.8), T(271.1), "rh", 9);
+  words({ h: "NO CLEAR <b>PROOF</b>", e: "స్పష్టమైన రుజువు లేదు" }, T(271.6), null, "c", 20);
   TK.end();
 </script></body></html>

@@ -3,32 +3,33 @@
 <html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
 <body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="pk.js"></script><script src="pk_wind.js"></script><script src="subscribe.js"></script>
 <script>
-  const PZ = [[47.27, 3], [74.72, 3], [117.39, 3], [162.74, 3], [192.97, 3.2], [230.71, 3], [317.74, 2.6]], Z = 3, T = (x) => Math.max(0, x + PZ.reduce((a, [p, n]) => a + (p <= x + .001 ? n : 0), 0) - 123.39);
+  const Z = 3;
+  const T = (x) => Math.max(0, x - 123.39);
   const { end, host, level, pal, sand, shot, time, title, tower } = PK;
   shot("L28", 0, Z * .5, { cam: "rise", dark: "m", cut: "dusk" });
-  shot("R41", Z * .5, T(117.6), { cam: "push", dark: "m", cut: "zoom" });
-  shot("L21", T(117.6), T(119.3), { cam: "orbit", dark: "b", cut: "steps" });
-  shot("L27", T(119.3), T(120.9), { cam: "push", dark: "b", cut: "lift" });
-  shot("R42", T(120.9), T(126.0), { cam: "left", dark: "m", cut: "zoom", dim:.5  });
-  shot("L28", T(126.0), T(129.8), { cam: "rise", dark: "m", cut: "steps2", dim:.45  });
-  shot("L06", T(129.8), T(131.8), { cam: "push", dark: "l", cut: "lift" });
-  shot("L02", T(131.8), T(133.4), { cam: "orbit", dark: "b", cut: "zoom" });
-  shot("L04", T(133.4), T(135.1), { cam: "push", dark: "b", cut: "steps" });
-  shot("R56", T(135.1), T(142.1), { cam: "left", dark: "m", cut: "lift", dim:.5  });
-  shot("L27", T(142.1), T(144.0), { cam: "push", dark: "b", cut: "steps2" });
-  shot("R33", T(144.0), end, { cam: "right", dark: "b", cut: "zoom" });
+  shot("R41", Z * .5, T(126.6), { cam: "push", dark: "m", cut: "zoom" });
+  shot("L21", T(126.6), T(128.3), { cam: "orbit", dark: "b", cut: "steps" });
+  shot("L27", T(128.3), T(129.9), { cam: "push", dark: "b", cut: "lift" });
+  shot("R42", T(129.9), T(135), { cam: "left", dark: "m", cut: "zoom", dim:.5  });
+  shot("L28", T(135), T(138.8), { cam: "rise", dark: "m", cut: "steps2", dim:.45  });
+  shot("L06", T(138.8), T(140.8), { cam: "push", dark: "l", cut: "lift" });
+  shot("L02", T(140.8), T(142.4), { cam: "orbit", dark: "b", cut: "zoom" });
+  shot("L04", T(142.4), T(144.1), { cam: "push", dark: "b", cut: "steps" });
+  shot("R56", T(144.1), T(151.1), { cam: "left", dark: "m", cut: "lift", dim:.5  });
+  shot("L27", T(151.1), T(153), { cam: "push", dark: "b", cut: "steps2" });
+  shot("R33", T(153), end, { cam: "right", dark: "b", cut: "zoom" });
   sand(1.2);
   level("03", "this is where the wind loses", ["THE REAL", "<b>TRICK</b>"], Z);
-  title("look closer", "IT IS IN THE <b>STEPS</b>", "అసలు తెలివి ఇంకో చోట ఉంది", T(117.9), T(120.7), "lb", 14);
-  tower(T(120.9), T(126.0), T(121.1), null, { x: .7, d: 4 });
-  title("going up", ["WINGS STEP", "<b>BACK</b>"], "మెలిక తిరిగే మెట్ల లాగా", T(121.2), T(125.8), "lm", 15);
-  tower(T(126.0), T(129.7), T(120), null, { x: .7 });
-  title("every few floors", ["A NEW", "<i>WIDTH</i>"], "భవనం వెడల్పు కొంచెం మారుతుంది", T(126.2), T(129.6), "lm", 18);
-  title("Bill Baker", ["THE STEPS", "<b>TURN THE WIND</b>"], "గాలి దిశను మారుస్తాయి", T(130.0), T(134.9), "lb", 13);
-  tower(T(135.1), T(142.0), T(120), T(135.3), { x: .7 });
-  title("at every height", ["A DIFFERENT", "<i>SWIRL</i>"], "ప్రతి ఎత్తులో వేరే వెడల్పు", T(135.4), T(137.7), "lm", 14);
-  title("no common rhythm", ["THEY CANNOT", "<b>TEAM UP</b>"], "సుడులు ఒకే లయలో ఏర్పడలేవు", T(137.9), T(142.0), "lm", 14);
-  title("", "IT DOES NOT <b>FIGHT</b>", "గాలితో పోరాడదు", T(142.3), T(143.9), "lb", 15);
-  title("", "IT <i>REDIRECTS</i>", "గాలి దారిని మారుస్తుంది", T(144.1), null, "lb", 17);
+  title("look closer", "IT IS IN THE <b>STEPS</b>", "అసలు తెలివి ఇంకో చోట ఉంది", T(126.9), T(129.7), "lb", 14);
+  tower(T(129.9), T(135), T(130.1), null, { x: .7, d: 4 });
+  title("going up", ["WINGS STEP", "<b>BACK</b>"], "మెలిక తిరిగే మెట్ల లాగా", T(130.2), T(134.8), "lm", 15);
+  tower(T(135), T(138.7), T(129), null, { x: .7 });
+  title("every few floors", ["A NEW", "<i>WIDTH</i>"], "భవనం వెడల్పు కొంచెం మారుతుంది", T(135.2), T(138.6), "lm", 18);
+  title("Bill Baker", ["THE STEPS", "<b>TURN THE WIND</b>"], "గాలి దిశను మారుస్తాయి", T(139), T(143.9), "lb", 13);
+  tower(T(144.1), T(151), T(129), T(144.3), { x: .7 });
+  title("at every height", ["A DIFFERENT", "<i>SWIRL</i>"], "ప్రతి ఎత్తులో వేరే వెడల్పు", T(144.4), T(146.7), "lm", 14);
+  title("no common rhythm", ["THEY CANNOT", "<b>TEAM UP</b>"], "సుడులు ఒకే లయలో ఏర్పడలేవు", T(146.9), T(151), "lm", 14);
+  title("", "IT DOES NOT <b>FIGHT</b>", "గాలితో పోరాడదు", T(151.3), T(152.9), "lb", 15);
+  title("", "IT <i>REDIRECTS</i>", "గాలి దారిని మారుస్తుంది", T(153.1), null, "lb", 17);
   PK.close();
 </script></body></html>

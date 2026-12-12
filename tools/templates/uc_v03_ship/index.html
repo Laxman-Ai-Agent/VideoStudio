@@ -3,9 +3,10 @@
 <html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
 <body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="tk.js"></script><script src="tk_line.js"></script><script src="subscribe.js"></script>
 <script>
-  const PZ = [[61.89, 3.4]], Z = 0, T = (x) => Math.max(0, x + PZ.reduce((a, [p, n]) => a + (p <= x + .001 ? n : 0), 0) - 26.0);
+  const Z = 0;
+  const T = (x) => Math.max(0, x - 26.0);
   const { INK, LEN, deck, film, plate, q, water, words } = TK;
-  plate("S12", T(26.0), T(27.8), { cam: "in", dark: "b", cut: "hit" });
+  plate("S12", T(26), T(27.8), { cam: "in", dark: "b", cut: "hit" });
   plate("S06", T(27.8), T(29.3), { cam: "in", dark: "b", cut: "sink" });
   plate("R01", T(29.3), T(30.6), { cam: "east", dark: "b", cut: "pull" });
   plate("S07", T(30.6), LEN, { cam: "in", dark: "b", cut: "hit" });

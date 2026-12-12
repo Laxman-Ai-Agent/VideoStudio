@@ -3,27 +3,28 @@
 <html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
 <body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="tk.js"></script><script src="tk_line.js"></script><script src="subscribe.js"></script>
 <script>
-  const PZ = [[45.31, 3.2], [74.26, 3], [128.73, 3], [163.85, 3], [195.32, 3], [220.75, 3.4], [288.98, 5.0]], Z = 0, T = (x) => Math.max(0, x + PZ.reduce((a, [p, n]) => a + (p <= x + .001 ? n : 0), 0) - 152.5);
+  const Z = 0;
+  const T = (x) => Math.max(0, x - 152.5);
   const { INK, LEN, bed, deck, film, plate, pulse, q, water, words } = TK;
-  plate("L14", T(143.3), T(146.1), { cam: "in", dark: "b", cut: "hit" });
-  plate("L05", T(146.1), T(147.8), { cam: "down", dark: "all", cut: "focus", lum:.5  });
-  plate("R36", T(147.8), T(149.0), { cam: "east", dark: "b", cut: "hit" });
-  plate("L15", T(149.0), T(149.9), { cam: "in", dark: "b", cut: "pull" });
-  plate("L14", T(149.9), T(151.5), { cam: "west", dark: "t", cut: "hit" });
-  plate("L05", T(151.5), T(157.0), { cam: "in", dark: "all", cut: "focus", lum:.5  });
-  plate("L31", T(157.0), T(158.9), { cam: "in", dark: "all", cut: "sink", lum:.7  });
-  plate("L03", T(158.9), T(160.3), { cam: "east", dark: "t", cut: "focus" });
-  plate("L29", T(160.3), T(162.1), { cam: "in", dark: "t", cut: "hit" });
-  plate("L03", T(162.1), LEN, { cam: "west", dark: "t", cut: "reel" });
+  plate("L14", T(152.5), T(155.3), { cam: "in", dark: "b", cut: "hit" });
+  plate("L05", T(155.3), T(157), { cam: "down", dark: "all", cut: "focus", lum:.5  });
+  plate("R36", T(157), T(158.2), { cam: "east", dark: "b", cut: "hit" });
+  plate("L15", T(158.2), T(159.1), { cam: "in", dark: "b", cut: "pull" });
+  plate("L14", T(159.1), T(160.7), { cam: "west", dark: "t", cut: "hit" });
+  plate("L05", T(160.7), T(166.2), { cam: "in", dark: "all", cut: "focus", lum:.5  });
+  plate("L31", T(166.2), T(168.1), { cam: "in", dark: "all", cut: "sink", lum:.7  });
+  plate("L03", T(168.1), T(169.5), { cam: "east", dark: "t", cut: "focus" });
+  plate("L29", T(169.5), T(171.3), { cam: "in", dark: "t", cut: "hit" });
+  plate("L03", T(171.3), LEN, { cam: "west", dark: "t", cut: "reel" });
   water(70);
-  words({ k: "near the shore", h: "AN UNDERWATER <b>PLOUGH</b>", e: "నాగలి లాంటి యంత్రం" }, T(143.5), T(146.0), "bl", 13);
-  bed(T(146.1), T(147.8), T(146.0), T(290));
-  words({ h: "LIKE A <b>FIELD</b>", e: "పొలంలో నాగలి సాలు లాగే" }, T(147.9), T(149.8), "bl", 16);
-  bed(T(151.5), T(157.0), T(151.0), T(154.2));
-  words({ k: "buried", h: "1 METRE <b>DEEP</b>", e: "ఒక మీటరు కంటే లోతుగా" }, T(151.7), T(153.9), "tl", 13);
-  words({ k: "deep sea", h: "IT JUST <b>LIES THERE</b>", e: "నేల మీదే ఉంటుంది" }, T(154.1), T(156.9), "tl", 13);
-  words({ h: "NO LIGHT. <b>EVER.</b>", e: "వెలుగు అస్సలు చేరని చీకటి" }, T(157.2), T(158.8), "c", 17);
-  pulse([[-.05, .66], [.3, .74], [.62, .66], [1.05, .78]], T(160.2), null, { n: 6, speed: .3 });
-  words({ h: "THOUSANDS OF <b>KILOMETRES</b>", e: "సన్నని నల్లటి తాడులా" }, T(160.4), null, "tl", 12);
+  words({ k: "near the shore", h: "AN UNDERWATER <b>PLOUGH</b>", e: "నాగలి లాంటి యంత్రం" }, T(152.7), T(155.2), "bl", 13);
+  bed(T(155.3), T(157), T(155.2), T(313.6));
+  words({ h: "LIKE A <b>FIELD</b>", e: "పొలంలో నాగలి సాలు లాగే" }, T(157.1), T(159), "bl", 16);
+  bed(T(160.7), T(166.2), T(160.2), T(163.4));
+  words({ k: "buried", h: "1 METRE <b>DEEP</b>", e: "ఒక మీటరు కంటే లోతుగా" }, T(160.9), T(163.1), "tl", 13);
+  words({ k: "deep sea", h: "IT JUST <b>LIES THERE</b>", e: "నేల మీదే ఉంటుంది" }, T(163.3), T(166.1), "tl", 13);
+  words({ h: "NO LIGHT. <b>EVER.</b>", e: "వెలుగు అస్సలు చేరని చీకటి" }, T(166.4), T(168), "c", 17);
+  pulse([[-.05, .66], [.3, .74], [.62, .66], [1.05, .78]], T(169.4), null, { n: 6, speed: .3 });
+  words({ h: "THOUSANDS OF <b>KILOMETRES</b>", e: "సన్నని నల్లటి తాడులా" }, T(169.6), null, "tl", 12);
   TK.end();
 </script></body></html>

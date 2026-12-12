@@ -3,30 +3,31 @@
 <html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
 <body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="tk.js"></script><script src="tk_line.js"></script><script src="subscribe.js"></script>
 <script>
-  const PZ = [[45.31, 3.2], [74.26, 3], [128.73, 3], [163.85, 3], [195.32, 3], [220.75, 3.4], [288.98, 5.0]], Z = 0, T = (x) => Math.max(0, x + PZ.reduce((a, [p, n]) => a + (p <= x + .001 ? n : 0), 0) - 97.8);
+  const Z = 0;
+  const T = (x) => Math.max(0, x - 97.8);
   const { INK, LEN, deck, figure, film, jolt, plate, q, water, words } = TK;
-  plate("L29", T(91.6), T(93.2), { cam: "down", dark: "l", cut: "sink" });
-  plate("R44", T(93.2), T(97.5), { cam: "in", dark: "l", cut: "hit" });
-  plate("R04", T(97.5), T(100.2), { cam: "in", dark: "r", cut: "pull", pos:"30% 40%"  });
-  plate("L22", T(100.2), T(101.8), { cam: "in", dark: "r", cut: "focus" });
-  plate("L09", T(101.8), T(103.3), { cam: "in", dark: "r", cut: "hit" });
-  plate("L27", T(103.3), T(105.1), { cam: "east", dark: "b", cut: "sink" });
-  plate("L09", T(105.1), T(106.9), { cam: "out", dark: "l", cut: "hit" });
-  plate("R11", T(106.9), T(108.5), { cam: "in", dark: "t", cut: "pull" });
-  plate("L10", T(108.5), T(110.5), { cam: "in", dark: "l", cut: "hit" });
-  plate("R16", T(110.5), LEN, { cam: "west", dark: "b", cut: "pull" });
+  plate("L29", T(97.8), T(99.4), { cam: "down", dark: "l", cut: "sink" });
+  plate("R44", T(99.4), T(103.7), { cam: "in", dark: "l", cut: "hit" });
+  plate("R04", T(103.7), T(106.4), { cam: "in", dark: "r", cut: "pull", pos:"30% 40%"  });
+  plate("L22", T(106.4), T(108), { cam: "in", dark: "r", cut: "focus" });
+  plate("L09", T(108), T(109.5), { cam: "in", dark: "r", cut: "hit" });
+  plate("L27", T(109.5), T(111.3), { cam: "east", dark: "b", cut: "sink" });
+  plate("L09", T(111.3), T(113.1), { cam: "out", dark: "l", cut: "hit" });
+  plate("R11", T(113.1), T(114.7), { cam: "in", dark: "t", cut: "pull" });
+  plate("L10", T(114.7), T(116.7), { cam: "in", dark: "l", cut: "hit" });
+  plate("R16", T(116.7), LEN, { cam: "west", dark: "b", cut: "pull" });
   water();
-  words({ k: "in the deep sea", h: "HOW <b>THICK?</b>" }, T(91.7), T(93.1), "bl", 16);
-  words({ h: "A GARDEN <b>HOSE</b>", e: "తోటలో వాడే నీళ్ల పైప్ అంత" }, T(93.3), T(95.1), "bl", 16);
-  figure(2, "CM", T(95.2), T(97.4), { size: 44, x: .06, y: .26, dur: .3 });
-  words({ k: "layer by layer", h: "<b>PLASTIC</b>" }, T(98.2), T(99.0), "rh", 14);
-  words({ k: "carries the power", h: "<u>COPPER</u> / ALUMINIUM" }, T(99.1), T(101.7), "rh", 10);
-  words({ k: "strength", h: "<b>STEEL</b>", e: "బలం కోసం స్టీల్ పొర" }, T(101.8), T(103.2), "rh", 18);
-  words({ h: "NEAR THE <b>SHORE</b>", e: "తీరం దగ్గర మాత్రం" }, T(103.4), T(105.0), "bl", 14);
-  figure(5, "CM", T(105.2), T(108.3), { size: 44, x: .06, y: .2, v0: 2, dur: .5, tone: INK.buoy });
-  words({ e: "స్టీల్ తీగల కవచం" }, T(106.9), T(108.4), "bl");
-  jolt(T(108.6));
-  words({ h: "SHIP <u>ANCHORS</u>", e: "ఓడల లంగర్లు" }, T(108.7), T(110.4), "bl", 16);
-  words({ h: "FISHING <u>NETS</u>", e: "చేపలు పట్టే నెట్స్" }, T(110.6), null, "bl", 16);
+  words({ k: "in the deep sea", h: "HOW <b>THICK?</b>" }, T(97.9), T(99.3), "bl", 16);
+  words({ h: "A GARDEN <b>HOSE</b>", e: "తోటలో వాడే నీళ్ల పైప్ అంత" }, T(99.5), T(101.3), "bl", 16);
+  figure(2, "CM", T(101.4), T(103.6), { size: 44, x: .06, y: .26, dur: .3 });
+  words({ k: "layer by layer", h: "<b>PLASTIC</b>" }, T(104.4), T(105.2), "rh", 14);
+  words({ k: "carries the power", h: "<u>COPPER</u> / ALUMINIUM" }, T(105.3), T(107.9), "rh", 10);
+  words({ k: "strength", h: "<b>STEEL</b>", e: "బలం కోసం స్టీల్ పొర" }, T(108), T(109.4), "rh", 18);
+  words({ h: "NEAR THE <b>SHORE</b>", e: "తీరం దగ్గర మాత్రం" }, T(109.6), T(111.2), "bl", 14);
+  figure(5, "CM", T(111.4), T(114.5), { size: 44, x: .06, y: .2, v0: 2, dur: .5, tone: INK.buoy });
+  words({ e: "స్టీల్ తీగల కవచం" }, T(113.1), T(114.6), "bl");
+  jolt(T(114.8));
+  words({ h: "SHIP <u>ANCHORS</u>", e: "ఓడల లంగర్లు" }, T(114.9), T(116.6), "bl", 16);
+  words({ h: "FISHING <u>NETS</u>", e: "చేపలు పట్టే నెట్స్" }, T(116.8), null, "bl", 16);
   TK.end();
 </script></body></html>

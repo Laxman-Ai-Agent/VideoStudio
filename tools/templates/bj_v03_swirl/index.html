@@ -3,7 +3,8 @@
 <html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
 <body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="pk.js"></script><script src="pk_wind.js"></script><script src="subscribe.js"></script>
 <script>
-  const PZ = [[69.34, 3.2]], Z = 0, T = (x) => Math.max(0, x + PZ.reduce((a, [p, n]) => a + (p <= x + .001 ? n : 0), 0) - 17.9);
+  const Z = 0;
+  const T = (x) => Math.max(0, x - 17.9);
   const { end, host, pal, sand, shot, time, title, wind } = PK;
   shot("R01", T(17.9), T(19.3), { cam: "rise", dark: "b", cut: "steps" });
   shot("S09", T(19.3), T(20.3), { cam: "push", dark: "b", cut: "zoom" });

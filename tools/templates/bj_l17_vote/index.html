@@ -3,27 +3,28 @@
 <html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
 <body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="pk.js"></script><script src="pk_wind.js"></script><script src="subscribe.js"></script>
 <script>
-  const PZ = [[47.27, 3], [74.72, 3], [117.39, 3], [162.74, 3], [192.97, 3.2], [230.71, 3], [317.74, 2.6]], Z = 0, T = (x) => Math.max(0, x + PZ.reduce((a, [p, n]) => a + (p <= x + .001 ? n : 0), 0) - 315.6);
+  const Z = 0;
+  const T = (x) => Math.max(0, x - 315.6);
   const { end, half, host, pal, sand, shot, time, title } = PK;
-  shot("L30", T(297.4), T(298.7), { cam: "push", dark: "b", cut: "steps" });
-  shot("R38", T(298.7), T(300.2), { cam: "right", dark: "b", cut: "zoom" });
-  shot("L28", T(300.2), T(302.4), { cam: "rise", dark: "l", cut: "lift" });
-  shot("R33", T(302.4), T(304.1), { cam: "push", dark: "b", cut: "steps2" });
-  shot("R24", T(304.1), T(306.1), { cam: "left", dark: "m", cut: "zoom", dim:.6  });
-  shot("R42", T(306.1), T(312.6), { cam: "right", dark: "m", cut: "lift", dim:.5  });
-  shot("R39", T(312.6), T(313.6), { cam: "push", dark: "m", cut: "zoom", dim:.6  });
-  shot("L18", T(313.6), T(316.0), { cam: "rise", dark: "m", cut: "steps", dim:.6  });
-  shot("R40", T(316.0), end, { cam: "push", dark: "m", cut: "dusk", dim:.5 });
+  shot("L30", T(315.6), T(316.9), { cam: "push", dark: "b", cut: "steps" });
+  shot("R38", T(316.9), T(318.4), { cam: "right", dark: "b", cut: "zoom" });
+  shot("L28", T(318.4), T(320.6), { cam: "rise", dark: "l", cut: "lift" });
+  shot("R33", T(320.6), T(322.3), { cam: "push", dark: "b", cut: "steps2" });
+  shot("R24", T(322.3), T(324.3), { cam: "left", dark: "m", cut: "zoom", dim:.6  });
+  shot("R42", T(324.3), T(330.8), { cam: "right", dark: "m", cut: "lift", dim:.5  });
+  shot("R39", T(330.8), T(331.8), { cam: "push", dark: "m", cut: "zoom", dim:.6  });
+  shot("L18", T(331.8), T(334.2), { cam: "rise", dark: "m", cut: "steps", dim:.6  });
+  shot("R40", T(334.2), end, { cam: "push", dark: "m", cut: "dusk", dim:.5 });
   sand(1);
-  title("my view", "NOT THE <b>HEIGHT</b>", "పేరు తెచ్చింది ఎత్తు కాదు", T(297.6), T(300.0), "lb", 15);
-  title("", "THE <i>STEPS</i>", "ఆ మెట్ల డిజైనే", T(300.3), T(303.9), "lb", 24);
-  title("", "NO HEAVY <b>DAMPER</b>", "బరువైన డ్యాంపర్ లేకుండా", T(304.2), T(305.9), "lb", 14);
-  title("your turn", "WHAT DO <b>YOU</b> THINK?", "మీకు ఏమనిపిస్తుంది?", T(306.2), T(307.5), "cm", 14);
-  half("L28", "l", T(307.6), T(312.5), { cam: "rise" });
-  title("", "SMART <i>SHAPE?</i>", "తెలివైన ఆకారమా?", T(307.8), T(312.4), "Lm", 13);
-  half("L29", "r", T(310.0), T(312.5), { cam: "push" });
-  title("", "HEAVY <b>BALL?</b>", "బరువైన స్టీల్ బంతా?", T(310.2), T(312.4), "Rm", 13);
-  title("", "<b>COMMENT</b>", "కామెంట్‌లో చెప్పండి", T(312.7), T(313.5), "cm", 22);
-  WKSub(host, time, T(313.55), { y: .56, text: "మరిన్ని సైన్స్, టెక్ వింతల కోసం" });
+  title("my view", "NOT THE <b>HEIGHT</b>", "పేరు తెచ్చింది ఎత్తు కాదు", T(315.8), T(318.2), "lb", 15);
+  title("", "THE <i>STEPS</i>", "ఆ మెట్ల డిజైనే", T(318.5), T(322.1), "lb", 24);
+  title("", "NO HEAVY <b>DAMPER</b>", "బరువైన డ్యాంపర్ లేకుండా", T(322.4), T(324.1), "lb", 14);
+  title("your turn", "WHAT DO <b>YOU</b> THINK?", "మీకు ఏమనిపిస్తుంది?", T(324.4), T(325.7), "cm", 14);
+  half("L28", "l", T(325.8), T(330.7), { cam: "rise" });
+  title("", "SMART <i>SHAPE?</i>", "తెలివైన ఆకారమా?", T(326), T(330.6), "Lm", 13);
+  half("L29", "r", T(328.2), T(330.7), { cam: "push" });
+  title("", "HEAVY <b>BALL?</b>", "బరువైన స్టీల్ బంతా?", T(328.4), T(330.6), "Rm", 13);
+  title("", "<b>COMMENT</b>", "కామెంట్‌లో చెప్పండి", T(330.9), T(331.7), "cm", 22);
+  WKSub(host, time, T(331.75), { y: .56, text: "మరిన్ని సైన్స్, టెక్ వింతల కోసం" });
   PK.close();
 </script></body></html>

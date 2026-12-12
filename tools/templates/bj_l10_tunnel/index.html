@@ -3,23 +3,25 @@
 <html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
 <body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="pk.js"></script><script src="pk_wind.js"></script><script src="subscribe.js"></script>
 <script>
-  const PZ = [[47.27, 3], [74.72, 3], [117.39, 3], [162.74, 3], [192.97, 3.2], [230.71, 3], [317.74, 2.6]], Z = 0, T = (x) => Math.max(0, x + PZ.reduce((a, [p, n]) => a + (p <= x + .001 ? n : 0), 0) - 154.7);
-  const { alti, count, end, host, pal, shot, time, title, wind } = PK;
-  shot("R57", T(145.7), T(147.6), { cam: "left", dark: "b", cut: "steps" });
-  shot("R28", T(147.6), T(150.0), { cam: "push", dark: "b", cut: "zoom" });
-  shot("R58", T(150.0), T(152.6), { cam: "right", dark: "b", cut: "lift" });
-  shot("R59", T(152.6), T(155.5), { cam: "push", dark: "m", cut: "zoom", dim:.55  });
-  shot("L05", T(155.5), T(157.5), { cam: "orbit", dark: "b", cut: "steps2" });
-  shot("R05", T(157.5), T(159.0), { cam: "rise", dark: "b", cut: "lift" });
-  shot("L21", T(159.0), T(160.7), { cam: "push", dark: "b", cut: "zoom" });
-  shot("R10", T(160.7), end, { cam: "rise", dark: "l", cut: "steps" });
-  title("not in a day", "TESTED FOR <b>2 YEARS</b>", "దాదాపు రెండేళ్ల పరీక్షలు", T(145.9), T(149.8), "lb", 15);
-  title("RWDI, Canada", "<i>WIND TUNNEL</i>", "విండ్ టన్నెల్", T(150.1), T(152.5), "lb", 19);
-  wind(T(152.6), T(155.5), { x: .34, r: 9, body: "y", calm: T(152.6) });
-  title("a small model", "BLOW. <b>MEASURE.</b> TURN.", "బలమైన గాలి ఊది పరీక్షిస్తారు", T(152.8), T(155.4), "lt", 11);
-  title("", "A LONG ROOM OF <i>WIND</i>", "పొడవైన గది", T(155.7), T(157.3), "lb", 13);
-  title("already under construction", ["HEIGHT", "<b>NOT FIXED YET</b>"], "పై భాగం మొదలయ్యాకే ఫైనల్", T(157.7), T(160.5), "lb", 13);
-  alti(600, 828, T(160.0), null, 2);
-  count(828, T(160.7), null, { u: "M, FINAL", x: .06, y: .46, size: 40, from: 600 });
+  const Z = 0;
+  const T = (x) => Math.max(0, x - 154.7);
+  const { alti, count, end, half, host, pal, shot, time, title, wind } = PK;
+  shot("R57", T(154.7), T(156.6), { cam: "left", dark: "b", cut: "steps" });
+  shot("R28", T(156.6), T(159), { cam: "push", dark: "b", cut: "zoom" });
+  shot("R58", T(159), T(161.6), { cam: "right", dark: "b", cut: "lift" });
+  shot("R59", T(161.6), T(164.5), { cam: "push", dark: "m", cut: "zoom", dim:.55  });
+  shot("L05", T(164.5), T(166.5), { cam: "orbit", dark: "b", cut: "steps2" });
+  shot("L27", T(166.5), end, { cam: "push", dark: "m", cut: "steps", dim:.45 });
+  title("not in a day", "TESTED FOR <b>2 YEARS</b>", "దాదాపు రెండేళ్ల పరీక్షలు", T(154.9), T(158.8), "lb", 15);
+  title("RWDI, Canada", "<i>WIND TUNNEL</i>", "విండ్ టన్నెల్", T(159.1), T(161.5), "lb", 19);
+  wind(T(161.6), T(164.5), { x: .34, r: 9, body: "y", calm: T(161.6) });
+  title("a small model", "BLOW. <b>MEASURE.</b> TURN.", "బలమైన గాలి ఊది పరీక్షిస్తారు", T(161.8), T(164.4), "lt", 11);
+  title("", "A LONG ROOM OF <i>WIND</i>", "పొడవైన గది", T(164.7), T(166.3), "lb", 13);
+  title("already under construction", ["HEIGHT", "<b>NOT FIXED YET</b>"], "పై భాగం మొదలయ్యాకే ఫైనల్", T(166.7), T(169.5), "lb", 13);
+  half("R06", "r", T(166.5), T(168.1), { cam: "push" });
+  half("R08", "r", T(168.1), T(169.7), { cam: "rise" });
+  half("R10", "r", T(169.7), null, { cam: "rise" });
+  alti(600, 828, T(169), null, 2);
+  count(828, T(169.7), null, { u: "M, FINAL", x: .06, y: .46, size: 40, from: 600 });
   PK.close();
 </script></body></html>

@@ -3,7 +3,8 @@
 <html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
 <body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="pk.js"></script><script src="pk_wind.js"></script><script src="subscribe.js"></script>
 <script>
-  const PZ = [[47.27, 3], [74.72, 3], [117.39, 3], [162.74, 3], [192.97, 3.2], [230.71, 3], [317.74, 2.6]], Z = 0, T = (x) => Math.max(0, x + PZ.reduce((a, [p, n]) => a + (p <= x + .001 ? n : 0), 0) - 0);
+  const Z = 0;
+  const T = (x) => Math.max(0, x - 0);
   const { alti, count, end, host, pal, sand, shot, thump, time, title } = PK;
   shot("R52", 0, T(1.5), { cam: "push", dark: "n", cut: "dusk" });
   shot("R53", T(1.5), T(2.9), { cam: "left", dark: "b", cut: "zoom" });
@@ -11,8 +12,8 @@
   shot("L25", T(4.3), T(5.7), { cam: "rise", dark: "n", cut: "steps" });
   shot("R41", T(5.7), T(7.2), { cam: "push", dark: "l", cut: "lift" });
   shot("R01", T(7.2), T(8.7), { cam: "back", dark: "b", cut: "zoom" });
-  shot("R55", T(8.7), T(10.0), { cam: "right", dark: "b", cut: "steps2" });
-  shot("L02", T(10.0), T(11.9), { cam: "push", dark: "b", cut: "zoom" });
+  shot("R55", T(8.7), T(10), { cam: "right", dark: "b", cut: "steps2" });
+  shot("L02", T(10), T(11.9), { cam: "push", dark: "b", cut: "zoom" });
   shot("L27", T(11.9), T(13.5), { cam: "rise", dark: "l", cut: "lift" });
   shot("L03", T(13.5), T(15.4), { cam: "orbit", dark: "l", cut: "steps" });
   shot("L04", T(15.4), end, { cam: "push", dark: "b", cut: "zoom" });
@@ -21,8 +22,8 @@
   alti(0, 828, T(4.3), T(8.6), 2.4);
   count(828, T(4.6), T(8.6), { u: "METRES", x: .06, y: .5, size: 42, t: 1.8 });
   title("desert wind", "WHY DOES IT <i>NOT SWAY?</i>", "ఎడారి గాలికి ఇది ఎందుకు ఊగదు?", T(8.9), T(11.8), "lb", 12);
-  title("", ["BURJ", "<b>KHALIFA</b>"], "బుర్జ్ ఖలీఫా", T(12.0), T(13.4), "lb", 20);
-  thump(T(15.0));
-  title("the trick", "A BUILDING SHAPED LIKE <b>Y</b>", "వై ఆకారం గాలిని తికమక పెడుతుంది", T(14.0), null, "lb", 12);
+  title("", ["BURJ", "<b>KHALIFA</b>"], "బుర్జ్ ఖలీఫా", T(12), T(13.4), "lb", 20);
+  thump(T(15));
+  title("the trick", "A BUILDING SHAPED LIKE <b>Y</b>", "వై ఆకారం గాలిని తికమక పెడుతుంది", T(14), null, "lb", 12);
   PK.close();
 </script></body></html>

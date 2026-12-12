@@ -3,32 +3,33 @@
 <html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
 <body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="pk.js"></script><script src="pk_wind.js"></script><script src="subscribe.js"></script>
 <script>
-  const PZ = [[47.27, 3], [74.72, 3], [117.39, 3], [162.74, 3], [192.97, 3.2], [230.71, 3], [317.74, 2.6]], Z = 3.2, T = (x) => Math.max(0, x + PZ.reduce((a, [p, n]) => a + (p <= x + .001 ? n : 0), 0) - 204.97);
+  const Z = 3.2;
+  const T = (x) => Math.max(0, x - 204.97);
   const { count, end, host, level, pal, shot, thump, time, title } = PK;
   shot("L09", 0, Z * .5, { cam: "push", dark: "m", cut: "dusk" });
-  shot("L32", Z * .5, T(193.2), { cam: "orbit", dark: "m", cut: "zoom" });
-  shot("L08", T(193.2), T(195.0), { cam: "push", dark: "b", cut: "lift" });
-  shot("L09", T(195.0), T(197.3), { cam: "push", dark: "m", cut: "steps", dim:.6  });
-  shot("R63", T(197.3), T(198.3), { cam: "push", dark: "b", cut: "zoom" });
-  shot("L14", T(198.3), T(200.0), { cam: "push", dark: "b", cut: "steps2" });
-  shot("R27", T(200.0), T(201.4), { cam: "right", dark: "b", cut: "lift" });
-  shot("L13", T(201.4), T(203.4), { cam: "push", dark: "b", cut: "zoom" });
-  shot("R30", T(203.4), T(205.5), { cam: "left", dark: "b", cut: "steps" });
-  shot("L08", T(205.5), T(207.4), { cam: "push", dark: "b", cut: "lift" });
-  shot("R36", T(207.4), T(209.0), { cam: "right", dark: "b", cut: "zoom" });
-  shot("L09", T(209.0), T(210.3), { cam: "orbit", dark: "b", cut: "steps2" });
-  shot("L15", T(210.3), T(213.6), { cam: "push", dark: "l", cut: "lift" });
-  shot("R31", T(213.6), T(215.5), { cam: "push", dark: "b", cut: "zoom" });
-  shot("L32", T(215.5), end, { cam: "left", dark: "b", cut: "steps" });
+  shot("L32", Z * .5, T(208.4), { cam: "orbit", dark: "m", cut: "zoom" });
+  shot("L08", T(208.4), T(210.2), { cam: "push", dark: "b", cut: "lift" });
+  shot("L09", T(210.2), T(212.5), { cam: "push", dark: "m", cut: "steps", dim:.6  });
+  shot("R63", T(212.5), T(213.5), { cam: "push", dark: "b", cut: "zoom" });
+  shot("L14", T(213.5), T(215.2), { cam: "push", dark: "b", cut: "steps2" });
+  shot("R27", T(215.2), T(216.6), { cam: "right", dark: "b", cut: "lift" });
+  shot("L13", T(216.6), T(218.6), { cam: "push", dark: "b", cut: "zoom" });
+  shot("R30", T(218.6), T(220.7), { cam: "left", dark: "b", cut: "steps" });
+  shot("L08", T(220.7), T(222.6), { cam: "push", dark: "b", cut: "lift" });
+  shot("R36", T(222.6), T(224.2), { cam: "right", dark: "b", cut: "zoom" });
+  shot("L09", T(224.2), T(225.5), { cam: "orbit", dark: "b", cut: "steps2" });
+  shot("L15", T(225.5), T(228.8), { cam: "push", dark: "l", cut: "lift" });
+  shot("R31", T(228.8), T(230.7), { cam: "push", dark: "b", cut: "zoom" });
+  shot("L32", T(230.7), end, { cam: "left", dark: "b", cut: "steps" });
   level("05", "the secret ingredient", ["IT <b>WAS</b>", "IN THE MIX"], Z);
-  title("remember?", "THE <b>SECRET</b>", "ఊహించని పదార్థం గుర్తుందా?", T(193.4), T(196.6), "lb", 16);
-  thump(T(197.3), 2);
-  title("", "<i>ICE</i>", "ఐస్", T(197.3), T(198.3), "lb", 60);
-  count(45, T(198.6), T(201.3), { u: "&deg;C +", x: .06, y: .46, size: 48, k: pal.warning });
-  title("in that heat", ["IT SETS", "<b>TOO FAST</b>"], "త్వరగా గట్టిపడి బలం తగ్గుతుంది", T(201.6), T(205.3), "lb", 15);
-  title("so they poured", "AT <i>NIGHT</i>", "రాత్రి పూట పోశారు", T(205.7), T(208.8), "lb", 22);
-  title("and mixed in", "CRUSHED <i>ICE</i>", "అందులో ఐస్ కలిపారు", T(209.1), T(210.2), "lb", 17);
-  title("just like", ["CURD IN THE", "<b>FRIDGE</b>"], "పెరుగు పుల్లబడకుండా ఫ్రిజ్‌లో", T(210.5), T(213.4), "lb", 14);
-  title("", "COOL. SLOW. <i>STRONG.</i>", "చల్లగా, నెమ్మదిగా గట్టిపడేలా", T(213.8), null, "lb", 13);
+  title("remember?", "THE <b>SECRET</b>", "ఊహించని పదార్థం గుర్తుందా?", T(208.6), T(211.8), "lb", 16);
+  thump(T(212.5), 2);
+  title("", "<i>ICE</i>", "ఐస్", T(212.5), T(213.5), "lb", 60);
+  count(45, T(213.8), T(216.5), { u: "&deg;C +", x: .06, y: .46, size: 48, k: pal.warning });
+  title("in that heat", ["IT SETS", "<b>TOO FAST</b>"], "త్వరగా గట్టిపడి బలం తగ్గుతుంది", T(216.8), T(220.5), "lb", 15);
+  title("so they poured", "AT <i>NIGHT</i>", "రాత్రి పూట పోశారు", T(220.9), T(224), "lb", 22);
+  title("and mixed in", "CRUSHED <i>ICE</i>", "అందులో ఐస్ కలిపారు", T(224.3), T(225.4), "lb", 17);
+  title("just like", ["CURD IN THE", "<b>FRIDGE</b>"], "పెరుగు పుల్లబడకుండా ఫ్రిజ్‌లో", T(225.7), T(228.6), "lb", 14);
+  title("", "COOL. SLOW. <i>STRONG.</i>", "చల్లగా, నెమ్మదిగా గట్టిపడేలా", T(229), null, "lb", 13);
   PK.close();
 </script></body></html>

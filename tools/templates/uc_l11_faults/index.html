@@ -3,30 +3,31 @@
 <html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
 <body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="tk.js"></script><script src="tk_line.js"></script><script src="subscribe.js"></script>
 <script>
-  const PZ = [[45.31, 3.2], [74.26, 3], [128.73, 3], [163.85, 3], [195.32, 3], [220.75, 3.4], [288.98, 5.0]], Z = 3, T = (x) => Math.max(0, x + PZ.reduce((a, [p, n]) => a + (p <= x + .001 ? n : 0), 0) - 173.05);
+  const Z = 3;
+  const T = (x) => Math.max(0, x - 173.05);
   const { INK, LEN, chapter, deck, figure, film, jolt, plate, q, tally, water, words } = TK;
   plate("L17", 0, Z * .5, { cam: "in", dark: "all", cut: "open" });
-  plate("R31", Z * .5, T(164.0), { cam: "west", dark: "all", cut: "flare" });
-  plate("R32", T(164.0), T(165.6), { cam: "in", dark: "b", cut: "hit" });
-  plate("R33", T(165.6), T(167.4), { cam: "east", dark: "b", cut: "pull" });
-  plate("L22", T(167.4), T(171.8), { cam: "in", dark: "all", cut: "sink", lum:.5  });
-  plate("L10", T(171.8), T(173.0), { cam: "in", dark: "l", cut: "hit" });
-  plate("L26", T(173.0), T(174.0), { cam: "east", dark: "l", cut: "pull" });
-  plate("R16", T(174.0), T(175.0), { cam: "in", dark: "b", cut: "hit" });
-  plate("L11", T(175.0), T(175.6), { cam: "in", dark: "b", cut: "reel" });
-  plate("L28", T(175.6), T(177.3), { cam: "in", dark: "l", cut: "flare" });
-  plate("L18", T(177.3), T(178.8), { cam: "in", dark: "l", cut: "hit" });
-  plate("L09", T(178.8), T(180.1), { cam: "east", dark: "r", cut: "pull" });
-  plate("R27", T(180.1), LEN, { cam: "in", dark: "b", cut: "hit" });
+  plate("R31", Z * .5, T(176.2), { cam: "west", dark: "all", cut: "flare" });
+  plate("R32", T(176.2), T(177.8), { cam: "in", dark: "b", cut: "hit" });
+  plate("R33", T(177.8), T(179.6), { cam: "east", dark: "b", cut: "pull" });
+  plate("L22", T(179.6), T(184), { cam: "in", dark: "all", cut: "sink", lum:.5  });
+  plate("L10", T(184), T(185.2), { cam: "in", dark: "l", cut: "hit" });
+  plate("L26", T(185.2), T(186.2), { cam: "east", dark: "l", cut: "pull" });
+  plate("R16", T(186.2), T(187.2), { cam: "in", dark: "b", cut: "hit" });
+  plate("L11", T(187.2), T(187.8), { cam: "in", dark: "b", cut: "reel" });
+  plate("L28", T(187.8), T(189.5), { cam: "in", dark: "l", cut: "flare" });
+  plate("L18", T(189.5), T(191), { cam: "in", dark: "l", cut: "hit" });
+  plate("L09", T(191), T(192.3), { cam: "east", dark: "r", cut: "pull" });
+  plate("R27", T(192.3), LEN, { cam: "in", dark: "b", cut: "hit" });
   water();
   chapter("who cuts it?", "SHARKS<u>?</u>", 0, Z);
-  words({ h: "NOT SEA <b>CREATURES</b>", e: "ఎక్కువగా తెంపేది సముద్ర జీవులు కాదు" }, T(164.8), T(167.2), "bl", 14);
-  tally(T(167.5), T(171.7), [.06, .52, .88, .36]);
-  figure(200, "BREAKS A YEAR", T(168.9), T(171.7), { y: .16, size: 28, pre: "150 - ", v0: 150, dur: .9, tone: INK.alarm });
-  jolt(T(171.9));
-  words({ h: "<u>ANCHORS</u>", e: "ఓడల లంగర్లు" }, T(171.9), T(173.9), "bl", 22);
-  words({ h: "<u>NETS</u>", e: "చేపలు పట్టే నెట్స్" }, T(174.0), T(175.5), "bl", 22);
-  words({ k: "2014", h: "GOOGLE ADDS <b>ARMOUR</b>", e: "సొరచేపల నుంచి రక్షణగా" }, T(175.7), T(178.7), "bl", 13);
-  words({ h: "THE STORY WENT <b>VIRAL</b>", e: "వార్త బాగా వైరల్ అయింది" }, T(178.9), null, "bl", 12);
+  words({ h: "NOT SEA <b>CREATURES</b>", e: "ఎక్కువగా తెంపేది సముద్ర జీవులు కాదు" }, T(177), T(179.4), "bl", 14);
+  tally(T(179.7), T(183.9), [.06, .52, .88, .36]);
+  figure(200, "BREAKS A YEAR", T(181.1), T(183.9), { y: .16, size: 28, pre: "150 - ", v0: 150, dur: .9, tone: INK.alarm });
+  jolt(T(184.1));
+  words({ h: "<u>ANCHORS</u>", e: "ఓడల లంగర్లు" }, T(184.1), T(186.1), "bl", 22);
+  words({ h: "<u>NETS</u>", e: "చేపలు పట్టే నెట్స్" }, T(186.2), T(187.7), "bl", 22);
+  words({ k: "2014", h: "GOOGLE ADDS <b>ARMOUR</b>", e: "సొరచేపల నుంచి రక్షణగా" }, T(187.9), T(190.9), "bl", 13);
+  words({ h: "THE STORY WENT <b>VIRAL</b>", e: "వార్త బాగా వైరల్ అయింది" }, T(191.1), null, "bl", 12);
   TK.end();
 </script></body></html>

@@ -3,21 +3,22 @@
 <html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
 <body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="tk.js"></script><script src="tk_line.js"></script><script src="subscribe.js"></script>
 <script>
-  const PZ = [[45.31, 3.2], [74.26, 3], [128.73, 3], [163.85, 3], [195.32, 3], [220.75, 3.4], [288.98, 5.0]], Z = 0, T = (x) => Math.max(0, x + PZ.reduce((a, [p, n]) => a + (p <= x + .001 ? n : 0), 0) - 64.4);
+  const Z = 0;
+  const T = (x) => Math.max(0, x - 64.4);
   const { INK, LEN, deck, figure, film, plate, pulse, q, water, words, world } = TK;
-  plate("R22", T(61.2), T(63.2), { cam: "in", dark: "l", cut: "hit" });
-  plate("L04", T(63.2), T(64.6), { cam: "west", dark: "b", cut: "flare" });
-  plate("R19", T(64.6), T(67.2), { cam: "in", dark: "b", cut: "pull" });
-  plate("R34", T(67.2), T(68.6), { cam: "east", dark: "b", cut: "sink", pos:"50% 100%"  });
-  plate("L06", T(68.6), T(70.2), { cam: "in", dark: "r", cut: "hit" });
-  world("R23", T(70.2), T(73.0), [[78.5, 17.4, 72.8, 19, T(70.25), "HYDERABAD"], [72.8, 19, 43.3, 12.4, T(70.5)], [43.3, 12.4, 32.5, 30, T(70.8)], [32.5, 30, 5.4, 43.2, T(71.1)], [5.4, 43.2, -9, 38.7, T(71.4)], [-9, 38.7, -74, 40.7, T(71.7), "USA"]], [60, 22, 2.3], [2, 26, 1.75], { dur: .5 });
-  plate("L03", T(73.0), LEN, { cam: "in", dark: "b", cut: "flare" });
+  plate("R22", T(64.4), T(66.4), { cam: "in", dark: "l", cut: "hit" });
+  plate("L04", T(66.4), T(67.8), { cam: "west", dark: "b", cut: "flare" });
+  plate("R19", T(67.8), T(70.4), { cam: "in", dark: "b", cut: "pull" });
+  plate("R35", T(70.4), T(71.8), { cam: "in", dark: "b", cut: "sink" });
+  plate("L06", T(71.8), T(73.4), { cam: "in", dark: "r", cut: "hit" });
+  world("R23", T(73.4), T(76.2), [[78.5, 17.4, 72.8, 19, T(73.45), "HYDERABAD"], [72.8, 19, 43.3, 12.4, T(73.7)], [43.3, 12.4, 32.5, 30, T(74)], [32.5, 30, 5.4, 43.2, T(74.3)], [5.4, 43.2, -9, 38.7, T(74.6)], [-9, 38.7, -74, 40.7, T(74.9), "USA"]], [60, 22, 2.3], [2, 26, 1.75], { dur: .5 });
+  plate("L03", T(76.2), LEN, { cam: "in", dark: "b", cut: "flare" });
   water();
-  figure(1988, "", T(61.4), T(64.4), { plain: true, v0: 1866, size: 34, x: .05, y: .3 });
-  words({ k: "TAT-8", h: "THE FIRST <b>GLASS</b> LINE", e: "మొదటి గాజు దారాల కేబుల్" }, T(64.6), T(67.0), "bl", 14);
-  words({ k: "tonight", h: "HYDERABAD", e: "హైదరాబాద్ నుంచి అమెరికాకు వీడియో కాల్" }, T(67.3), T(68.5), "bl", 15);
-  words({ h: "HELLO, <b>AMERICA</b>" }, T(68.8), T(70.1), "rh", 12);
-  pulse([[-.05, .7], [.3, .62], [.6, .72], [1.05, .6]], T(73.0), null, { n: 9, speed: .6 });
-  words({ h: "YOUR VOICE, <b>AS LIGHT</b>" }, T(73.1), null, "tl", 12);
+  figure(1988, "", T(64.6), T(67.6), { plain: true, v0: 1866, size: 34, x: .05, y: .3 });
+  words({ k: "TAT-8", h: "THE FIRST <b>GLASS</b> LINE", e: "మొదటి గాజు దారాల కేబుల్" }, T(67.8), T(70.2), "bl", 14);
+  words({ k: "tonight", h: "HYDERABAD", e: "హైదరాబాద్ నుంచి అమెరికాకు వీడియో కాల్" }, T(70.5), T(71.7), "bl", 15);
+  words({ h: "HELLO, <b>AMERICA</b>" }, T(72), T(73.3), "rh", 12);
+  pulse([[-.05, .7], [.3, .62], [.6, .72], [1.05, .6]], T(76.2), null, { n: 9, speed: .6 });
+  words({ h: "YOUR VOICE, <b>AS LIGHT</b>" }, T(76.3), null, "tl", 12);
   TK.end();
 </script></body></html>

@@ -33,7 +33,7 @@
 
   // ---- pictures. o.area [x, y, w, h] in frame parts, o.cam, o.cut, o.dark l r t b m n, o.at background-position, o.dim, o.clip
   const path = { rise: [0, 4, 0, -4, 1.1, 1.1], drop: [0, -4, 0, 4, 1.1, 1.1], push: [0, 0, 0, 0, 1, 1.16], back: [0, 0, 0, 0, 1.18, 1.01], left: [4, 0, -4, 0, 1.1, 1.1], right: [-4, 0, 4, 0, 1.1, 1.1], orbit: [-3, 2, 3, -2, 1.06, 1.18] };
-  const dim = { l: "90deg,#0f0602f2,#0f0602a8 36%,#0000 68%", r: "270deg,#0f0602f2,#0f0602a8 36%,#0000 68%", b: "0deg,#0f0602f5,#0f0602a0 32%,#0000 62%", t: "180deg,#0f0602ee,#0f060290 32%,#0000 62%", m: "0deg,#0f0602b5,#0f0602b5", n: "0deg,#0f060280,#0000 30%" };
+  const dim = { l: "90deg,#0f0602f2,#0f0602a8 36%,#0000 68%", r: "270deg,#0f0602f2,#0f0602a8 36%,#0000 68%", b: "0deg,#0f0602f5,#0f0602a0 32%,#0000 62%", t: "180deg,#0f0602ee,#0f060290 32%,#0000 62%", m: "0deg,#0f060290,#0f060270", n: "0deg,#0f060280,#0000 30%" };
   const cams = Object.keys(path), cutsq = ["steps", "lift", "zoom", "steps2", "tilt", "zoom", "lift", "dusk"]; let no = 0;
   function shot(key, a, b, o = {}) {
     [a, b] = on(a, b); const box = el("sh"), R = o.area || [0, 0, 1, 1], i = (par.names || []).indexOf(key), src = (scn.images || [])[i], c = o.cut || (a < .05 ? "dusk" : cutsq[no % cutsq.length]), mv = path[o.cam || cams[(no * 3) % cams.length]], len = Math.max(.7, b - a); no++;

@@ -3,14 +3,15 @@
 <html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
 <body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="pk.js"></script><script src="pk_wind.js"></script><script src="subscribe.js"></script>
 <script>
-  const PZ = [[47.27, 3], [74.72, 3], [117.39, 3], [162.74, 3], [192.97, 3.2], [230.71, 3], [317.74, 2.6]], Z = 0, T = (x) => Math.max(0, x + PZ.reduce((a, [p, n]) => a + (p <= x + .001 ? n : 0), 0) - 35.0);
+  const Z = 0;
+  const T = (x) => Math.max(0, x - 35.0);
   const { alti, end, host, pal, sand, shake, shot, time, title } = PK;
-  shot("L30", T(35.0), T(36.5), { cam: "push", dark: "b", cut: "steps" });
+  shot("L30", T(35), T(36.5), { cam: "push", dark: "b", cut: "steps" });
   shot("L18", T(36.5), T(37.5), { cam: "rise", dark: "b", cut: "zoom" });
   shot("L28", T(37.5), T(38.8), { cam: "right", dark: "l", cut: "lift" });
   shot("L03", T(38.8), T(39.9), { cam: "orbit", dark: "l", cut: "steps2" });
-  shot("L17", T(39.9), T(41.0), { cam: "push", dark: "b", cut: "zoom" });
-  shot("R29", T(41.0), T(41.7), { cam: "left", dark: "b", cut: "tilt" });
+  shot("L17", T(39.9), T(41), { cam: "push", dark: "b", cut: "zoom" });
+  shot("R29", T(41), T(41.7), { cam: "left", dark: "b", cut: "tilt" });
   shot("L10", T(41.7), T(43.1), { cam: "drop", dark: "b", cut: "steps" });
   shot("L11", T(43.1), T(44.5), { cam: "push", dark: "b", cut: "lift" });
   shot("L22", T(44.5), T(45.8), { cam: "rise", dark: "b", cut: "zoom" });
@@ -18,10 +19,10 @@
   sand(1);
   title("1", "WHY DOES IT <i>NOT SWAY?</i>", "గాలికి ఎందుకు ఊగిపోదు?", T(35.2), T(37.3), "lb", 13);
   title("2", "WHAT IS THE <b>Y</b> FOR?", "వై ఆకారం వెనుక లెక్క ఏంటి?", T(37.6), T(39.8), "lb", 13);
-  shake(T(40.0), T(41.4), .8);
-  title("3", "AND AN <b>EARTHQUAKE?</b>", "భూకంపం వస్తే?", T(40.0), T(41.6), "lb", 13);
-  alti(-50, 828, T(42.0), null, 4.6);
-  title("the climb", "FROM THE <b>PIT</b>", "నేల కింద పునాది నుంచి", T(43.0), T(44.4), "lb", 15);
+  shake(T(40), T(41.4), .8);
+  title("3", "AND AN <b>EARTHQUAKE?</b>", "భూకంపం వస్తే?", T(40), T(41.6), "lb", 13);
+  alti(-50, 828, T(42), null, 4.6);
+  title("the climb", "FROM THE <b>PIT</b>", "నేల కింద పునాది నుంచి", T(43), T(44.4), "lb", 15);
   title("", "TO THE <i>SPIRE</i>", "పైన శిఖరం వరకు", T(44.6), null, "lb", 15);
   PK.close();
 </script></body></html>
