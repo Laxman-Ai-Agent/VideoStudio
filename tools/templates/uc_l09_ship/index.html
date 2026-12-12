@@ -6,15 +6,15 @@
   const Z = 3;
   const T = (x) => Math.max(0, x - 134.93);
   const { INK, LEN, chapter, deck, film, plate, q, water, words } = TK;
-  plate("R01", 0, Z * .5, { cam: "in", dark: "all", cut: "open" });
+  plate("R03", 0, Z * .5, { cam: "in", dark: "all", cut: "open" });
   plate("L12", Z * .5, T(138), { cam: "out", dark: "all", cut: "flare" });
   plate("R03", T(138), T(139.6), { cam: "east", dark: "b", cut: "hit" });
   plate("L32", T(139.6), T(140.9), { cam: "in", dark: "b", cut: "pull" });
   plate("R02", T(140.9), T(142.6), { cam: "west", dark: "t", cut: "hit" });
   plate("L13", T(142.6), T(144.2), { cam: "in", dark: "l", cut: "sink" });
   plate("R06", T(144.2), T(145.9), { cam: "in", dark: "l", cut: "hit" });
-  plate("R01", T(145.9), T(147.6), { cam: "west", dark: "b", cut: "reel" });
-  plate("R41", T(147.6), T(149.6), { cam: "in", dark: "b", cut: "focus" });
+  plate("R02", T(145.9), T(147.6), { cam: "west", dark: "b", cut: "reel" });
+  plate("R53", T(147.6), T(149.6), { cam: "in", dark: "b", cut: "focus" });
   plate("L12", T(149.6), T(151.2), { cam: "in", dark: "l", cut: "hit" });
   plate("R07", T(151.2), LEN, { cam: "in", dark: "r", cut: "pull" });
   water();

@@ -7,15 +7,15 @@
   const T = (x) => Math.max(0, x - 32.0);
   const { INK, LEN, deck, figure, film, jolt, plate, q, tally, water, words } = TK;
   plate("S08", T(32), T(33.3), { cam: "in", dark: "b", cut: "hit" });
-  plate("R31", T(33.3), T(34.4), { cam: "west", dark: "b", cut: "flare" });
+  plate("R50", T(33.3), T(34.4), { cam: "west", dark: "b", cut: "flare" });
   plate("L28", T(34.4), T(35.9), { cam: "in", dark: "b", cut: "pull" });
   plate("R32", T(35.9), T(37.4), { cam: "in", dark: "b", cut: "hit" });
   plate("S05", T(37.4), T(38.8), { cam: "in", dark: "b", cut: "sink" });
   plate("S08", T(38.8), T(40.9), { cam: "out", dark: "b", cut: "hit" });
   plate("S11", T(40.9), T(44.5), { cam: "in", dark: "all", cut: "sink", lum:.5  });
   plate("S09", T(44.5), T(46.2), { cam: "in", dark: "b", cut: "hit" });
-  plate("R16", T(46.2), T(47.2), { cam: "west", dark: "b", cut: "pull" });
-  plate("S10", T(47.2), LEN, { cam: "in", dark: "b", cut: "hit" });
+  plate("S10", T(46.2), T(47.2), { cam: "west", dark: "b", cut: "pull" });
+  plate("L11", T(47.2), LEN, { cam: "in", dark: "b", cut: "hit" });
   water(50);
   words({ h: "SHARKS<u>?</u>", e: "తెంపేది సొరచేపలేనా?" }, T(32.2), T(34.3), "bc", 27);
   words({ k: "2014", h: "GOOGLE ADDS<br><b>ARMOUR</b>", e: "గట్టి కవచం వేసింది" }, T(34.6), T(38.6), "bc", 17);

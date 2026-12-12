@@ -8,12 +8,11 @@
   const { alti, count, end, half, host, level, pal, piles, sand, shot, thump, time, title } = PK;
   shot("L10", 0, Z * .5, { cam: "drop", dark: "m", cut: "dusk" });
   shot("L11", Z * .5, T(175.1), { cam: "orbit", dark: "m", cut: "zoom" });
-  shot("L11", T(175.1), T(177), { cam: "push", dark: "b", cut: "lift" });
-  shot("R02", T(177), T(179), { cam: "orbit", dark: "b", cut: "steps" });
+  shot("L09", T(175.1), T(177), { cam: "push", dark: "b", cut: "lift" });
+  shot("L11", T(177), T(179), { cam: "orbit", dark: "b", cut: "steps" });
   shot("L10", T(179), T(194.3), { cam: "drop", dark: "m", cut: "zoom", dim:.45  });
   shot("R41", T(194.3), T(198.1), { cam: "left", dark: "m", cut: "steps2", dim:.45  });
-  shot("R11", T(198.1), T(199.2), { cam: "rise", dark: "b", cut: "zoom" });
-  shot("L22", T(199.2), T(200.1), { cam: "rise", dark: "b", cut: "lift" });
+  shot("L22", T(198.1), T(200.1), { cam: "rise", dark: "b", cut: "zoom" });
   shot("L20", T(200.1), T(202.3), { cam: "push", dark: "l", cut: "steps" });
   shot("L21", T(202.3), end, { cam: "right", dark: "b", cut: "lift" });
   sand(.5);
@@ -26,8 +25,8 @@
   title("each one", ["1.5 M WIDE", "<b>43 M DEEP</b>"], "లోతు దాదాపు నలభై మూడు మీటర్లు", T(184.9), T(189.6), "lm", 13);
   title("that is", ["A <b>14-FLOOR</b>", "BUILDING, BURIED"], "పద్నాలుగు అంతస్తుల భవనం అంత లోతు", T(190), T(194.1), "lm", 10);
   count(156, T(194.6), T(197.9), { u: "FLOORS OF CONCRETE", x: .06, y: .5, size: 32 });
-  half("R07", "r", T(194.3), T(196.2), { cam: "rise" });
-  half("R08", "r", T(196.2), T(198.1), { cam: "rise" });
+  half("R67", "r", T(194.3), T(196.2), { cam: "rise" });
+  half("R05", "r", T(196.2), T(198.1), { cam: "rise" });
   alti(0, 606, T(194.6), T(203), 6);
   title("on top", "A <i>STEEL</i> SPIRE", "దాని పైన స్టీల్ శిఖరం", T(198.3), T(199.9), "lb", 15);
   count(606, T(200.3), T(203), { u: "M, PUMPED UP", x: .06, y: .46, size: 38 });

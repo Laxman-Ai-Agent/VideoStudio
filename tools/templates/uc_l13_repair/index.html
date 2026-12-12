@@ -6,14 +6,14 @@
   const Z = 3;
   const T = (x) => Math.max(0, x - 207.52);
   const { INK, LEN, chapter, deck, figure, film, fleet, pin, plate, q, wait, water, words } = TK;
-  plate("R41", 0, Z * .5, { cam: "in", dark: "all", cut: "open" });
+  plate("R53", 0, Z * .5, { cam: "in", dark: "all", cut: "open" });
   plate("L22", Z * .5, T(210.7), { cam: "in", dark: "all", cut: "flare" });
-  plate("L22", T(210.7), T(212.4), { cam: "out", dark: "b", cut: "hit" });
+  plate("L03", T(210.7), T(212.4), { cam: "east", dark: "b", cut: "hit" });
   plate("L31", T(212.4), T(214), { cam: "down", dark: "l", cut: "sink" });
   plate("R40", T(214), T(215.7), { cam: "in", dark: "b", cut: "hit" });
   plate("L32", T(215.7), T(217.2), { cam: "in", dark: "b", cut: "pull" });
   plate("L29", T(217.2), T(218.6), { cam: "in", dark: "all", cut: "focus", lum:.7  });
-  plate("R14", T(218.6), T(220), { cam: "in", dark: "t", cut: "hit" });
+  plate("L33", T(218.6), T(220), { cam: "in", dark: "t", cut: "hit" });
   plate("L19", T(220), T(221.3), { cam: "in", dark: "l", cut: "sink" });
   plate("L20", T(221.3), T(222.8), { cam: "in", dark: "l", cut: "hit" });
   plate("R20", T(222.8), T(223.7), { cam: "east", dark: "b", cut: "pull" });
@@ -21,7 +21,7 @@
   plate("L21", T(225), T(226.4), { cam: "in", dark: "r", cut: "hit" });
   plate("R38", T(226.4), T(227.5), { cam: "in", dark: "l", cut: "pull" });
   plate("L12", T(227.5), T(229.1), { cam: "in", dark: "b", cut: "sink" });
-  plate("R15", T(229.1), T(232.8), { cam: "in", dark: "all", cut: "focus", lum:.45  });
+  plate("L32", T(229.1), T(232.8), { cam: "in", dark: "all", cut: "focus", lum:.45  });
   plate("R40", T(232.8), LEN, { cam: "west", dark: "all", cut: "hit", lum:.4 });
   water();
   chapter("thousands of metres down", "HOW DO YOU <b>FIX IT?</b>", 0, Z);

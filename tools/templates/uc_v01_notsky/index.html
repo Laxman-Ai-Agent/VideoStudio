@@ -12,12 +12,12 @@
   plate("S04", T(4.4), T(5.6), { cam: "in", dark: "t", cut: "hit" });
   plate("R48", T(5.6), T(7.4), { cam: "in", dark: "all", cut: "hit" });
   plate("R24", T(7.4), T(8.1), { cam: "out", dark: "b", cut: "pull" });
-  plate("R35", T(8.1), T(9.5), { cam: "east", dark: "b", cut: "sink" });
+  plate("R51", T(8.1), T(9.5), { cam: "east", dark: "b", cut: "sink" });
   plate("S03", T(9.5), T(13.4), { cam: "in", dark: "all", cut: "flare", lum:.5  });
   plate("S05", T(13.4), T(14.6), { cam: "in", dark: "b", cut: "hit" });
   plate("S03", T(14.6), LEN, { cam: "west", dark: "b", cut: "pull" });
   water(50);
-  words({ h: "YOUR INTERNET", e: "మన ఇంటర్నెట్" }, .15, T(1), "bc", 15);
+  words({ h: "YOUR INTERNET", e: "మన ఇంటర్నెట్" }, T(0.15), T(1), "bc", 15);
   words({ h: "THE SKY<u>?</u>", e: "శాటిలైట్స్ నుంచి కాదు" }, T(1.2), T(2.9), "bc", 26);
   jolt(T(3), INK.glow);
   words({ h: "<b>THE SEABED</b>", e: "సముద్రం అడుగున తీగలు" }, T(3.2), T(5.5), "tc", 18);

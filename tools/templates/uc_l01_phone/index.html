@@ -7,7 +7,7 @@
   const T = (x) => Math.max(0, x - 0);
   const { INK, LEN, deck, film, jolt, plate, pulse, q, water, words } = TK;
   plate("L01", 0, T(1.4), { cam: "in", dark: "r", cut: "open" });
-  plate("R35", T(1.4), T(2.7), { cam: "east", dark: "r", cut: "pull" });
+  plate("R51", T(1.4), T(2.7), { cam: "east", dark: "r", cut: "pull" });
   plate("L02", T(2.7), T(4.2), { cam: "out", dark: "b", cut: "flare" });
   plate("R45", T(4.2), T(5.6), { cam: "west", dark: "b", cut: "hit" });
   plate("L05", T(5.6), T(7.2), { cam: "down", dark: "t", cut: "sink" });
@@ -15,7 +15,7 @@
   plate("L03", T(8.9), T(11.4), { cam: "east", dark: "t", cut: "sink" });
   plate("L04", T(11.4), LEN, { cam: "in", dark: "no", cut: "flare" });
   water();
-  words({ k: "you press play", h: "WHERE IS IT <b>COMING FROM?</b>", e: "ఈ వీడియో ఎక్కడి నుంచి వస్తోంది?" }, .25, T(2.55), "rh", 9);
+  words({ k: "you press play", h: "WHERE IS IT <b>COMING FROM?</b>", e: "ఈ వీడియో ఎక్కడి నుంచి వస్తోంది?" }, T(0.25), T(2.55), "rh", 9);
   words({ h: "THE <u>SKY?</u>", e: "శాటిలైట్స్ నుంచా?" }, T(2.8), T(5.4), "bl", 17);
   jolt(T(5.6), INK.glow);
   words({ h: "NO. LOOK <b>DOWN</b>" }, T(5.75), T(8.7), "tc", 16);

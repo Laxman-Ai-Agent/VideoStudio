@@ -6,10 +6,10 @@
   const Z = 0;
   const T = (x) => Math.max(0, x - 50.9);
   const { count, damper, end, host, pal, shot, time, title } = PK;
-  shot("R48", T(50.9), T(52.4), { cam: "rise", dark: "b", cut: "steps" });
-  shot("R22", T(52.4), T(54.4), { cam: "push", dark: "b", cut: "zoom" });
+  shot("R71", T(50.9), T(52.4), { cam: "rise", dark: "b", cut: "steps" });
+  shot("R21", T(52.4), T(54.4), { cam: "push", dark: "b", cut: "zoom" });
   shot("S08", T(54.4), T(56.4), { cam: "push", dark: "b", cut: "lift" });
-  shot("R25", T(56.4), T(58.1), { cam: "rise", dark: "m", cut: "steps2", dim:.45  });
+  shot("R71", T(56.4), T(58.1), { cam: "rise", dark: "m", cut: "steps2", dim:.45  });
   shot("S09", T(58.1), T(59.8), { cam: "push", dark: "b", cut: "zoom" });
   shot("S10", T(59.8), T(60.8), { cam: "rise", dark: "b", cut: "steps" });
   shot("S01", T(60.8), end, { cam: "push", dark: "b", cut: "lift" });

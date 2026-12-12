@@ -6,10 +6,10 @@
   const Z = 0;
   const T = (x) => Math.max(0, x - 7.7);
   const { end, host, pal, plan, shot, time, title } = PK;
-  shot("R12", T(7.7), T(9.1), { cam: "orbit", dark: "b", cut: "lift" });
+  shot("L03", T(7.7), T(9.1), { cam: "orbit", dark: "b", cut: "lift" });
   shot("S03", T(9.1), T(11.4), { cam: "push", dark: "m", cut: "steps", dim:.6  });
   shot("S11", T(11.4), T(15), { cam: "rise", dark: "m", cut: "zoom", dim:.45  });
-  shot("R62", T(15), end, { cam: "orbit", dark: "m", cut: "steps2", dim:.45 });
+  shot("R78", T(15), end, { cam: "orbit", dark: "m", cut: "steps2", dim:.45 });
   title("from the sky", ["THREE", "<i>WINGS</i>"], "పైనుంచి చూస్తే వై అక్షరం", T(7.9), T(11.2), "cb", 22);
   plan(T(9.1), null, T(11.5), T(9.2), T(15.1), { x: .5, y: .38, r: 38 });
   title("in the middle", ["STRONG", "<b>CORE</b>"], "మధ్యలో బలమైన కోర్", T(11.6), T(14.8), "cb", 22);

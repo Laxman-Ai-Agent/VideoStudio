@@ -7,7 +7,7 @@
   const T = (x) => Math.max(0, x - 255.0);
   const { INK, LEN, deck, film, plate, q, side, water, words } = TK;
   plate("R18", T(255), T(256.8), { cam: "in", dark: "l", cut: "flare", pos:"50% 40%"  });
-  plate("R42", T(256.8), T(258.6), { cam: "east", dark: "b", cut: "pull" });
+  plate("R54", T(256.8), T(258.6), { cam: "east", dark: "b", cut: "pull" });
   plate("L10", T(258.6), T(260), { cam: "in", dark: "l", cut: "hit" });
   plate("L22", T(260), T(261.3), { cam: "in", dark: "b", cut: "hit" });
   plate("L25", T(261.3), T(271.2), { cam: "in", dark: "all", cut: "sink", lum:.5  });
@@ -18,8 +18,8 @@
   words({ h: "CABLE AFTER <u>CABLE</u>", e: "చాలా కేబుల్స్ తెగిపోయాయి" }, T(258.7), T(261.1), "bl", 14);
   side("L26", "L", T(261.3), T(271.2), { dark: "b", cam: "in" });
   words({ k: "some officials", h: "<u>ON PURPOSE</u>", e: "కావాలనే లంగర్లు లాగారు" }, T(261.6), T(271.1), "lh", 9);
-  side("R41", "R", T(265.4), T(268.4), { dark: "b", cam: "west" });
-  side("R42", "R", T(268.4), T(271.2), { dark: "b", cam: "in" });
+  side("R53", "R", T(265.4), T(268.4), { dark: "b", cam: "west" });
+  side("R54", "R", T(268.4), T(271.2), { dark: "b", cam: "in" });
   words({ k: "other investigators", h: "<b>ACCIDENTS</b>", e: "తుఫానులు, పాత ఓడలు" }, T(265.8), T(271.1), "rh", 9);
   words({ h: "NO CLEAR <b>PROOF</b>", e: "స్పష్టమైన రుజువు లేదు" }, T(271.6), null, "c", 20);
   TK.end();

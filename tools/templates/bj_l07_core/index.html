@@ -7,8 +7,8 @@
   const T = (x) => Math.max(0, x - 93.0);
   const { end, host, pal, plan, shot, thump, time, title } = PK;
   shot("L19", T(93), T(98.6), { cam: "rise", dark: "m", cut: "steps", dim:.5  });
-  shot("R03", T(98.6), T(101.7), { cam: "push", dark: "m", cut: "zoom", dim:.45  });
-  shot("R62", T(101.7), T(103.8), { cam: "orbit", dark: "b", cut: "lift" });
+  shot("L21", T(98.6), T(101.7), { cam: "push", dark: "m", cut: "zoom", dim:.45  });
+  shot("R78", T(101.7), T(103.8), { cam: "orbit", dark: "b", cut: "lift" });
   shot("L19", T(103.8), end, { cam: "back", dark: "m", cut: "steps2", dim:.45 });
   plan(T(93), T(101.6), T(93.2), T(96), T(98.8), { x: .72, r: 36 });
   title("in the middle", ["SIX-SIDED", "<b>CORE</b>"], "ఆరు పక్కలున్న బలమైన కోర్", T(93.2), T(95.8), "lm", 14);
