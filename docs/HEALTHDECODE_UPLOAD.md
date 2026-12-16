@@ -153,7 +153,7 @@ the same in every video.
 - Video itself (next renders): a small "Educational video · doctor సలహా తీసుకోండి" text in the first 3 s and on
   the end card.
 
-## Upload files (user, 2026-12-16; also Zumba)
+## Upload files (user, 2026-12-16; Zumba has its own 4 files: `docs/ZUMBA_UPLOAD.md`)
 One file per format, written after the final from the final metadata.json, same shape as Dark World
 (`docs/DARKWORLD_{LONG,SHORT}_DESCRIPTION.md`, `DARKWORLD_SOCIAL_CAPTIONS.md`), no URLs anywhere:
 - `16x9/output/youtube-long-description.txt`: `### TITLES` (3), `### THUMBNAIL TEXT` (5 options x 2 lines, mostly Telugu),

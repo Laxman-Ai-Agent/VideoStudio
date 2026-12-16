@@ -1,7 +1,18 @@
 # Zumba Fitness: upload rules (9:16 Shorts / Reels)
 
 User, 2026-12-02. Process and file shape: `docs/UPLOAD_METADATA.md`. Same base as `docs/HEALTHDECODE_UPLOAD.md`
-(fresh words every video, explain never treat, `desc_check.py` PASS, the two upload files in HEALTHDECODE_UPLOAD "Upload files"), plus fitness rules.
+(fresh words every video, explain never treat, `desc_check.py` PASS), plus fitness rules.
+
+## After the finals: sheet row + 4 text files (user, 2026-12-16)
+1. Only once the video is made, write metadata.json: 16x9 `title`, `description`, `tags`, `facebook_long`; 9x16 `title`,
+   `description`, `tags`, `facebook`, `instagram`. No URLs; handles YouTube `@blazebeatszumba`, Instagram `@blazebeats_zumba`
+   (Facebook handle not known); no "comment for link", no promises.
+2. `studio.cmd sheet` (`pipeline/zumba_texts.py`) fills the EMPTY cells J..R of the video's row in the user's "Script-wring"
+   sheet, tab `Zumba-Fitness`, then writes the same texts to `<project>/upload_texts/`: `youtube-long.txt`, `youtube-short.txt`,
+   `facebook-long.txt`, `facebook-instagram-short.txt`. An edit in the sheet reaches the files at the next run.
+3. Row = the project folder's topic number (`009_<topic>`), so name new projects exactly like the sheet topic.
+4. DATE (I) and the live YouTube / Facebook / Instagram pages are the user's; never write them. These 4 files replace
+   `youtube-long/short-description.txt` for new Zumba videos.
 
 ## Fitness monetization rules
 - No weight-loss promises: never "X days lo Y kg", "fat maayam", "guaranteed"; explain how the body works.

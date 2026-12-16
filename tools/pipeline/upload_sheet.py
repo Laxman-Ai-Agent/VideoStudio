@@ -231,6 +231,11 @@ def sync(projects_dir: Path = PROJECTS, overwrite: tuple[str, ...] = ()) -> bool
     for tab, v in snap["tabs"].items():
         print(f"  sheet: {tab} {len(v['rows'])} rows")
     print(f"  sheet: data in {SNAPSHOT}")
+    try:  # Zumba has its own sheet; a problem there never fails this one
+        from . import zumba_texts
+        zumba_texts.sync(s, projects_dir)
+    except Exception as e:
+        print(f"  zumba texts: not updated ({type(e).__name__}: {e})")
     return True
 
 
