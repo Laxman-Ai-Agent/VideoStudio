@@ -5,7 +5,14 @@ File: `<project>/16x9/output/youtube-long-description.txt`, the ONE upload text 
 `description.txt`, no `youtube_description.txt` there). This format overrides the long-video title, description and
 thumbnail-text shape in `DARKWORLD_UPLOAD.md`; its safety and not-a-template rules still apply.
 
-## Sections, in this order (plain text, same headings)
+## Vary the DESCRIPTION block (user, 2026-12-16)
+The file's `###` sections stay. Inside DESCRIPTION the shape below is the list of parts, NOT a fixed order: every video
+gets its own headings (named after its topic), its own order of parts and its own topic style (bullets, numbers,
+questions or one paragraph). Compare with the last 5 videos first. Always: hook first, chapters start at 0:00, facts,
+sources, photo credits and the AI line stay complete; headings of those two blocks end in `Sources:` / `Credits:`
+(`desc_check.py` reads that). Facebook long caption: the line above the bullets is new each time too.
+
+## Sections (plain text)
 
 ```
 ### TITLES

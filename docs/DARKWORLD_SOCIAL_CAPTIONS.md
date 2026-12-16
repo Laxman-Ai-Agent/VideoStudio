@@ -21,8 +21,8 @@ and writes the same texts to `<project>/upload_texts/` (`youtube-long`, `youtube
 
 ## Shape
 1. Hook paragraph (Telugu question + 1-2 emoji), then a second paragraph with the problem and who solved it.
-2. 3-4 crisp bullets (`🔹` Facebook, `✨` Instagram), Telugu + English terms, real numbers. The long caption may
-   head them with "ఈ వీడియోలో మీరు చూసే ముఖ్య విషయాలు:".
+2. 3-4 crisp bullets (`🔹` Facebook, `✨` Instagram), Telugu + English terms, real numbers. In the long caption
+   head them with a line written for this video (never "ఈ వీడియోలో మీరు చూసే ముఖ్య విషయాలు:" again).
 3. One engagement CTA: long = watch + comment; Facebook Reel = share with friends; Instagram = save + send.
 4. Follow line (Instagram names `@thedarkworld7221`).
 5. Hashtags, mixed, ending with `#TheDarkWorld`: Facebook 8-10, Instagram 5 (it counts no more; user, 2026-12-16).

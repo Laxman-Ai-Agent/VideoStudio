@@ -30,10 +30,11 @@ def shingles(text: str) -> set[tuple[str, ...]]:
 
 
 def body(text: str) -> str:
-    """The description without its fixed footer: everything from the first line starting with the warning sign
-    (disclaimer, 108, AI line, subscribe) "Photos (", "Fact Sources" or "Visuals & Media Credits" (sources, CC BY names) is the same in every video by design and is not counted."""
+    """The description without its fixed parts, the same in every video by design: everything from the warning sign or
+    "Photos (" on (disclaimer, 108, AI line, subscribe), and any "... Sources:" / "... Credits:" block wherever it stands."""
+    text = re.sub(r"(?mi)^[^\n]*(sources[^\n]{0,12}|credits):[ \r]*\n(?:[^\n]*\S[^\n]*(?:\n|\Z))*", "", text)
     lines = text.splitlines()
-    cut = next((i for i, l in enumerate(lines) if l.lstrip().startswith(("⚠", "Photos (", "Fact Sources", "Visuals & Media Credits"))), len(lines))
+    cut = next((i for i, l in enumerate(lines) if l.lstrip().startswith(("⚠", "Photos ("))), len(lines))
     return "\n".join(l for l in lines[:cut] if not l.startswith("Key Topics Covered"))  # fixed heading of the long format
 
 
@@ -76,6 +77,7 @@ def _demo() -> None:
     assert body("fresh words\n⚠️ Educational only\nsame footer") == "fresh words"
     assert body("fresh words\nPhotos (Commons)\nCC BY 2.0: A Name") == "fresh words"
     assert body("Key Topics Covered in This Video:\nfresh words\nFact Sources:\nNASA") == "fresh words"
+    assert body("one\n\nStudies & Sources:\nNASA\n\nPhoto Credits:\nA Name\n\ntwo").split() == ["one", "two"]
     assert norm_lines(a)[0] in set(norm_lines(b)) and len(shingles(a) & shingles(b)) > 0
 
 
