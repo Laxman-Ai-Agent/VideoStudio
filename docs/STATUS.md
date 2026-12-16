@@ -15,7 +15,7 @@ metadata, sheet. Health Decode finals up to 31, Dark World up to 22. Per-project
 - New project: same name as the sheet topic / script-writing folder.
 
 ## Upload texts in the script sheet (2026-12-16) - DONE: Zumba 001-008, Dark World 20 finals
-- Sheet "Script-wring" J..R + `<project>/upload_texts/` (4 files), automatic with `studio.cmd sheet` after metadata.json. Rules: `docs/ZUMBA_UPLOAD.md`, `docs/DARKWORLD_SOCIAL_CAPTIONS.md`. Dark World 001-004 have no Short final here: Short cells empty. Zumba 009 onward: only after the video is made.
+- Sheet "Script-wring" J..R + `<project>/upload_texts/` (4 files), automatic with `studio.cmd sheet` after metadata.json. Rules: `docs/ZUMBA_UPLOAD.md`, `docs/DARKWORLD_SOCIAL_CAPTIONS.md`. 014 texts (written before the video) still need Chapters + Visuals credits after the final; 001-004 Short texts: credits when a Short is made. Dark World 001-004 have no Short final here: Short cells empty. Zumba 009 onward: only after the video is made.
 
 ## Zumba 008 (muscle + mitochondria after 40) (2026-12-16) - FINALS
 - 16:9 199.5 s + 9:16 105 s, QA PASS, sheet done, user's thumbnails in `<project>/thumbnail/`. Folder = the script-writing folder's exact name (163-character path: keep titles short; Git Bash cannot cd into it, use Python / PowerShell).

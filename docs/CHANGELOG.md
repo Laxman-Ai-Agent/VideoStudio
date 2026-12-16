@@ -1,6 +1,7 @@
 # Changelog
 
 - 2026-12-16: Dark World links after the user deleted videos: info cards to deleted videos replaced (Voyager -> Rogue Planets, LED TV -> Nuclear Submarine, Voynich -> Wow Signal, Challenger Deep -> Point Nemo, Time Travel -> Voyager; Earth layers = Time Travel); deleted-playlist end screen elements replaced by a video (Time Travel -> Wow Signal, Earth -> Point Nemo, Wow Signal -> Voyager, Point Nemo -> Challenger Deep + Subscribe).
+- 2026-12-16: Dark World 001-004 Short texts and 014 all texts written from the scripts (videos not in the projects yet). 31 identical copies in `Dark_World_Channel/` sent to the Recycle Bin; `batch.py finish` no longer makes them for Dark World.
 - 2026-12-16: Script sheet, Dark-World tab: the sheet watcher moves a row under its UPLOAD status group within ~30 s (`script_sheet.group_rows`).
 - 2026-12-16: Dark World topics renumbered 001-088 (script sheet row order) in the sheet, script-writing folders and projects: 11 Voyager=001, 12 LED TV=002, 13 Submarine=004, 14 Challenger=003, 15 Voynich=005, 16 Rogue=010, 17 Time Travel=006, 18 Wow=007, 19 Earth=008, 20 Nemo=009, 21 Pyramid=016, 22 Cabin=013, 23 Cables=011, 24 Burj=012, 25 Out of Africa=015, 26 Jezero=014 (final numbers, after `tools/renumber_topics.py` ran the same evening). Older notes use the old numbers.
 - 2026-12-16: Dark World upload texts too: "Script-wring" tab `Dark-World` J..R + `<project>/upload_texts/` for 20 finished videos (`zumba_texts.py` is now `pipeline/script_sheet.py`, both channels; Nvidia left out, deleted from the channel).
