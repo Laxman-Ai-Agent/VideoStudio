@@ -21,10 +21,10 @@ metadata, sheet. Health Decode finals up to 31, Dark World up to 22. Per-project
 - Reason: "unsatisfying or off-putting content"; reapply from 2027-02-16. Studio showed 16 of 4,000 watch hours.
 - Done: titles / descriptions, credits, 5 Shorts trimmed, robotic YouTube replies, auto-reply off (log: CHANGELOG 2026-12-16).
 - Frame check of 17 longs: 11-20 share one look (dark, two-colour English title, framed photo, often a "THE DARK WORLD / SUBSCRIBE" end card); 06 + 07 share light slides; 16 of 17 end with a comment question. New videos: none of these.
-- 03 Wireless_Power: trim cancelled, nothing saved. The user is deleting some videos by hand; do not delete any.
-- Pending after the user says done: list what is left, fix links / info cards / end screens to deleted videos (03 long had a dead info card).
+- The user finished deleting (03 Wireless and all Moon Base, Anthropic, Gemini, Fable, 150-years videos are gone). 18 left: 11 longs, 1 public Short (Voynich), 5 scheduled Shorts, 1 unlisted appeal. No playlists.
+- Dead info cards / end screens fixed and re-read (log: CHANGELOG 2026-12-16); no dead links in descriptions or own comments. After any later delete, check both again in Studio.
 - FB / Insta: 279 robotic replies approved for deletion, 79 done, rest running slowly (Meta rate limit); final check pending.
-- User: thumbnails, Altered content = Yes, Related Video on Shorts.
+- User: thumbnails, Altered content = Yes, Related Video on the scheduled Point Nemo and Burj Khalifa Shorts (both None).
 
 ## Dark World 25 Out_Of_Africa (2026-12-16) - FINALS
 - 16:9 (4:15) + 9:16 (79 s), title-named mp4 + thumbnail, upload texts (desc_check PASS), publishing LONG / SHORT, Dark_World_Channel/.
