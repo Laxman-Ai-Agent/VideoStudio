@@ -321,7 +321,8 @@ def watch(every: float = 30, projects_dir: Path = PROJECTS) -> None:
     import msvcrt
     import time
     from .config import CACHE
-    from .script_sheet import GROUPED, group_rows
+    from .script_sheet import CHANNELS, GROUPED, group_rows
+    from .topic_names import follow_titles
     CACHE.mkdir(parents=True, exist_ok=True)
     lock = open(CACHE / "sheet_watch.lock", "w")  # held while this watcher lives; Windows frees it on exit
     try:
@@ -338,6 +339,9 @@ def watch(every: float = 30, projects_dir: Path = PROJECTS) -> None:
             for tab in GROUPED:
                 if n := group_rows(s, tab):
                     print(time.strftime("%Y-%m-%d %H:%M:%S"), f"{tab}: {n} row(s) moved to their status group", flush=True)
+            for ch in CHANNELS:
+                for _, new in follow_titles(s, ch, projects_dir=projects_dir):
+                    print(time.strftime("%Y-%m-%d %H:%M:%S"), f"{ch}: topic and folder now {new}", flush=True)
         except Exception as e:  # offline for a moment: file changes still sync when it is back
             print(time.strftime("%Y-%m-%d %H:%M:%S"), f"sheet not reachable ({type(e).__name__})", flush=True)
         if now != last or any(asked.values()):

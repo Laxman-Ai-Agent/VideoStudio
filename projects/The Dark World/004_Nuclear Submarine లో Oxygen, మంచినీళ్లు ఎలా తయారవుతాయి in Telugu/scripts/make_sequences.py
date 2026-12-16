@@ -1,6 +1,6 @@
 r"""13 Nuclear_Submarine: written sequences -> 16x9/work/scenes.json (kit tools/templates/sub_kit).
 
-    tools\.venv\Scripts\python.exe "projects/The Dark World/004_అణు జలాంతర్గాములు 155 మంది నెలల తరబడి సముద్రం కింద ఎలా బతుకుతారు, రియాక్టర్ శక్తి, తాగునీరు, ఆక్సిజన్ ఎలా తయారవుతాయి/scripts/make_sequences.py"
+    tools\.venv\Scripts\python.exe "projects/The Dark World/004_Nuclear Submarine లో Oxygen, మంచినీళ్లు ఎలా తయారవుతాయి in Telugu/scripts/make_sequences.py"
 """
 import json, sys
 from pathlib import Path

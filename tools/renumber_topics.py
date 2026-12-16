@@ -6,7 +6,6 @@ the script-writing folders + foldersync state, the VideoStudio projects and thei
 
 Only the number changes, so titles and path lengths stay. Every rename is undone when one fails. Backup: tools/.cache/renumber_*.json"""
 import json
-import os
 import re
 import sys
 import time
@@ -16,17 +15,13 @@ from pipeline import upload_sheet as us
 from pipeline import upload_sheet_backup as ub
 from pipeline.config import CACHE, PROJECTS
 from pipeline.script_sheet import API, BUSY
+from pipeline.topic_names import fix_names, move
 
 SYSTEM = Path("E:/My-AI-Studio/scriprt writing/script-system")
-UPLOADER = Path("E:/My-AI-Studio/YouTube-Claude-Integration/tokens/healthdecode")
 STATE = SYSTEM / "dashboard/backups/foldersync_state.json"
 # name in foldersync_state -> script sheet tab, script folder, projects folder, upload-path sheet tab
 CHANNELS = {"dark": ("Dark-World", "dark-world", "The Dark World", "Dark_World"),
             "health": ("Health-Decode", "health-decode", "Healthdecode", "Health_Decode")}
-
-
-def long(p: Path) -> str:
-    return "\\\\?\\" + str(p.resolve())
 
 
 def numbers(topics: list[str]) -> dict[str, str]:
@@ -40,16 +35,6 @@ def numbers(topics: list[str]) -> dict[str, str]:
 def renames(folder: Path, new: dict[str, str]) -> list[tuple[Path, Path]]:
     return [(p, p.with_name(new[p.name[:3]] + p.name[3:])) for p in sorted(folder.iterdir())
             if re.match(r"\d{3}_", p.name) and p.name[:3] in new]
-
-
-def move(a: Path, b: Path) -> None:
-    for k in range(6):
-        try:
-            return os.rename(long(a), long(b))
-        except PermissionError:  # indexer or Explorer holds it for a moment
-            if k == 5:
-                raise
-            time.sleep(1)
 
 
 def main(channel: str, go: bool) -> None:
@@ -93,28 +78,7 @@ def main(channel: str, go: bool) -> None:
         return "/".join([ch, new.get(n, n) if ch == channel else n, *rest])
     STATE.write_text(json.dumps({key(k): v for k, v in state.items()}, ensure_ascii=False, indent=0), "utf-8")
 
-    def rename(text: str) -> str:
-        for a, b in projects:  # whole names: titles differ, so one never hits another
-            text = text.replace(a.name, b.name)
-        return text
-    for _, p in projects:  # files that hold their own project path and are read again
-        for pat in ("*.md", "scripts/*.py", "*_Channel/README.txt", "work/kaggle*.json", "*/work/kaggle*.json"):
-            for f in p.glob(pat):
-                old = f.read_text("utf-8")
-                if (text := rename(old)) != old:
-                    f.write_text(text, "utf-8")
-    if channel == "health":  # the upload program's ledgers know a project by its folder name
-        for f in (p for n in ("sheet-uploads.json", "sheet-status.json") if (p := UPLOADER / n).is_file()):
-            f.write_text(rename(f.read_text("utf-8")), "utf-8")
-        for a, b in projects:
-            if (m := UPLOADER / "sheet-manifests" / f"{a.name}.json").exists():
-                m.rename(m.with_name(f"{b.name}.json"))
-    snap = ub.load()
-    tabs = {t: [x["headers"], *x["rows"]] for t, x in snap["tabs"].items()}
-    tabs[path_tab] = [[rename(c) if isinstance(c, str) else c for c in r] for r in paths]
-    snap = ub.build(tabs)
-    ub.save(snap)
-    ub.write_sheet(s, snap)
+    fix_names(s, folder, [(a.name, b.name) for a, b in projects])
     print("done")
 
 

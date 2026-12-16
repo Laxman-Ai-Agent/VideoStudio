@@ -1,5 +1,6 @@
 # Changelog
 
+- 2026-12-16: The YouTube title is the topic name everywhere (user): `tools/pipeline/topic_names.py`, run by the sheet watcher. Once a row's UPLOAD status is VIDEO GENERATED / SCHEDULED / UPLOADED and LV Title is filled, column A, the project folder, the upload-path sheet and the upload ledgers become NNN_<LV Title>; script folders follow by foldersync. All 57 finished videos renamed.
 - 2026-12-16: Zumba-Fitness rows are grouped by UPLOAD status too, like the other two tabs.
 - 2026-12-16: Dark World links after the user deleted videos: info cards to deleted videos replaced (Voyager -> Rogue Planets, LED TV -> Nuclear Submarine, Voynich -> Wow Signal, Challenger Deep -> Point Nemo, Time Travel -> Voyager; Earth layers = Time Travel); deleted-playlist end screen elements replaced by a video (Time Travel -> Wow Signal, Earth -> Point Nemo, Wow Signal -> Voyager, Point Nemo -> Challenger Deep + Subscribe).
 - 2026-12-16: Zumba projects 01-07 took the script sheet's topic names (04 = 005, 05 = 004, 06 = 007, 07 = 006, the others keep theirs); sheet and script folders were already 001-021.
