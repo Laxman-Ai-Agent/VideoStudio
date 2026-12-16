@@ -5,7 +5,7 @@ file in that folder (no `description.txt`, no `youtube_description.txt` there). 
 description shape in `DARKWORLD_UPLOAD.md`; its safety and not-a-template rules still apply.
 The long video has its own format: `DARKWORLD_LONG_DESCRIPTION.md`.
 
-## Sections: only these three (no thumbnail text, chapters, pinned comment, Facebook / Instagram captions)
+## Sections: these three, then the Reel captions (`DARKWORLD_SOCIAL_CAPTIONS.md`); no thumbnail text, chapters, pinned comment
 
 ```
 ### SHORTS TITLES

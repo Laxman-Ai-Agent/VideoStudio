@@ -45,8 +45,8 @@ Visuals & Media Credits:
 [one comma-separated line, ending with The Dark World]
 ```
 
-Extras after TAGS (user: "add anything extra"): `### PINNED COMMENT`, `### PRODUCTS`, `### FACEBOOK CAPTION (9x16 Reel)`,
-`### INSTAGRAM CAPTION (9x16 Reel)`, written per `DARKWORLD_UPLOAD.md`.
+Extras after TAGS (user: "add anything extra"): `### PINNED COMMENT`, `### PRODUCTS`, written per
+`DARKWORLD_UPLOAD.md`. Last: the Facebook long video caption (`DARKWORLD_SOCIAL_CAPTIONS.md`).
 
 ## Rules
 1. Titles, description, tags: mixed Telugu script + high-search English terms.
