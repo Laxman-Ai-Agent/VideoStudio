@@ -31,10 +31,10 @@ def shingles(text: str) -> set[tuple[str, ...]]:
 
 def body(text: str) -> str:
     """The description without its fixed footer: everything from the first line starting with the warning sign
-    (disclaimer, 108, AI line, subscribe) or "Photos (" (CC BY names the licence requires) is the same in every video by design and is not counted."""
+    (disclaimer, 108, AI line, subscribe) "Photos (", "Fact Sources" or "Visuals & Media Credits" (sources, CC BY names) is the same in every video by design and is not counted."""
     lines = text.splitlines()
-    cut = next((i for i, l in enumerate(lines) if l.lstrip().startswith(("⚠", "Photos ("))), len(lines))
-    return "\n".join(lines[:cut])
+    cut = next((i for i, l in enumerate(lines) if l.lstrip().startswith(("⚠", "Photos (", "Fact Sources", "Visuals & Media Credits"))), len(lines))
+    return "\n".join(l for l in lines[:cut] if not l.startswith("Key Topics Covered"))  # fixed heading of the long format
 
 
 def check(target: Path, others: list[Path]) -> tuple[list[str], float]:
@@ -75,6 +75,7 @@ def _demo() -> None:
     assert len(shingles("కఫం a b c d e")) == 1  # one Telugu word, not split at its vowel sign
     assert body("fresh words\n⚠️ Educational only\nsame footer") == "fresh words"
     assert body("fresh words\nPhotos (Commons)\nCC BY 2.0: A Name") == "fresh words"
+    assert body("Key Topics Covered in This Video:\nfresh words\nFact Sources:\nNASA") == "fresh words"
     assert norm_lines(a)[0] in set(norm_lines(b)) and len(shingles(a) & shingles(b)) > 0
 
 

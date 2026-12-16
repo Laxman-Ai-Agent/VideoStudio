@@ -1,0 +1,61 @@
+# The Dark World: `youtube-long-description.txt` (user format, 2026-12-16)
+
+Long 16:9 videos of The Dark World only. Not Shorts, not Health Decode / Zumba.
+File: `<project>/16x9/output/youtube-long-description.txt`, the ONE upload text file in that folder (no
+`description.txt`, no `youtube_description.txt` there). This format overrides the long-video title, description and
+thumbnail-text shape in `DARKWORLD_UPLOAD.md`; its safety and not-a-template rules still apply.
+
+## Sections, in this order (plain text, same headings)
+
+```
+### TITLES
+1. [Topic] Explained in Telugu | [fact + Telugu question]?
+2. How [Topic] ... ? | [Telugu question]? | [Topic area] Facts in Telugu
+3. [Topic + key mechanism] | [Topic area] in Telugu
+
+### THUMBNAIL TEXT (2 Lines - Mostly Telugu)
+Option 1:
+Line 1: ...
+Line 2: ...
+(5 options)
+
+### DESCRIPTION
+[2 short paragraphs: Telugu hook from the script + the English search question;
+ then the principle / person behind it and what the viewer sees step by step]
+
+Key Topics Covered in This Video:
+- [6-8 bullets, Telugu + English keywords]
+
+Chapters:
+0:00 [English chapter titles, real times from work/scenes.json]
+
+Fact Sources:
+[names only, comma separated]
+
+Visuals & Media Credits:
+[licences + photographer names from assets/sources.json]
+
+[AI-generated illustrations vs real photographs line]
+
+[Subscribe to The Dark World + bell line]
+
+#[8-9 hashtags] #TheDarkWorld
+
+### TAGS
+[one comma-separated line, ending with The Dark World]
+```
+
+Extras after TAGS (user: "add anything extra"): `### PINNED COMMENT`, `### PRODUCTS`, `### FACEBOOK CAPTION (9x16 Reel)`,
+`### INSTAGRAM CAPTION (9x16 Reel)`, written per `DARKWORLD_UPLOAD.md`.
+
+## Rules
+1. Titles, description, tags: mixed Telugu script + high-search English terms.
+2. Thumbnail text: exactly two lines per option, mostly Telugu script (only essential English words / numbers), and it
+   tells 80% of the video's subject / mechanism up front. No vague clickbait.
+3. No URLs or website names with `http` / `.com` anywhere: sources and credits by publication / platform / author name.
+   (Page and licence links stay in `publishing/LONG/asset_attribution.txt`.)
+4. No clickbait or shock words; policy-safe for monetization.
+5. Tags: no Telugu letters, 500 characters max as YouTube counts them.
+6. `metadata.json` carries the same text: `title_options`, `description` (the DESCRIPTION block), `tags`,
+   `thumbnail_text` (`main` = Line 1, `sub` = Line 2). `desc_check.py` must PASS.
+7. Asked for this text in chat: give it inside ```text code blocks.

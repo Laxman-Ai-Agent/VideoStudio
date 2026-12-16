@@ -21,7 +21,8 @@ File names (user update 2026-11-28, replaces title_options / recommended_title /
   pinned_comment.txt, sources.txt, asset_attribution.txt, copyright_audit.txt, monetization_audit.txt. No chapters,
   no thumbnail files, no long-video metadata.
 - Runs inside the production workflow after the final; never interrupts or re-runs a render.
-- Also `<fmt>/output/youtube_description.txt` (user 2026-11-28): one upload sheet next to the final, every part under a
+- Also the upload sheet next to the final (user 2026-11-28): long = `16x9/output/youtube-long-description.txt` in the
+  format of `docs/DARKWORLD_LONG_DESCRIPTION.md` (2026-12-16); short = `9x16/output/youtube_description.txt`, one sheet next to the final, every part under a
   heading between `====` lines: recommended title, title options, description, tags (+ count), hashtags, products
   (Amazon / Flipkart search names), pinned comment, Facebook caption, Instagram caption. The final video in output/ is
   renamed to the recommended title (characters Windows forbids, e.g. `?` `:`, dropped); the thumbnail (since
