@@ -111,6 +111,22 @@ def topic_jobs(p: Path, ids: list[str], force: bool) -> tuple[list[dict], dict]:
     return jobs, dests
 
 
+def download(out: Path, tries: int = 10) -> None:
+    """Fetch the kernel output; a dropped connection continues with the missing files (the CLI skips complete ones)."""
+    for i in range(tries):
+        try:
+            kg("kernels", "output", KERNEL, "-p", str(out))
+            return
+        except Exception as e:  # kg raises on any CLI failure
+            for f in out.rglob("*.png"):  # a cut file would count as done
+                if not f.read_bytes().endswith(b"IEND\xaeB`\x82"):
+                    f.unlink()
+            print(f"  download dropped ({len(list(out.rglob('*.png')))} images so far), try {i + 2}")
+            if i == tries - 1:
+                raise e
+            time.sleep(5)
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(usage=__doc__)
     ap.add_argument("project")
@@ -157,7 +173,7 @@ def main() -> int:
     print(f"  kernel finished in {time.monotonic() - t0:.0f} s (wall clock, includes queue)")
     out = WORK / "images-out"
     shutil.rmtree(out, ignore_errors=True)
-    kg("kernels", "output", KERNEL, "-p", str(out))
+    download(out)
     report = json.loads(next(out.rglob("report.json")).read_text("utf-8"))
     print("  report:", json.dumps(report))
     n = 0
