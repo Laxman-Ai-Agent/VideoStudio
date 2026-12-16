@@ -178,7 +178,8 @@ def finish(project: Path, auto_thumb: bool = True) -> Path:
         lines += [label, f"Video: {dst}", f"Script: {O / 'script.txt'}",
                   f"Thumbnail: {thumb or O / 'thumbnail.jpg'}" + ("" if thumb else "  (pending)")]
         if not dw:  # Dark World README: only video, script, thumbnail (user rule)
-            lines.insert(len(lines) - 2, f"Title, description, tags: {C / 'description.txt'}")
+            name = "youtube-long-description.txt" if fmt == "16x9" else "youtube-short-description.txt"
+            lines.insert(len(lines) - 2, f"Title, description, tags: {C / name}")
         lines.append("")
     readme = project / chan / "README.txt"
     readme.parent.mkdir(parents=True, exist_ok=True)

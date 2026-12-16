@@ -1,7 +1,7 @@
 # Zumba Fitness: upload rules (9:16 Shorts / Reels)
 
 User, 2026-12-02. Process and file shape: `docs/UPLOAD_METADATA.md`. Same base as `docs/HEALTHDECODE_UPLOAD.md`
-(fresh words every video, explain never treat, `desc_check.py` PASS, `output/description.txt`), plus fitness rules.
+(fresh words every video, explain never treat, `desc_check.py` PASS, the two upload files in HEALTHDECODE_UPLOAD "Upload files"), plus fitness rules.
 
 ## Fitness monetization rules
 - No weight-loss promises: never "X days lo Y kg", "fat maayam", "guaranteed"; explain how the body works.

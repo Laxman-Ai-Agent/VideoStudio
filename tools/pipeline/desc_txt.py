@@ -11,6 +11,7 @@ import sys
 from pathlib import Path
 
 NAME = "description.txt"
+OWN_FILES = ("The Dark World", "Healthdecode", "Zumba Fitness")
 LINE = "-" * 48
 
 
@@ -29,8 +30,8 @@ def render(m: dict, captions: dict) -> str:
 def write(out: Path) -> bool:
     """Write out/description.txt from out/metadata.json; True when the file changed."""
     meta = out / "metadata.json"
-    # Dark World: youtube-long-description.txt / youtube-short-description.txt are the only upload texts (user, 2026-12-16)
-    if out.parents[2].name == "The Dark World":
+    # These channels use youtube-long-description.txt / youtube-short-description.txt only (user, 2026-12-16)
+    if out.parents[2].name in OWN_FILES:
         return False
     if not meta.is_file():
         return False

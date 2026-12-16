@@ -124,7 +124,7 @@ Every Health Decode final gets an animated educational-disclaimer intro in front
 `tools/templates/hd_intro`; 16:9 3.0 s with the full paragraph (big bold text), 9:16 1.6 s "For Health Awareness"; lengths in
 `CONFIG`). Its title is read from `<fmt>/output/metadata.json`, so for Health Decode write metadata.json (both
 formats) BEFORE `run --final`; without it the intro is skipped with a note. Write chapter / pinned-comment times
-from scenes.json as usual: adding the intro moves every m:ss (not 0:00) by its length and rewrites description.txt.
+from scenes.json as usual: adding the intro moves every m:ss (not 0:00) by its length so write the upload files after the final.
 Never on Dark World / Zumba / other projects. QC clip: `python -m pipeline.hd_intro --preview <final.mp4> <out.mp4>`.
 
 ## Fresh every video, structure the same (user, 2026-12-02; replaces the 2026-11-18 "About block word for word")
@@ -136,8 +136,8 @@ the same in every video.
   chapter labels, the "explained in Telugu" endings: vary them).
 - Review feedback (user, 2026-12-03; this structure = the standard for every HD long video, only topic, keywords,
   science and sources change; never copy one description to another; keep the first two lines' style):
-  1. Every number / statistic names its source, and SOURCES gives that page's exact URL ("CDC, Stroke facts: https://...").
-     Open each URL before using it (web fetch); a figure whose page cannot be opened is dropped or written without
+  1. Every number / statistic names its source, and SOURCES names the organisation and page ("CDC Stroke facts"),
+     never a URL (user, 2026-12-16). Open each page before using it (web fetch); a figure whose page cannot be opened is dropped or written without
      a number. Shorts: no unsourced number lines.
   2. Diagnosis wording: never "only test X confirms"; write "doctors decide from the exam, tests and imaging (CT / MRI)".
   3. Emergency: "call 108 (India) or your local emergency number" (footer line below; Shorts "108 or your local
@@ -149,10 +149,21 @@ the same in every video.
 - Pinned comment: always "మీ symptoms comments లో చెప్పకండి, doctor ని కలవండి".
 - Check: `tools\.venv\Scripts\python.exe tools\desc_check.py <fmt>/output/metadata.json` must PASS (no shared line,
   overlap < 10 %, footer not counted) for both formats before the sheet sync.
-- `output/description.txt` (3 titles, description, tags, Facebook, Instagram, each block under a line) is written
-  from metadata.json by every sheet sync (`pipeline/desc_txt.py`); by hand: `python -m pipeline.desc_txt <folder>`.
+- Upload files: see the next section; `description.txt` is no longer written for Health Decode / Zumba.
 - Video itself (next renders): a small "Educational video · doctor సలహా తీసుకోండి" text in the first 3 s and on
   the end card.
+
+## Upload files (user, 2026-12-16; also Zumba)
+One file per format, written after the final from the final metadata.json, same shape as Dark World
+(`docs/DARKWORLD_{LONG,SHORT}_DESCRIPTION.md`, `DARKWORLD_SOCIAL_CAPTIONS.md`), no URLs anywhere:
+- `16x9/output/youtube-long-description.txt`: `### TITLES` (3), `### THUMBNAIL TEXT` (5 options x 2 lines, mostly Telugu),
+  `### DESCRIPTION` (2 opening lines, Key Topics, the health sections, Chapters, Fact Sources, Visuals & Media Credits,
+  subscribe, ⚠️ warning, hashtags), `### TAGS`, `### PINNED COMMENT`, `### PRODUCTS`, 48 dashes,
+  `FACEBOOK LONG VIDEO CAPTION (16x9)`.
+- `9x16/output/youtube-short-description.txt`: `### SHORTS TITLES` (3), `### SHORTS DESCRIPTION`, `### SHORTS TAGS`,
+  48 dashes, `FACEBOOK REELS CAPTION (9x16)`, 48 dashes, `INSTAGRAM REELS CAPTION (9x16)` (5 hashtags max).
+- Captions keep the channel rules below and end with the "ℹ️ సమాచారం కోసం మాత్రమే" line.
+- metadata.json carries the same titles, description, tags and thumbnail_text (the sheet reads it).
 
 ## Description templates
 Fill the [brackets] in fresh words; the footer lines are the only fixed text.
@@ -181,7 +192,7 @@ Fill the [brackets] in fresh words; the footer lines are the only fixed text.
 0:00 [chapter]   (from work/scenes.json; each >= 10 s; labels never copied from another video)
 
 📚 SOURCES
-[one line per source the script used: "Org, page name: exact URL" (opened and checked)]
+[one line per source the script used: "Org page name", no URL (opened and checked)]
 
 ⚠️ Educational only: ఈ video science ని అర్థం చేయించడానికి మాత్రమే, diagnosis లేదా treatment కోసం కాదు. మందులు మొదలుపెట్టే / ఆపే ముందు doctor ని సంప్రదించండి.
 This video is for education only, not medical advice. Emergency: call 108 (India) or your local emergency number.[ Tele-MANAS (free mental health helpline): 14416]

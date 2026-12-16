@@ -13,8 +13,9 @@ edits in the sheet stay. Sheet only: Claude never posts to the channels.
 - Health Decode: `docs/HEALTHDECODE_UPLOAD.md`
 - Zumba Fitness: `docs/ZUMBA_UPLOAD.md`
 - Every sync also writes `<fmt>/output/description.txt` (3 titles, description, tags, Facebook, Instagram; `pipeline/desc_txt.py`),
-  except The Dark World: there the only files are `youtube-long-description.txt` (16x9) and
-  `youtube-short-description.txt` (9x16), formats in `docs/DARKWORLD_{LONG,SHORT}_DESCRIPTION.md`.
+  except The Dark World, Health Decode and Zumba: there the only files are `youtube-long-description.txt` (16x9) and
+  `youtube-short-description.txt` (9x16), formats in `docs/DARKWORLD_{LONG,SHORT}_DESCRIPTION.md`
+  and `docs/HEALTHDECODE_UPLOAD.md` "Upload files".
 
 ## Shape
 `{"title", "description", "tags": [...], "products": [...], "facebook", "instagram", "pinned_comment", "title_options": [3 titles], "product_links": [...], "thumbnail_text": [{"main", "sub", "highlight", "visual", "bg_pos" (optional CSS background-position, e.g. "50% 100%" lifts the subject up)}]}`; the 9x16 file needs only

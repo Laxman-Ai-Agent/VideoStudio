@@ -1,5 +1,6 @@
 # Changelog
 
+- 2026-12-16: all Health Decode (31) and Zumba (8) finals moved to the youtube-long / youtube-short upload files with FB + IG captions, no URLs; old description.txt removed, desc_txt skips both channels.
 - 2026-12-16: all 22 Dark World finals (03-24) rewritten into the new long / Short upload formats with FB + IG captions; Instagram captions use 5 hashtags.
 
 - 2026-12-16: Dark World Facebook (long + Reel) and Instagram Reel captions go below the YouTube text in the two upload files (docs/DARKWORLD_SOCIAL_CAPTIONS.md); done for 24 Burj Khalifa.
