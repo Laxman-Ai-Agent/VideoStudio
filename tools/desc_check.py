@@ -2,7 +2,9 @@ r"""Repetition check for channel descriptions (YouTube "repetitious / inauthenti
 
 Compares one video's description with every other description of the same channel (projects/<channel>/*/<fmt>/output/
 metadata.json "description") and reports: lines (>= 25 chars) that appear word for word in another video, and the
-share of 6-word phrases already used elsewhere. Rule (docs/DARKWORLD_PUBLISHING.md): no shared line, overlap < 10 %.
+share of 6-word phrases already used elsewhere (no shared line, overlap < 10 %), the same opening words; against the last 5
+videos also the same headings, order of parts and title build. Rules: pipeline/template_check.py; the sheet sync runs the same
+check by itself and leaves the cells empty on a FAIL.
 
     tools\.venv\Scripts\python.exe tools\desc_check.py "projects/The Dark World/13__28-NOV-2026__Nuclear_Submarine/16x9/output/metadata.json"
     tools\.venv\Scripts\python.exe tools\desc_check.py --all "projects/The Dark World"
@@ -12,42 +14,17 @@ import re
 import sys
 from pathlib import Path
 
-N = 6
+from pipeline.template_check import body, norm_lines, problems, shingles
 
 
-def norm_lines(text: str) -> list[str]:
-    out = []
-    for line in text.splitlines():
-        s = re.sub(r"\s+", " ", re.sub(r"https?://\S+|#\S+|\d+:\d\d", "", line)).strip(" •-–:·").lower()
-        if len(s) >= 25:
-            out.append(s)
-    return out
+def load(f: Path) -> tuple[str, str]:
+    m = json.loads(f.read_text("utf-8"))
+    return m.get("title") or (m.get("title_options") or [""])[0], m.get("description", "")
 
 
-def shingles(text: str) -> set[tuple[str, ...]]:
-    w = re.findall(r"[\wఀ-౿]+", re.sub(r"https?://\S+", "", text.lower()))
-    return {tuple(w[i:i + N]) for i in range(len(w) - N + 1)}
-
-
-def body(text: str) -> str:
-    """The description without its fixed parts, the same in every video by design: everything from the warning sign or
-    "Photos (" on (disclaimer, 108, AI line, subscribe), and any "... Sources:" / "... Credits:" block wherever it stands."""
-    text = re.sub(r"(?mi)^[^\n]*(sources[^\n]{0,12}|credits):[ \r]*\n(?:[^\n]*\S[^\n]*(?:\n|\Z))*", "", text)
-    lines = text.splitlines()
-    cut = next((i for i, l in enumerate(lines) if l.lstrip().startswith(("⚠", "Photos ("))), len(lines))
-    return "\n".join(l for l in lines[:cut] if not l.startswith("Key Topics Covered"))  # fixed heading of the long format
-
-
-def check(target: Path, others: list[Path]) -> tuple[list[str], float]:
-    desc = body(json.loads(target.read_text("utf-8")).get("description", ""))
-    seen_lines, seen_sh = set(), set()
-    for o in others:
-        d = body(json.loads(o.read_text("utf-8")).get("description", ""))
-        seen_lines.update(norm_lines(d))
-        seen_sh |= shingles(d)
-    shared = [l for l in norm_lines(desc) if l in seen_lines]
-    sh = shingles(desc)
-    return shared, (len(sh & seen_sh) / len(sh) if sh else 0.0)
+def check(target: Path, others: list[Path]) -> list[str]:
+    fmt = target.parent.parent.name
+    return problems(*load(target), [load(o) for o in others if o.parent.parent.name == fmt], short=fmt == "9x16")
 
 
 def channel_files(channel: Path) -> list[Path]:
@@ -57,17 +34,15 @@ def channel_files(channel: Path) -> list[Path]:
 def main() -> int:
     if sys.argv[1] == "--all":
         files = channel_files(Path(sys.argv[2]))
-        for f in files:
-            shared, ov = check(f, [o for o in files if o != f])
-            print(f"{ov:6.1%}  {len(shared):2d} shared lines  {f.parent.parent.parent.name}/{f.parent.parent.name}")
+        for i, f in enumerate(files):
+            print(f"{'FAIL' if (why := check(f, files[:i])) else 'PASS'}  {f.parents[2].name}/{f.parents[1].name}  {'; '.join(why)[:200]}")
         return 0
     f = Path(sys.argv[1]).resolve()
-    shared, ov = check(f, [o for o in channel_files(f.parents[3]) if o.resolve() != f])
-    for l in shared:
-        print("  SHARED:", l[:110])
-    ok = not shared and ov < 0.10
-    print(f"{'PASS' if ok else 'FAIL'}: {len(shared)} shared lines, {ov:.1%} of 6-word phrases used in other videos (limit 10 %)")
-    return 0 if ok else 1
+    why = check(f, [o for o in channel_files(f.parents[3]) if o.resolve() != f])
+    for w in why:
+        print("  -", w)
+    print("FAIL: reads like a template, rewrite it" if why else "PASS")
+    return 1 if why else 0
 
 
 def _demo() -> None:
@@ -76,7 +51,6 @@ def _demo() -> None:
     assert len(shingles("కఫం a b c d e")) == 1  # one Telugu word, not split at its vowel sign
     assert body("fresh words\n⚠️ Educational only\nsame footer") == "fresh words"
     assert body("fresh words\nPhotos (Commons)\nCC BY 2.0: A Name") == "fresh words"
-    assert body("Key Topics Covered in This Video:\nfresh words\nFact Sources:\nNASA") == "fresh words"
     assert body("one\n\nStudies & Sources:\nNASA\n\nPhoto Credits:\nA Name\n\ntwo").split() == ["one", "two"]
     assert norm_lines(a)[0] in set(norm_lines(b)) and len(shingles(a) & shingles(b)) > 0
 

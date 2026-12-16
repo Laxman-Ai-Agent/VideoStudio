@@ -1,0 +1,78 @@
+"""Does a title + description read like a template of the same channel's other videos? (YouTube "repetitious / inauthentic
+content"; user, 2026-12-16.) Used by `script_sheet` before it fills a row, and by `desc_check.py` by hand."""
+import re
+
+N = 6  # words in a compared phrase
+MAX_OVERLAP = 0.10
+RECENT = 5  # structure and titles are compared with the last videos only
+
+
+def norm_lines(text: str) -> list[str]:
+    out = []
+    for line in text.splitlines():
+        s = re.sub(r"\s+", " ", re.sub(r"https?://\S+|#\S+|\d+:\d\d", "", line)).strip(" •-–:·").lower()
+        if len(s) >= 25:
+            out.append(s)
+    return out
+
+
+def shingles(text: str) -> set[tuple[str, ...]]:
+    w = re.findall(r"[\wఀ-౿]+", re.sub(r"https?://\S+", "", text.lower()))
+    return {tuple(w[i:i + N]) for i in range(len(w) - N + 1)}
+
+
+def body(text: str) -> str:
+    """The description without the parts every video has by design: the warning block (disclaimer, 108, AI line, subscribe),
+    a "Photos (" block and any "... Sources:" / "... Credits:" block, wherever they stand."""
+    return re.sub(r"(?mi)^[ \t]*(?:⚠|Photos \(|[^\n]*(?:sources[^\n]{0,12}|credits):[ \t]*$)[^\n]*\n?(?:[^\n]*\S[^\n]*(?:\n|\Z))*", "", text).strip()
+
+
+def headings(text: str) -> set[str]:
+    """First lines that stand above a list or a block: "Chapters:", "WHEN TO SEE A DOCTOR"."""
+    first = (p.strip().split("\n") for p in re.split(r"\n\s*\n", text) if p.strip())
+    return {re.sub(r"[^\w\s]", "", p[0]).strip().lower() for p in first if len(p) > 1 and len(p[0]) < 50 and p[0][0] != "#"}
+
+
+def shape(text: str) -> str:
+    """One letter per paragraph, in order: C chapters, S sources / credits, W warning, B subscribe, H hashtags, L list, P prose."""
+    def kind(p: str) -> str:
+        lines = p.split("\n")
+        rules = [("H", r"#\w"), ("W", r"⚠"), ("S", r"[^\n]*(sources[^\n]{0,12}|credits):")]
+        return next((k for k, r in rules if re.match(r, p, re.I)), None) or (
+            "C" if re.search(r"(?m)^\d+:\d\d ", p) else "B" if "subscribe" in p.lower() else "L" if len(lines) > 2 else "P")
+    return "".join(kind(p.strip()) for p in re.split(r"\n\s*\n", text) if p.strip())
+
+
+def title_shape(title: str) -> tuple[bool, ...]:
+    return "|" in title, ":" in title, *(p.strip().endswith("?") for p in re.sub(r"#\w+", "", title).split("|"))
+
+
+def problems(title: str, desc: str, others: list[tuple[str, str]], short: bool = False) -> list[str]:
+    """Why this title + description reads like a template next to the channel's other videos (oldest first); [] = fine."""
+    out, text, last = [], body(desc), others[-RECENT:]
+    seen = [body(d) for _, d in others]
+    lines = {x for d in seen for x in norm_lines(d)}
+    heads = headings(desc)  # compared below; handles and "full video" pointers may repeat
+    out += [f"line already used: {x[:80]}" for x in norm_lines(text) if x in lines and not re.search(r"@\w|full video|long video|పూర్తి వీడియో", x)
+            and re.sub(r"[^\w\s]", "", x).strip() not in heads]
+    sh, old = shingles(text), {x for d in seen for x in shingles(d)}
+    if sh and len(sh & old) / len(sh) >= MAX_OVERLAP:
+        out.append(f"{len(sh & old) / len(sh):.0%} of its 6-word phrases are in other videos (limit {MAX_OVERLAP:.0%})")
+    start = re.findall(r"[\wఀ-౿]+", text.lower())[:3]
+    if start and any(re.findall(r"[\wఀ-౿]+", d.lower())[:3] == start for d in seen):
+        out.append(f"starts like another video: {' '.join(start)}")
+    if not short:  # a Short's text is one block: only its words can repeat
+        for t, d in last:
+            if len(same := heads & headings(d)) >= 3:
+                out.append(f"same headings as '{t[:40]}': {', '.join(sorted(same))}")
+            if len(shape(desc)) > 3 and shape(desc) == shape(d):
+                out.append(f"same order of parts as '{t[:40]}' ({shape(d)})")
+    def pairs(t: str) -> set[tuple[str, str]]:
+        w = re.findall(r"[\wఀ-౿]+", t.lower())
+        return set(zip(w, w[1:]))
+    for p in sorted(pairs(title)):
+        if sum(p in pairs(t) for t, _ in last) >= 3:
+            out.append(f"title words '{' '.join(p)}' are in 3 of the last {RECENT} titles")
+    if any(title_shape(title)) and sum(title_shape(title) == title_shape(t) for t, _ in last) >= 4:
+        out.append(f"title has the same build as 4 of the last {RECENT}")
+    return out

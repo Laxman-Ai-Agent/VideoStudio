@@ -91,3 +91,29 @@ def test_rows_move_under_their_status_group():
         now.insert(to, now.pop(at))
     assert now == ["a", "f", "b", "d", "c", "e", ""]
     assert moves([*rows, row("g", "", "START")]) == []  # a script run is waiting or working
+
+
+def test_template_texts_are_not_filled(tmp_path, capsys):
+    p = project(tmp_path, "009_x")
+    meta = p / "16x9" / "output" / "metadata.json"
+    d = json.loads(meta.read_text("utf-8"))
+    old = "Why does the heart skip a beat at night?\n\nKey Topics:\n- one thing\n- two things\n\nMyths:\n- a\n- b\n\nChapters:\n0:00 Start\n0:20 Go"
+    new = "Where do kidney stones really come from?\n\nKey Topics:\n- other thing\n- new things\n\nMyths:\n- c\n- d\n\nChapters:\n0:00 Stone\n0:30 End"
+    meta.write_text(json.dumps(d | {"title": "Kidney stones", "description": new}), "utf-8")
+    s = Sheet([HEAD, ["008_y"] + [""] * 8 + ["Heart beats", old], ["009_x"]])
+    z.sync(s, tmp_path)
+    assert [x["range"][-2] for x in s.posts] == list("MNOQR")  # the Short is fine and goes in
+    assert "same headings" in capsys.readouterr().out and not (p / "upload_texts" / "youtube-long.txt").exists()
+    fresh = new.replace("Key Topics:", "From salt to stone:").replace("Myths:", "Heard these?").split("\n\n")
+    meta.write_text(json.dumps(d | {"title": "Kidney stones", "description": "\n\n".join([fresh[0], fresh[3], *fresh[1:3]])}), "utf-8")
+    s.posts.clear()
+    z.sync(s, tmp_path)
+    assert [x["range"][-2] for x in s.posts][:2] == ["J", "K"]
+
+
+def test_template_check_titles_and_fixed_parts():
+    from pipeline.template_check import body, problems
+    old = [(f"{w} ఎందుకు వస్తుంది? | {w} కారణం ఏంటి?", f"{w} text number {i}") for i, w in enumerate(("TB", "Asthma", "BP", "Stroke"))]
+    assert len(problems("COPD ఎందుకు వస్తుంది? | COPD లక్షణాలు ఏంటి?", "fresh words", old)) == 2
+    assert problems("పొగ Lungs ని ఎలా మారుస్తుంది", "fresh words", old) == []
+    assert body("one\n\nStudies & Sources:\nNASA\n\n⚠️ Educational only\nfooter\n\ntwo").split() == ["one", "two"]

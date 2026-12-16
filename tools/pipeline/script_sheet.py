@@ -4,7 +4,8 @@ youtube-long.txt, youtube-short.txt, facebook-long.txt, facebook-instagram-short
 
 Nine text cells per video, J..R (I = DATE is the user's): Zumba from output/metadata.json; The Dark World and Health Decode from
 output/youtube-long-description.txt and youtube-short-description.txt. Only EMPTY cells are filled, and a format's cells only
-once its final mp4 is there; the files are written from the row, so the user's own edits in the sheet reach them too.
+once its final mp4 is there and its title + description do not read like a template of the channel's other rows
+(`template_check`: rewrite them, then sync again); the files are written from the row, so the user's own edits in the sheet reach them too.
 Runs with every sheet sync (after a final, `studio.cmd sheet`). Nothing else in the sheet is written, nothing is posted."""
 import json
 import re
@@ -14,6 +15,7 @@ from pathlib import Path
 
 from .config import PROJECTS
 from .project import atomic_write
+from .template_check import problems
 
 API = "https://sheets.googleapis.com/v4/spreadsheets/141B4qwm4Un9dXPzULWClZaUrjhcugjhoczSGrjik040/values"
 LINE = "-" * 48
@@ -107,6 +109,17 @@ def write_files(project: Path, texts: list[str]) -> list[str]:
     return wrote
 
 
+def like_others(now: list[str], new: list[str], others: list[list[str]]) -> dict[int, list[str]]:
+    """Index of a title cell (0 long, 3 Short) that is about to be filled -> why its text reads like a template."""
+    found = {}
+    for i in (0, 3):
+        fills = any(new[j] and not now[j].strip() for j in (i, i + 1))
+        text = [now[j].strip() or new[j] for j in (i, i + 1)]
+        if fills and (why := problems(*text, [(r[i], r[i + 1]) for r in others if r[i + 1].strip()], short=i == 3)):
+            found[i] = why
+    return found
+
+
 def sync_channel(s, folder: Path, ch: Channel) -> None:
     """Fill the empty cells of every finished project's row, then write its files. `s` = the signed-in Google session."""
     from .upload_sheet import _ok
@@ -124,7 +137,13 @@ def sync_channel(s, folder: Path, ch: Channel) -> None:
             continue
         n, row = by_topic[t]
         now = (row + [""] * end)[FIRST:end]
-        fill = {i: text for i, text in enumerate(new) if text and not now[i].strip()}
+        others = [(r + [""] * end)[FIRST:end] for k, (_, r) in sorted(by_topic.items()) if k != t]
+        bad = like_others(now, new, others)
+        for i, why in bad.items():
+            print(f"  {ch.tab}: {t} {'Short' if i else 'long video'} texts NOT filled, they read like a template, rewrite them:")
+            print("".join(f"    - {w}\n" for w in why), end="")
+        held = {j for i in bad for j in ((0, 1, 2, 6) if i == 0 else (3, 4, 5, 7, 8))}  # that format's cells
+        fill = {i: text for i, text in enumerate(new) if text and not now[i].strip() and i not in held}
         if fill:
             _ok(s.post(f"{API}:batchUpdate", json={"valueInputOption": "RAW", "data": [
                 {"range": f"{ch.tab}!{chr(65 + FIRST + i)}{n}", "values": [[text]]} for i, text in fill.items()]}))

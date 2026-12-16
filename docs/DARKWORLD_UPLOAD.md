@@ -16,7 +16,7 @@ Shorts title / description / tags shape: `docs/DARKWORLD_SHORT_DESCRIPTION.md` (
   2. A number or a specific fact when the video has one ("150 ఏళ్లు", "122 ఏళ్ల record"), not vague words like "interesting facts".
   3. Curiosity (a question or a contrast, "...సాధ్యమా?", "అసలు నిజం") but only what the video really delivers:
      no clickbait, no false promise (YouTube misleading-metadata rules; viewers leave and reach drops).
-  4. Telugu for the feeling, English for the search keyword; "in Telugu" at the end.
+  4. Telugu for the feeling, English for the search keyword; "in Telugu" in at most 2 of 5 titles.
   5. Pairs with the thumbnail: never repeat the thumbnail text; thumbnail = the shock, title = the question.
   6. Clean: no ALL CAPS, no "!!!", at most one emoji (usually none).
   7. Shorts title: hook under 40 characters + " #shorts".
@@ -178,7 +178,7 @@ Subscribe to The Dark World for more fascinating stories, discoveries, facts, an
 ### Shorts (9x16)
 ```
 [Telugu hook question]? [English hook sentence with the main keyword].
-👉 Full video: [link]   (if known; otherwise: Comment "[keyword]" for the full video link.)
+👉 Full video: [link]   (if known; otherwise say it is on the channel; never "Comment X for the link")
 ℹ️ Educational content only.[ Health line short: Not medical advice.][ AI line short: Some visuals are AI-generated.]
 #shorts #[MainTopic] #TheDarkWorld
 ```

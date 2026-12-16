@@ -9,7 +9,7 @@ The long video has its own format: `DARKWORLD_LONG_DESCRIPTION.md`.
 
 ```
 ### SHORTS TITLES
-1. [fact + Telugu question]? | [area] in Telugu #Shorts
+1. a build the last 5 Shorts titles do not have (fact, question, number) #Shorts
 2. [mechanism] | [Topic area] #Shorts
 3. [comparison / second angle]? | [area] #Shorts
 

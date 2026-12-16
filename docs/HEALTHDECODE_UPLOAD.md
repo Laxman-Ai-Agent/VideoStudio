@@ -127,7 +127,7 @@ formats) BEFORE `run --final`; without it the intro is skipped with a note. Writ
 from scenes.json as usual: adding the intro moves every m:ss (not 0:00) by its length so write the upload files after the final.
 Never on Dark World / Zumba / other projects. QC clip: `python -m pipeline.hd_intro --preview <final.mp4> <out.mp4>`.
 
-## Different shape every video (user, 2026-12-16; wins over "structure the same" and the templates below)
+## Different shape every video (user, 2026-12-16)
 - Every description keeps all its parts (hook first, topics, when to see a doctor, myths, chapters, sources, credits,
   subscribe, disclaimer + 108 + AI line near the end) but their order, headings, bullet style, myth wording, subscribe
   and follow lines change per video. Compare with the last 5 videos first. Sources / credits headings end in
@@ -136,15 +136,12 @@ Never on Dark World / Zumba / other projects. QC clip: `python -m pipeline.hd_in
   question) and the place of the keyword.
 - No "Comment X, full video link వస్తుంది" in texts or in new scripts: nobody sends it. Say where the full video is.
 
-## Fresh every video, structure the same (user, 2026-12-02; replaces the 2026-11-18 "About block word for word")
-YouTube "repetitious / inauthentic content": the section order and emoji headings stay (channel identity), the words
-inside are written fresh from each video's script. Only the short footer (from the first line starting with ⚠️) is
-the same in every video.
+## Wording rules (user, 2026-12-02)
+The words are written fresh from each video's script.
 - Never: "In this video, we explore the science behind ...", the long About block, the 6-line English disclaimer
   (the channel About page holds the long text). No sentence shape repeated video after video (hooks, line 2,
   chapter labels, the "explained in Telugu" endings: vary them).
-- Review feedback (user, 2026-12-03; this structure = the standard for every HD long video, only topic, keywords,
-  science and sources change; never copy one description to another; keep the first two lines' style):
+- Review feedback (user, 2026-12-03; never copy one description to another):
   1. Every number / statistic names its source, and SOURCES names the organisation and page ("CDC Stroke facts"),
      never a URL (user, 2026-12-16). Open each page before using it (web fetch); a figure whose page cannot be opened is dropped or written without
      a number. Shorts: no unsourced number lines.
@@ -156,8 +153,9 @@ the same in every video.
   government care where true, e.g. NTEP for TB); never a medicine name, dose or home remedy as a treatment.
 - "When to see a doctor" = specific signs (2 weeks of cough, blood in phlegm), never a bare "doctor ni kalavandi".
 - Pinned comment: always "మీ symptoms comments లో చెప్పకండి, doctor ని కలవండి".
-- Check: `tools\.venv\Scripts\python.exe tools\desc_check.py <fmt>/output/metadata.json` must PASS (no shared line,
-  overlap < 10 %, footer not counted) for both formats before the sheet sync.
+- Check: `tools\.venv\Scripts\python.exe tools\desc_check.py <fmt>/output/metadata.json` must PASS for both formats.
+  The sheet sync runs it again by itself: on a FAIL it leaves that format's cells empty and prints why. Rewrite, sync again;
+  never paste a failed text by hand.
 - Upload files: see the next section; `description.txt` is no longer written for Health Decode / Zumba.
 - Video itself (next renders): a small "Educational video · doctor సలహా తీసుకోండి" text in the first 3 s and on
   the end card.
@@ -174,58 +172,14 @@ One file per format, written after the final from the final metadata.json, same 
 - Captions keep the channel rules below and end with the "ℹ️ సమాచారం కోసం మాత్రమే" line.
 - metadata.json carries the same titles, description, tags and thumbnail_text (the sheet reads it).
 
-## Description templates
-Fill the [brackets] in fresh words; the footer lines are the only fixed text.
-
-### Long video (16x9)
-```
-[Telugu curiosity question]? [Same question in English, with the main health keyword]?
-[Line 2, fresh per video: what this video explains, in its own words]
-
-🔬 WHAT YOU WILL LEARN
-• [point 1-4 from the script]
-
-🩺 గుర్తుంచుకోండి
-[These symptoms may appear in X, other causes too; which test confirms it]
-
-🚨 WHEN TO SEE A DOCTOR
-• [specific warning sign 1-3]
-
-💊 TREATMENT గురించి
-[One line: treatment exists / doctor decides / do not stop or self-start; free government care where true]
-
-❌ MYTHS vs ✅ FACTS
-❌ [belief] → ✅ [fact] (2-3)
-
-⏱️ CHAPTERS
-0:00 [chapter]   (from work/scenes.json; each >= 10 s; labels never copied from another video)
-
-📚 SOURCES
-[one line per source the script used: "Org page name", no URL (opened and checked)]
-
-⚠️ Educational only: ఈ video science ని అర్థం చేయించడానికి మాత్రమే, diagnosis లేదా treatment కోసం కాదు. మందులు మొదలుపెట్టే / ఆపే ముందు doctor ని సంప్రదించండి.
-This video is for education only, not medical advice. Emergency: call 108 (India) or your local emergency number.[ Tele-MANAS (free mental health helpline): 14416]
-Some visuals are AI-generated illustrations. Last reviewed: [Mon YYYY]
-[Affiliate links only: Some links in this description may be affiliate links; we may earn a small commission at no extra cost to you.]
-Health Decode: మన శరీరం వెనుక ఉన్న science, simple Telugu లో. Subscribe చేయండి.
-
-#[Topic] #[Topic2] #HealthAwareness #HealthDecode
-```
-
-### Shorts (9x16)
-~600-800 characters, Facebook / Instagram caption style, facts only from that Short's script, topic in line 1.
-`title_options` = 3 Shorts titles (topic first, under 40 characters + " #shorts"), `tags` 8-10.
-```
-[Telugu hook question with the topic] [emoji] [English sentence with the main search keyword].
-✅ [fact] ✅ [fact] ✅ [fact]
-❌ [the myth the Short corrects]
-📊 [number from the script, if any]
-🚨 [specific warning sign]
-[one question for the comments]? Comment చేయండి 👇
-
-⚠️ Educational only, not medical advice. Consult your doctor. Emergency: 108 or your local emergency number.[ Tele-MANAS: 14416.][ Some visuals are AI-generated.]
-👉 Full video: Comment "[keyword]" చేయండి, full video link వస్తుంది.
-🔔 Health Decode ని Subscribe చేయండి.
-
-#shorts #[Topic] #[Topic]Telugu #HealthDecode
-```
+## Parts of a description (a checklist, NOT a layout: order, headings and style are new in every video)
+**Long (16x9):** a Telugu hook from the script + the English search question; what this video explains; topics (4-6 points
+from the script); a caution when symptoms have other causes; specific signs for seeing a doctor; treatment in one line;
+2-3 myths with facts; chapters (real times from work/scenes.json, each >= 10 s, first 0:00); `... Sources:` (organisation +
+page name, opened and checked, no URL); `... Credits:`; one subscribe line about this topic; the warning block; hashtags.
+**Short (9x16), 600-800 characters:** Telugu hook + one English sentence with the search keyword; 3 facts from that Short's
+script; the myth it corrects; a number with its source, if any; a warning sign; one question; where the full video is
+(never "Comment X for the link"); sources; warning block; hashtags. `title_options` = 3, `tags` 8-10.
+**Warning block, always there, reworded:** education only, not medical advice; do not start / stop medicines without the
+doctor; emergency 108 (India) or the local number; Tele-MANAS 14416 for mental health; "some visuals are AI-generated";
+the affiliate line only when there are affiliate links.

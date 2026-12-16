@@ -16,9 +16,8 @@ sources, photo credits and the AI line stay complete; headings of those two bloc
 
 ```
 ### TITLES
-1. [Topic] Explained in Telugu | [fact + Telugu question]?
-2. How [Topic] ... ? | [Telugu question]? | [Topic area] Facts in Telugu
-3. [Topic + key mechanism] | [Topic area] in Telugu
+1-3: three titles of different build (statement, question, number / mechanism); not the build or the words of the last 5
+     titles. "in Telugu" at most in 2 of 5 (it stood in 15 of 16; the tags carry it anyway).
 
 ### THUMBNAIL TEXT (2 Lines - Mostly Telugu)
 Option 1:
@@ -64,5 +63,5 @@ Extras after TAGS (user: "add anything extra"): `### PINNED COMMENT`, `### PRODU
 4. No clickbait or shock words; policy-safe for monetization.
 5. Tags: no Telugu letters, 500 characters max as YouTube counts them.
 6. `metadata.json` carries the same text: `title_options`, `description` (the DESCRIPTION block), `tags`,
-   `thumbnail_text` (`main` = Line 1, `sub` = Line 2). `desc_check.py` must PASS.
+   `thumbnail_text` (`main` = Line 1, `sub` = Line 2). `desc_check.py` must PASS; the sheet sync checks again and leaves the cells empty on a FAIL (rewrite, sync again).
 7. Asked for this text in chat: give it inside ```text code blocks.

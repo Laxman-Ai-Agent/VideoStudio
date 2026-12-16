@@ -1,7 +1,7 @@
 # Zumba Fitness: upload rules (9:16 Shorts / Reels)
 
 User, 2026-12-02. Process and file shape: `docs/UPLOAD_METADATA.md`. Same base as `docs/HEALTHDECODE_UPLOAD.md`
-(fresh words every video, explain never treat, `desc_check.py` PASS), plus fitness rules.
+(fresh words every video, explain never treat, `desc_check.py` PASS, checked again by the sheet sync: a FAIL leaves the cells empty), plus fitness rules.
 
 ## After the finals: sheet row + 4 text files (user, 2026-12-16)
 1. Only once the video is made, write metadata.json: 16x9 `title`, `description`, `tags`, `facebook_long`; 9x16 `title`,
