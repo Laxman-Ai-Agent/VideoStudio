@@ -1,5 +1,7 @@
 # Changelog
 
+- 2026-12-16: Dark World Short upload text = one file `9x16/output/youtube-short-description.txt` (docs/DARKWORLD_SHORT_DESCRIPTION.md); 9x16 description.txt duplicates removed, sheet sync no longer writes it for the channel.
+
 - 2026-12-16: Dark World long upload text = one file `16x9/output/youtube-long-description.txt` in the user's new format (docs/DARKWORLD_LONG_DESCRIPTION.md); 22 projects renamed, duplicate description.txt removed; desc_check skips the source / credit footer.
 - 2026-12-16: projects may keep the script-writing folder name (`008_<title>`): project.py TITLED, sheet order, facts lookup + test.
 - 2026-12-12: Dark World 23 Undersea_Cables (tether_kit, uc_) and 24 Burj_Khalifa (plinth_kit, bj_), both formats; viz_lib/subscribe.js (Subscribe + bell press); photos PD / CC0 / CC BY only, page + licence links and fact sources in the description.

@@ -164,7 +164,7 @@ def finish(project: Path, auto_thumb: bool = True) -> Path:
             fin[0].replace(dst)  # a re-rendered final overwrites the older title-named one
         C = project / chan / up
         C.mkdir(parents=True, exist_ok=True)
-        for f in ("description.txt", "youtube-long-description.txt", "metadata.json", "script.txt"):
+        for f in ("description.txt", "youtube-long-description.txt", "youtube-short-description.txt", "metadata.json", "script.txt"):
             if (O / f).exists():
                 shutil.copy2(O / f, C / f)
         thumb = next(iter(sorted(O.glob("*.jpg"))), None)

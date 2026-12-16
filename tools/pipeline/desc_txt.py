@@ -29,8 +29,8 @@ def render(m: dict, captions: dict) -> str:
 def write(out: Path) -> bool:
     """Write out/description.txt from out/metadata.json; True when the file changed."""
     meta = out / "metadata.json"
-    # Dark World long: youtube-long-description.txt is the only upload text there (user, 2026-12-16)
-    if out.parent.name == "16x9" and out.parents[2].name == "The Dark World":
+    # Dark World: youtube-long-description.txt / youtube-short-description.txt are the only upload texts (user, 2026-12-16)
+    if out.parents[2].name == "The Dark World":
         return False
     if not meta.is_file():
         return False
