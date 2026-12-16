@@ -106,6 +106,9 @@ def main(channel: str, go: bool) -> None:
     if channel == "health":  # the upload program's ledgers know a project by its folder name
         for f in (p for n in ("sheet-uploads.json", "sheet-status.json") if (p := UPLOADER / n).is_file()):
             f.write_text(rename(f.read_text("utf-8")), "utf-8")
+        for a, b in projects:
+            if (m := UPLOADER / "sheet-manifests" / f"{a.name}.json").exists():
+                m.rename(m.with_name(f"{b.name}.json"))
     snap = ub.load()
     tabs = {t: [x["headers"], *x["rows"]] for t, x in snap["tabs"].items()}
     tabs[path_tab] = [[rename(c) if isinstance(c, str) else c for c in r] for r in paths]
