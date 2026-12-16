@@ -13,8 +13,8 @@ metadata, sheet. Health Decode finals up to 31, Dark World up to 22. Per-project
 - Generated video (UPLOAD status set) + LV Title filled: the sheet watcher renames column A and the project folder to NNN_<LV Title>, also when the user edits the title later. Find a project by its NNN_ number, the rest of its name can change. A folder in use is tried again every 30 s.
 
 ## Health Decode project names (2026-12-16)
-- Same rules as Dark World below. No project for 008 Constipation and 030 Gout (sheet says UPLOADED / VIDEO GENERATED); their sheet texts were written from the scripts (2026-12-16), without chapters. Renumbered in row order 2026-12-16: GERD 042 -> 011, old 011-041 -> +1.
-- Health-Decode sheet C / D of the 31 videos with a project = their `output/script.txt` (16x9 / 9x16), pasted 2026-12-16 (user). 034-068 (no video yet): right long / short scripts from script-writing git a34bb37, 11labs parts too (2026-12-16, user). Left alone: 030 (C holds Gallstones, D empty) and 008 (D holds its long script), both without a project.
+- Same rules as Dark World below. The 31 videos are 001-031 (same numbers in sheet, script folders, projects); 032-068 have no video yet, 067 Constipation and 068 Gout moved last.
+- Sheet C / D of 001-031 = the scripts used in the videos (`output/script.txt`); 032-068 = their own topic's scripts, 11labs parts too. The mix-up of 2026-12-12 is repaired; don't restore older versions.
 
 ## Dark World project names (2026-12-16)
 - Projects carry the script sheet's topic name (`001_<Telugu title>`, end cut when a file path would pass 255 characters); old number -> new: CHANGELOG 2026-12-16. Sections below use the old numbers. The user deleted 01 and 03-10 (Recycle Bin).

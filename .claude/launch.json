@@ -45,7 +45,7 @@
         "http.server",
         "8796",
         "--directory",
-        "projects/Healthdecode/011_Acidity ఎందుకు వస్తుంది కేవలం Acid ఎక్కువ అవ్వడమే కారణమా"
+        "projects/Healthdecode/010_Acidity ఎందుకు వస్తుంది కేవలం Acid ఎక్కువ అవ్వడమే కారణమా"
       ],
       "port": 8796
     },

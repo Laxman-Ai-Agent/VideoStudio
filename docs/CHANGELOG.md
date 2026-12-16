@@ -1,5 +1,6 @@
 # Changelog
 
+- 2026-12-16: Health Decode: Constipation (008) and Gout (030) had no video (not here, not on the channel), so they moved to the end as 067 and 068 with their right scripts, UPLOAD status and upload texts cleared; the rows between moved up, all renumbered: the 31 videos are 001-031.
 - 2026-12-16: The YouTube title is the topic name everywhere (user): `tools/pipeline/topic_names.py`, run by the sheet watcher. Once a row's UPLOAD status is VIDEO GENERATED / SCHEDULED / UPLOADED and LV Title is filled, column A, the project folder, the upload-path sheet and the upload ledgers become NNN_<LV Title>; script folders follow by foldersync. All 57 finished videos renamed.
 - 2026-12-16: Zumba-Fitness rows are grouped by UPLOAD status too, like the other two tabs.
 - 2026-12-16: Dark World links after the user deleted videos: info cards to deleted videos replaced (Voyager -> Rogue Planets, LED TV -> Nuclear Submarine, Voynich -> Wow Signal, Challenger Deep -> Point Nemo, Time Travel -> Voyager; Earth layers = Time Travel); deleted-playlist end screen elements replaced by a video (Time Travel -> Wow Signal, Earth -> Point Nemo, Wow Signal -> Voyager, Point Nemo -> Challenger Deep + Subscribe).
