@@ -1,5 +1,6 @@
 # Changelog
 
+- 2026-12-16: `docs/NATURAL_VOICE.md`: titles, descriptions and captions written like a person (user); the check before the sheet also refuses stock phrases, "Label: explanation" lists, long dashes and emoji bullets.
 - 2026-12-16: Template check is automatic: before the sheet sync fills a row it compares lines, phrases, opening, headings, order of parts and title build with the channel's other rows (`pipeline/template_check.py`); a FAIL leaves that format's cells empty with the reasons. `desc_check.py` uses the same rules. The fixed description / title templates are gone from the docs. Facebook / Instagram captions are checked too, each against its own platform; a FAIL holds back only that caption.
 - 2026-12-16: Zumba 001-008: new long and Shorts titles; footer order and wording, sources headings differ per video; topics and project folders follow the titles. The user updates the live videos.
 - 2026-12-16: Health Decode 001-031: new long and Shorts titles, every description / caption in its own shape (repeated text 22 % -> 5 %), "Comment X for the link" removed from the texts; topics and project folders follow the new titles. The user updates the live videos.

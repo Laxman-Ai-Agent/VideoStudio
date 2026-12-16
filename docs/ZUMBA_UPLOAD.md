@@ -1,7 +1,7 @@
 # Zumba Fitness: upload rules (9:16 Shorts / Reels)
 
 User, 2026-12-02. Process and file shape: `docs/UPLOAD_METADATA.md`. Same base as `docs/HEALTHDECODE_UPLOAD.md`
-(fresh words every video, explain never treat, `desc_check.py` PASS, checked again by the sheet sync: a FAIL leaves the cells empty), plus fitness rules.
+(fresh words every video, explain never treat, `desc_check.py` PASS, checked again by the sheet sync: a FAIL leaves the cells empty), plus fitness rules. Voice: `NATURAL_VOICE.md` first.
 
 ## After the finals: sheet row + 4 text files (user, 2026-12-16)
 1. Only once the video is made, write metadata.json: 16x9 `title`, `description`, `tags`, `facebook_long`; 9x16 `title`,
@@ -23,7 +23,7 @@ User, 2026-12-02. Process and file shape: `docs/UPLOAD_METADATA.md`. Same base a
 
 ## Fields (9x16 metadata.json; the project has no 16x9)
 - `title_options`: 3 titles, topic first, under 40 characters + " #shorts"; `title` = the first.
-- `description`: hook question + English keyword sentence, 3 ✅ facts from the script, 1 line on "full body
+- `description`: hook question + English keyword sentence, 3 facts from the script told in sentences, 1 line on "full body
   movement + food + sleep together" where it fits, then the footer lines.
   Their order and wording, the sources heading and the title shape change per video (user, 2026-12-16; not a template);
   doctor warning, AI line and handles are always there. The lines to reword:

@@ -128,3 +128,11 @@ def test_repeated_caption_is_held_back_alone(tmp_path, capsys):
     z.sync(s, tmp_path)
     assert [d["range"][-2] for d in s.posts] == list("JKLMNOPR")
     assert "FB SV CAPTIONS texts NOT filled" in capsys.readouterr().out
+
+
+def test_ai_tells():
+    from pipeline.template_check import ai_tells, caption_problems
+    robot = "Wow!\n🔹 Repair: chip fixed\n🔹 Signal: one day\n🔹 Record: old songs\n✅ a\n✅ b"
+    assert len(ai_tells(robot)) == 2 and caption_problems(robot, [])
+    assert ai_tells("యొక్క పని ఊహించుకోండి") and not ai_tells("ఒక్కసారి ఊహించుకోండి, signal రావడానికి రోజు పడుతుంది.")
+    assert not ai_tells("Chapters:\n0:00 A: b\n0:10 C: d\n0:20 E: f\n\nపాడైన chip ని భూమి నుంచే బాగు చేశారు.")

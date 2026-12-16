@@ -1,5 +1,7 @@
 # The Dark World: `youtube-short-description.txt` (user format, 2026-12-16)
 
+Voice: `NATURAL_VOICE.md` first (user, 2026-12-16).
+
 9:16 Shorts of The Dark World only. File: `<project>/9x16/output/youtube-short-description.txt`, the ONE upload text
 file in that folder (no `description.txt`, no `youtube_description.txt` there). Overrides the Short title and
 description shape in `DARKWORLD_UPLOAD.md`; its safety and not-a-template rules still apply.

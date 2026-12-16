@@ -3,6 +3,8 @@
 Only for Health Decode projects (The Dark World has its own: `docs/DARKWORLD_UPLOAD.md`).
 Process and file shape: `docs/UPLOAD_METADATA.md`. Sheet only, never posted to the channel by Claude.
 
+**Voice: `NATURAL_VOICE.md` first (user, 2026-12-16); it wins over bullet and emoji rules below.**
+
 ## Rules
 - Title style (user, 2026-11-20; replaces the 2026-11-18 rules). Format:
   `[Main Topic] + [what the video explains] | [curiosity question or key detail]`
@@ -69,10 +71,10 @@ Process and file shape: `docs/UPLOAD_METADATA.md`. Sheet only, never posted to t
      the YouTube link goes in the first comment; the caption says "Full video link comments లో 👇".
   4. One question that is easy to answer ("Avunu / Kaadu", "1 leka 2").
   5. No engagement bait ("like cheyandi", "10 mandiki share"); a soft "useful అనిపిస్తే family తో share చేయండి" is fine.
-  6. 2-3 short bullet lines with ✅ / ❌ / 👉 so the content is clear at a glance.
+  6. 2-3 clear points in short sentences, no emoji in front of each (`NATURAL_VOICE.md`).
   7. 2-3 hashtags only: topic + channel (#HealthDecode).
   8. Always end with "ℹ️ సమాచారం కోసం మాత్రమే, doctor సలహా తీసుకోండి." (Facebook health policy).
-  9. Short: hook, 3 bullets, question, link line, hashtags. Written fresh for each video.
+  9. Short: hook, 2-3 sentences, question, link line, hashtags. Written fresh for each video.
 - Instagram (the Reel caption, sheet column U, `instagram` in the 16x9 file; user rules 2026-11-18):
   1. Hook in the first line, about 50 characters (Instagram cuts at ~125 with "more").
   2. English search keywords inside a natural sentence (Instagram search reads captions more than hashtags),
@@ -81,7 +83,7 @@ Process and file shape: `docs/UPLOAD_METADATA.md`. Sheet only, never posted to t
   4. A "send to a friend who..." line (DM shares weigh most), Save CTA optional.
   5. No link (not clickable): "full video link bio లో 🔗", or "Comment <KEYWORD>, link DM చేస్తాం" (the user sends
      the DM by hand until an automation exists).
-  6. Short paragraphs, one point per line, emojis as bullets that fit the point.
+  6. Short paragraphs, at most 2 emojis in all.
   7. The first line repeats the Reel's cover / first-frame hook in other words: one message in both places.
   8. Always end with "ℹ️ సమాచారం కోసం మాత్రమే, doctor సలహా తీసుకోండి." (Instagram health policy).
   9. Telugu for the feeling, a few more English keywords than Facebook (search).

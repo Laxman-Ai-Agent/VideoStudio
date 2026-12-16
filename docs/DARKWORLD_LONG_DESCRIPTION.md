@@ -1,5 +1,7 @@
 # The Dark World: `youtube-long-description.txt` (user format, 2026-12-16)
 
+Voice: `NATURAL_VOICE.md` first (user, 2026-12-16).
+
 Long 16:9 videos of The Dark World only. Not Shorts, not Health Decode / Zumba.
 File: `<project>/16x9/output/youtube-long-description.txt`, the ONE upload text file in that folder (no
 `description.txt`, no `youtube_description.txt` there). This format overrides the long-video title, description and
