@@ -10,7 +10,7 @@ metadata, sheet. Health Decode finals up to 31, Dark World up to 22. Per-project
 - `docs/YOUTUBE_POLICY_AUDIT.md`. HIGH: DW 05 Nvidia, DW 10 Cyclone, HD 06-08 "AI Doctor" thumbnails. Then CC BY credits in DW 05/08/09, comment-for-link Shorts, forked kits.
 
 ## Health Decode project names (2026-12-16)
-- Same rules as Dark World below. No project or texts for 008 Constipation and 030 Gout (sheet says UPLOADED / VIDEO GENERATED). Renumbered in row order 2026-12-16: GERD 042 -> 011, old 011-041 -> +1.
+- Same rules as Dark World below. No project for 008 Constipation and 030 Gout (sheet says UPLOADED / VIDEO GENERATED); their sheet texts were written from the scripts (2026-12-16), without chapters. Renumbered in row order 2026-12-16: GERD 042 -> 011, old 011-041 -> +1.
 - Sheet data is final (user, 2026-12-16, told about this): do not restore. Since 2026-12-12 the Health-Decode sheet and script folders hold wrong scripts (numbers from before the renumbering: C = D in 001-020; D one row down from 022; C of 023-042 = old notes). Old versions: script-writing git, before 2026-12-12.
 
 ## Dark World project names (2026-12-16)
