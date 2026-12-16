@@ -143,7 +143,7 @@ def sync(s, projects_dir: Path = PROJECTS) -> None:
                 print(f"  {ch.tab}: not updated ({type(e).__name__}: {e})")
 
 
-GROUPED = {"Dark-World": 1226293994, "Health-Decode": 618928697}  # tab -> sheet id
+GROUPED = {"Dark-World": 1226293994, "Health-Decode": 618928697, "Zumba-Fitness": 1017299853}  # tab -> sheet id
 # These tabs' rows stay grouped by the UPLOAD status (user, 2026-12-16); rows with another status keep their order below.
 STATUS_ORDER = ("UPLOADED", "SCHEDULED", "VIDEO GENERATED")
 BUSY = {"START", "RUNNING", "CHECK", "CHECKING", "FIX", "FIX ALL"}  # RUN cell: a script run writes by row number, rows must not move

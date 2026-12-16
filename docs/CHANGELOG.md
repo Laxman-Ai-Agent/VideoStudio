@@ -1,5 +1,6 @@
 # Changelog
 
+- 2026-12-16: Zumba-Fitness rows are grouped by UPLOAD status too, like the other two tabs.
 - 2026-12-16: Dark World links after the user deleted videos: info cards to deleted videos replaced (Voyager -> Rogue Planets, LED TV -> Nuclear Submarine, Voynich -> Wow Signal, Challenger Deep -> Point Nemo, Time Travel -> Voyager; Earth layers = Time Travel); deleted-playlist end screen elements replaced by a video (Time Travel -> Wow Signal, Earth -> Point Nemo, Wow Signal -> Voyager, Point Nemo -> Challenger Deep + Subscribe).
 - 2026-12-16: Zumba projects 01-07 took the script sheet's topic names (04 = 005, 05 = 004, 06 = 007, 07 = 006, the others keep theirs); sheet and script folders were already 001-021.
 - 2026-12-16: Health Decode renumbered in row order (GERD 042 -> 011, old 011-041 -> +1): sheet, script folders, projects, upload-path sheet, upload ledgers and manifests.
