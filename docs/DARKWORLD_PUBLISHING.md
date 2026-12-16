@@ -5,6 +5,10 @@ Never for Health Decode or other channels. Long 16:9 and Shorts 9:16. Every pack
 video (transcript, scenes, assets, final render). Title / tag style rules stay in `docs/DARKWORLD_UPLOAD.md`
 (e.g. tags: English + Tenglish only, no Telugu letters, <= 500 chars). `metadata.json` + sheet still as before.
 
+## No second copies (user, 2026-12-16, wins over the file lists below)
+The script sheet's row is final; `<project>/upload_texts/` is its copy. Do not write `youtube_title.txt`,
+`youtube_description.txt`, `tags.txt`, `hashtags.txt` in publishing/ any more; the other files stay.
+
 ## When
 - After the final render passes QA (chapters need the final timeline). Do not re-run Whisper, Kaggle or renders for it.
 - Never upload to YouTube; only write the files.
