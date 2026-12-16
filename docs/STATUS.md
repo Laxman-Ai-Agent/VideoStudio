@@ -9,9 +9,13 @@ metadata, sheet. Health Decode finals up to 31, Dark World up to 22. Per-project
 ## YouTube policy audit (2026-12-16) - report ready, fixes not applied
 - `docs/YOUTUBE_POLICY_AUDIT.md`. HIGH: DW 05 Nvidia, DW 10 Cyclone, HD 06-08 "AI Doctor" thumbnails. Then CC BY credits in DW 05/08/09, comment-for-link Shorts, forked kits.
 
+## Health Decode project names (2026-12-16)
+- Same rules as Dark World below. No project or texts for 008 Constipation and 029 Gout (sheet says UPLOADED / VIDEO GENERATED); 042 GERD has finals but its UPLOAD cell is empty (the user's).
+- KNOWN ISSUE, not touched: since 2026-12-12 the Health-Decode sheet and script folders hold wrong scripts (C = D in 001-020; D one row down from 022; C of 023-042 = old notes). Old versions: script-writing git, before 2026-12-12.
+
 ## Dark World project names (2026-12-16)
 - Projects carry the script sheet's topic name (`001_<Telugu title>`, end cut when a file path would pass 255 characters); old number -> new: CHANGELOG 2026-12-16. Sections below use the old numbers. The user deleted 01 and 03-10 (Recycle Bin).
-- Sheet rows are grouped UPLOADED, SCHEDULED, VIDEO GENERATED, then the rest; the watcher moves them but does not change numbers. To number them 001.. in row order again (sheet, script folders, projects): stop both watchers, `python tools/renumber_topics.py --go`, start them. No move while a RUN cell is START / RUNNING.
+- Sheet rows are grouped UPLOADED, SCHEDULED, VIDEO GENERATED, then the rest; the watcher moves them but does not change numbers. To number them 001.. in row order again (sheet, script folders, projects): stop both watchers, `python tools/renumber_topics.py dark --go` (or `health`), start them. No move while a RUN cell is START / RUNNING.
 - New project: same name as the sheet topic / script-writing folder.
 
 ## Upload texts in the script sheet (2026-12-16) - DONE: Zumba 001-008, Dark World 20 finals

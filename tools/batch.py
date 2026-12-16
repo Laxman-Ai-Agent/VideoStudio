@@ -157,7 +157,7 @@ def finish(project: Path, auto_thumb: bool = True) -> Path:
         if fin[0] != dst:
             fin[0].replace(dst)  # a re-rendered final overwrites the older title-named one
         C = project / chan / up
-        if not dw:  # Dark World: no second copies of the output/ files (user, 2026-12-16)
+        if project.parent.name not in CHANNEL_DIR:  # Dark World, Health Decode: no second copies of output/ (user, 2026-12-16)
             C.mkdir(parents=True, exist_ok=True)
             for f in ("description.txt", "youtube-long-description.txt", "youtube-short-description.txt", "metadata.json", "script.txt"):
                 if (O / f).exists():
@@ -174,7 +174,7 @@ def finish(project: Path, auto_thumb: bool = True) -> Path:
                   f"Thumbnail: {thumb or O / 'thumbnail.jpg'}" + ("" if thumb else "  (pending)")]
         if not dw:  # Dark World README: only video, script, thumbnail (user rule)
             name = "youtube-long-description.txt" if fmt == "16x9" else "youtube-short-description.txt"
-            lines.insert(len(lines) - 2, f"Title, description, tags: {C / name}")
+            lines.insert(len(lines) - 2, f"Title, description, tags: {O / name}")
         lines.append("")
     readme = project / chan / "README.txt"
     readme.parent.mkdir(parents=True, exist_ok=True)

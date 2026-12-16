@@ -2,7 +2,7 @@
 same texts in the project as separate files, `<project>/upload_texts/`:
 youtube-long.txt, youtube-short.txt, facebook-long.txt, facebook-instagram-short.txt.
 
-Nine text cells per video, J..R (I = DATE is the user's): Zumba from output/metadata.json; The Dark World from
+Nine text cells per video, J..R (I = DATE is the user's): Zumba from output/metadata.json; The Dark World and Health Decode from
 output/youtube-long-description.txt and youtube-short-description.txt. Only EMPTY cells are filled, and a format's cells only
 once its final mp4 is there; the files are written from the row, so the user's own edits in the sheet reach them too.
 Runs with every sheet sync (after a final, `studio.cmd sheet`). Nothing else in the sheet is written, nothing is posted."""
@@ -87,6 +87,7 @@ CHANNELS = {
         "01": "001", "02": "002", "03": "003", "04": "005", "05": "004", "06": "007", "07": "006"}),
     # folders 11-26 took their topic names on 2026-12-16; 03-10 are not in the sheet
     "The Dark World": Channel("Dark-World", darkworld_cells, {f"{n:02d}": "" for n in range(3, 11)}),
+    "Healthdecode": Channel("Health-Decode", darkworld_cells, {}),  # same two output files, same headings
 }
 
 
@@ -143,7 +144,8 @@ def sync(s, projects_dir: Path = PROJECTS) -> None:
                 print(f"  {ch.tab}: not updated ({type(e).__name__}: {e})")
 
 
-# Dark-World rows stay grouped by the UPLOAD status (user, 2026-12-16); rows with another status keep their order below.
+GROUPED = {"Dark-World": 1226293994, "Health-Decode": 618928697}  # tab -> sheet id
+# These tabs' rows stay grouped by the UPLOAD status (user, 2026-12-16); rows with another status keep their order below.
 STATUS_ORDER = ("UPLOADED", "SCHEDULED", "VIDEO GENERATED")
 BUSY = {"START", "RUNNING", "CHECK", "CHECKING", "FIX", "FIX ALL"}  # RUN cell: a script run writes by row number, rows must not move
 
@@ -164,7 +166,7 @@ def moves(rows: list[list[str]]) -> list[tuple[int, int]]:
     return out
 
 
-def group_rows(s, tab: str = "Dark-World", gid: int = 1226293994) -> int:
+def group_rows(s, tab: str) -> int:
     """Move the rows whose UPLOAD status changed under their group (whole rows, numbers unchanged). -> rows moved."""
     from .upload_sheet import _ok
     rows = _ok(s.get(f"{API}/{tab}!A1:H")).json().get("values", [])
@@ -173,6 +175,6 @@ def group_rows(s, tab: str = "Dark-World", gid: int = 1226293994) -> int:
     todo = moves(rows[1:])
     if todo:
         _ok(s.post(API.removesuffix("/values") + ":batchUpdate", json={"requests": [{"moveDimension": {
-            "source": {"sheetId": gid, "dimension": "ROWS", "startIndex": at + 1, "endIndex": at + 2},
+            "source": {"sheetId": GROUPED[tab], "dimension": "ROWS", "startIndex": at + 1, "endIndex": at + 2},
             "destinationIndex": to + 1}} for at, to in todo]}))
     return len(todo)

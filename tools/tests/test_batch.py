@@ -44,7 +44,7 @@ def test_finish_renames_and_writes_readme(tmp_path):
         readme = batch.finish(P, auto_thumb=False).read_text("utf-8")
         assert (O / "Typhoid fever in Telugu.mp4").exists() and not (O / "final_16x9.mp4").exists()
         assert ("description" in readme) is not dw and "(pending)" in readme
-        assert len(list(P.glob("*_Channel/16X9/metadata.json"))) == (0 if dw else 1)  # no duplicate copies for Dark World
+        assert len(list(P.glob("*_Channel/16X9/metadata.json"))) == 0  # no duplicate copies of output/
         assert batch.finish(P, auto_thumb=False)  # second run: already renamed, still fine
 
 
