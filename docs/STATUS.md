@@ -14,7 +14,7 @@ metadata, sheet. Health Decode finals up to 31, Dark World up to 22. Per-project
 
 ## Health Decode project names (2026-12-16)
 - Same rules as Dark World below. No project for 008 Constipation and 030 Gout (sheet says UPLOADED / VIDEO GENERATED); their sheet texts were written from the scripts (2026-12-16), without chapters. Renumbered in row order 2026-12-16: GERD 042 -> 011, old 011-041 -> +1.
-- Sheet data is final (user, 2026-12-16, told about this): do not restore. Since 2026-12-12 the Health-Decode sheet and script folders hold wrong scripts (numbers from before the renumbering: C = D in 001-020; D one row down from 022; C of 023-042 = old notes). Old versions: script-writing git, before 2026-12-12.
+- Health-Decode sheet C / D of the 31 videos with a project = their `output/script.txt` (16x9 / 9x16), pasted 2026-12-16 (user). Still wrong since 2026-12-12: 030 (no project) and 034-042 hold the script of the row above in C, D empty; 008 has its long script in D. Only with the user's word; right versions: script-writing git a34bb37 (numbers before the renumbering).
 
 ## Dark World project names (2026-12-16)
 - Projects carry the script sheet's topic name (`001_<Telugu title>`, end cut when a file path would pass 255 characters); old number -> new: CHANGELOG 2026-12-16. Sections below use the old numbers. The user deleted 01 and 03-10 (Recycle Bin).
