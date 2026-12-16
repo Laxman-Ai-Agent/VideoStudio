@@ -1,6 +1,6 @@
 r"""13_Nuclear_Submarine: Dark_World_Channel/README.txt (user format 2026-11-14): 16:9 only for this video (no short).
 
-    tools\.venv\Scripts\python.exe projects/The Dark World/13__28-NOV-2026__Nuclear_Submarine/scripts/make_darkworld.py
+    tools\.venv\Scripts\python.exe projects/The Dark World/004_అణు జలాంతర్గాములు 155 మంది నెలల తరబడి సముద్రం కింద ఎలా బతుకుతారు, రియాక్టర్ శక్తి, తాగునీరు, ఆక్సిజన్ ఎలా తయారవుతాయి/scripts/make_darkworld.py
 
 Thumbnails: the user drops them in DarkWorld/16X9/ (YouTube long) and DarkWorld/9X16/ (YouTube Shorts, Instagram Reels,
 Facebook Reels). The first image found there is listed; until then the expected file name is written. Re-run after adding them.

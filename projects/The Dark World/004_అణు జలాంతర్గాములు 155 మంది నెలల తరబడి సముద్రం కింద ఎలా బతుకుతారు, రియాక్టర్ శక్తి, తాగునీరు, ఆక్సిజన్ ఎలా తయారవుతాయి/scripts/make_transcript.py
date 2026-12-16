@@ -1,6 +1,6 @@
 r"""16: <fmt>/input/gemini_corrected.json (align_mms) -> <fmt>/work/{whisper,transcript}.json; marks transcribe/align done (no Whisper).
 
-    tools\.venv\Scripts\python.exe projects/The Dark World/13__28-NOV-2026__Nuclear_Submarine/scripts/make_transcript.py 16x9|9x16
+    tools\.venv\Scripts\python.exe projects/The Dark World/004_అణు జలాంతర్గాములు 155 మంది నెలల తరబడి సముద్రం కింద ఎలా బతుకుతారు, రియాక్టర్ శక్తి, తాగునీరు, ఆక్సిజన్ ఎలా తయారవుతాయి/scripts/make_transcript.py 16x9|9x16
 """
 import json, shutil, subprocess, sys
 from pathlib import Path
