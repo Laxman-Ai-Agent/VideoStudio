@@ -1,5 +1,7 @@
 # Changelog
 
+- 2026-12-16: all 22 Dark World finals (03-24) rewritten into the new long / Short upload formats with FB + IG captions; Instagram captions use 5 hashtags.
+
 - 2026-12-16: Dark World Facebook (long + Reel) and Instagram Reel captions go below the YouTube text in the two upload files (docs/DARKWORLD_SOCIAL_CAPTIONS.md); done for 24 Burj Khalifa.
 
 - 2026-12-16: Dark World Short upload text = one file `9x16/output/youtube-short-description.txt` (docs/DARKWORLD_SHORT_DESCRIPTION.md); 9x16 description.txt duplicates removed, sheet sync no longer writes it for the channel.

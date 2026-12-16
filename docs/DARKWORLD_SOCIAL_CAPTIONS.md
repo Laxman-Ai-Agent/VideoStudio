@@ -18,12 +18,12 @@ Reel captions live only in the 9x16 file. One block of each kind, never pasted t
    head them with "ఈ వీడియోలో మీరు చూసే ముఖ్య విషయాలు:".
 3. One engagement CTA: long = watch + comment; Facebook Reel = share with friends; Instagram = save + send.
 4. Follow line (Instagram names `@thedarkworld7221`).
-5. 8-10 hashtags, mixed, ending with `#TheDarkWorld`.
+5. Hashtags, mixed, ending with `#TheDarkWorld`: Facebook 8-10, Instagram 5 (it counts no more; user, 2026-12-16).
 
 ## Rules
 - Medium length. No URLs.
-- Facts from that video's own `script.txt` (a Reel caption from the Short's script); if the user's own text says more,
+- Facts from that video's own `script.txt` (a Reel caption from the Short's script, never the long video's extras). For
+  a long caption the user wrote,
   keep their text and tell them.
 - Written fresh per video: same shape, new sentences (CTA and follow lines too).
-- Instagram counts only 5 hashtags per post (project note 2026-11-18): tell the user when a caption has more.
 - `metadata.json` (16x9) `facebook` / `instagram` = the two Reel captions (sheet columns T, U).
