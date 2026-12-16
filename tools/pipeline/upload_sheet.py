@@ -321,6 +321,7 @@ def watch(every: float = 30, projects_dir: Path = PROJECTS) -> None:
     import msvcrt
     import time
     from .config import CACHE
+    from .script_sheet import group_rows
     CACHE.mkdir(parents=True, exist_ok=True)
     lock = open(CACHE / "sheet_watch.lock", "w")  # held while this watcher lives; Windows frees it on exit
     try:
@@ -334,6 +335,8 @@ def watch(every: float = 30, projects_dir: Path = PROJECTS) -> None:
         try:
             s = s or _session()
             asked = _requests(s)
+            if n := group_rows(s):
+                print(time.strftime("%Y-%m-%d %H:%M:%S"), f"Dark-World: {n} row(s) moved to their status group", flush=True)
         except Exception as e:  # offline for a moment: file changes still sync when it is back
             print(time.strftime("%Y-%m-%d %H:%M:%S"), f"sheet not reachable ({type(e).__name__})", flush=True)
         if now != last or any(asked.values()):

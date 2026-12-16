@@ -76,3 +76,18 @@ def test_dark_world_texts_from_its_upload_files(tmp_path):
     assert [d["values"][0][0] for d in s.posts] == ["Best", "D1\n\nD2", "a, b", "FB text"]
     assert "D1\n\nD2" in (p / "upload_texts" / "youtube-long.txt").read_text("utf-8")
     assert not (p / "upload_texts" / "youtube-short.txt").exists()
+
+
+def test_rows_move_under_their_status_group():
+    from pipeline.script_sheet import moves
+
+    def row(name, status, run="DONE"):
+        return [name, "", "", "", run, "", "", status]
+    rows = [row("a", "UPLOADED"), row("b", "VIDEO GENERATED"), row("c", ""), row("d", "VIDEO GENERATED"), row("e", "AUDIO GENERATED"),
+            row("f", "UPLOADED"), []]
+    now = [r[0] if r else "" for r in rows]
+    for at, to in moves(rows):
+        assert at > to  # only upwards: the sheet's destination index is then the final place
+        now.insert(to, now.pop(at))
+    assert now == ["a", "f", "b", "d", "c", "e", ""]
+    assert moves([*rows, row("g", "", "START")]) == []  # a script run is waiting or working

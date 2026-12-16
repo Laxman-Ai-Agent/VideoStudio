@@ -11,6 +11,7 @@ metadata, sheet. Health Decode finals up to 31, Dark World up to 22. Per-project
 
 ## Dark World project names (2026-12-16)
 - Projects carry the script sheet's topic name (`001_<Telugu title>`, end cut when a file path would pass 255 characters); old number -> new: CHANGELOG 2026-12-16. Sections below use the old numbers. The user deleted 01 and 03-10 (Recycle Bin).
+- Sheet rows are grouped UPLOADED, SCHEDULED, VIDEO GENERATED, then the rest; the watcher moves them, the topic number never changes (088 sits after 009). No move while a RUN cell is START / RUNNING.
 - New project: same name as the sheet topic / script-writing folder.
 
 ## Upload texts in the script sheet (2026-12-16) - DONE: Zumba 001-008, Dark World 20 finals

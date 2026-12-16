@@ -141,3 +141,38 @@ def sync(s, projects_dir: Path = PROJECTS) -> None:
                 sync_channel(s, projects_dir / name, ch)
             except Exception as e:
                 print(f"  {ch.tab}: not updated ({type(e).__name__}: {e})")
+
+
+# Dark-World rows stay grouped by the UPLOAD status (user, 2026-12-16); rows with another status keep their order below.
+STATUS_ORDER = ("UPLOADED", "SCHEDULED", "VIDEO GENERATED")
+BUSY = {"START", "RUNNING", "CHECK", "CHECKING", "FIX", "FIX ALL"}  # RUN cell: a script run writes by row number, rows must not move
+
+
+def moves(rows: list[list[str]]) -> list[tuple[int, int]]:
+    """Rows below the header -> (from, to) moves, done one after the other: each group in STATUS_ORDER, a new row last in it."""
+    def cell(r: list[str], i: int) -> str:
+        return r[i].strip() if len(r) > i else ""
+    if any(cell(r, 4) in BUSY for r in rows):
+        return []
+    rank = [STATUS_ORDER.index(v) if cell(r, 0) and (v := cell(r, 7)) in STATUS_ORDER else len(STATUS_ORDER) for r in rows]
+    now, out = list(range(len(rows))), []
+    for to, row in enumerate(sorted(now, key=lambda i: rank[i])):
+        at = now.index(row)
+        if at != to:
+            now.insert(to, now.pop(at))
+            out.append((at, to))
+    return out
+
+
+def group_rows(s, tab: str = "Dark-World", gid: int = 1226293994) -> int:
+    """Move the rows whose UPLOAD status changed under their group (whole rows, numbers unchanged). -> rows moved."""
+    from .upload_sheet import _ok
+    rows = _ok(s.get(f"{API}/{tab}!A1:H")).json().get("values", [])
+    if not rows or rows[0][4:5] != ["RUN"] or rows[0][7:8] != ["UPLOAD"]:
+        raise RuntimeError("the RUN / UPLOAD columns are not the expected ones, no row moved")
+    todo = moves(rows[1:])
+    if todo:
+        _ok(s.post(API.removesuffix("/values") + ":batchUpdate", json={"requests": [{"moveDimension": {
+            "source": {"sheetId": gid, "dimension": "ROWS", "startIndex": at + 1, "endIndex": at + 2},
+            "destinationIndex": to + 1}} for at, to in todo]}))
+    return len(todo)
