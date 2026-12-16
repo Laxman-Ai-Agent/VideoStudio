@@ -6,9 +6,10 @@ metadata, sheet. Health Decode finals up to 31, Dark World up to 22. Per-project
 (read only the project you need, `grep -n`), `docs/CHANGELOG.md`, git log. Commands: `docs/COMMANDS.md`.
 
 
-## IN PROGRESS: Zumba 008 (muscle + mitochondria after 40, 16:9 + 9:16) (2026-12-16)
-- Folder = the script-writing folder's exact name (user); pass that full name to studio.cmd. Path is 163 characters: keep output titles short (260 limit); Git Bash cannot cd into it (290-byte name), use Python / PowerShell.
-- Voice done (pro_bass 1.15x: 178.9 s / 95.6 s; 1.00x in converted/). WAITING for the user's OK on the audio. Then: transcript (script words + align_mms), pauses, new cinematic look (no old kits), scenes.
+## Zumba 008 (muscle + mitochondria after 40) (2026-12-16) - FINALS
+- 16:9 199.5 s + 9:16 105 s, QA PASS, sheet done, user's thumbnails in `<project>/thumbnail/`. Folder = the script-writing folder's exact name (163-character path: keep titles short; Git Bash cannot cd into it, use Python / PowerShell).
+- Look: `magichour_kit` (mh_), 68 Kaggle stills, own music, narration pauses with music swell. Rebuild: `scripts/make_sequences.py <fmt>` (also refreshes the preview copy of the kit), then `studio.cmd run`.
+- Written kits: show pictures as `<img>`, not CSS backgrounds (late shots rendered blank on low RAM), and dim with a layer, not a filter (dropped around an `<img>`). After changing audio.mp3 by hand, mark transcribe / align done or local Whisper starts.
 
 ## IN PROGRESS: Dark World 25 Out_Of_Africa + 26 Jezero_Leopard_Rock (2026-12-12)
 - Source: scriprt writing scripts 005 (25) and 010 (26), copied. 26 has NO narration mp3: prompts + 59 real photos ready, scenes wait for the user's `16x9/script.mp3` + `9x16/short.mp3`.

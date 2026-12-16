@@ -11,7 +11,9 @@ from .project import atomic_write
 LUFS, TRUE_PEAK, LRA = -14.0, -1.5, 11.0
 # linear loudnorm cannot limit and AAC adds overshoot (05 final measured -0.9 dBTP vs QA max -1.0):
 # a brick-wall limiter at -2 dBFS after loudnorm keeps the encoded true peak under the QA limit
-PEAK_GUARD = "alimiter=limit=0.794:level=false"
+# twice: one pass let a single peak through (Zumba 008, 6.2 s: +1.2 dBTP)
+_LIMIT = "alimiter=limit=0.794:level=false"
+PEAK_GUARD = f"{_LIMIT},{_LIMIT}"
 MUSIC_UNDER, SFX_UNDER, POP_UNDER = 12.0, 10.0, 16.0  # LU below the narration before ducking
 IMPACT_UNDER = 12.0  # sub drop at a documentary pause: felt, under the music swell (tools/sfx_gen.py makes them)
 # user 2026-12-03: music was inaudible at 18 LU + ratio 8; now low but heard under speech

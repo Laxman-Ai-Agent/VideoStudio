@@ -5,8 +5,8 @@
   const T = (x) => Math.max(0, x - 181.0), REST = 0;
   const { D, act, breath, bundle, call, dial, floor, groove, kick, lamps, roots, say, set, shot, tower, week, reel } = MH;
   shot("L15", T(181.1), T(182.7), { way: "in", cut: "lamp", side: "l" });
-  shot("L45", T(182.7), T(184.9), { way: "deep", cut: "hit", side: "l" });
-  shot("L45", T(184.9), T(186.5), { way: "in", cut: "whip", side: "l", flip:1 });
+  shot("L45", T(182.7), T(184.9), { way: "deep", cut: "hit", side: "r" });
+  shot("L45", T(184.9), T(186.5), { way: "left", cut: "whip", side: "r" });
   shot("L46", T(186.5), T(189.4), { way: "right", cut: "lamp", side: "l" });
   shot("L47", T(189.4), T(191.2), { way: "in", cut: "twirl", side: "b" });
   shot("L24", T(191.2), T(192.6), { way: "out", cut: "lamp", side: "b" });
@@ -14,8 +14,8 @@
   shot("L44", T(195.2), D, { way: "up", cut: "fade", side: "c", dim:.5 });
   lamps();
   say(["sore *knees?*"], "మోకాళ్ళ నొప్పులు", T(181.6), T(182.65), "lb", 17);
-  say(["*BP* or", "*sugar?*"], "బీపీ లేదా షుగర్ ఉంటే", T(182.8), T(184.8), "lb", 18);
-  say(["ask your", "*doctor* first"], "ముందు డాక్టర్ సలహా", T(185), T(186.45), "lb", 16);
+  say(["*BP* or", "*sugar?*"], "బీపీ లేదా షుగర్ ఉంటే", T(182.8), T(184.8), "rb", 18);
+  say(["ask your", "*doctor* first"], "ముందు డాక్టర్ సలహా", T(185), T(186.45), "rb", 16);
   say(["start", "*gently*"], "నెమ్మదిగా చేసే స్టెప్స్‌తో", T(186.6), T(189.2), "lb", 19);
   say("what *next?*", "తర్వాత ఏ టాపిక్ కావాలి?", T(189.6), T(191.15), "cb", 16);
   say("_comment!_", "కామెంట్‌లో రాయండి", T(191.3), T(192.55), "cb", 16);

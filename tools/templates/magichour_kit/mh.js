@@ -7,7 +7,7 @@
   const sheet = document.createElement("style");
   sheet.textContent = `
   html body,html body #root{background:${ink.night}!important}#stage{position:absolute;inset:0;overflow:hidden;background:radial-gradient(120% 90% at 70% 10%,#2a2580,${ink.night} 60%)}
-  .cam,.cam .film,.cam .veil{position:absolute;inset:0}.cam{overflow:hidden;z-index:3;visibility:hidden;will-change:transform}.cam .film{background-size:cover;background-position:center;will-change:transform}
+  .cam,.cam .film,.cam .veil{position:absolute;inset:0}.cam{overflow:hidden;z-index:3;visibility:hidden}.cam .film>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
   .cam .blue{position:absolute;inset:0;background:linear-gradient(160deg,#3a2fd04d,#0000 55%,#ffcf2a26);mix-blend-mode:soft-light}
   .sweep{position:absolute;z-index:30;top:-30%;height:160%;width:${u * 26}px;left:0;background:linear-gradient(90deg,#0000,${ink.lamp}99 35%,#fffbe8 50%,${ink.lamp}99 65%,#0000);filter:blur(${u * .8}px);mix-blend-mode:screen;visibility:hidden}
   .bar{position:absolute;left:0;right:0;height:${tall ? 13 : 12.5}%;background:#03040f;z-index:34}.bar.up{top:0}.bar.dn{bottom:0}
@@ -22,7 +22,7 @@
   .dial{position:absolute;z-index:39;visibility:hidden;font-family:var(--font-hero);color:${ink.lamp};white-space:nowrap;line-height:1;text-shadow:0 ${u * .5}px ${u * 4}px #03040f}.dial small{font-size:.3em;color:${ink.cream};margin-left:.18em}
   .night{position:absolute;inset:0}`;
   document.head.append(sheet);
-  let salt = 8081; const dice = () => { salt = (salt * 48271) % 2147483647; return salt / 2147483647; };
+  let salt = 8081 + (Q.id || 1) * 977; const dice = () => { salt = (salt * 48271) % 2147483647; return salt / 2147483647; };
   const put = (cls, inner, home) => { const n = document.createElement("div"); n.className = cls; n.innerHTML = inner || ""; (home || set).append(n); return n; };
   const show = (n, a, b) => { reel.set(n, { visibility: "hidden" }, 0).set(n, { visibility: "visible" }, a); if (b < D - .04) reel.set(n, { visibility: "hidden" }, b); };
   const ease01 = (t, a, len) => { const k = Math.max(0, Math.min(1, (t - a) / len)); return 1 - (1 - k) ** 3; };
@@ -35,14 +35,14 @@
   // ---------- pictures. way: in out left right up down sway deep (depth parallax); cut: hit twirl whip lamp spot dip fade; side: where the text sits (l r t b c -)
   const ways = { in: { f: [0, 0, 1.03, 0], t: [0, 0, 1.17, 0] }, out: { f: [0, 0, 1.2, 0], t: [0, 0, 1.04, 0] }, left: { f: [3.4, 0, 1.1, 0], t: [-3.4, 0, 1.1, 0] }, right: { f: [-3.4, 0, 1.1, 0], t: [3.4, 0, 1.1, 0] },
     up: { f: [0, -3.6, 1.1, 0], t: [0, 3.6, 1.1, 0] }, down: { f: [0, 3.6, 1.1, 0], t: [0, -3.6, 1.1, 0] }, sway: { f: [-1.5, 1, 1.12, -1.6], t: [1.5, -1, 1.18, 1.6] }, deep: { f: [0, 0, 1, 0], t: [0, 0, 1.07, 0] } };
-  const veils = { l: "90deg,#060824f0,#060824a0 34%,#06082400 66%", r: "270deg,#060824f0,#060824a0 34%,#06082400 66%", b: "0deg,#060824f5,#060824a8 30%,#06082400 60%", t: "180deg,#060824ee,#06082496 30%,#06082400 60%", c: "0deg,#060824a8,#06082488", "-": "0deg,#06082466,#06082400 25%" };
+  const veils = { l: "90deg,#060824c4,#06082470 30%,#06082400 58%", r: "270deg,#060824c4,#06082470 30%,#06082400 58%", b: "0deg,#060824e0,#06082488 28%,#06082400 55%", t: "180deg,#060824ee,#06082496 30%,#06082400 60%", c: "0deg,#06082490,#06082460", "-": "0deg,#06082466,#06082400 25%" };
   let order = 3;
   const shot = (key, a, b, { way = "in", cut = "hit", side = "-", at, dim, flip, box } = {}) => {
     b = Math.min(b ?? D, D); const n = put("cam"), film = put("film", "", n), ix = keys.indexOf(key), url = (Q.images || [])[ix], hold = b < D - .04 ? b + .55 : D, m = ways[way], span = hold - a;
     n.style.zIndex = order++; if (order > 13) order = 3; n.style.zIndex = 3; if (box) Object.assign(n.style, { left: box[0] * W + "px", top: box[1] * H + "px", width: box[2] * W + "px", height: box[3] * H + "px", right: "auto", bottom: "auto" });
-    if (url) film.style.backgroundImage = `url("${url}")`; if (at) film.style.backgroundPosition = at; if (dim) film.style.filter = `brightness(${dim})`;
+    if (url) { const pic = new Image(); pic.src = url; pic.decoding = "sync"; if (at) pic.style.objectPosition = at; film.append(pic); } // <img>, not a CSS background: the renderer waits for it
     if (way === "deep" && url && window.WKDepth) WKDepth.attach(film, url, (Q.depths || [])[ix], reel, a, span, { dir: flip ? [-1, .2] : [1, .2], amt: .03 });
-    put("blue", "", n); put("veil", "", n).style.background = `linear-gradient(${veils[side]})`; show(n, a, hold);
+    if (dim) put("veil", "", n).style.background = `rgba(3,4,18,${1 - dim})`; /* a layer, not a filter: the render drops a filter around an <img> */ put("blue", "", n); put("veil", "", n).style.background = `linear-gradient(${veils[side]})`; show(n, a, hold);
     const pose = (q) => ({ xPercent: q[0], yPercent: q[1], scale: q[2] * (flip === 2 ? 1 : 1), rotation: q[3] }); reel.fromTo(film, pose(m.f), { ...pose(m.t), duration: span, ease: "none" }, a);
     const enter = (from, to) => reel.fromTo(n, from, { ...to, immediateRender: false }, a);
     if (cut === "hit") enter({ scale: 1.1, filter: "brightness(2.3) saturate(1.3)" }, { scale: 1, filter: "brightness(1) saturate(1)", duration: .42, ease: "expo.out" });
@@ -85,8 +85,8 @@
     show(n, a, b); reel.fromTo(v, { q: from }, { q: to, duration: len, ease: "power2.out", onUpdate: paint }, a); reel.fromTo(n, { scale: 1.6, opacity: 0, transformOrigin: "0% 50%" }, { scale: 1, opacity: 1, duration: .4, ease: "expo.out" }, a); if (b < D - .04) reel.to(n, { opacity: 0, duration: .2 }, b - .2); return n; };
 
   // ---------- air: out-of-focus lamps drifting in front of the lens, plus film dust. Every scene gets it.
-  const lamps = (k = 1) => { const L = Array.from({ length: Math.round((tall ? 16 : 22) * k) }, () => ({ x: dice(), y: dice(), r: 1 + dice() * 5, s: .2 + dice(), h: dice() })), c = document.createElement("canvas"), g = c.getContext("2d"); c.width = W / 3; c.height = H / 3; c.className = "night"; c.style.cssText = "width:100%;height:100%;z-index:20;mix-blend-mode:screen;pointer-events:none"; set.append(c); const clock = { t: 0 };
-    const tick = () => { g.clearRect(0, 0, c.width, c.height); for (const o of L) { const x = ((o.x + clock.t * .012 * o.s + 1) % 1.1) * c.width, y = (o.y + Math.sin(clock.t * .5 * o.s + o.h * 6) * .02) * c.height, r = o.r * u / 3; g.globalAlpha = .07 + .09 * (1 + Math.sin(clock.t * o.s * 1.3 + o.h * 9)) / 2; g.fillStyle = o.h < .66 ? ink.lamp : "#8f7bff"; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); g.globalAlpha *= 1.3; g.lineWidth = 1; g.strokeStyle = "#fff"; g.stroke(); } };
+  const lamps = (k = 1) => { const L = Array.from({ length: Math.round((tall ? 12 : 14) * k) }, () => ({ x: dice(), y: dice(), r: 1 + dice() * 5, s: .2 + dice(), h: dice() })), c = document.createElement("canvas"), g = c.getContext("2d"); c.width = W / 3; c.height = H / 3; c.className = "night"; c.style.cssText = "width:100%;height:100%;z-index:20;mix-blend-mode:screen;pointer-events:none"; set.append(c); const clock = { t: 0 };
+    const tick = () => { g.clearRect(0, 0, c.width, c.height); for (const o of L) { const x = ((o.x + clock.t * .012 * o.s + 1) % 1.1) * c.width, y = (o.y + Math.sin(clock.t * .5 * o.s + o.h * 6) * .02) * c.height, r = o.r * u / 3; const dot = g.createRadialGradient(x, y, 0, x, y, r * 1.5); dot.addColorStop(0, o.h < .66 ? "#ffd21f" : "#8f7bff"); dot.addColorStop(.5, o.h < .66 ? "#ffd21f88" : "#8f7bff88"); dot.addColorStop(1, "#0000"); g.globalAlpha = .05 + .12 * (1 + Math.sin(clock.t * o.s * 1.3 + o.h * 9)) / 2; g.fillStyle = dot; g.fillRect(x - r * 2, y - r * 2, r * 4, r * 4); } };
     tick(); reel.fromTo(clock, { t: 0 }, { t: D, duration: D, ease: "none", onUpdate: tick }, 0); };
   const kick = (t, k = 1) => reel.fromTo(set, { scale: 1 + .045 * k }, { scale: 1, duration: .4, ease: "power3.out", immediateRender: false }, t);
   const groove = (a, b, k = .5) => { for (let t = a; t < b - .2; t += .5) kick(t, k); }; // 120 BPM, the music's beat

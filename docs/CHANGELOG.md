@@ -1,5 +1,6 @@
 # Changelog
 
+- 2026-12-16: Zumba 008 finals. Audio limiter runs twice (one peak passed at +1.2 dBTP); `thumb.py` knows 2000x1125 images; magichour_kit pictures are `<img>`.
 - 2026-12-16: all Health Decode (31) and Zumba (8) finals moved to the youtube-long / youtube-short upload files with FB + IG captions, no URLs; old description.txt removed, desc_txt skips both channels.
 - 2026-12-16: all 22 Dark World finals (03-24) rewritten into the new long / Short upload formats with FB + IG captions; Instagram captions use 5 hashtags.
 
