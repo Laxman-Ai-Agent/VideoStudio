@@ -99,7 +99,8 @@ def find_facts(project: Path, root: Path | None = None) -> Path | None:
     name = next((n for n in (project.name, project.parent.name) if "__" in n), project.name)
     topic = "_" + name.split("__")[-1].lower()
     all_facts = list(root.glob("*/scripts/*/facts.md"))
-    hits = [f for f in all_facts if f.parent.name.lower().endswith(topic)]
+    hits = [f for f in all_facts if f.parent.name in (project.name, project.parent.name)]  # same folder name as the script
+    hits = hits or [f for f in all_facts if f.parent.name.lower().endswith(topic)]
     if not hits:  # names drift (Voyager_Journey <-> Voyager_1_and_2): fuzzy match, rare shared words count most
         hits = _fuzzy_facts(topic, project, all_facts)
     return max(hits, key=lambda f: f.stat().st_mtime) if hits else None

@@ -10,7 +10,7 @@ from urllib.parse import quote
 
 from . import desc_txt
 from .config import PROJECTS, SHEET_ID, SHEET_KEY, SHEET_SKIP, SHEET_TABS
-from .project import PROJECT, project_dirs, project_order, variations
+from .project import project_dirs, project_order, variations
 
 NOT_FOUND = "Not found"
 WIDTH = 30  # A..AD (AC = the Refresh dropdown, AD = the user's own "Upload" column; both carried with their row)
@@ -146,7 +146,7 @@ def fill_times(rows: list[list[str]], today=None) -> None:
 
 def _order(name: str) -> tuple:
     """Newest project first (user, 2026-11-18): date and serial descending; names without a date go last."""
-    o = project_order(Path(name)) if PROJECT.match(name) else None
+    o = project_order(Path(name))
     return (0, *(-x for x in o), name) if o else (1, 0, 0, 0, 0, name)
 
 

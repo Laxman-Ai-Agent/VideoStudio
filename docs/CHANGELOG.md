@@ -1,5 +1,6 @@
 # Changelog
 
+- 2026-12-16: projects may keep the script-writing folder name (`008_<title>`): project.py TITLED, sheet order, facts lookup + test.
 - 2026-12-12: Dark World 23 Undersea_Cables (tether_kit, uc_) and 24 Burj_Khalifa (plinth_kit, bj_), both formats; viz_lib/subscribe.js (Subscribe + bell press); photos PD / CC0 / CC BY only, page + licence links and fact sources in the description.
 - 2026-12-11: Dark World 21 Pyramid_Void (void_kit, pv_) and 22 Cabin_Pressure (hull_kit, cp_) finals, both formats; publishing packages; themes moved to topic-folder theme.json overrides.
 ## 2026-12-10 Assets first for Dark World

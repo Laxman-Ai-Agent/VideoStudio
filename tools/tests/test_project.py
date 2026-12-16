@@ -188,3 +188,18 @@ def test_group_folder_inside_channel_is_searched(tmp_path):
     (g / "01__10-NOV-2026__AI_Doctor").mkdir(parents=True)
     (g / "02__10-NOV-2026__AI_Doctor_5min").mkdir()
     assert find_project("10-NOV-2026__AI_Doctor_5min", tmp_path) == g / "02__10-NOV-2026__AI_Doctor_5min"
+
+
+def test_project_keeps_the_script_folder_name(tmp_path):
+    """User, 2026-12-16: a project may be named exactly like its script-writing folder (008_<Telugu title>)."""
+    from pipeline.project import project_order
+    from pipeline.visual import find_facts
+    d = tmp_path / "Zumba Fitness" / "008_\u0c28\u0c32\u0c2d\u0c48 30, zumba"
+    (d / "16x9").mkdir(parents=True)
+    facts = tmp_path / "w" / "zumba-fitness" / "scripts" / d.name / "facts.md"
+    facts.parent.mkdir(parents=True)
+    facts.write_text("x", "utf-8")
+    assert find_project(d.name, tmp_path) == d
+    assert find_project(d.name + "/16x9", tmp_path) == d / "16x9"
+    assert project_order(d)[3] == 8 and project_order(tmp_path / "008_gone") is None
+    assert find_facts(d / "16x9", tmp_path / "w") == facts

@@ -43,6 +43,8 @@ MONTHS = ("JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", 
 # 01__15-NOV-2026__Sugar_Walk: serial (per channel, by creation date), day-MON-year, name.
 # The key used in commands and the dashboard is the folder name without the serial: "15-NOV-2026__Sugar_Walk".
 PROJECT = re.compile(r"^(\d{2})__(\d{2})-([A-Za-z]{3})-(\d{4})__(.+)$")
+# 008_<title>: a project that keeps its script-writing folder's exact name (user, 2026-12-16); its date = folder creation.
+TITLED = re.compile(r"^(\d{3})_[^_].*$")
 
 
 def project_key(p: Path) -> str | None:
@@ -52,6 +54,12 @@ def project_key(p: Path) -> str | None:
 
 def project_order(p: Path) -> tuple[int, int, int, int] | None:
     """(year, month, day, serial) for sorting projects by creation date; None for a folder without this name."""
+    if t := TITLED.match(p.name):
+        p = p if p.is_dir() else next((d for d in project_dirs() if d.name == p.name), p)  # the sheet knows only names
+        if not p.is_dir():
+            return None
+        c = datetime.fromtimestamp(p.stat().st_ctime)
+        return c.year, c.month, c.day, int(t.group(1))
     m = PROJECT.match(p.name)
     mon = m.group(3).upper() if m else ""
     if mon not in MONTHS:
@@ -68,7 +76,7 @@ def project_dirs(projects_dir: Path = PROJECTS) -> list[Path]:
         for d in sorted(folder.iterdir()):
             if not d.is_dir() or d.name.startswith(("_", ".")):
                 continue
-            if PROJECT.match(d.name):
+            if PROJECT.match(d.name) or TITLED.match(d.name):
                 out.append(d)
             elif depth < 2:
                 walk(d, depth + 1)

@@ -6,6 +6,10 @@ metadata, sheet. Health Decode finals up to 31, Dark World up to 22. Per-project
 (read only the project you need, `grep -n`), `docs/CHANGELOG.md`, git log. Commands: `docs/COMMANDS.md`.
 
 
+## IN PROGRESS: Zumba 008 (muscle + mitochondria after 40, 16:9 + 9:16) (2026-12-16)
+- Folder = the script-writing folder's exact name (user); pass that full name to studio.cmd. Path is 163 characters: keep output titles short (260 limit); Git Bash cannot cd into it (290-byte name), use Python / PowerShell.
+- Voice done (pro_bass 1.15x: 178.9 s / 95.6 s; 1.00x in converted/). WAITING for the user's OK on the audio. Then: transcript (script words + align_mms), pauses, new cinematic look (no old kits), scenes.
+
 ## IN PROGRESS: Dark World 25 Out_Of_Africa + 26 Jezero_Leopard_Rock (2026-12-12)
 - Source: scriprt writing scripts 005 (25) and 010 (26), copied. 26 has NO narration mp3: prompts + 59 real photos ready, scenes wait for the user's `16x9/script.mp3` + `9x16/short.mp3`.
 - 25: transcripts, pauses, theme, trail_kit + hm_ sequences (18 + 7), own music, 54 real photos (no SA), metadata (desc_check PASS) done. `scripts/publish.py all` after the finals writes publishing LONG / SHORT.
