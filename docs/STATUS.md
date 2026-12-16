@@ -6,6 +6,9 @@ metadata, sheet. Health Decode finals up to 31, Dark World up to 22. Per-project
 (read only the project you need, `grep -n`), `docs/CHANGELOG.md`, git log. Commands: `docs/COMMANDS.md`.
 
 
+## YouTube policy audit (2026-12-16) - report ready, fixes not applied
+- `docs/YOUTUBE_POLICY_AUDIT.md`. HIGH: DW 05 Nvidia, DW 10 Cyclone, HD 06-08 "AI Doctor" thumbnails. Then CC BY credits in DW 05/08/09, comment-for-link Shorts, forked kits.
+
 ## Zumba 008 (muscle + mitochondria after 40) (2026-12-16) - FINALS
 - 16:9 199.5 s + 9:16 105 s, QA PASS, sheet done, user's thumbnails in `<project>/thumbnail/`. Folder = the script-writing folder's exact name (163-character path: keep titles short; Git Bash cannot cd into it, use Python / PowerShell).
 - Look: `magichour_kit` (mh_), 68 Kaggle stills, own music, narration pauses with music swell. Rebuild: `scripts/make_sequences.py <fmt>` (also refreshes the preview copy of the kit), then `studio.cmd run`.
