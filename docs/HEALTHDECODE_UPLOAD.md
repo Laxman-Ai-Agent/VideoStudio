@@ -127,6 +127,15 @@ formats) BEFORE `run --final`; without it the intro is skipped with a note. Writ
 from scenes.json as usual: adding the intro moves every m:ss (not 0:00) by its length so write the upload files after the final.
 Never on Dark World / Zumba / other projects. QC clip: `python -m pipeline.hd_intro --preview <final.mp4> <out.mp4>`.
 
+## Different shape every video (user, 2026-12-16; wins over "structure the same" and the templates below)
+- Every description keeps all its parts (hook first, topics, when to see a doctor, myths, chapters, sources, credits,
+  subscribe, disclaimer + 108 + AI line near the end) but their order, headings, bullet style, myth wording, subscribe
+  and follow lines change per video. Compare with the last 5 videos first. Sources / credits headings end in
+  `Sources:` / `Credits:`. Target: repeated lines under 10 % of the text (001-031 went from 22 % to 5 %).
+- Titles too: not "[Topic] ఎందుకు వస్తుంది? | ...ఎందుకు?" again. Change the shape (statement, mechanism, comparison,
+  question) and the place of the keyword.
+- No "Comment X, full video link వస్తుంది" in texts or in new scripts: nobody sends it. Say where the full video is.
+
 ## Fresh every video, structure the same (user, 2026-12-02; replaces the 2026-11-18 "About block word for word")
 YouTube "repetitious / inauthentic content": the section order and emoji headings stay (channel identity), the words
 inside are written fresh from each video's script. Only the short footer (from the first line starting with ⚠️) is
