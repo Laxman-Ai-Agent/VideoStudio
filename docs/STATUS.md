@@ -9,8 +9,12 @@ metadata, sheet. Health Decode finals up to 31, Dark World up to 22. Per-project
 ## YouTube policy audit (2026-12-16) - report ready, fixes not applied
 - `docs/YOUTUBE_POLICY_AUDIT.md`. HIGH: DW 05 Nvidia, DW 10 Cyclone, HD 06-08 "AI Doctor" thumbnails. Then CC BY credits in DW 05/08/09, comment-for-link Shorts, forked kits.
 
+## Dark World project names (2026-12-16)
+- Projects carry the script sheet's topic name (`001_<Telugu title>`, end cut when a file path would pass 255 characters); old number -> new: CHANGELOG 2026-12-16. Sections below use the old numbers. The user deleted 01 and 03-10 (Recycle Bin).
+- New project: same name as the sheet topic / script-writing folder.
+
 ## Upload texts in the script sheet (2026-12-16) - DONE: Zumba 001-008, Dark World 20 finals
-- Sheet "Script-wring" J..R + `<project>/upload_texts/` (4 files), automatic with `studio.cmd sheet` after metadata.json. Rules: `docs/ZUMBA_UPLOAD.md`, `docs/DARKWORLD_SOCIAL_CAPTIONS.md`. Dark World 008, 009, 015, 017 have no Short final here: Short cells empty. Zumba 009 onward: only after the video is made.
+- Sheet "Script-wring" J..R + `<project>/upload_texts/` (4 files), automatic with `studio.cmd sheet` after metadata.json. Rules: `docs/ZUMBA_UPLOAD.md`, `docs/DARKWORLD_SOCIAL_CAPTIONS.md`. Dark World 001-004 have no Short final here: Short cells empty. Zumba 009 onward: only after the video is made.
 
 ## Zumba 008 (muscle + mitochondria after 40) (2026-12-16) - FINALS
 - 16:9 199.5 s + 9:16 105 s, QA PASS, sheet done, user's thumbnails in `<project>/thumbnail/`. Folder = the script-writing folder's exact name (163-character path: keep titles short; Git Bash cannot cd into it, use Python / PowerShell).
@@ -31,7 +35,7 @@ metadata, sheet. Health Decode finals up to 31, Dark World up to 22. Per-project
 - Order after finals: `scripts/publish.py all`, then `scripts/upload.py`, then `kaggle/.work/dwchan.py 25`; thumbnails `scripts/thumbs.py`.
 
 ## WAITING: Dark World 26 Jezero_Leopard_Rock
-- No narration mp3 anywhere (scripts 010). Prompts, stills and 59 real photos are ready; scenes wait for the user's `16x9/script.mp3` + `9x16/short.mp3`.
+- No narration mp3 anywhere (scripts 013; project is now `013_...`). Prompts, stills and 59 real photos are ready; scenes wait for the user's `16x9/script.mp3` + `9x16/short.mp3`.
 
 ## Dark World 23 Undersea_Cables + 24 Burj_Khalifa (2026-12-12) - FINALS
 - Four videos (16:9 + 9:16 each). Kits `tether_kit` (uc_) and `plinth_kit` (bj_); subscribe + bell press = `viz_lib/subscribe.js`. Sequences: `<project>/scripts/make_sequences.py <fmt>`, music `make_music.py`, check frames `qa_frames.mjs`.

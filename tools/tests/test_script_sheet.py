@@ -63,7 +63,7 @@ def test_old_project_order():
 
 
 def test_dark_world_texts_from_its_upload_files(tmp_path):
-    p = tmp_path / "The Dark World" / "24__12-DEC-2026__Burj"
+    p = tmp_path / "The Dark World" / "049_Burj"
     out = p / "16x9" / "output"
     out.mkdir(parents=True)
     (out / "v.mp4").write_bytes(b"")

@@ -85,11 +85,8 @@ FIRST = 9  # J
 CHANNELS = {
     "Zumba Fitness": Channel("Zumba-Fitness", zumba_cells, {
         "01": "001", "02": "002", "03": "003", "04": "005", "05": "004", "06": "007", "07": "006"}),
-    # 03 and 10 have no row; 05 (Nvidia CEO) was deleted from the channel for policy reasons (2026-12-16)
-    "The Dark World": Channel("Dark-World", darkworld_cells, {
-        "03": "", "04": "001", "05": "", "06": "003", "07": "004", "08": "007", "09": "006", "10": "", "11": "008",
-        "12": "009", "13": "017", "14": "015", "15": "019", "16": "020", "17": "021", "18": "022", "19": "023", "20": "024",
-        "21": "041", "22": "050", "23": "048", "24": "049", "25": "005", "26": "010"}),
+    # folders 11-26 took their topic names on 2026-12-16; 03-10 are not in the sheet
+    "The Dark World": Channel("Dark-World", darkworld_cells, {f"{n:02d}": "" for n in range(3, 11)}),
 }
 
 
