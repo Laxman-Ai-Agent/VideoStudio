@@ -7,7 +7,7 @@ User, 2026-12-02. Process and file shape: `docs/UPLOAD_METADATA.md`. Same base a
 1. Only once the video is made, write metadata.json: 16x9 `title`, `description`, `tags`, `facebook_long`; 9x16 `title`,
    `description`, `tags`, `facebook`, `instagram`. No URLs; handles YouTube `@blazebeatszumba`, Instagram `@blazebeats_zumba`
    (Facebook handle not known); no "comment for link", no promises.
-2. `studio.cmd sheet` (`pipeline/zumba_texts.py`) fills the EMPTY cells J..R of the video's row in the user's "Script-wring"
+2. `studio.cmd sheet` (`pipeline/script_sheet.py`) fills the EMPTY cells J..R of the video's row in the user's "Script-wring"
    sheet, tab `Zumba-Fitness`, then writes the same texts to `<project>/upload_texts/`: `youtube-long.txt`, `youtube-short.txt`,
    `facebook-long.txt`, `facebook-instagram-short.txt`. An edit in the sheet reaches the files at the next run.
 3. Row = the project folder's topic number (`009_<topic>`), so name new projects exactly like the sheet topic.

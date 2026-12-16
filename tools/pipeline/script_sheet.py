@@ -1,0 +1,146 @@
+"""Upload texts in the user's "Script-wring" sheet (user, 2026-12-16): after the finals, fill the video's row and keep the
+same texts in the project as separate files, `<project>/upload_texts/`:
+youtube-long.txt, youtube-short.txt, facebook-long.txt, facebook-instagram-short.txt.
+
+Nine text cells per video, J..R (I = DATE is the user's): Zumba from output/metadata.json; The Dark World from
+output/youtube-long-description.txt and youtube-short-description.txt. Only EMPTY cells are filled, and a format's cells only
+once its final mp4 is there; the files are written from the row, so the user's own edits in the sheet reach them too.
+Runs with every sheet sync (after a final, `studio.cmd sheet`). Nothing else in the sheet is written, nothing is posted."""
+import json
+import re
+from collections.abc import Callable
+from dataclasses import dataclass
+from pathlib import Path
+
+from .config import PROJECTS
+from .project import atomic_write
+
+API = "https://sheets.googleapis.com/v4/spreadsheets/141B4qwm4Un9dXPzULWClZaUrjhcugjhoczSGrjik040/values"
+LINE = "-" * 48
+NAMES = ("youtube-long.txt", "youtube-short.txt", "facebook-long.txt", "facebook-instagram-short.txt")
+
+
+def _out(project: Path, fmt: str) -> Path | None:
+    """The format's output/ folder once its final mp4 is there."""
+    out = project / fmt / "output"
+    return out if out.is_dir() and any(f.suffix.lower() == ".mp4" for f in out.iterdir()) else None
+
+
+def blocks(parts: list[tuple[str, str]]) -> str:
+    """(heading, text) pairs as one text to copy from; empty ones are left out."""
+    return f"\n{LINE}\n".join(f"{head}\n{text.strip()}\n" for head, text in parts if text.strip())
+
+
+# cell -> (format, metadata.json key)
+ZUMBA = [("16x9", "title"), ("16x9", "description"), ("16x9", "tags"), ("9x16", "title"), ("9x16", "description"),
+         ("9x16", "tags"), ("16x9", "facebook_long"), ("9x16", "facebook"), ("9x16", "instagram")]
+
+
+def zumba_cells(project: Path) -> list[str]:
+    meta = {}
+    for fmt in ("16x9", "9x16"):
+        out = _out(project, fmt)
+        meta[fmt] = json.loads((out / "metadata.json").read_text("utf-8")) if out and (out / "metadata.json").is_file() else {}
+    texts = [meta[fmt].get(key) or "" for fmt, key in ZUMBA]
+    return [", ".join(t) if isinstance(t, list) else t for t in texts]
+
+
+def as_files(c: list[str]) -> list[str]:
+    """The row's nine cells -> one text per NAMES."""
+    return [blocks([("TITLE", c[0]), ("DESCRIPTION", c[1]), ("TAGS", c[2])]),
+            blocks([("TITLE", c[3]), ("DESCRIPTION", c[4]), ("TAGS", c[5])]),
+            blocks([("FACEBOOK LONG VIDEO", c[6])]),
+            blocks([("FACEBOOK SHORT (REEL)", c[7]), ("INSTAGRAM SHORT (REEL)", c[8])])]
+
+
+def section(text: str, head: str) -> str:
+    """The lines under `head`, up to the next ### heading or dashed line."""
+    m = re.search(rf"^{re.escape(head)}[^\n]*\n(.*?)(?=^### |^-{{40,}}|\Z)", text, re.S | re.M)
+    return m[1].strip() if m else ""
+
+
+def darkworld_cells(project: Path) -> list[str]:
+    def read(fmt: str, name: str) -> str:
+        out = _out(project, fmt)
+        return (out / name).read_text("utf-8") if out and (out / name).is_file() else ""
+
+    def youtube(text: str, kind: str) -> list[str]:
+        first = section(text, f"### {kind}TITLES").split("\n")[0]  # option 1 = the recommended title
+        return [re.sub(r"^1\.\s*", "", first), section(text, f"### {kind}DESCRIPTION"), section(text, f"### {kind}TAGS")]
+    long, short = read("16x9", "youtube-long-description.txt"), read("9x16", "youtube-short-description.txt")
+    return [*youtube(long, ""), *youtube(short, "SHORTS "), section(long, "FACEBOOK LONG VIDEO CAPTION"),
+            section(short, "FACEBOOK REELS CAPTION"), section(short, "INSTAGRAM REELS CAPTION")]
+
+
+@dataclass(frozen=True)
+class Channel:
+    tab: str
+    cells: Callable[[Path], list[str]]  # project -> texts in HEADERS order, "" = not ready
+    old: dict[str, str]  # project number -> sheet topic, for folders not named like the topic ("" = leave out)
+
+
+HEADERS = ["LV Title", "LV Discription", "LV Tags", "SV Title", "SV Discription", "SV Tags",  # the sheet's own spelling
+           "FB LV CAPTION", "FB SV CAPTIONS", "INSTA SV CAPTIONS"]  # moved columns stop the sync
+FIRST = 9  # J
+CHANNELS = {
+    "Zumba Fitness": Channel("Zumba-Fitness", zumba_cells, {
+        "01": "001", "02": "002", "03": "003", "04": "005", "05": "004", "06": "007", "07": "006"}),
+    # 03 and 10 have no row; 05 (Nvidia CEO) was deleted from the channel for policy reasons (2026-12-16)
+    "The Dark World": Channel("Dark-World", darkworld_cells, {
+        "03": "", "04": "001", "05": "", "06": "003", "07": "004", "08": "007", "09": "006", "10": "", "11": "008",
+        "12": "009", "13": "017", "14": "015", "15": "019", "16": "020", "17": "021", "18": "022", "19": "023", "20": "024",
+        "21": "041", "22": "050", "23": "048", "24": "049", "25": "005", "26": "010"}),
+}
+
+
+def topic(name: str, old: dict[str, str]) -> str | None:
+    """Project folder -> the sheet's topic number: "008_<topic>" -> "008", an older "04__<date>__<name>" through `old`."""
+    m = re.match(r"(\d{3})_|(\d{2})__", name)
+    return (m[1] or old.get(m[2])) if m else None
+
+
+def write_files(project: Path, texts: list[str]) -> list[str]:
+    """Write the files that changed; a file with no text is not made."""
+    wrote = []
+    for name, text in zip(NAMES, texts, strict=True):
+        f = project / "upload_texts" / name
+        if text.strip() and not (f.is_file() and f.read_text("utf-8") == text):
+            atomic_write(f, text)
+            wrote.append(name)
+    return wrote
+
+
+def sync_channel(s, folder: Path, ch: Channel) -> None:
+    """Fill the empty cells of every finished project's row, then write its files. `s` = the signed-in Google session."""
+    from .upload_sheet import _ok
+    end = FIRST + len(HEADERS)
+    rows = _ok(s.get(f"{API}/{ch.tab}!A1:{chr(64 + end)}")).json().get("values", [])
+    if not rows or rows[0][FIRST:end] != HEADERS:
+        raise RuntimeError("the text columns are not the expected ones, nothing written")
+    by_topic = {m[0]: (n, r) for n, r in enumerate(rows, 1) if r and (m := re.match(r"\d{3}(?=_)", r[0]))}
+    for p in sorted(x for x in folder.iterdir() if x.is_dir()):
+        new, t = ch.cells(p), topic(p.name, ch.old)
+        if not any(new) or t == "":
+            continue
+        if t not in by_topic:
+            print(f"  {ch.tab}: no row in the sheet for {p.name}")
+            continue
+        n, row = by_topic[t]
+        now = (row + [""] * end)[FIRST:end]
+        fill = {i: text for i, text in enumerate(new) if text and not now[i].strip()}
+        if fill:
+            _ok(s.post(f"{API}:batchUpdate", json={"valueInputOption": "RAW", "data": [
+                {"range": f"{ch.tab}!{chr(65 + FIRST + i)}{n}", "values": [[text]]} for i, text in fill.items()]}))
+        wrote = write_files(p, as_files([fill.get(i, v) for i, v in enumerate(now)]))
+        if fill or wrote:
+            print(f"  {ch.tab}: {t} row {n}: {len(fill)} cell(s) filled, {len(wrote)} file(s) written")
+
+
+def sync(s, projects_dir: Path = PROJECTS) -> None:
+    """Every channel; a problem in one never stops the others or the caller."""
+    for name, ch in CHANNELS.items():
+        if (projects_dir / name).is_dir():
+            try:
+                sync_channel(s, projects_dir / name, ch)
+            except Exception as e:
+                print(f"  {ch.tab}: not updated ({type(e).__name__}: {e})")

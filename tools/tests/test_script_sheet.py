@@ -1,8 +1,6 @@
 import json
 
-import pytest
-
-from pipeline import zumba_texts as z
+from pipeline import script_sheet as z
 
 
 class Sheet:
@@ -18,7 +16,7 @@ class Sheet:
 
 
 def project(root, name, finals=("16x9", "9x16")):
-    p = root / z.CHANNEL / name
+    p = root / "Zumba Fitness" / name
     for fmt in ("16x9", "9x16"):
         out = p / fmt / "output"
         out.mkdir(parents=True)
@@ -38,7 +36,7 @@ def test_fills_empty_cells_only_and_files_match_the_row(tmp_path):
     z.sync(s, tmp_path)
     assert [d["range"] for d in s.posts] == [f"Zumba-Fitness!{c}3" for c in "KLMNOPQR"]
     d = p / "upload_texts"
-    assert {f.name for f in d.iterdir()} == set(z.FILES)
+    assert {f.name for f in d.iterdir()} == set(z.NAMES)
     assert "my own title" in (d / "youtube-long.txt").read_text("utf-8")
     both = (d / "facebook-instagram-short.txt").read_text("utf-8")
     assert "9x16 facebook\n" in both and "9x16 instagram\n" in both
@@ -52,13 +50,29 @@ def test_format_without_final_waits(tmp_path):
     assert not (p / "upload_texts" / "youtube-long.txt").exists()
 
 
-def test_moved_columns_write_nothing(tmp_path):
+def test_moved_columns_write_nothing(tmp_path, capsys):
     project(tmp_path, "009_x")
     s = Sheet([["A"], ["009_x"]])
-    with pytest.raises(RuntimeError):
-        z.sync(s, tmp_path)
-    assert not s.posts
+    z.sync(s, tmp_path)
+    assert not s.posts and "not updated" in capsys.readouterr().out
 
 
 def test_old_project_order():
-    assert z.topic("04__26-NOV-2026__Zumba_Interval_Lactate") == "005" and z.topic("008_x") == "008"
+    old = z.CHANNELS["Zumba Fitness"].old
+    assert z.topic("04__26-NOV-2026__Zumba_Interval_Lactate", old) == "005" and z.topic("008_x", old) == "008"
+
+
+def test_dark_world_texts_from_its_upload_files(tmp_path):
+    p = tmp_path / "The Dark World" / "24__12-DEC-2026__Burj"
+    out = p / "16x9" / "output"
+    out.mkdir(parents=True)
+    (out / "v.mp4").write_bytes(b"")
+    (out / "youtube-long-description.txt").write_text(
+        "### TITLES\n1. Best\n2. Other\n\n### THUMBNAIL TEXT (2 Lines)\nx\n\n### DESCRIPTION\nD1\n\nD2\n\n### TAGS\na, b\n\n"
+        f"### PINNED COMMENT\npin\n\n{z.LINE}\nFACEBOOK LONG VIDEO CAPTION (16x9)\nFB text\n", "utf-8")
+    s = Sheet([HEAD, ["049_x"]])
+    z.sync(s, tmp_path)
+    assert [d["range"] for d in s.posts] == [f"Dark-World!{c}2" for c in "JKLP"]  # no Short final: its cells wait
+    assert [d["values"][0][0] for d in s.posts] == ["Best", "D1\n\nD2", "a, b", "FB text"]
+    assert "D1\n\nD2" in (p / "upload_texts" / "youtube-long.txt").read_text("utf-8")
+    assert not (p / "upload_texts" / "youtube-short.txt").exists()

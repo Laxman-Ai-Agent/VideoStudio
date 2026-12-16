@@ -12,6 +12,13 @@ video now gets a Facebook caption too).
 
 Reel captions live only in the 9x16 file. One block of each kind, never pasted twice.
 
+## Sheet row + 4 text files (user, 2026-12-16)
+Once the two files above are written after the finals, `studio.cmd sheet` (`pipeline/script_sheet.py`) fills the EMPTY cells
+J..R of the video's row in the user's "Script-wring" sheet, tab `Dark-World` (title option 1, description, tags, captions),
+and writes the same texts to `<project>/upload_texts/` (`youtube-long`, `youtube-short`, `facebook-long`,
+`facebook-instagram-short` .txt). DATE (I) is the user's. Row = the topic number at the start of the folder name
+(`042_<topic>`); older folders are listed in `CHANNELS` there.
+
 ## Shape
 1. Hook paragraph (Telugu question + 1-2 emoji), then a second paragraph with the problem and who solved it.
 2. 3-4 crisp bullets (`🔹` Facebook, `✨` Instagram), Telugu + English terms, real numbers. The long caption may
