@@ -6,6 +6,14 @@ metadata, sheet. Health Decode finals up to 31, Dark World up to 22. Per-project
 (read only the project you need, `grep -n`), `docs/CHANGELOG.md`, git log. Commands: `docs/COMMANDS.md`.
 
 
+## PENDING: upload texts in the Surya voice (user, saved 2026-12-16 for the next day)
+- Done: Dark World 001-016 (sheet K, P, Q, R + project files). First ask if the user likes that style.
+- To do: Health Decode 001-031: long + Shorts descriptions, 3 captions; titles are fine. No opinions, keep doctor / 108 / AI lines.
+  Then Zumba 001-008: only what `template_check.ai_tells` flags. Voice rules: `docs/NATURAL_VOICE.md`.
+- How: copy `put_dw.py` + `dw_surya.txt` (texts file -> check -> sheet + files; `chk.py` = final compare) from
+  `%APPDATA%/Claude/side-session-notes/local_fc9aabb5-849b-4872-95c1-2090bfcb751b/`. Work in batches of ~10 videos.
+- The user pastes the texts on the live pages; DW 014 has no video yet (Chapters + credits after the final).
+
 ## YouTube policy audit (2026-12-16) - report ready, fixes not applied
 - `docs/YOUTUBE_POLICY_AUDIT.md`. HIGH: DW 05 Nvidia, DW 10 Cyclone, HD 06-08 "AI Doctor" thumbnails. Then CC BY credits in DW 05/08/09, comment-for-link Shorts, forked kits.
 
