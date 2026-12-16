@@ -14,6 +14,15 @@ metadata, sheet. Health Decode finals up to 31, Dark World up to 22. Per-project
 - Look: `magichour_kit` (mh_), 68 Kaggle stills, own music, narration pauses with music swell. Rebuild: `scripts/make_sequences.py <fmt>` (also refreshes the preview copy of the kit), then `studio.cmd run`.
 - Written kits: show pictures as `<img>`, not CSS backgrounds (late shots rendered blank on low RAM), and dim with a layer, not a filter (dropped around an `<img>`). After changing audio.mp3 by hand, mark transcribe / align done or local Whisper starts.
 
+## Dark World channel (YouTube) after the YPP rejection (2026-12-16)
+- Reason: "unsatisfying or off-putting content"; reapply from 2027-02-16. Studio showed 16 of 4,000 watch hours.
+- Done: titles / descriptions, credits, 5 Shorts trimmed, robotic YouTube replies, auto-reply off (log: CHANGELOG 2026-12-16).
+- Frame check of 17 longs: 11-20 share one look (dark, two-colour English title, framed photo, often a "THE DARK WORLD / SUBSCRIBE" end card); 06 + 07 share light slides; 16 of 17 end with a comment question. New videos: none of these.
+- 03 Wireless_Power: trim cancelled, nothing saved. The user is deleting some videos by hand; do not delete any.
+- Pending after the user says done: list what is left, fix links / info cards / end screens to deleted videos (03 long had a dead info card).
+- FB / Insta: 279 robotic replies approved for deletion, 79 done, rest running slowly (Meta rate limit); final check pending.
+- User: thumbnails, Altered content = Yes, Related Video on Shorts.
+
 ## Dark World 25 Out_Of_Africa (2026-12-16) - FINALS
 - 16:9 (4:15) + 9:16 (79 s), title-named mp4 + thumbnail, upload texts (desc_check PASS), publishing LONG / SHORT, Dark_World_Channel/.
 - Order after finals: `scripts/publish.py all`, then `scripts/upload.py`, then `kaggle/.work/dwchan.py 25`; thumbnails `scripts/thumbs.py`.
