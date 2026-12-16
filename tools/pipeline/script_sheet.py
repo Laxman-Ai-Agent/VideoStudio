@@ -15,7 +15,7 @@ from pathlib import Path
 
 from .config import PROJECTS
 from .project import atomic_write
-from .template_check import problems
+from .template_check import caption_problems, problems
 
 API = "https://sheets.googleapis.com/v4/spreadsheets/141B4qwm4Un9dXPzULWClZaUrjhcugjhoczSGrjik040/values"
 LINE = "-" * 48
@@ -110,12 +110,15 @@ def write_files(project: Path, texts: list[str]) -> list[str]:
 
 
 def like_others(now: list[str], new: list[str], others: list[list[str]]) -> dict[int, list[str]]:
-    """Index of a title cell (0 long, 3 Short) that is about to be filled -> why its text reads like a template."""
+    """Index of a title cell (0 long, 3 Short) or caption cell (6, 7, 8) about to be filled -> why it reads like a template."""
     found = {}
     for i in (0, 3):
         fills = any(new[j] and not now[j].strip() for j in (i, i + 1))
         text = [now[j].strip() or new[j] for j in (i, i + 1)]
         if fills and (why := problems(*text, [(r[i], r[i + 1]) for r in others if r[i + 1].strip()], short=i == 3)):
+            found[i] = why
+    for i in (6, 7, 8):
+        if new[i] and not now[i].strip() and (why := caption_problems(new[i], [r[i] for r in others if r[i].strip()])):
             found[i] = why
     return found
 
@@ -140,9 +143,9 @@ def sync_channel(s, folder: Path, ch: Channel) -> None:
         others = [(r + [""] * end)[FIRST:end] for k, (_, r) in sorted(by_topic.items()) if k != t]
         bad = like_others(now, new, others)
         for i, why in bad.items():
-            print(f"  {ch.tab}: {t} {'Short' if i else 'long video'} texts NOT filled, they read like a template, rewrite them:")
+            print(f"  {ch.tab}: {t} {'long video' if i == 0 else 'Short' if i == 3 else HEADERS[i]} texts NOT filled, they read like a template, rewrite them:")
             print("".join(f"    - {w}\n" for w in why), end="")
-        held = {j for i in bad for j in ((0, 1, 2, 6) if i == 0 else (3, 4, 5, 7, 8))}  # that format's cells
+        held = {j for i in bad for j in {0: (0, 1, 2, 6), 3: (3, 4, 5, 7, 8)}.get(i, (i,))}  # a format's cells, or one caption
         fill = {i: text for i, text in enumerate(new) if text and not now[i].strip() and i not in held}
         if fill:
             _ok(s.post(f"{API}:batchUpdate", json={"valueInputOption": "RAW", "data": [

@@ -117,3 +117,14 @@ def test_template_check_titles_and_fixed_parts():
     assert len(problems("COPD ఎందుకు వస్తుంది? | COPD లక్షణాలు ఏంటి?", "fresh words", old)) == 2
     assert problems("పొగ Lungs ని ఎలా మారుస్తుంది", "fresh words", old) == []
     assert body("one\n\nStudies & Sources:\nNASA\n\n⚠️ Educational only\nfooter\n\ntwo").split() == ["one", "two"]
+
+
+def test_repeated_caption_is_held_back_alone(tmp_path, capsys):
+    p = project(tmp_path, "009_x")
+    meta = p / "9x16" / "output" / "metadata.json"
+    cta = "Show this reel to your gym friend today"
+    meta.write_text(json.dumps(json.loads(meta.read_text("utf-8")) | {"facebook": f"New hook here\n{cta}", "instagram": "Fresh words\n@handle Follow"}), "utf-8")
+    s = Sheet([HEAD, ["008_y"] + [""] * 15 + [f"Old hook\n{cta}", "Other words\n@handle Follow"], ["009_x"]])
+    z.sync(s, tmp_path)
+    assert [d["range"][-2] for d in s.posts] == list("JKLMNOPR")
+    assert "FB SV CAPTIONS texts NOT filled" in capsys.readouterr().out

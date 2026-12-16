@@ -19,6 +19,9 @@ and writes the same texts to `<project>/upload_texts/` (`youtube-long`, `youtube
 `facebook-instagram-short` .txt). DATE (I) is the user's. Row = the topic number at the start of the folder name
 (`017_<topic>`): name a new project exactly like the sheet topic.
 
+The sheet sync checks every caption against the channel's others (`template_check.caption_problems`): the hook, bullets and the
+share / save / comment line are new each time; a FAIL leaves that caption's cell empty. All three channels.
+
 ## Shape
 1. Hook paragraph (Telugu question + 1-2 emoji), then a second paragraph with the problem and who solved it.
 2. 3-4 crisp bullets (`🔹` Facebook, `✨` Instagram), Telugu + English terms, real numbers. In the long caption

@@ -47,6 +47,18 @@ def title_shape(title: str) -> tuple[bool, ...]:
     return "|" in title, ":" in title, *(p.strip().endswith("?") for p in re.sub(r"#\w+", "", title).split("|"))
 
 
+def caption_problems(text: str, others: list[str]) -> list[str]:
+    """The same for a Facebook / Instagram caption against the same platform's captions. The follow, link, doctor
+    and hashtag lines may repeat, but not all together: they are left out of the compared words."""
+    def own(t: str) -> str:
+        return "\n".join(x for x in t.split("\n") if not re.search(r"follow|ℹ|⚠|@\w|full video|^\s*#", x, re.I))
+    out = problems("", own(text), [("", own(o)) for o in others], short=True)
+    fixed = lambda t: {x.strip() for x in t.split("\n") if x.strip()} - {x.strip() for x in own(t).split("\n")}
+    if len(mine := fixed(text)) > 2 and any(mine == fixed(o) for o in others[-RECENT:]):
+        out.append("the same closing lines and hashtags as one of the last captions")
+    return out
+
+
 def problems(title: str, desc: str, others: list[tuple[str, str]], short: bool = False) -> list[str]:
     """Why this title + description reads like a template next to the channel's other videos (oldest first); [] = fine."""
     out, text, last = [], body(desc), others[-RECENT:]
