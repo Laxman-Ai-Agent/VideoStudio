@@ -77,6 +77,18 @@ def render_audio(src: Path, dst: Path, pauses: list[tuple[float, float]]) -> Non
                     "-c:a", "libmp3lame", "-b:a", "192k", str(dst)], check=True)
 
 
+def keep_transcript(fmt_dir: Path) -> None:
+    """The audio changed but the words are already shifted: mark transcribe / align done, so no Whisper re-run."""
+    from pipeline.project import run_stage
+    from pipeline.transcribe import MODEL
+    w, script = fmt_dir / "work", fmt_dir / "input" / "script.txt"
+    if not (w / "whisper.json").exists() or not (w / "transcript.json").exists():
+        return
+    run_stage(fmt_dir, "transcribe", [fmt_dir / "input" / "audio.mp3"], [w / "whisper.json"], lambda: None, extra=MODEL)
+    run_stage(fmt_dir, "align", [w / "whisper.json"] + ([script] if script.exists() else []),
+              [w / "transcript.json"], lambda: None)
+
+
 def apply(fmt_dir: Path, pauses: list[tuple[float, float]]) -> list[tuple[float, float]]:
     """Paused audio + shifted words / scenes for one format folder. Returns the pauses used."""
     pauses = sorted((round(at, 3), min(MAX_LEN, max(MIN_LEN, n))) for at, n in pauses)
@@ -107,4 +119,5 @@ def apply(fmt_dir: Path, pauses: list[tuple[float, float]]) -> list[tuple[float,
             plan["scenes"][0]["start"] = 0.0
         sj.write_text(json.dumps(plan, ensure_ascii=False, indent=1), "utf-8")
     (w / "pauses.json").write_text(json.dumps({"pauses": pauses, "windows": windows(pauses)}, indent=1), "utf-8")
+    keep_transcript(fmt_dir)
     return pauses

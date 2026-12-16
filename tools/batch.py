@@ -123,8 +123,6 @@ def transcript(fmt_dir: Path) -> int:
 
 def add_pauses(fmt_dir: Path, every: float = 0, at: list[str] = ()) -> list:
     from pipeline import pauses
-    from pipeline.project import run_stage
-    from pipeline.transcribe import MODEL
     w = fmt_dir / "work"
     t = json.loads((w / "transcript.json").read_text("utf-8"))
     old = json.loads((w / "pauses.json").read_text("utf-8"))["pauses"] if (w / "pauses.json").exists() else []
@@ -135,10 +133,6 @@ def add_pauses(fmt_dir: Path, every: float = 0, at: list[str] = ()) -> list:
     if not want:
         raise SystemExit("give --auto N or --at TIME:LEN")
     used = pauses.apply(fmt_dir, want)
-    audio = fmt_dir / "input" / "audio.mp3"
-    run_stage(fmt_dir, "transcribe", [audio], [w / "whisper.json"], lambda: None, extra=MODEL)  # no Whisper re-run
-    run_stage(fmt_dir, "align", [w / "whisper.json"] + [f for f in [fmt_dir / "input" / "script.txt"] if f.exists()],
-              [w / "transcript.json"], lambda: None)
     print(f"{len(used)} pause(s): " + ", ".join(f"{p:.1f}s+{n:.0f}" for p, n in used) + f" -> {w / 'pauses.json'}")
     return used
 

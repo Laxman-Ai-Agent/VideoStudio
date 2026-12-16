@@ -50,3 +50,16 @@ def test_music_swell_in_the_mix(monkeypatch):
     assert e.startswith("1+3.000*max(clip(") and "(t-6.0)/0.6" in e
     _, graph = mix_graph(-14.0, 10.0, __import__("pathlib").Path(__file__), [], [(1.0, 4.0)])
     assert "volume='1+3.000*clip(" in graph and ":eval=frame[mus]" in graph
+
+
+def test_keep_transcript_marks_stages_done_so_whisper_never_reruns(tmp_path):
+    from pipeline.project import run_stage
+    from pipeline.transcribe import MODEL
+    (tmp_path / "input").mkdir()
+    (tmp_path / "work").mkdir()
+    audio, words = tmp_path / "input" / "audio.mp3", tmp_path / "work" / "whisper.json"
+    audio.write_bytes(b"paused audio")
+    words.write_text("{}")
+    (tmp_path / "work" / "transcript.json").write_text("{}")
+    pauses.keep_transcript(tmp_path)
+    assert not run_stage(tmp_path, "transcribe", [audio], [words], lambda: 1 / 0, extra=MODEL)
