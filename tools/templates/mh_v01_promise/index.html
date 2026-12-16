@@ -1,0 +1,27 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head><body>
+<!-- mh_v01_promise (Zumba 008): rooftop dance, tired steps, the cell batteries, a 68-year-old dancing -->
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="mh.js"></script><script src="mh_cell.js"></script><script src="subscribe.js"></script>
+<script>
+  const T = (x) => Math.max(0, x - 0), REST = 0;
+  const { D, act, breath, bundle, call, dial, floor, groove, kick, lamps, roots, say, set, shot, tower, week, reel } = MH;
+  shot("S01", T(0), T(1.4), { way: "deep", cut: "fade", side: "b" });
+  shot("S12", T(1.4), T(2.6), { way: "in", cut: "hit", side: "b" });
+  shot("S02", T(2.6), T(4.4), { way: "left", cut: "lamp", side: "b" });
+  shot("S10", T(4.4), T(6), { way: "in", cut: "whip", side: "b" });
+  shot("S03", T(6), T(8.4), { way: "sway", cut: "twirl", side: "b" });
+  shot("S04", T(8.4), T(10.8), { way: "deep", cut: "hit", side: "b" });
+  shot("S05", T(10.8), T(12.2), { way: "in", cut: "lamp", side: "b" });
+  shot("S20", T(12.2), T(13.9), { way: "up", cut: "hit", side: "b" });
+  shot("S05", T(13.9), T(16.4), { way: "sway", cut: "twirl", side: "b", flip:1 });
+  shot("S13", T(16.4), D, { way: "in", cut: "whip", side: "b" });
+  lamps();
+  say("after *40?*", "నలభై దాటాక జుంబా?", T(0.1), T(2.5), "cb", 22);
+  breath(T(2.6), T(5.9), [[T(2.6), 1], [T(5.9), 1]], { y: .2, high: 9 });
+  say("_too~hard?_", "స్టామినా పెరగడం కష్టమా?", T(2.8), T(5.9), "cb", 17);
+  say(["inside your", "*muscles*"], "మన కండరాల లోపల", T(6.6), T(8.3), "cb", 16);
+  say("_mitochondria_", "శక్తినిచ్చే చిన్న బ్యాటరీలు", T(8.5), T(10.7), "cb", 15);
+  say(["they *grow*", "*back!*"], "మళ్ళీ పెరుగుతాయి!", T(11), T(13.8), "cb", 21);
+  say("even after *60*", "అరవై దాటిన వాళ్ళలో కూడా", T(14.2), T(16.3), "cb", 16);
+  say("_research_", "రీసెర్చ్‌లో తేలింది", T(16.6), null, "cb", 17);
+  MH.done();
+</script></body></html>

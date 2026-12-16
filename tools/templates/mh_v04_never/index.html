@@ -1,0 +1,38 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head><body>
+<!-- mh_v04_never (Zumba 008): never too late; doctor first; movement is everything; follow -->
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="mh.js"></script><script src="mh_cell.js"></script><script src="subscribe.js"></script>
+<script>
+  const T = (x) => Math.max(0, x - 70.55), REST = 2.0;
+  const { D, act, breath, bundle, call, dial, floor, groove, kick, lamps, roots, say, set, shot, tower, week, reel } = MH;
+  shot("S18", 0, T(72.7), { way: "left", cut: "fade", side: "c", dim:.7 });
+  shot("S18", T(72.7), T(76.3), { way: "deep", cut: "hit", side: "b" });
+  shot("S01", T(76.3), T(77.5), { way: "in", cut: "twirl", side: "b" });
+  shot("S05", T(77.5), T(79.7), { way: "right", cut: "lamp", side: "b" });
+  shot("S17", T(79.7), T(81.4), { way: "in", cut: "hit", side: "b" });
+  shot("S02", T(81.4), T(83.3), { way: "in", cut: "whip", side: "b" });
+  shot("S19", T(83.3), T(85.7), { way: "deep", cut: "lamp", side: "b" });
+  shot("S19", T(85.7), T(87.3), { way: "in", cut: "hit", side: "b", flip:1 });
+  shot("S13", T(87.3), T(89.4), { way: "left", cut: "whip", side: "b" });
+  shot("S20", T(89.4), T(92.4), { way: "up", cut: "lamp", side: "b" });
+  shot("S01", T(92.4), T(94.2), { way: "deep", cut: "twirl", side: "b" });
+  shot("S12", T(94.2), T(95.3), { way: "in", cut: "hit", side: "b" });
+  shot("S21", T(95.3), T(98.4), { way: "in", cut: "lamp", side: "b" });
+  shot("S21", T(98.4), D, { way: "deep", cut: "hit", side: "c", dim:.55 });
+  lamps();
+  act("act three", "Too Late?", "లేట్ అయినట్టేనా?", REST);
+  say("after *40...*", "నలభై దాటాక మొదలుపెడితే", T(73.6), T(76.25), "cb", 18);
+  say("_Not~at~all!_", "అస్సలు కాదు!", T(76.4), T(77.4), "cb", 16);
+  say("at *any* age", "ఏ వయసులో మొదలుపెట్టినా", T(77.6), T(79.6), "cb", 17);
+  say(["muscles", "get *stronger*"], "కండరాలు మళ్ళీ బలపడతాయి", T(79.8), T(81.3), "cb", 17);
+  say("sore *knees?*", "మోకాళ్ళ నొప్పులు ఉంటే", T(82.1), T(83.2), "cb", 18);
+  say("*BP* or *sugar?*", "బీపీ లేదా షుగర్ ఉంటే", T(83.4), T(85.6), "cb", 17);
+  say("ask your *doctor*", "ముందు డాక్టర్ సలహా", T(85.8), T(87.2), "cb", 16);
+  say("start *gently*", "నెమ్మదిగా చేసే స్టెప్స్‌తో", T(87.4), T(89.3), "cb", 18);
+  say("age is *not* the wall", "స్టామినాకు వయసు అడ్డు కాదు", T(90.7), T(92.3), "cb", 14);
+  say("*Movement* is", "మనం చేసే కదలికే", T(93), T(94.15), "cb", 17);
+  say("_everything_", "అసలు ముఖ్యం!", T(94.3), T(95.2), "cb", 18);
+  say("what *next?*", "తర్వాత ఏ టాపిక్ కావాలి?", T(95.5), T(98.3), "cb", 18);
+  say("", "ఇలాంటి మరిన్ని వీడియోస్ కోసం", T(98.5), T(99.8), "ct");
+  WKSub(set, reel, T(99.9), { name: "Zumba Fitness", handle: "@blazebeatszumba", acc: "#FFD21F", text: "పేజీని ఫాలో అవ్వండి", bg: false, y: .5 });
+  MH.done();
+</script></body></html>

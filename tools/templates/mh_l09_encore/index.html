@@ -1,0 +1,37 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head><body>
+<!-- mh_l09_encore (Zumba 008): encore: the whole story once more on one building: lights out, then every window on -->
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="mh.js"></script><script src="mh_cell.js"></script><script src="subscribe.js"></script>
+<script>
+  const T = (x) => Math.max(0, x - 152.74), REST = 2.6;
+  const { D, act, breath, bundle, call, dial, floor, groove, kick, lamps, roots, say, set, shot, tower, week, reel } = MH;
+  shot("L44", 0, T(155.5), { way: "out", cut: "fade", side: "c", dim:.7 });
+  shot("L35", T(155.5), T(158.2), { way: "in", cut: "hit", side: "l" });
+  shot("L11", T(158.2), T(160.6), { way: "left", cut: "lamp", side: "l" });
+  shot("L16", T(160.6), T(162.1), { way: "in", cut: "whip", side: "l" });
+  shot("L18", T(162.1), T(167.2), { way: "out", cut: "fade", side: "l", dim:.45 });
+  shot("L24", T(167.2), T(169.4), { way: "deep", cut: "twirl", side: "t" });
+  shot("L29", T(169.4), T(171.2), { way: "in", cut: "fade", side: "l", dim:.4 });
+  shot("L30", T(171.2), T(172.6), { way: "sway", cut: "hit", side: "l" });
+  shot("L31", T(172.6), T(175.4), { way: "in", cut: "lamp", side: "l" });
+  shot("L07", T(175.4), T(177), { way: "deep", cut: "whip", side: "l" });
+  shot("L12", T(177), T(178.5), { way: "in", cut: "hit", side: "l" });
+  shot("L04", T(178.5), T(179.8), { way: "deep", cut: "twirl", side: "l" });
+  shot("L44", T(179.8), D, { way: "up", cut: "lamp", side: "c" });
+  lamps();
+  act("encore", "The Whole Story", "ఒకసారి మళ్ళీ చూద్దాం", REST);
+  say("one more *look*", "ఇప్పుడు ఒకసారి చూద్దాం", T(155.7), T(158.1), "lb", 15);
+  say(["after 30,", "muscle *fades*"], "ముప్పై దాటాక నెమ్మదిగా తగ్గుతాయి", T(158.4), T(162), "lb", 15);
+  tower(T(162.1), T(167.2), [[T(162.1), .9], [T(162.9), .85], [T(165.5), .1]], { x: .7, w: .5 });
+  say(["no movement,", "lights *out*"], "కదలిక లేకపోతే మైటోకాండ్రియా తగ్గుతాయి", T(162.4), T(167), "lm", 13);
+  floor(T(167.2), T(169.4), { y: .66 }); groove(T(167.3), T(169.3), .9);
+  say("then you *dance*", "జుంబా వంటి కదలిక మొదలైతే", T(167.4), T(169.3), "ct", 15);
+  tower(T(169.4), T(171.2), [[T(169.4), .1], [T(170.8), 1]], { x: .7, w: .5 });
+  say(["lights", "*on!*"], "కొత్త మైటోకాండ్రియా", T(169.5), T(171.15), "lm", 19);
+  roots(T(171.2), T(172.6), .9);
+  say("new *vessels*", "రక్తనాళాలు పెరుగుతాయి", T(171.35), T(172.55), "lb", 17);
+  say("more *oxygen*", "ఆక్సిజన్ ఎక్కువ అందుతుంది", T(172.8), T(175.3), "lb", 17);
+  say(["age is", "*not* the wall"], "స్టామినాకు వయసు అడ్డు కాదు", T(176.1), T(178.45), "lb", 16);
+  say("*Movement*", "మనం చేసే కదలికే", T(178.6), T(179.75), "lb", 18);
+  say("_is~everything_", "అసలు ముఖ్యం", T(179.9), null, "cm", 15);
+  MH.done();
+</script></body></html>

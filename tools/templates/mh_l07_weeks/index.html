@@ -1,0 +1,31 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head><body>
+<!-- mh_l07_weeks (Zumba 008): act 4: the same steps, light feet; what aerobic means -->
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="mh.js"></script><script src="mh_cell.js"></script><script src="subscribe.js"></script>
+<script>
+  const T = (x) => Math.max(0, x - 105.45), REST = 3;
+  const { D, act, breath, bundle, call, dial, floor, groove, kick, lamps, roots, say, set, shot, tower, week, reel } = MH;
+  shot("L03", 0, T(108.6), { way: "up", cut: "fade", side: "c", dim:.75 });
+  shot("L34", T(108.6), T(111.4), { way: "deep", cut: "hit", side: "l" });
+  shot("L35", T(111.4), T(112.9), { way: "in", cut: "lamp", side: "l" });
+  shot("L04", T(112.9), T(115.1), { way: "sway", cut: "twirl", side: "l" });
+  shot("L39", T(115.1), T(116.9), { way: "left", cut: "whip", side: "l" });
+  shot("L36", T(116.9), T(118.2), { way: "right", cut: "lamp", side: "l" });
+  shot("L37", T(118.2), T(120), { way: "in", cut: "hit", side: "l" });
+  shot("L42", T(120), T(121.7), { way: "left", cut: "whip", side: "l" });
+  shot("L38", T(121.7), T(123.5), { way: "sway", cut: "fade", side: "l" });
+  shot("L34", T(123.5), T(125.2), { way: "in", cut: "hit", side: "l", flip:1,at:"50% 30%" });
+  shot("L36", T(125.2), D, { way: "out", cut: "lamp", side: "l" });
+  lamps();
+  act("act four", "A Few Weeks Later", "కొన్ని వారాల తర్వాత", REST);
+  say(["the same", "*steps*"], "కొన్ని వారాలు కదిలాక", T(108.9), T(111.3), "lb", 18);
+  breath(T(111.4), T(115), [[T(111.4), 1], [T(113), .6], [T(114.4), 0]], { y: .16, high: 6 });
+  say(["easy", "*breath*"], "ఆయాసం తగ్గుతుంది", T(113.1), T(115), "lb", 20);
+  say("_ACSM_", "ఏ.సి.ఎస్.ఎం. మాట", T(115.2), T(116.8), "lb", 18);
+  say("*aerobic*", "ఏరోబిక్ వ్యాయామం", T(117), T(118.15), "lb", 20);
+  say(["muscle", "*training*"], "కండరాల వ్యాయామం", T(118.3), T(119.9), "lb", 17);
+  say("bodies *respond*", "పెద్దవాళ్ళూ బాగా స్పందిస్తారు", T(120.1), T(121.6), "lb", 14);
+  say("*Aerobic* = ?", "ఏరోబిక్ అంటే", T(122.1), T(123.4), "lb", 17);
+  say("*faster* breath", "ఊపిరి వేగం పెరిగేలా", T(123.6), T(125.1), "lb", 16);
+  say("for *longer*", "ఎక్కువసేపు కదిలే వ్యాయామం", T(125.3), null, "lb", 17);
+  MH.done();
+</script></body></html>

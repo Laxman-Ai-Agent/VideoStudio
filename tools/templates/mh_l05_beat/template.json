@@ -1,0 +1,13 @@
+{
+ "name": "mh_l05_beat",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Zumba 008; reuse only when the user asks",
+  "kit": "magichour_kit"
+ },
+ "description": "act 3: the doors open, the floor lights up, the cell calls for more energy and answers"
+}

@@ -1,0 +1,13 @@
+{
+ "name": "mh_v04_never",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Zumba 008; reuse only when the user asks",
+  "kit": "magichour_kit"
+ },
+ "description": "never too late; doctor first; movement is everything; follow"
+}

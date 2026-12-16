@@ -1,0 +1,13 @@
+{
+ "name": "mh_l09_encore",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Zumba 008; reuse only when the user asks",
+  "kit": "magichour_kit"
+ },
+ "description": "encore: the whole story once more on one building: lights out, then every window on"
+}

@@ -1,0 +1,13 @@
+{
+ "name": "mh_l02_three",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Zumba 008; reuse only when the user asks",
+  "kit": "magichour_kit"
+ },
+ "description": "three questions, three pictures; who answers them"
+}

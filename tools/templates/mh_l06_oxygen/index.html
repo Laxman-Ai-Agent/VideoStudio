@@ -1,0 +1,22 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head><body>
+<!-- mh_l06_oxygen (Zumba 008): new capillaries grow in from the frame edge, oxygen rides on them; also in older people -->
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="mh.js"></script><script src="mh_cell.js"></script><script src="subscribe.js"></script>
+<script>
+  const T = (x) => Math.max(0, x - 92.4), REST = 0;
+  const { D, act, breath, bundle, call, dial, floor, groove, kick, lamps, roots, say, set, shot, tower, week, reel } = MH;
+  shot("L30", T(92.5), T(95.2), { way: "in", cut: "lamp", side: "c", dim:.6 });
+  shot("L30", T(95.2), T(97.2), { way: "deep", cut: "hit", side: "t" });
+  shot("L31", T(97.2), T(98.9), { way: "in", cut: "twirl", side: "l" });
+  shot("L38", T(98.9), T(100.8), { way: "sway", cut: "lamp", side: "l" });
+  shot("L32", T(100.8), T(102.2), { way: "deep", cut: "whip", side: "l" });
+  shot("L43", T(102.2), T(104.2), { way: "right", cut: "hit", side: "l" });
+  shot("L33", T(104.2), D, { way: "in", cut: "lamp", side: "l" });
+  lamps();
+  say("and *more...*", "అంతేకాదు", T(92.6), T(93.7), "cm", 18);
+  roots(T(93.5), T(97.2), 2.3, T(96.3));
+  say("new *blood~vessels*", "చిన్న రక్తనాళాలు కూడా పెరుగుతాయి", T(94.9), T(97.1), "cm", 15);
+  say(["more", "*oxygen*"], "ఆక్సిజన్ ఎక్కువగా అందుతుంది", T(97.8), T(100.6), "lb", 20);
+  say(["even in", "*older~people*"], "వయసు పైబడిన వాళ్ళలో కూడా", T(102), T(104.1), "lb", 16);
+  say("_research_", "ఒక పరిశోధన చూపించింది", T(104.3), null, "lb", 15);
+  MH.done();
+</script></body></html>

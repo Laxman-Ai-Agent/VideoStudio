@@ -1,0 +1,24 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head><body>
+<!-- mh_l03_rope (Zumba 008): act 1: the rope frays, candles get shorter, fibres thin by 3-8 % per decade -->
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="mh.js"></script><script src="mh_cell.js"></script><script src="subscribe.js"></script>
+<script>
+  const T = (x) => Math.max(0, x - 29.29), REST = 3;
+  const { D, act, breath, bundle, call, dial, floor, groove, kick, lamps, roots, say, set, shot, tower, week, reel } = MH;
+  shot("L16", 0, T(32.5), { way: "in", cut: "fade", side: "c", dim:.7 });
+  shot("L07", T(32.5), T(34.4), { way: "left", cut: "hit", side: "l" });
+  shot("L14", T(34.4), T(36.1), { way: "in", cut: "lamp", side: "l" });
+  shot("L12", T(36.1), T(39.3), { way: "right", cut: "whip", side: "t" });
+  shot("L05", T(39.3), T(43.4), { way: "in", cut: "fade", side: "l", dim:.32 });
+  shot("L11", T(43.4), T(46.2), { way: "deep", cut: "hit", side: "b" });
+  shot("L16", T(46.2), T(48.4), { way: "left", cut: "lamp", side: "l" });
+  shot("L15", T(48.4), D, { way: "in", cut: "twirl", side: "l" });
+  lamps();
+  act("act one", "The Slow Fade", "వయసుతో వచ్చే మార్పు", REST);
+  say(["time *changes*", "the body"], "వయసుతో వచ్చే ఒక మార్పు", T(32.7), T(35.9), "lb", 14);
+  say("after *30*", "ముప్పై దాటినప్పటి నుంచి", T(36.2), T(39.2), "ct", 18);
+  bundle(T(39.3), T(43.4), [[T(39.3), "age 30", 1], [T(40), "40", .94], [T(40.8), "50", .88], [T(41.6), "60", .81], [T(42.4), "70", .74]], { x: .73, y: .45, r: 33 });
+  say(["*3~to~8%*", "every decade"], "ప్రతి పదేళ్ళకు కండరం తగ్గుతుంది", T(40.4), T(43.3), "lm", 21);
+  say("_Sarcopenia_", "సార్కోపీనియా", T(44.7), T(46.1), "cb", 20);
+  say(["muscle *wears*", "*away* slowly"], "కండరాలు నెమ్మదిగా తరిగిపోవడం", T(46.9), null, "lb", 14);
+  MH.done();
+</script></body></html>

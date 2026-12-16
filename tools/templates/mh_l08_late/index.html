@@ -1,0 +1,36 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head><body>
+<!-- mh_l08_late (Zumba 008): act 5: never too late; the shoot on the stump; seven lamps fill to 150 and 300 minutes -->
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="mh.js"></script><script src="mh_cell.js"></script><script src="subscribe.js"></script>
+<script>
+  const T = (x) => Math.max(0, x - 126.77), REST = 3;
+  const { D, act, breath, bundle, call, dial, floor, groove, kick, lamps, roots, say, set, shot, tower, week, reel } = MH;
+  shot("L09", 0, T(130), { way: "left", cut: "fade", side: "c", dim:.7 });
+  shot("L09", T(130), T(131.9), { way: "in", cut: "hit", side: "l" });
+  shot("L12", T(131.9), T(134.1), { way: "right", cut: "lamp", side: "t" });
+  shot("L09", T(134.1), T(135.6), { way: "right", cut: "whip", side: "l", flip:1 });
+  shot("L40", T(135.6), T(136.9), { way: "deep", cut: "twirl", side: "l" });
+  shot("L41", T(136.9), T(138.9), { way: "in", cut: "spot", side: "l", at:"50% 50%" });
+  shot("L37", T(138.9), T(140.4), { way: "left", cut: "hit", side: "l" });
+  shot("L32", T(140.4), T(141.3), { way: "sway", cut: "lamp", side: "l" });
+  shot("L10", T(141.3), T(142.8), { way: "in", cut: "whip", side: "l" });
+  shot("L44", T(142.8), T(146.6), { way: "out", cut: "fade", side: "c", dim:.4 });
+  shot("L42", T(146.6), T(148.8), { way: "left", cut: "lamp", side: "l" });
+  shot("L43", T(148.8), T(150.5), { way: "deep", cut: "hit", side: "l" });
+  shot("L43", T(150.5), D, { way: "in", cut: "lamp", side: "l", at:"70% 30%" });
+  lamps();
+  act("act five", "Too Late?", "ఆలస్యం అయినట్టేనా?", REST);
+  say(["your", "*question*"], "మీకు ఒక ప్రశ్న రావచ్చు", T(130.2), T(131.8), "lb", 17);
+  say("starting after *40*", "నలభై దాటాక మొదలుపెడితే", T(132), T(134), "ct", 14);
+  say("*late?*", "ఆలస్యమేనా?", T(134.2), T(135.55), "lb", 22);
+  say("_Not~at~all!_", "అస్సలు కాదు!", T(135.7), T(136.85), "lb", 16);
+  say(["at *any*", "age"], "ఏ వయసులో మొదలుపెట్టినా", T(137.1), T(138.85), "lb", 18);
+  say(["muscles", "*answer*"], "కండరాలు స్పందిస్తాయి", T(139), T(141.2), "lb", 18);
+  say("_WHO~says_", "డబ్ల్యూ.హెచ్.ఓ. ప్రకారం", T(141.4), T(142.75), "lb", 16);
+  week(T(142.9), T(146.6), T(143.6), T(144.7), { y: .36 });
+  dial(0, 150, T(143.5), T(144.6), { y: .66, size: 24, unit: "min / week", mid: true, len: .8 });
+  dial(150, 300, T(144.6), T(146.5), { y: .66, size: 24, unit: "min / week", mid: true, len: .8, pre: "150 - " });
+  say(["*moderate*", "pace"], "మధ్యస్థ తీవ్రతతో కదలాలి", T(146.7), T(148.7), "lb", 17);
+  say("after *65*", "అరవై ఐదు దాటినవాళ్ళు", T(148.9), T(150.4), "lb", 20);
+  say(["add", "*balance*"], "బ్యాలెన్స్ వ్యాయామాలు కూడా", T(150.6), null, "lb", 19);
+  MH.done();
+</script></body></html>

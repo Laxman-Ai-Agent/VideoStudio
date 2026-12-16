@@ -1,0 +1,35 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head><body>
+<!-- mh_v03_beat (Zumba 008): the beat: doors, floor, the cell's call, new batteries, vessels, light feet -->
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="mh.js"></script><script src="mh_cell.js"></script><script src="subscribe.js"></script>
+<script>
+  const T = (x) => Math.max(0, x - 43.57), REST = 2.2;
+  const { D, act, breath, bundle, call, dial, floor, groove, kick, lamps, roots, say, set, shot, tower, week, reel } = MH;
+  shot("S11", 0, T(45.9), { way: "in", cut: "spot", side: "c", at:"50% 45%",dim:.8 });
+  shot("S11", T(45.9), T(48.6), { way: "deep", cut: "hit", side: "b" });
+  shot("S12", T(48.6), T(50.5), { way: "in", cut: "hit", side: "b" });
+  shot("S13", T(50.5), T(52.4), { way: "left", cut: "whip", side: "b" });
+  shot("S14", T(52.4), T(54.8), { way: "up", cut: "lamp", side: "b" });
+  shot("S03", T(54.8), T(57.2), { way: "in", cut: "fade", side: "c", dim:.45 });
+  shot("S15", T(57.2), T(59.1), { way: "deep", cut: "twirl", side: "b" });
+  shot("S20", T(59.1), T(60.5), { way: "up", cut: "lamp", side: "b" });
+  shot("S16", T(60.5), T(63.6), { way: "in", cut: "hit", side: "b" });
+  shot("S16", T(63.6), T(65.6), { way: "sway", cut: "lamp", side: "b", at:"30% 60%" });
+  shot("S17", T(65.6), T(67.9), { way: "deep", cut: "twirl", side: "b" });
+  shot("S01", T(67.9), T(69.4), { way: "in", cut: "hit", side: "b" });
+  shot("S12", T(69.4), D, { way: "out", cut: "whip", side: "b", flip:1 });
+  lamps();
+  act("act two", "The Beat Drops", "ఆ ఎనర్జీ మళ్ళీ ఎలా పెరుగుతుంది?", REST);
+  say("how does it *return?*", "మళ్ళీ ఎలా పెరుగుతుంది?", T(46.5), T(48.5), "cb", 14);
+  floor(T(48.6), T(52.4), { y: .55, k: .8 }); groove(T(48.6), T(52.2), .9);
+  say("*step.* step. *step.*", "కండరాలు బాగా కదులుతాయి", T(49.3), T(52.3), "cb", 17);
+  say("_more~energy!_", "మాకు ఇంకా శక్తి కావాలి!", T(53), T(54.7), "cb", 16);
+  call(T(54.8), T(57.15), { x: .5, y: .42 });
+  say("a *signal*", "శరీరానికి ఒక సిగ్నల్", T(55.3), T(57.1), "cb", 20);
+  say(["*new*", "batteries"], "కొత్త ఎనర్జీ బ్యాటరీలు", T(57.8), T(60.4), "cb", 20);
+  roots(T(60.6), T(65.5), 2, T(63.5));
+  say("new *vessels*", "కొత్త రక్తనాళాలు", T(61.4), T(63.5), "cb", 17);
+  say("more *oxygen*", "ఆక్సిజన్ బాగా అందుతుంది", T(63.7), T(65.5), "cb", 17);
+  say("weeks *later*", "కొన్ని వారాల తర్వాత", T(65.8), T(67.8), "cb", 18);
+  say("no *gasping*", "ఆయాసం లేకుండా డ్యాన్స్", T(68), null, "cb", 18);
+  MH.done();
+</script></body></html>

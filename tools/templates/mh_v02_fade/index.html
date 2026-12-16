@@ -1,0 +1,27 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head><body>
+<!-- mh_v02_fade (Zumba 008): the slow fade: rope, fibre bundle, dark windows, gasping -->
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="mh.js"></script><script src="mh_cell.js"></script><script src="subscribe.js"></script>
+<script>
+  const T = (x) => Math.max(0, x - 18.6), REST = 2.0;
+  const { D, act, breath, bundle, call, dial, floor, groove, kick, lamps, roots, say, set, shot, tower, week, reel } = MH;
+  shot("S06", 0, T(20.8), { way: "up", cut: "fade", side: "c", dim:.7 });
+  shot("S06", T(20.8), T(23), { way: "deep", cut: "hit", side: "b" });
+  shot("S10", T(23), T(25), { way: "left", cut: "whip", side: "b" });
+  shot("S07", T(25), T(31.3), { way: "in", cut: "fade", side: "c", dim:.3 });
+  shot("S06", T(31.3), T(34.4), { way: "in", cut: "lamp", side: "b" });
+  shot("S09", T(34.4), T(36.6), { way: "right", cut: "twirl", side: "b" });
+  shot("S08", T(36.6), T(40.2), { way: "up", cut: "fade", side: "c", dim:.45 });
+  shot("S02", T(40.2), T(41.8), { way: "in", cut: "hit", side: "b" });
+  shot("S10", T(41.8), D, { way: "in", cut: "whip", side: "b" });
+  lamps();
+  act("act one", "The Slow Fade", "వయసుతో వచ్చే మార్పు", REST);
+  say("time *changes* us", "వయసుతో వచ్చే ఒక మార్పు", T(21), T(24.9), "cb", 14);
+  bundle(T(25), T(31.2), [[T(25), "age 30", 1], [T(27.3), "40", .93], [T(28.4), "50", .87], [T(29.4), "60", .8], [T(30.1), "70", .73]], { x: .5, y: .31, r: 31 });
+  say(["every decade,", "a little *less*"], "ప్రతి పదేళ్ళకు కొంచెం కొంచెం తగ్గుతూ", T(27.2), T(31.2), "cb", 15);
+  say("_Sarcopenia_", "సార్కోపీనియా", T(32.4), T(34.3), "cb", 17);
+  say("no *work?*", "శరీరానికి పని చెప్పకపోతే", T(34.6), T(36.5), "cb", 20);
+  tower(T(36.6), T(40.2), [[T(36.6), .95], [T(37.6), .8], [T(39.8), .12]], { x: .5, w: .84, top: .14, h: .5 });
+  say("batteries go *dark*", "ఎనర్జీ బ్యాటరీలు తగ్గిపోతాయి", T(37.4), T(40.1), "cb", 14);
+  say("four steps, *no~breath*", "నాలుగు మెట్లకే ఆయాసం", T(40.9), null, "cb", 15);
+  MH.done();
+</script></body></html>

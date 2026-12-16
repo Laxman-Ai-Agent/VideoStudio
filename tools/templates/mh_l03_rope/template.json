@@ -1,0 +1,13 @@
+{
+ "name": "mh_l03_rope",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Zumba 008; reuse only when the user asks",
+  "kit": "magichour_kit"
+ },
+ "description": "act 1: the rope frays, candles get shorter, fibres thin by 3-8 % per decade"
+}

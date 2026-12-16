@@ -1,0 +1,28 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head><body>
+<!-- mh_l01_breath (Zumba 008): out of breath on the old steps; the rooftop promise; the glowing cell -->
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="mh.js"></script><script src="mh_cell.js"></script><script src="subscribe.js"></script>
+<script>
+  const T = (x) => Math.max(0, x - 0), REST = 0;
+  const { D, act, breath, bundle, call, dial, floor, groove, kick, lamps, roots, say, set, shot, tower, week, reel } = MH;
+  shot("L01", T(0), T(1.4), { way: "deep", cut: "fade", side: "r" });
+  shot("L02", T(1.4), T(2.9), { way: "in", cut: "hit", side: "l" });
+  shot("L03", T(2.9), T(5.1), { way: "up", cut: "lamp", side: "r" });
+  shot("L22", T(5.1), T(6.8), { way: "left", cut: "whip", side: "r" });
+  shot("L20", T(6.8), T(8), { way: "in", cut: "hit", side: "l" });
+  shot("L04", T(8), T(9.4), { way: "deep", cut: "twirl", side: "l" });
+  shot("L05", T(9.4), T(10.4), { way: "in", cut: "spot", side: "l", at:"70% 50%" });
+  shot("L06", T(10.4), T(11.9), { way: "sway", cut: "hit", side: "l" });
+  shot("L32", T(11.9), T(12.9), { way: "right", cut: "lamp", side: "l" });
+  shot("L35", T(12.9), D, { way: "out", cut: "twirl", side: "l" });
+  lamps();
+  breath(T(0.1), T(2.8), [[T(0.1), 1], [T(2.8), 1]], { y: .86, high: 6 });
+  say("four *steps*", "నాలుగు మెట్లకే ఆయాసమా?", T(0.2), T(2.75), "rm", 17);
+  say(["starting", "after *40?*"], "నలభై దాటాక జుంబా?", T(3), T(5), "rb", 18);
+  say("_too~late?_", "స్టామినా పెరగడం కష్టమా?", T(5.2), T(7.7), "rm", 13);
+  say("*But...*", "కానీ", T(8.1), T(9.3), "lb", 20);
+  say(["inside your", "*muscles*"], "కండరాల లోపల", T(9.5), T(10.35), "lm", 14);
+  say("_mitochondria_", "శక్తినిచ్చే మైటోకాండ్రియా", T(10.5), T(11.8), "lb", 17);
+  say("at *any~age*", "వయసుతో సంబంధం లేదు", T(11.95), T(12.8), "lb", 17);
+  say(["they *grow*", "*back*"], "మళ్ళీ పెరుగుతాయి", T(13), null, "lb", 19);
+  MH.done();
+</script></body></html>
