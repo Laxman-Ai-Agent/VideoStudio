@@ -1,8 +1,12 @@
 # Titles, descriptions, captions: written like a person (user, 2026-12-16)
 
 All three channels, every text of the upload row. Read it before writing; it wins over older shape rules.
-The user's own language rules come first: `script-system/<channel>/writingdna.md` 1.7 (natural Telugu) and
-`06-banned-words.md` section 2 (limited frames).
+**The voice is the Surya DNA (user, 2026-12-16):** read `scriprt writing/script-system/surya/surya_dna.md` Module 1 (voice,
+sentence shape, rhythm, spoken words), then the channel's `writingdna.md`, then `06-banned-words.md` section 2.
+An elder brother sitting across and explaining: one sentence = one fact, full verbs, a short punch now and then, `అనమాట` /
+`కదా` where it comes by itself, `...` before a turn. Text that already reads naturally is not touched (surgical edits).
+Only the script rule "everything in Telugu letters" does not apply here: English names and search words stay in English.
+Examples to match: Dark World 001-016 captions in the sheet.
 
 ## How to write
 1. Say it aloud first: the way a Telugu person tells a friend what is in the video. Keep what sounds spoken.
@@ -16,8 +20,8 @@ The user's own language rules come first: `script-system/<channel>/writingdna.md
 6. Emojis: 0-2 in a caption, 0-1 in a description. At most one `!`. No long dash, no `**`.
 7. The question at the end is one you would really ask, about this topic. Not "పూర్తి వీడియో చూసి comment చేయండి!" each time.
 8. Stop when it is said. No summary line, no "ఈ వీడియోలో మనం తెలుసుకుందాం".
-9. **Never invent a personal story, feeling or opinion** ("నాకు నచ్చింది...") for the user. Use one only when the user gave
-   it, in their words. Health Decode: no opinions at all.
+9. **Never invent a personal story, feeling or opinion** ("నాకు నచ్చింది...") for the user. Use one only when the user gave it
+   or the video's own script says it (The Dark World long videos do). Shorts and Health Decode: no opinions at all.
 
 Same content, two ways:
 - Machine: `🔹 Remote Repair: memory chip, thrusters మళ్లీ పనిలోకి.`

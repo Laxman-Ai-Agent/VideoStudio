@@ -1,5 +1,6 @@
 # Changelog
 
+- 2026-12-16: Upload texts use the Surya DNA voice. Dark World 001-016: long description topics and all Facebook / Instagram captions rewritten in it (sheet K, P, Q, R + project files); Health Decode not yet.
 - 2026-12-16: `docs/NATURAL_VOICE.md`: titles, descriptions and captions written like a person (user); the check before the sheet also refuses stock phrases, "Label: explanation" lists, long dashes and emoji bullets.
 - 2026-12-16: Template check is automatic: before the sheet sync fills a row it compares lines, phrases, opening, headings, order of parts and title build with the channel's other rows (`pipeline/template_check.py`); a FAIL leaves that format's cells empty with the reasons. `desc_check.py` uses the same rules. The fixed description / title templates are gone from the docs. Facebook / Instagram captions are checked too, each against its own platform; a FAIL holds back only that caption.
 - 2026-12-16: Zumba 001-008: new long and Shorts titles; footer order and wording, sources headings differ per video; topics and project folders follow the titles. The user updates the live videos.
