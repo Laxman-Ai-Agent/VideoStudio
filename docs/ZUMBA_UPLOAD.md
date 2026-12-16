@@ -24,7 +24,9 @@ User, 2026-12-02. Process and file shape: `docs/UPLOAD_METADATA.md`. Same base a
 ## Fields (9x16 metadata.json; the project has no 16x9)
 - `title_options`: 3 titles, topic first, under 40 characters + " #shorts"; `title` = the first.
 - `description`: hook question + English keyword sentence, 3 ✅ facts from the script, 1 line on "full body
-  movement + food + sleep together" where it fits, then the footer (from the ⚠️ line: the same every video):
+  movement + food + sleep together" where it fits, then the footer lines.
+  Their order and wording, the sources heading and the title shape change per video (user, 2026-12-16; not a template);
+  doctor warning, AI line and handles are always there. The lines to reword:
   ```
   ⚠️ ఈ వీడియో అవగాహన కోసం మాత్రమే. Heart / BP problem ఉన్నా, pregnancy లో ఉన్నా, కొత్తగా exercise మొదలుపెడుతున్నా ముందు doctor ని అడగండి.
   Some visuals are AI-generated illustrations.

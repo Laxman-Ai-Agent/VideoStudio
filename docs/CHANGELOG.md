@@ -1,5 +1,6 @@
 # Changelog
 
+- 2026-12-16: Zumba 001-008: new long and Shorts titles; footer order and wording, sources headings differ per video; topics and project folders follow the titles. The user updates the live videos.
 - 2026-12-16: Health Decode 001-031: new long and Shorts titles, every description / caption in its own shape (repeated text 22 % -> 5 %), "Comment X for the link" removed from the texts; topics and project folders follow the new titles. The user updates the live videos.
 - 2026-12-16: Dark World long descriptions 001-016 rewritten with a different order, headings and topic style per video (facts, chapters, sources, credits unchanged), new lead line per Facebook long caption; sheet K, P + project files. The user updates the live videos. `desc_check.py` skips `Sources:` / `Credits:` blocks wherever they stand.
 - 2026-12-16: Health Decode: Constipation (008) and Gout (030) had no video (not here, not on the channel), so they moved to the end as 067 and 068 with their right scripts, UPLOAD status and upload texts cleared; the rows between moved up, all renumbered: the 31 videos are 001-031.
