@@ -83,8 +83,7 @@ HEADERS = ["LV Title", "LV Discription", "LV Tags", "SV Title", "SV Discription"
            "FB LV CAPTION", "FB SV CAPTIONS", "INSTA SV CAPTIONS"]  # moved columns stop the sync
 FIRST = 9  # J
 CHANNELS = {
-    "Zumba Fitness": Channel("Zumba-Fitness", zumba_cells, {
-        "01": "001", "02": "002", "03": "003", "04": "005", "05": "004", "06": "007", "07": "006"}),
+    "Zumba Fitness": Channel("Zumba-Fitness", zumba_cells, {}),
     # folders 11-26 took their topic names on 2026-12-16; 03-10 are not in the sheet
     "The Dark World": Channel("Dark-World", darkworld_cells, {f"{n:02d}": "" for n in range(3, 11)}),
     "Healthdecode": Channel("Health-Decode", darkworld_cells, {}),  # same two output files, same headings

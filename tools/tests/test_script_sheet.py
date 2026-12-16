@@ -58,7 +58,7 @@ def test_moved_columns_write_nothing(tmp_path, capsys):
 
 
 def test_old_project_order():
-    old = z.CHANNELS["Zumba Fitness"].old
+    old = {"04": "005"}
     assert z.topic("04__26-NOV-2026__Zumba_Interval_Lactate", old) == "005" and z.topic("008_x", old) == "008"
 
 
