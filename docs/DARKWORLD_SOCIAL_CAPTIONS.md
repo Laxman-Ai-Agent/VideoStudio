@@ -17,7 +17,7 @@ Once the two files above are written after the finals, `studio.cmd sheet` (`pipe
 J..R of the video's row in the user's "Script-wring" sheet, tab `Dark-World` (title option 1, description, tags, captions),
 and writes the same texts to `<project>/upload_texts/` (`youtube-long`, `youtube-short`, `facebook-long`,
 `facebook-instagram-short` .txt). DATE (I) is the user's. Row = the topic number at the start of the folder name
-(`016_<topic>`): name a new project exactly like the sheet topic.
+(`017_<topic>`): name a new project exactly like the sheet topic.
 
 ## Shape
 1. Hook paragraph (Telugu question + 1-2 emoji), then a second paragraph with the problem and who solved it.

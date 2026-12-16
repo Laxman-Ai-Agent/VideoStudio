@@ -11,7 +11,7 @@ metadata, sheet. Health Decode finals up to 31, Dark World up to 22. Per-project
 
 ## Dark World project names (2026-12-16)
 - Projects carry the script sheet's topic name (`001_<Telugu title>`, end cut when a file path would pass 255 characters); old number -> new: CHANGELOG 2026-12-16. Sections below use the old numbers. The user deleted 01 and 03-10 (Recycle Bin).
-- Sheet rows are grouped UPLOADED, SCHEDULED, VIDEO GENERATED, then the rest; the watcher moves them, the topic number never changes (088 sits after 009). No move while a RUN cell is START / RUNNING.
+- Sheet rows are grouped UPLOADED, SCHEDULED, VIDEO GENERATED, then the rest; the watcher moves them but does not change numbers. To number them 001.. in row order again (sheet, script folders, projects): stop both watchers, `python tools/renumber_topics.py --go`, start them. No move while a RUN cell is START / RUNNING.
 - New project: same name as the sheet topic / script-writing folder.
 
 ## Upload texts in the script sheet (2026-12-16) - DONE: Zumba 001-008, Dark World 20 finals
@@ -36,7 +36,7 @@ metadata, sheet. Health Decode finals up to 31, Dark World up to 22. Per-project
 - Order after finals: `scripts/publish.py all`, then `scripts/upload.py`, then `kaggle/.work/dwchan.py 25`; thumbnails `scripts/thumbs.py`.
 
 ## WAITING: Dark World 26 Jezero_Leopard_Rock
-- No narration mp3 anywhere (scripts 013; project is now `013_...`). Prompts, stills and 59 real photos are ready; scenes wait for the user's `16x9/script.mp3` + `9x16/short.mp3`.
+- No narration mp3 anywhere (scripts 014; project is now `014_...`). Prompts, stills and 59 real photos are ready; scenes wait for the user's `16x9/script.mp3` + `9x16/short.mp3`.
 
 ## Dark World 23 Undersea_Cables + 24 Burj_Khalifa (2026-12-12) - FINALS
 - Four videos (16:9 + 9:16 each). Kits `tether_kit` (uc_) and `plinth_kit` (bj_); subscribe + bell press = `viz_lib/subscribe.js`. Sequences: `<project>/scripts/make_sequences.py <fmt>`, music `make_music.py`, check frames `qa_frames.mjs`.
