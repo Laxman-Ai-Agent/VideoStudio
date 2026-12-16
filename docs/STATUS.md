@@ -14,10 +14,12 @@ metadata, sheet. Health Decode finals up to 31, Dark World up to 22. Per-project
 - Look: `magichour_kit` (mh_), 68 Kaggle stills, own music, narration pauses with music swell. Rebuild: `scripts/make_sequences.py <fmt>` (also refreshes the preview copy of the kit), then `studio.cmd run`.
 - Written kits: show pictures as `<img>`, not CSS backgrounds (late shots rendered blank on low RAM), and dim with a layer, not a filter (dropped around an `<img>`). After changing audio.mp3 by hand, mark transcribe / align done or local Whisper starts.
 
-## IN PROGRESS: Dark World 25 Out_Of_Africa + 26 Jezero_Leopard_Rock (2026-12-12)
-- Source: scriprt writing scripts 005 (25) and 010 (26), copied. 26 has NO narration mp3: prompts + 59 real photos ready, scenes wait for the user's `16x9/script.mp3` + `9x16/short.mp3`.
-- 25: transcripts, pauses, theme, trail_kit + hm_ sequences (18 + 7), own music, 54 real photos (no SA), metadata (desc_check PASS) done. `scripts/publish.py all` after the finals writes publishing LONG / SHORT.
-- Images: `kaggle/.work/dw25_26.json` (74) runs after the 23/24 job. Then: QC sheet, redo, `scripts/make_sequences.py <fmt>`, `scripts/frames.py <fmt>`, 480p, `--final`, thumbnails, sheet.
+## Dark World 25 Out_Of_Africa (2026-12-16) - FINALS
+- 16:9 (4:15) + 9:16 (79 s), title-named mp4 + thumbnail, upload texts (desc_check PASS), publishing LONG / SHORT, Dark_World_Channel/.
+- Order after finals: `scripts/publish.py all`, then `scripts/upload.py`, then `kaggle/.work/dwchan.py 25`; thumbnails `scripts/thumbs.py`.
+
+## WAITING: Dark World 26 Jezero_Leopard_Rock
+- No narration mp3 anywhere (scripts 010). Prompts, stills and 59 real photos are ready; scenes wait for the user's `16x9/script.mp3` + `9x16/short.mp3`.
 
 ## Dark World 23 Undersea_Cables + 24 Burj_Khalifa (2026-12-12) - FINALS
 - Four videos (16:9 + 9:16 each). Kits `tether_kit` (uc_) and `plinth_kit` (bj_); subscribe + bell press = `viz_lib/subscribe.js`. Sequences: `<project>/scripts/make_sequences.py <fmt>`, music `make_music.py`, check frames `qa_frames.mjs`.

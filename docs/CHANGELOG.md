@@ -1,5 +1,6 @@
 # Changelog
 
+- 2026-12-16: Dark World 25 Out_Of_Africa finals (16:9 + 9:16) with upload texts and publishing package; 23 finals renamed to their titles, user thumbnails saved, channel folder.
 - 2026-12-16: YouTube monetization risk audit of all projects -> docs/YOUTUBE_POLICY_AUDIT.md (report only, no video or metadata changed).
 - 2026-12-16: fix: adding documentary pauses changes the audio, so `pauses.apply` now marks transcribe / align done (a per-project pause script had started a local Whisper run that replaced a corrected transcript).
 - 2026-12-16: Zumba 008 finals. Audio limiter runs twice (one peak passed at +1.2 dBTP); `thumb.py` knows 2000x1125 images; magichour_kit pictures are `<img>`.
