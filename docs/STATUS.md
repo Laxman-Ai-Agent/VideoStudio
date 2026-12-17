@@ -1,10 +1,25 @@
 # Status
 
-Updated 2026-12-17. Pipeline: transcript (Kaggle Whisper + align_mms) -> fact check -> scenes -> assets brief -> Kaggle stills + image QC
+Updated 2026-12-18. Pipeline: transcript (Kaggle Whisper + align_mms) -> fact check -> scenes -> assets brief -> Kaggle stills + image QC
 -> precheck / pacing / hook / layout QA -> render (HyperFrames, depth parallax) -> mix (own music, SFX, -14 LUFS) -> QA -> finals,
 metadata, sheet. Health Decode finals up to 31, Dark World up to 22. Per-project history: `docs/STATUS_ARCHIVE_2026-11.md`
 (read only the project you need, `grep -n`), `docs/CHANGELOG.md`, git log. Commands: `docs/COMMANDS.md`.
 
+
+## Zumba 013 + 014 (2026-12-18) - DONE
+- 013 `013_daiet, jumba sariggaa chesinaa nidra thakkuvaithe...` (sleep and fat loss: Chicago 5.5 h vs 8.5 h study,
+  ghrelin / leptin, growth hormone in deep sleep, CDC seven hours); 014 `014_neellu thakkuvaithe kovvu karagadu`
+  (water and fat burn: lipolysis needs a water molecule at every step, blood volume, ACSM two per cent).
+- Four finals PASS + Zumba end card: 185.1 / 111.5 s (013) and 189.3 / 102.1 s (014). Thumbnails, metadata.json,
+  upload_texts (4 files each) and the sheet row (H = VIDEO GENERATED) are done; desc_check PASS on all four.
+- New kits, nothing reused: 013 `bluehour_kit` (BH, night indigo + moonlight, Instrument Serif / Anek Telugu / Caveat,
+  moon-arc hours, ghrelin-leptin columns, fat-muscle share bar, crescent subscribe); 014 `caustic_kit` (CT, light aqua
+  + coral, Syne / Ramabhadra / Chakra Petch, caustic water light, droplet chain, narrowing blood tube, glass subscribe).
+- Identity: 013 3% vs 010-012; 014 8% vs 013, 3-6% vs 011-012 (limit 10%).
+- One Kaggle batch of 65 prompts for both, then 7 redos (bare chest, blue-blob muscle, pregnancy-read pose,
+  a duplicate, an empty street). 013 L10 / S06 still read as a pregnancy pose, so the long video uses L03 there.
+- Kit fixes after the frame check: a dim layer over images in the night kit (light medical illustrations blew out),
+  a white glow behind headings in the water kit. Hook beats must be written as `T(x)`, or precheck does not count them.
 
 ## Zumba 011 + 012 (2026-12-17) - DONE
 - 011 `011_జుంబా కేలరీల లెక్క MET` (MET arithmetic, 60 kg ~440 / 80 kg ~600 kcal, sweat is cooling water),
