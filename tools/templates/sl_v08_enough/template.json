@@ -1,0 +1,13 @@
+{
+ "name": "sl_v08_enough",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Zumba 013; reuse only when the user asks",
+  "kit": "bluehour_kit"
+ },
+ "description": "is Zumba alone enough?"
+}

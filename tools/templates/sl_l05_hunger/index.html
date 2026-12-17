@@ -1,0 +1,22 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head><body>
+<!-- sl_l05_hunger (Zumba 013): reason one: ghrelin up, leptin down, cravings all day -->
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="bh.js"></script>
+<script>
+  const T = (x) => Math.max(0, x - 64.01), REST = 3.0, G = BH;
+
+  G.title("Why does this happen?", "ఎందుకు ఇలా జరుగుతుంది?", REST);
+  G.shot("L10", T(67.12), T(72.2), "rise");
+  G.head("reason one", "The *hunger* hormones", "మొదటి కారణం ఆకలి హార్మోన్లు", T(68.9), T(72.1), "l", 7.8);
+  G.shot("L11", T(72.23), T(82.8), "beam");
+  G.head("ghrelin", "The stomach says *eat more*", "కడుపు: ఇంకా తిను", T(75.1), T(79.1), "l", 7);
+  G.hormones(T(75.4), T(89.3), .9, .25);
+  G.head("signal", "Straight to the *brain*", "నేరుగా బ్రెయిన్‌కి సిగ్నల్", T(79.4), T(82.7), "r", 7);
+  G.shot("L13", T(82.85), T(89.4), "blinds");
+  G.head("leptin", "The *full* signal goes quiet", "కడుపు నిండింది అనే సిగ్నల్ తగ్గుతుంది", T(83.2), T(89.3), "l", 6.6);
+  G.shot("L12", T(89.4), T(97.7), "rise"); G.night(T(89.4), T(97.7), .7, .28, .50);
+  G.head("all day", "Sweet and *oily* pull harder", "తీపి, నూనె ఫుడ్ వైపు మనసు లాగుతుంది", T(89.8), T(94), "l", 6.6);
+  G.tag("research says", T(91.6), T(93.9), .07, .84);
+  G.head("", "Hunger all *day*", "రోజంతా ఆకలి", T(94.2), T(97.7), "r", 7.6);
+
+  G.done();
+</script></body></html>

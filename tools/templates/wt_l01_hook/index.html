@@ -1,0 +1,18 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head><body>
+<!-- wt_l01_hook (Zumba 014): hook: less water, slower fat burn, two per cent is enough -->
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="ct.js"></script>
+<script>
+  const T = (x) => Math.max(0, x - 0), REST = 0, G = CT;
+
+  G.pic("L12", 0, T(3.7), "tide"); G.water(0, T(15.5));
+  G.head("Less *water*", "నీళ్లు తక్కువైతే", .15, T(3.6), "l", 8.4);
+  G.pic("L03", T(3.76), T(7.4), "ripple", .46, .48);
+  G.head("Fat burn runs *slow*", "కొవ్వు కరిగే ప్రక్రియ నెమ్మదిస్తుంది", T(4), T(7.4), "l", 7.4);
+  G.chain(T(4.3), T(15.5));
+  G.pic("L11", T(7.46), T(15.5), "slip");
+  G.head("Just *2%* down", "కేవలం రెండు శాతం తగ్గినా", T(7.7), T(10.4), "l", 8);
+  G.head("And the class *fades*", "జుంబా సామర్థ్యం పడిపోతుంది", T(10.5), T(15.5), "r", 7.4);
+  G.column(T(8.1), T(15.5), 1, .98);
+
+  G.done();
+</script></body></html>

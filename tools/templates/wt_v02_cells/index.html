@@ -1,0 +1,17 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head><body>
+<!-- wt_v02_cells (Zumba 014): droplets, lipolysis, no water no energy -->
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="ct.js"></script>
+<script>
+  const T = (x) => Math.max(0, x - 7.3), REST = 2.5, G = CT;
+
+  G.title("Inside the fat cell", "కొవ్వు కణం లోపల", REST);
+  G.pic("S03", T(7.12), T(13.5), "ripple", .50, .50);
+  G.head("Fat sits as *droplets*", "కొవ్వు బిందువులుగా ఉంటుంది", T(9.9), T(13.4), "c", 7);
+  G.chain(T(10.2), T(23.2));
+  G.pic("S02", T(13.55), T(19.5), "tide");
+  G.head("*Lipolysis* uses water at every step", "ప్రతి అడుగులోనూ నీరు", T(13.9), T(19.4), "c", 6.2);
+  G.pic("S10", T(19.51), T(23.2), "slip");
+  G.head("No water, no *energy*", "నీళ్లు లేకుండా మారదు", T(19.8), T(23.1), "c", 7.2);
+
+  G.done();
+</script></body></html>

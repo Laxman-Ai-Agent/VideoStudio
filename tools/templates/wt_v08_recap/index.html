@@ -1,0 +1,15 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head><body>
+<!-- wt_v08_recap (Zumba 014): a stopped workout burns nothing -->
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="ct.js"></script>
+<script>
+  const T = (x) => Math.max(0, x - 77.02), REST = 2.0, G = CT;
+
+  G.title("In short", "సింపుల్‌గా", REST);
+  G.pic("S03", T(79.26), T(83.9), "ripple", .50, .50);
+  G.head("A stopped workout burns *nothing*", "ఆగిన వర్కౌట్ కొవ్వును కరిగించదు", T(79.5), T(83.8), "c", 6.2);
+  G.chain(T(79.7), T(91));
+  G.pic("S01", T(83.92), T(91), "tide");
+  G.head("Enough water, full *workout*", "సరిపడా నీళ్లు, పూర్తి వర్కౌట్", T(84.7), T(90.9), "c", 6.6);
+
+  G.done();
+</script></body></html>

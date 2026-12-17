@@ -1,0 +1,19 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head><body>
+<!-- sl_l01_awake (Zumba 013): hook: diet and Zumba right, sleep short, the scale lies -->
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="bh.js"></script>
+<script>
+  const T = (x) => Math.max(0, x - 0), REST = 0, G = BH;
+
+  G.shot("L02", 0, T(2.3), "beam");
+  G.head("night one", "Zumba done *right*", "జుంబా సరిగ్గా చేస్తున్నారు", .15, T(2.3), "l", 8);
+  G.shot("L03", T(2.32), T(5.5), "blinds");
+  G.head("", "Food done *right*", "ఆహారం కూడా సరిగ్గా", T(2.5), T(5.5), "l", 8);
+  G.shot("L01", T(5.55), T(9), "rise"); G.night(T(5.55), T(17.5), .5, .80, .74);
+  G.head("but the night", "Sleep stays *short*", "కానీ నిద్ర మాత్రం తక్కువ", T(5.8), T(9), "r", 7.6);
+  G.shot("L04", T(9.05), T(17.5), "full");
+  G.head("", "The scale can *lie*", "కాంటా చెప్పేది నిజం కాకపోవచ్చు", T(9.3), T(12.4), "l", 8.2);
+  G.shares(T(10.4), T(17.5), .45);
+  G.tag("not all of it is fat", T(12.6), T(17.5), .07, .84);
+
+  G.done();
+</script></body></html>

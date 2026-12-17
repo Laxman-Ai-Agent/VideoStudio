@@ -1,0 +1,21 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head><body>
+<!-- wt_l08_stop (Zumba 014): why the class stops early: slower steps, no sweat, heat -->
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="ct.js"></script>
+<script>
+  const T = (x) => Math.max(0, x - 123.9), REST = 2.5, G = CT;
+
+  G.title("Why the class stops", "క్లాస్ ఎందుకు ఆగిపోతుంది", REST);
+  G.pic("L10", T(126.51), T(133.1), "tide");
+  G.head("Tired legs, *slower* steps", "నీరసం, స్టెప్స్ వేగం తగ్గుతుంది", T(126.8), T(133), "l", 7);
+  G.pic("L11", T(133.14), T(136.1), "slip");
+  G.head("Slower steps burn *less*", "వేగం తగ్గితే ఎనర్జీ తక్కువ", T(133.4), T(136), "l", 7.2);
+  G.pic("L07", T(136.14), T(139.5), "ripple", .48, .44);
+  G.head("Sweat stops *cooling* you", "చెమట సరిగ్గా రాదు", T(136.4), T(139.4), "l", 7.2);
+  G.heat(T(136.5), T(149.3), .25, .95);
+  G.pic("L08", T(139.6), T(146.7), "tide");
+  G.head("Like a *midday* street", "ఎండాకాలం మధ్యాహ్నం లాగా", T(139.9), T(146.6), "l", 7.2);
+  G.pic("L21", T(146.73), T(149.3), "full");
+  G.head("So you stop *early*", "వర్కౌట్ ముందే ఆపేయాల్సి వస్తుంది", T(147), T(149.3), "r", 7);
+
+  G.done();
+</script></body></html>

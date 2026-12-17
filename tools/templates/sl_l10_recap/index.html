@@ -1,0 +1,20 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head><body>
+<!-- sl_l10_recap (Zumba 013): recap: hormones, repair, and the fat share -->
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="bh.js"></script>
+<script>
+  const T = (x) => Math.max(0, x - 150.6), REST = 3.0, G = BH;
+
+  G.title("In short", "ఒకసారి సింపుల్‌గా", REST);
+  G.shot("L01", T(153.8), T(159.4), "full"); G.night(T(153.8), T(172.2), .4, .80, .74);
+  G.head("one", "Ghrelin *up*, leptin down", "గ్రెలిన్ పెరిగి, లెప్టిన్ తగ్గుతుంది", T(155.5), T(159.3), "l", 6.8);
+  G.hormones(T(155.6), T(163.3), .9, .25);
+  G.shot("L14", T(159.46), T(165.3), "blinds");
+  G.head("two", "Less growth hormone, less *repair*", "గ్రోత్ హార్మోన్ తగ్గితే రిపేర్ తగ్గుతుంది", T(159.8), T(165.2), "l", 6.2);
+  G.deep(T(160.1), T(165.3), .70, .6);
+  G.shot("L04", T(165.33), T(172.2), "rise");
+  G.head("three", "Less of it is *fat*", "కరిగే కొవ్వు వాటా తగ్గుతుంది", T(165.6), T(168.3), "l", 7);
+  G.shares(T(165.8), T(172.2), .45);
+  G.head("", "Sleep is part of the *workout*", "నిద్ర కూడా వర్కౌట్ లాంటి భాగమే", T(168.4), T(172.2), "c", 6.8);
+
+  G.done();
+</script></body></html>

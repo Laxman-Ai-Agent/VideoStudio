@@ -1,0 +1,17 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head><body>
+<!-- sl_l04_result (Zumba 013): same weight lost, 55% less fat, 60% more muscle -->
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="bh.js"></script>
+<script>
+  const T = (x) => Math.max(0, x - 48.05), REST = 0, G = BH;
+
+  G.shot("L04", T(48.05), T(52.2), "full");
+  G.head("surprise", "Weight fell the *same*", "బరువు దాదాపు ఒకేలా తగ్గింది", T(48.4), T(52.1), "l", 7.4);
+  G.shot("L09", T(52.23), T(56.9), "beam");
+  G.head("but", "*55%* less fat burned", "కరిగిన కొవ్వు 55 శాతం తక్కువ", T(52.5), T(56.8), "l", 7.6);
+  G.shares(T(52.9), T(64), .45);
+  G.tag("same scale, different loss", T(57.3), T(59.9), .07, .84);
+  G.shot("L08", T(56.94), T(64), "blinds");
+  G.head("and", "*60%* more muscle gone", "కండరాల నష్టం 60 శాతం ఎక్కువ", T(60.1), T(64), "r", 7.2);
+
+  G.done();
+</script></body></html>

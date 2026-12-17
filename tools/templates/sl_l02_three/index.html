@@ -1,0 +1,18 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head><body>
+<!-- sl_l02_three (Zumba 013): the three questions and where the answers come from -->
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="bh.js"></script>
+<script>
+  const T = (x) => Math.max(0, x - 14.34), REST = 3.0, G = BH;
+
+  G.title("Three questions", "మూడు ప్రశ్నలు", REST);
+  G.shot("L20", T(17.57), T(22.6), "beam"); G.night(T(17.57), T(33.5), .4, .22, .30);
+  G.head("question one", "Sleep and *fat*", "నిద్రకీ కొవ్వుకీ సంబంధం ఏంటి?", T(17.9), T(20.6), "l", 8);
+  G.head("question two", "Hunger *hormones*", "ఆకలి హార్మోన్లలో ఏం మారుతుంది?", T(20.7), T(22.5), "l", 8);
+  G.shot("L19", T(22.67), T(26.3), "blinds");
+  G.head("question three", "How many *hours?*", "ఎన్ని గంటల నిద్ర కావాలి?", T(22.9), T(26.2), "l", 8);
+  G.hours(T(23.2), T(33.5), 0, 7);
+  G.shot("L05", T(26.35), T(33.5), "rise");
+  G.head("", "*CDC* numbers, one big study", "సి. డి. సి. నంబర్లు, ఒక పెద్ద స్టడీ", T(26.6), T(33.5), "l", 6.6);
+
+  G.done();
+</script></body></html>

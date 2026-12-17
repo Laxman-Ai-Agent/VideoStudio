@@ -1,0 +1,22 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head><body>
+<!-- wt_l06_twopercent (Zumba 014): what two per cent really is: about 1.2 kg for 60 kg -->
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="ct.js"></script>
+<script>
+  const T = (x) => Math.max(0, x - 83.33), REST = 0, G = CT;
+
+  G.pic("L20", T(83.33), T(90.8), "tide"); G.water(T(83.33), T(114.5), .7);
+  G.head("How much is *2%?*", "ఆ రెండు శాతం అంటే ఎంత?", T(83.6), T(85.1), "l", 7.6);
+  G.head("*2%* of body weight", "బాడీ బరువులో రెండు శాతం", T(88.3), T(90.8), "c", 8.6);
+  G.pic("L11", T(90.87), T(97.6), "ripple", .50, .46);
+  G.head("*Aerobic* power drops", "ఏరోబిక్ సామర్థ్యం పడిపోతుంది", T(91.2), T(97.4), "l", 7.2);
+  G.column(T(91.6), T(114.5), 1, .98);
+  G.pic("L13", T(97.7), T(102.6), "slip");
+  G.head("Aerobic: breathe faster, keep *moving*", "ఊపిరి వేగం పెరిగేలా ఎక్కువసేపు కదలడం", T(98), T(102.5), "l", 6);
+  G.pic("L09", T(102.66), T(108.4), "tide");
+  G.head("60 kg: about *1.2 kg* of water", "అరవై కిలోలకు సుమారు 1.2 కిలోలు", T(103), T(108.3), "l", 6.4);
+  G.chip("that is all it takes", T(105.1), T(108.4), .07, .84);
+  G.pic("L01", T(108.44), T(114.5), "full");
+  G.head("Small amount, real *effect*", "చిన్న మొత్తమే, కానీ ఎఫెక్ట్ పెద్దది", T(108.8), T(114.5), "r", 6.6);
+
+  G.done();
+</script></body></html>

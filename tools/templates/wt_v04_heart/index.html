@@ -1,0 +1,14 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head><body>
+<!-- wt_v04_heart (Zumba 014): less blood volume, faster heart -->
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="ct.js"></script>
+<script>
+  const T = (x) => Math.max(0, x - 27.15), REST = 2.5, G = CT;
+
+  G.title("Blood and heart", "రక్తం, గుండె", REST);
+  G.pic("S05", T(29.81), T(32.6), "slip");
+  G.head("Less water, less *blood*", "నీళ్లు తగ్గితే బ్లడ్ తగ్గుతుంది", T(30.1), T(32.5), "c", 6.8);
+  G.pic("S07", T(32.67), T(36.8), "tide");
+  G.head("The heart beats *faster*", "హార్ట్ వేగంగా కొట్టుకుంటుంది", T(32.9), T(36.7), "c", 7);
+
+  G.done();
+</script></body></html>

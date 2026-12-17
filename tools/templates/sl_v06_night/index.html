@@ -1,0 +1,15 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head><body>
+<!-- sl_v06_night (Zumba 013): reels late, class early, repair in deep sleep -->
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="bh.js"></script>
+<script>
+  const T = (x) => Math.max(0, x - 65.37), REST = 2.0, G = BH;
+
+  G.title("A familiar night", "మనకి తెలిసిన రాత్రి", REST);
+  G.shot("S01", T(67.5), T(74.1), "beam"); G.night(T(67.5), T(74.1), .35, .25, .35);
+  G.head("late", "*Reels* late, class early", "రాత్రి రీల్స్, పొద్దున్నే క్లాస్", T(67.8), T(74), "c", 6.8);
+  G.shot("S08", T(74.13), T(79.9), "rise");
+  G.head("deep sleep", "Muscle repair happens *here*", "కండరాల రిపేర్ గాఢ నిద్రలోనే", T(74.4), T(79.8), "c", 6.6);
+  G.deep(T(75), T(79.9));
+
+  G.done();
+</script></body></html>

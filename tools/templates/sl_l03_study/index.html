@@ -1,0 +1,18 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head><body>
+<!-- sl_l03_study (Zumba 013): the Chicago sleep study: same diet, 5.5 h against 8.5 h -->
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="bh.js"></script>
+<script>
+  const T = (x) => Math.max(0, x - 29.96), REST = 3.5, G = BH;
+
+  G.title("The study", "ఆ పరిశోధన", REST);
+  G.shot("L06", T(33.64), T(38.2), "beam");
+  G.head("chicago", "A university *sleep lab*", "చికాగో యూనివర్సిటీలో", T(34), T(38.1), "l", 7.2);
+  G.shot("L07", T(38.24), T(43.5), "blinds");
+  G.head("nih funded", "Everyone ate the *same*", "అందరికీ ఒకే రకమైన ఆహారం", T(38.6), T(43.4), "l", 7.2);
+  G.tag("one low-calorie diet", T(40.7), T(43.4), .07, .84);
+  G.shot("L05", T(43.53), T(48), "rise");
+  G.head("", "*5.5* hours, or *8.5*", "ఐదున్నర గంటలు, ఎనిమిదిన్నర గంటలు", T(43.8), T(47.9), "l", 6.8);
+  G.hours(T(44), T(48), 5.5, 8.5);
+
+  G.done();
+</script></body></html>

@@ -1,0 +1,12 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head><body>
+<!-- wt_v03_travel (Zumba 014): the pieces travel to the muscles -->
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="ct.js"></script>
+<script>
+  const T = (x) => Math.max(0, x - 23.29), REST = 0, G = CT;
+
+  G.pic("S04", T(23.29), T(29.7), "ripple", .50, .50);
+  G.head("The pieces travel to *muscle*", "ముక్కలు మజిల్స్ దగ్గరికి", T(23.6), T(27.1), "c", 6.6);
+  G.tube(T(23.8), T(36.8), 1, .55);
+
+  G.done();
+</script></body></html>

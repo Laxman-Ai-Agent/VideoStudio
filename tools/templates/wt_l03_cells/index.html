@@ -1,0 +1,18 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head><body>
+<!-- wt_l03_cells (Zumba 014): inside the fat cell: droplets and lipolysis -->
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="ct.js"></script>
+<script>
+  const T = (x) => Math.max(0, x - 29.95), REST = 3.5, G = CT;
+
+  G.title("Inside the fat cell", "కొవ్వు కణం లోపల", REST);
+  G.pic("L03", T(33.64), T(40.5), "ripple", .50, .50);
+  G.head("Fat sits as *droplets*", "కొవ్వు చిన్న బిందువులుగా ఉంటుంది", T(34), T(40.4), "l", 7.2);
+  G.chain(T(36.7), T(48.6));
+  G.pic("L04", T(40.6), T(45.4), "tide");
+  G.head("Breaking it up is *lipolysis*", "ఆ పనినే లైపోలిసిస్ అంటారు", T(40.9), T(45.3), "l", 6.8);
+  G.chip("lipolysis", T(42.7), T(45.4), .07, .82);
+  G.pic("L15", T(45.47), T(48.6), "slip");
+  G.head("Stored fat into *energy pieces*", "నిల్వ కొవ్వు ఎనర్జీ ముక్కలుగా", T(45.7), T(48.6), "r", 6.6);
+
+  G.done();
+</script></body></html>
