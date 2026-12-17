@@ -5,7 +5,9 @@
   const T = (x) => Math.max(0, x - 0), REST = 0, G = BH;
 
   G.shot("S02", 0, T(2.2), "beam");
-  G.head("", "Zumba done *right*", "జుంబా కరెక్ట్", .15, T(2.2), "c", 7.2);
+  G.head("", "Zumba done *right*", "జుంబా కరెక్ట్", T(0.15), T(2.2), "c", 7.2);
+  G.tag("week after week", T(0.8), T(2.2), .14, .62);
+  G.shares(T(1.5), T(2.2), 1);
   G.shot("S03", T(2.25), T(5.2), "blinds");
   G.head("", "Diet done *right*", "డైట్ కూడా కరెక్ట్", T(2.45), T(5.2), "c", 7.2);
   G.shot("S01", T(5.22), T(9.4), "rise"); G.night(T(5.22), T(18.1), .5, .72, .30);

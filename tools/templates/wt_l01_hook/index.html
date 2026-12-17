@@ -5,7 +5,9 @@
   const T = (x) => Math.max(0, x - 0), REST = 0, G = CT;
 
   G.pic("L12", 0, T(3.7), "tide"); G.water(0, T(15.5));
-  G.head("Less *water*", "నీళ్లు తక్కువైతే", .15, T(3.6), "l", 8.4);
+  G.head("Less *water*", "నీళ్లు తక్కువైతే", T(0.15), T(3.6), "l", 8.4);
+  G.chip("one small drop", T(0.8), T(3.6), .07, .66);
+  G.ring(T(1.5), T(2.6), .22, .40);
   G.pic("L03", T(3.76), T(7.4), "ripple", .46, .48);
   G.head("Fat burn runs *slow*", "కొవ్వు కరిగే ప్రక్రియ నెమ్మదిస్తుంది", T(4), T(7.4), "l", 7.4);
   G.chain(T(4.3), T(15.5));

@@ -43,6 +43,9 @@
     const box = el("ph"), img = new Image(), url = (S.images || [])[(S.params.names || []).indexOf(key)];
     if (url) { img.src = url; img.decoding = "sync"; }
     box.appendChild(img); box.style.zIndex = 2;
+    const veil = document.createElement("div");   // a layer, never a filter: keeps light illustrations in the night
+    veil.style.cssText = `position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,18,34,.46),rgba(12,18,34,.22) 45%,rgba(12,18,34,.52))`;
+    box.appendChild(veil);
     line.set(box, { visibility: "visible" }, from);
     if (mode === "beam") {
       line.fromTo(box, { clipPath: "polygon(-30% 0,-10% 0,-30% 100%,-50% 100%)" },
