@@ -6,16 +6,17 @@ metadata, sheet. Health Decode finals up to 31, Dark World up to 22. Per-project
 (read only the project you need, `grep -n`), `docs/CHANGELOG.md`, git log. Commands: `docs/COMMANDS.md`.
 
 
-## Zumba 009 + 010 (2026-12-17) - previews pass, FINALS STILL TO RUN
-- Projects: `projects/Zumba Fitness/009_...` (pelvic floor after delivery) and `010_...` (heart stamina). Both formats set up,
-  narration aligned, documentary pauses in, own music, written sequences (kits `ground_kit/gf.js`, `sunarc_kit/sa.js`).
-- `studio.cmd theme`: both are **0% alike** every earlier video (the user's new bar, memory `identity-limit-10`).
-- 86 Kaggle stills + 2 redo rounds: the anatomy frames are now clothed (sports bra + leggings), no frame around the heart.
-- Previews: 009 16:9 PASS, 010 16:9 + 9:16 PASS. 009 9:16 failed the true-peak check twice (1.5 then 2.4 dBTP);
-  its music was restored to full level and the trailing click/bell cues dropped, re-mix running when the session ended.
-- NEXT: `studio.py run <project>/<fmt> --final` for all four, then `tools/append.py "<final>" <fmt>` (Zumba end card),
-  thumbnails + `tools/batch.py finish`, `studio.cmd sheet`, then `tools/sheet_status.py Zumba-Fitness 009 "VIDEO GENERATED"` (010 too).
-- Upload texts are already written and `desc_check` PASSes: `<fmt>/output/metadata.json` in both projects.
+## Zumba 009 + 010 (2026-12-17) - DONE
+- 009 `009_డెలివరీ తర్వాత Zumba` (pelvic floor after delivery), 010 heart stamina. Both formats: finals PASS, Zumba end card appended
+  (203.2 / 114.6 / 185.0 / 108.6 s), thumbnails, title-named mp4, channel folder, upload texts, sheet J-R, column H = VIDEO GENERATED.
+- Both are **0% alike** every earlier video; each has its own kit and its own Subscribe beat; no dead stretch over 5 s
+  outside the documentary pauses; 86 Kaggle stills, anatomy figures clothed.
+- **Long folder names break the FINAL render**: hyperframes' temp path hit ENAMETOOLONG under the full Telugu title
+  (previews were fine). 009's folder was shortened before its finals. Keep new project folders short.
+- 009 9:16 needed its music back at full level: lowering it made loudnorm add gain and the true peak rose. The trailing
+  click/bell cues were dropped there (the end card closes it).
+- `metadata.json` `thumbnail_text` must be a LIST of {main, sub, highlight, visual}, not a string, or `batch finish`
+  cannot write the sheet.
 
 ## Zumba end card + sound library (2026-12-17)
 - `tools/templates/zumba_endcard/`: `build.py` makes `card_*.png` and `end_16x9.mp4` / `end_9x16.mp4` (4.6 s, the channel's own
