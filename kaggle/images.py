@@ -13,10 +13,13 @@ import hashlib
 import json
 import re
 import shutil
+import sys
 import time
 from pathlib import Path
 
 from run import NOTE, USER, WORK, find_project, kg, wait
+
+sys.stdout.reconfigure(encoding="utf-8", errors="replace")  # project paths are Telugu; the console is cp1252
 
 HERE = Path(__file__).resolve().parent
 KERNEL = f"{USER}/videostudio-images"

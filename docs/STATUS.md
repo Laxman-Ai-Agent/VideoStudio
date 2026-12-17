@@ -18,6 +18,16 @@ metadata, sheet. Health Decode finals up to 31, Dark World up to 22. Per-project
   slide + still + slide/cut; 012 dark plum kitchen, Shrikhand / NTR / Permanent Marker, pop + push + dip/flash),
   both kits written fresh and checked in a browser, and **one Kaggle batch of 81 stills for both**
   (`kaggle/.work/zumba_011_012.json`, 41 + 40, `img_qc lint` clean) -> each project's `assets/ai`.
+- Image QC done: auto QC 0/81, but reading the sheets found 11 to redo - bare thighs / briefs in four dance shots,
+  shirtless men at the wedding pandal, a European man where the cast is South Indian (012 L04 / L20 / L24), a pair of
+  skinless legs instead of one thigh, and parathas instead of idli. Prompts rewritten (full leggings, sarees and full
+  shirts, "South Indian ... brown skin", "a cross-section of one human thigh", "three steamed rice idlis") and
+  `zumba_011_012_redo.json` pushed: 11/11 back and clean. Both projects now hold every still (41 + 40).
+- Own music written for each (`<project>/scripts/make_music.py`, run after the transcript): 011 a measuring bench
+  (woodblock tick, marimba, bowed drone, glass counter in the pauses, C mixolydian 96 BPM), 012 one lamp before dawn
+  (felt piano, a pad made of filtered noise, rice shaker, round bass, Eb major 72 BPM). Both smoke-tested.
+- `kaggle/images.py` now writes utf-8 to the console: the last line crashed on a Telugu project path (images were
+  already written, so only the report was lost).
 - Kits: `tools/templates/meterbench_kit/mb.js` (prefix mb1_: measuring-rule photo reveals, coral calorie bar, counting
   number, two weight columns, scale needle springing back, sweat drops turning to vapour, own Subscribe with calipers)
   and `tools/templates/lampkitchen_kit/lk.js` (prefix lk2_: lamp-pool photo opens, green glycogen gauge, clock dial
