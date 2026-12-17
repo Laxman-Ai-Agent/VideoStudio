@@ -109,7 +109,41 @@
   // round permission seal
   const seal = (top, te, a, b, x, y) => { const n = div("tag", `<b>${top}</b>`); void te; Object.assign(n.style, { left: x * W + "px", top: y * H + "px", background: clay, border: `${u * .7}px double #fffaf2`, padding: `${u * 2.6}px ${u * 3.6}px` }); show(n, a, b);
     reel.fromTo(n, { opacity: 0, scale: 1.9, rotation: -16 }, { opacity: 1, scale: 1, rotation: -7, duration: .5, ease: "power4.out" }, a); return n; };
-  const subscribe = (t) => window.WKSub && WKSub(stage, reel, t, { name: "Blaze Beats Zumba", handle: "@blazebeatszumba", bg: false, y: tall ? .8 : .72, size: .85, k: .9, acc: clay });
+  // Subscribe, written for THIS video only (no shared pill): a paper slip rises off the floor line, a
+  // terracotta ink stamp thuds onto it, then a small gold bell beside it is tapped and rings.
+  const subscribe = (t) => {
+    const w = u * (tall ? 66 : 42), h = w * .30, x = W / 2 - w * .56, y = floor - h - u * (tall ? 16 : 11), s = u * (tall ? 5 : 3.8);
+    const slip = div("gsub", `<b>Blaze Beats Zumba</b><i>@blazebeatszumba</i>`);
+    Object.assign(slip.style, { position: "absolute", left: x + "px", top: y + "px", width: w + "px", height: h + "px",
+      background: "#fffdf8", boxShadow: `0 ${u * 1.4}px ${u * 3.4}px #5a3a1a33`, borderRadius: u * .8 + "px",
+      zIndex: 11, display: "flex", flexDirection: "column", justifyContent: "center", paddingLeft: u * 2.6 + "px", boxSizing: "border-box" });
+    slip.querySelector("b").style.cssText = `font-family:var(--font-hero);font-weight:600;color:${ink};font-size:${h * .25}px;line-height:1.1;width:${w * .55}px;white-space:nowrap`;
+    slip.querySelector("i").style.cssText = `font-style:normal;font-family:var(--font);color:${teal};font-size:${h * .18}px;margin-top:${u * .5}px;width:${w * .55}px;white-space:nowrap`;
+    show(slip, t);
+    reel.fromTo(slip, { y: u * 7, rotate: -3, opacity: 0 }, { y: 0, rotate: -1.4, opacity: 1, duration: .55, ease: "power3.out" }, t);
+    const st = div("gstamp", "SUBSCRIBE");
+    Object.assign(st.style, { position: "absolute", left: (x + w * .64) + "px", top: (y + h * .24) + "px", zIndex: 12, color: "#fffaf2",
+      background: clay, borderRadius: u * .6 + "px", padding: `${u * 1.1}px ${u * 2.2}px`, fontFamily: "var(--font-hero)",
+      fontWeight: 700, letterSpacing: ".06em", fontSize: h * .21 + "px", border: `${u * .35}px double #fffaf2` });
+    show(st, t + .45);
+    reel.fromTo(st, { scale: 2.8, rotate: -17, opacity: 0 }, { scale: 1, rotate: -5, opacity: 1, duration: .3, ease: "power4.in" }, t + .5)
+        .to(slip, { y: u * 1.1, duration: .08, yoyo: true, repeat: 1, ease: "power2.out" }, t + .8)
+        .fromTo(st, { scale: 1 }, { scale: .96, duration: .1, yoyo: true, repeat: 1 }, t + .8);
+    const bx = x + w + u * (tall ? 7 : 5.5), by = y + h * .5;
+    const dome = el("path", { d: `M ${bx - s} ${by + s * .5} a ${s} ${s} 0 0 1 ${2 * s} 0 z`, fill: gold, stroke: ink, "stroke-width": u * .3, "stroke-linejoin": "round" });
+    const lip = el("path", { d: `M ${bx - s * 1.15} ${by + s * .5} L ${bx + s * 1.15} ${by + s * .5}`, stroke: ink, "stroke-width": u * .45, "stroke-linecap": "round" });
+    const clap = el("circle", { cx: bx, cy: by + s * .95, r: s * .22, fill: ink });
+    const ring = [-1, 1].map(k => el("path", { d: `M ${bx + k * s * 1.5} ${by - s * .5} q ${k * s * .6} ${s * .5} 0 ${s}`, stroke: clay, "stroke-width": u * .4, fill: "none", "stroke-linecap": "round" }));
+    for (const n of [dome, lip, clap, ...ring]) reel.set(n, { opacity: 0 }, 0);
+    reel.to([dome, lip, clap], { opacity: 1, duration: .3 }, t + .95);
+    reel.fromTo([dome, lip, clap], { rotate: 0 }, { rotate: 14, duration: .13, svgOrigin: `${bx} ${by - s * .9}`, ease: "power2.out" }, t + 1.25)
+        .to([dome, lip, clap], { rotate: -11, duration: .18, svgOrigin: `${bx} ${by - s * .9}` }, t + 1.38)
+        .to([dome, lip, clap], { rotate: 7, duration: .16, svgOrigin: `${bx} ${by - s * .9}` }, t + 1.56)
+        .to([dome, lip, clap], { rotate: 0, duration: .22, ease: "power2.out", svgOrigin: `${bx} ${by - s * .9}` }, t + 1.72);
+    ring.forEach((n, i) => reel.fromTo(n, { opacity: 0, scale: .6, transformOrigin: `${bx}px ${by}px` }, { opacity: 1, scale: 1, duration: .22 }, t + 1.3 + i * .05)
+      .to(n, { opacity: 0, duration: .5 }, t + 1.8));
+    return slip;
+  };
 
   window.WK = { tl: reel, D, W, H };
   window.GF = { W, H, D, u, tall, reel, ground, print, move, say, note, tag, hops, glide, cross, gold, act, week, months, apart, jolt, stairs, seal, subscribe, done: () => finish(reel) };

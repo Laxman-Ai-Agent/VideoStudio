@@ -135,7 +135,47 @@
   }
   // the silent beat before a new topic
   function title(en, te, rest) { if (rest) words(en, te, .15, rest + .1, "c", V ? 10 : 11); }
-  function subscribe(t) { if (window.WKSub) window.WKSub(root, line, t, { name: "Blaze Beats Zumba", handle: "@blazebeatszumba", bg: false, y: V ? .72 : .66, size: .85, k: .9, acc: pal.coral }); }
+  // Subscribe, written for THIS video only (no shared pill): the pulse's own stroke draws an outline button,
+  // a coral charge sweeps across it as it is pressed, the word turns to SUBSCRIBED and a mint bell rings.
+  function subscribe(t) {
+    const w = unit * (V ? 74 : 46), h = unit * (V ? 12.5 : 10.5), x = VW / 2 - w / 2, y = VH * (V ? .72 : .66) - h / 2;
+    const box = block("sbtn", `<u></u><b>SUBSCRIBE</b><em>SUBSCRIBED</em>`);
+    Object.assign(box.style, { position: "absolute", left: x + "px", top: y + "px", width: w + "px", height: h + "px",
+      border: `${unit * .5}px solid ${pal.mint}`, borderRadius: h / 2 + "px", overflow: "hidden", zIndex: 15,
+      visibility: "hidden", display: "flex", alignItems: "center", justifyContent: "center", boxShadow: `0 0 ${unit * 3}px #0009` });
+    const [sweep, word, done2] = [box.querySelector("u"), box.querySelector("b"), box.querySelector("em")];
+    sweep.style.cssText = `position:absolute;left:0;top:0;height:100%;width:100%;background:${pal.coral};transform-origin:0 50%`;
+    const face = `position:relative;font-family:var(--font-hero);font-weight:800;letter-spacing:.08em;font-size:${h * .36}px`;
+    word.style.cssText = face + `;color:${pal.mint}`;
+    done2.style.cssText = face + `;color:${pal.bg};font-style:normal;position:absolute`;
+    const tag = block("shand"); tag.textContent = "@blazebeatszumba";
+    Object.assign(tag.style, { position: "absolute", left: x + "px", top: (y + h * 1.25) + "px", width: w + "px",
+      textAlign: "center", color: pal.mint, fontFamily: "var(--font)", fontSize: unit * (V ? 3.4 : 2.9) + "px", zIndex: 15, visibility: "hidden" });
+    visible(box, t, END); visible(tag, t + .5, END);
+    line.fromTo(box, { scaleX: .2, opacity: 0 }, { scaleX: 1, opacity: 1, duration: .45, ease: "power3.out" }, t);
+    line.set(done2, { opacity: 0 }, 0).set(sweep, { scaleX: 0 }, 0);
+    line.to(box, { scale: .93, duration: .12, ease: "power2.in" }, t + .95)       // the press
+        .to(sweep, { scaleX: 1, duration: .3, ease: "power2.out" }, t + 1.0)
+        .to(word, { opacity: 0, duration: .12 }, t + 1.1)
+        .to(done2, { opacity: 1, duration: .14 }, t + 1.2)
+        .to(box, { scale: 1, duration: .3, ease: "back.out(2.6)" }, t + 1.15)
+        .fromTo(tag, { y: unit * 2, opacity: 0 }, { y: 0, opacity: 1, duration: .4 }, t + .55);
+    // the bell: two arcs and a clapper, drawn on the kit's own canvas so it rings in the pulse's ink
+    const bx = (x + w + unit * (V ? 8 : 6.5)) , by = y + h / 2, r = unit * (V ? 5 : 4);
+    layers.push((now) => {
+      const a = fade(now, t + 1.1, END); if (a <= 0) return;
+      const k = Math.max(0, Math.min(1, (now - t - 1.3) / .9));
+      const sw = Math.sin(k * 22) * (1 - k) * .5;
+      pen.save(); pen.globalAlpha = a; pen.translate(bx, by - r); pen.rotate(sw); pen.translate(0, r);
+      pen.strokeStyle = pal.mint; pen.lineWidth = unit * .55; pen.lineCap = "round"; pen.lineJoin = "round";
+      pen.beginPath(); pen.arc(0, 0, r * .85, Math.PI, 0); pen.lineTo(r * 1.05, r * .45); pen.lineTo(-r * 1.05, r * .45); pen.closePath(); pen.stroke();
+      pen.beginPath(); pen.arc(0, r * .8, r * .22, 0, 7); pen.fillStyle = pal.coral; pen.fill();
+      pen.restore();
+      if (k > 0 && k < .9) { pen.save(); pen.globalAlpha = a * (1 - k) * .9; pen.strokeStyle = pal.coral; pen.lineWidth = unit * .4;
+        for (const s2 of [-1, 1]) { pen.beginPath(); pen.arc(bx, by, r * (1.7 + k * .8), s2 > 0 ? -.8 : 2.3, s2 > 0 ? .8 : 3.9); pen.stroke(); }
+        pen.restore(); }
+    });
+  }
   function done() {
     const clock = { t: 0 }, paint = () => { pen.clearRect(0, 0, VW, VH); for (const f of layers) f(clock.t); };
     line.fromTo(clock, { t: 0 }, { t: END, duration: END, ease: "none", onUpdate: paint }, 0); paint(); finish(line);
