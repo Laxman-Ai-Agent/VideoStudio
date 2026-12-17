@@ -1,0 +1,20 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head><body>
+<!-- sa9_l08_sleep (Zumba 010): evening movers: the CDC says regular activity brings better sleep -->
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="subscribe.js"></script><script src="sa.js"></script>
+<script>
+  const T = (x) => Math.max(0, x - 121.0), REST = 0, G = SA;
+
+  G.sun(0, G.D, .45, .95);
+  G.photo("L21", 0, T(124.8), "o"); G.shade("l", 0, G.D);
+  G.words("And the *evening?*", "సాయంత్రం చేసేవాళ్ళ సంగతేంటి?", .2, T(124.7), "l", 9);
+  G.photo("L22", T(124.85), T(129.6), "l");
+  G.words("Better *sleep*", "సి. డి. సి.: రాత్రి నిద్ర బాగా పడుతుంది", T(124.95), T(129.5), "l", 10);
+  G.photo("L23", T(129.65), T(131.45), "u");
+  G.words("Sleep *deep*", "రాత్రి హాయిగా నిద్ర", T(129.75), T(131.4), "l", 10);
+  G.pulse(T(129.65), T(131.5), { tired: .1, rate: .8 });
+  G.photo("L24", T(131.5), G.D, "l");
+  G.words("A *fresher* morning", "పొద్దున్నే నీరసం తగ్గిపోతుంది", T(131.6), G.D, "l", 8.5);
+  G.charge(T(131.6), G.D, .3, 1);
+
+  G.done();
+</script></body></html>

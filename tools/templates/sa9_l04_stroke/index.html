@@ -1,0 +1,19 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head><body>
+<!-- sa9_l04_stroke (Zumba 010): more blood with every beat, so a slower resting heart -->
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="subscribe.js"></script><script src="sa.js"></script>
+<script>
+  const T = (x) => Math.max(0, x - 51.15), REST = 0, G = SA;
+
+  G.photo("L10", 0, T(62.8), "o"); G.shade("l", 0, G.D);
+  G.words("More per *beat*", "ఒక్కసారి కొట్టుకున్నప్పుడే ఎక్కువ రక్తం", .2, T(55.7), "l", 9);
+  G.words("*Stroke* volume", "స్ట్రోక్ వాల్యూమ్", T(55.8), T(58.4), "l", 10);
+  G.words("Blood in *one* beat", "ఒక్క బీట్ లో గుండె పంపే రక్తం", T(58.5), T(62.7), "l", 8.5);
+  G.beats(.3, T(62.8), .7, .5, { rate: 1.1, push: 1.4 });
+  G.photo("L11", T(62.8), T(67.9), "l");
+  G.words("No need to *rush*", "అంత వేగంగా కొట్టుకోవాల్సిన అవసరం ఉండదు", T(63), T(67.8), "l", 8);
+  G.pulse(T(62.9), G.D, { tired: .7, calm: .05, rate: 1.3 });
+  G.photo("L12", T(67.9), G.D, "u");
+  G.words("A *calmer* resting heart", "రెస్ట్ లో హార్ట్ బీట్ చాలా నిదానంగా", T(68), G.D, "l", 8);
+
+  G.done();
+</script></body></html>

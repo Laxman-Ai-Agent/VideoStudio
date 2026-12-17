@@ -1,0 +1,20 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head><body>
+<!-- sa9_l07_alert (Zumba 010): moving raises noradrenaline and body warmth; sleepiness leaves -->
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="subscribe.js"></script><script src="sa.js"></script>
+<script>
+  const T = (x) => Math.max(0, x - 103.41), REST = 3.0, G = SA;
+
+  G.title("During *Zumba*", "జుంబా చేసేటప్పుడు ఏం జరుగుతుంది?", REST);
+  G.sun(T(106.6), G.D, .05, .3);
+  G.photo("L18", T(106.6), T(109.7), "u"); G.shade("l", T(106.6), G.D);
+  G.words("Start *moving*", "కదలడం మొదలవగానే", T(106.7), T(109.6), "l", 9.5);
+  G.photo("L19", T(109.7), T(115.7), "l");
+  G.words("*Noradrenaline* rises", "అలర్ట్ కెమికల్ పెరుగుతుంది", T(109.85), T(113.7), "l", 7);
+  G.words("A little *warmth*", "బాడీలో కొంచెం వేడి", T(113.85), T(115.6), "l", 9);
+  G.photo("L20", T(115.75), G.D, "u");
+  G.words("Wide *awake*", "నిద్రమత్తు వదిలి యాక్టివ్", T(115.85), G.D, "l", 11);
+  G.charge(T(115.9), G.D, .5, 1);
+  G.pulse(T(109.7), T(115.7), { tired: .5, calm: .7, rate: 1.9 });
+
+  G.done();
+</script></body></html>

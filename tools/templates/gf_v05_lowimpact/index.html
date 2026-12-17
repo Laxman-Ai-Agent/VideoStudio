@@ -1,0 +1,20 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head><body>
+<!-- gf_v05_lowimpact (Zumba 009): low-impact Zumba, one foot on the floor -->
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="subscribe.js"></script><script src="gf.js"></script>
+<script>
+  const T = (x) => Math.max(0, x - 58.17), REST = 2.0, G = GF;
+
+  G.act("Zumba? *Yes.*", "అసలు చేయకూడదా?", REST);
+  G.ground(REST);
+  G.print("S12", T(60.3), T(67.8), [.5, .52, .64], { from: "up" });
+  G.say("*Low* impact only", "లో ఇంపాక్ట్ జుంబా మాత్రమే", T(63.4), T(67.7), .5, .06, 7, { mid: true });
+  G.say("*Yes,* you can", "కచ్చితంగా చేయొచ్చు", T(60.4), T(63.3), .5, .06, 9, { mid: true });
+  G.glide(T(64.5), T(67.7), .08, .92);
+  G.print("S13", T(67.85), T(72.3), [.5, .52, .64], { from: "zoom" });
+  G.say("One foot *stays*", "ఒక కాలు ఎప్పుడూ నేల మీదే", T(68), T(72.2), .5, .06, 8, { mid: true });
+  G.glide(T(67.9), T(72.3), .08, .92);
+  G.print("S14", T(72.35), G.D, [.5, .54, .66], { from: "right" });
+  G.say("Heart *up,* joints *easy*", "ఒత్తిడి పడదు", T(72.5), G.D, .5, .06, 6.5, { mid: true });
+
+  G.done();
+</script></body></html>

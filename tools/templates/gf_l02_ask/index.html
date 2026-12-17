@@ -1,0 +1,22 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head><body>
+<!-- gf_l02_ask (Zumba 009): three questions, then the WHO numbers -->
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="subscribe.js"></script><script src="gf.js"></script>
+<script>
+  const T = (x) => Math.max(0, x - 19.55), REST = 0, G = GF;
+
+  G.ground(0);
+  const a = G.print("L08", .1, T(27.6), [.5, .45, .62], { from: "zoom" });
+  G.say("What *changes?*", "ఈ భాగాల్లో ఏం మారుతుంది?", .2, T(22.4), .5, .03, 7, { mid: true });
+  G.move(a, T(22.5), [.19, .5, .31], .8, -3);
+  const b = G.print("L18", T(22.6), T(27.6), [.5, .48, .31], { from: "up" });
+  G.say("Why is *jumping* a problem?", "ఎగిరి దూకితే ఎందుకు సమస్య?", T(22.7), T(24.4), .5, .03, 6.5, { mid: true });
+  G.print("L10", T(24.5), T(27.6), [.81, .5, .31], { from: "right", tilt: 3 });
+  G.say("What is *safe?*", "సేఫ్ గా ఏం చేయాలి?", T(24.6), T(26.5), .5, .03, 7, { mid: true });
+  G.glide(T(22.6), T(27.6), .1, .9, G.gold);
+  G.print("L09", T(27.6), G.D, [.66, .45, .6], { from: "right", tilt: 1 });
+  G.say("*WHO* numbers", "డబ్ల్యూ. హెచ్. ఓ. లెక్కలు", T(27.8), T(30.6), .04, .2, 9);
+  G.say("+ the *science*", "శరీరం లోపల జరిగే సైన్స్", T(30.7), G.D, .04, .2, 8.5);
+  G.note("listen till the end", T(31.6), G.D, .06, .56, 6);
+
+  G.done();
+</script></body></html>

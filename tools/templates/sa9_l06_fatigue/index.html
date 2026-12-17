@@ -1,0 +1,17 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head><body>
+<!-- sa9_l06_fatigue (Zumba 010): regular light to moderate movement lowers the feeling of tiredness -->
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="subscribe.js"></script><script src="sa.js"></script>
+<script>
+  const T = (x) => Math.max(0, x - 91.7), REST = 0, G = SA;
+
+  G.sun(0, G.D, .32, .4);
+  G.photo("L16", 0, T(96.5), "o"); G.shade("l", 0, G.D);
+  G.words("Move, yet *less* tired?", "కదిలితే అలసట ఎందుకు తగ్గుతుంది?", .2, T(96.4), "l", 8.5);
+  G.charge(.5, T(96.5), .4, .5);
+  G.photo("L17", T(96.5), G.D, "l");
+  G.words("Low to *moderate*", "తక్కువ నుంచి మీడియం లెవల్", T(96.6), T(99.9), "l", 8.5);
+  G.words("Fatigue *drops*", "నీరసం తగ్గుతుందని ఒక పెద్ద రివ్యూ", T(100), G.D, "l", 9.5);
+  G.charge(T(96.7), G.D, .2, .95);
+
+  G.done();
+</script></body></html>

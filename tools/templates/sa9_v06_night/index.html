@@ -1,0 +1,19 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head><body>
+<!-- sa9_v06_night (Zumba 010): evening: better sleep, and a morning without the drag -->
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="subscribe.js"></script><script src="sa.js"></script>
+<script>
+  const T = (x) => Math.max(0, x - 64.25), REST = 0, G = SA;
+
+  G.sun(0, G.D, .5, .95);
+  G.photo("S13", 0, T(66.6), "o"); G.shade("t", 0, G.D);
+  G.words("And the *evening?*", "సాయంత్రం చేసేవాళ్ళు?", .2, T(66.5), "t", 9);
+  G.photo("S14", T(66.65), T(73.5), "l");
+  G.words("Better *sleep*", "సి. డి. సి. చెబుతోంది", T(66.75), T(71.6), "t", 10);
+  G.words("Sleep *calm*", "రాత్రి ప్రశాంతంగా నిద్రపోతే", T(71.7), T(73.4), "t", 10);
+  G.pulse(T(66.7), T(73.5), { tired: .2, calm: 0, rate: .8, y: .84 });
+  G.photo("S15", T(73.55), G.D, "u");
+  G.words("A *fresh* morning", "పొద్దున్నే నీరసం అనే మాటే ఉండదు", T(73.65), G.D, "t", 8.5);
+  G.charge(T(73.7), G.D, .3, 1, .36, .68);
+
+  G.done();
+</script></body></html>

@@ -1,0 +1,13 @@
+{
+ "name": "sa9_v07_two",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Zumba 010; reuse only when the user asks",
+  "kit": "sunarc_kit"
+ },
+ "description": "two things: movement and sleep; strong heart, oxygen, sleep"
+}

@@ -1,0 +1,21 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head><body>
+<!-- sa9_l09_recap (Zumba 010): stamina = strong heart + oxygen-rich muscle + good sleep -->
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="subscribe.js"></script><script src="sa.js"></script>
+<script>
+  const T = (x) => Math.max(0, x - 134.8), REST = 3.0, G = SA;
+
+  G.title("Put it *together*", "ఒకసారి గుర్తుచేసుకుందాం", REST);
+  G.photo("L08", T(138.1), T(146.2), "u"); G.shade("l", T(138.1), T(152.5));
+  G.words("A *stronger* heart", "ఒక్కసారి కొట్టుకున్నప్పుడే ఎక్కువ రక్తం", T(140.8), T(146.1), "l", 8.5);
+  G.words("Regular *movement*", "రోజూ కదిలే అలవాటుతో", T(138.2), T(140.7), "l", 8.5);
+  G.beats(T(140.8), T(146.2), .5, .55, { rate: 1, push: 1.2 });
+  G.photo("L14", T(146.25), T(148.7), "l");
+  G.words("Oxygen *stored*", "కండరాల్లో ఆక్సిజన్ స్టోరేజ్", T(146.35), T(148.6), "l", 9);
+  G.photo("L23", T(148.75), T(152.7), "u");
+  G.words("Good *sleep*", "రాత్రి నిద్ర బాగా పడుతుంది", T(148.85), T(152.6), "l", 10);
+  G.photo("L25", T(152.75), G.D, "o"); G.shade("b", T(152.75), G.D);
+  G.words("Real *energy*", "బలమైన గుండె · ఆక్సిజన్ కండరాలు · మంచి నిద్ర", T(152.9), G.D, "t", 9);
+  G.label("Heart", T(153.1), G.D, .2, .78); G.label("Oxygen", T(154.4), G.D, .44, .78); G.label("Sleep", T(155.8), G.D, .7, .78);
+
+  G.done();
+</script></body></html>

@@ -1,0 +1,20 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head><body>
+<!-- sa9_v05_morning (Zumba 010): morning or evening? morning: alert signal, warmth, wide awake -->
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="subscribe.js"></script><script src="sa.js"></script>
+<script>
+  const T = (x) => Math.max(0, x - 50.8), REST = 0, G = SA;
+
+  G.title("*Morning* or evening?", "జుంబా ఎప్పుడు చేయాలి?", REST);
+  G.sun(T(50.9), G.D, .05, .3);
+  G.photo("S10", T(50.9), T(55.8), "u"); G.shade("t", T(50.9), G.D);
+  G.words("In the *morning*", "పొద్దున్నే జుంబా చేస్తే", T(54.35), T(55.8), "t", 10);
+  G.words("*Morning* or evening?", "పొద్దున్నే చేయాలా, సాయంత్రమా?", T(50.95), T(54.3), "t", 8);
+  G.photo("S11", T(55.85), T(61.1), "l");
+  G.words("*Alert* signal", "నోరాడ్రినలిన్ పెరుగుతుంది", T(55.95), T(58.9), "t", 9);
+  G.words("A little *warmth*", "బాడీలో కొంచెం వేడి", T(59.05), T(61), "t", 9);
+  G.photo("S12", T(61.15), G.D, "u");
+  G.words("Active all *day*", "నిద్ర మత్తు వదిలి", T(61.25), G.D, "t", 9);
+  G.charge(T(61.3), G.D, .4, 1, .36, .68);
+
+  G.done();
+</script></body></html>

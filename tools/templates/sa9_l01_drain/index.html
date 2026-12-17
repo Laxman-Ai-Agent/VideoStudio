@@ -1,0 +1,20 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head><body>
+<!-- sa9_l01_drain (Zumba 010): a short fast walk, heart pounding, drained by noon; what stamina means -->
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="subscribe.js"></script><script src="sa.js"></script>
+<script>
+  const T = (x) => Math.max(0, x - 0), REST = 0, G = SA;
+
+  G.photo("L01", 0, T(5.5), "o"); G.shade("l", 0, T(14.5));
+  G.sun(0, G.D, 0, .2);
+  G.words("Just a *short* walk", "బస్ స్టాప్ దాకా వేగంగా నడవగానే", .2, T(2.6), "l", 8);
+  G.words("Heart *racing*", "గుండె దడ మొదలై", T(2.7), T(5.5), "l", 10);
+  G.pulse(T(1), T(9), { tired: 1 });
+  G.photo("L02", T(5.5), T(8.9), "u");
+  G.words("Low *stamina?*", "స్టామినా తక్కువగా ఉందా?", T(5.7), T(8.9), "l", 9);
+  G.photo("L03", T(8.95), G.D, "l");
+  G.words("*Drained* by noon", "మధ్యాహ్నానికే నీరసం", T(9), T(10.4), "l", 9);
+  G.words("*Stamina*", "అలసిపోకుండా ఎక్కువసేపు పని చేసే సామర్థ్యం", T(10.5), G.D, "l", 12);
+  G.charge(T(9), G.D, .85, .15);
+
+  G.done();
+</script></body></html>

@@ -1,0 +1,19 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head><body>
+<!-- gf_v02_relaxin (Zumba 009): relaxin loosens the joints and stays for months -->
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="subscribe.js"></script><script src="gf.js"></script>
+<script>
+  const T = (x) => Math.max(0, x - 11.59), REST = 2.0, G = GF;
+
+  G.act("*Relaxin*", "రిలాక్సిన్ హార్మోన్", REST);
+  G.ground(REST);
+  G.print("S04", T(13.8), T(18.1), [.5, .54, .66], { from: "up" });
+  G.say("A *hormone* rises", "రిలాక్సిన్ ఎక్కువగా రిలీజ్", T(14), T(18), .5, .06, 7.5, { mid: true });
+  G.print("S05", T(18.15), T(23.7), [.5, .54, .66], { from: "zoom" });
+  G.say("Joints *loosen*", "నడుము కింది కీళ్లు వదులు", T(18.25), T(23.6), .5, .06, 8, { mid: true });
+  G.tag("For birth", "బేబీ బయటకు రావడానికి", T(19.2), T(23.6), .06, .8);
+  G.print("S06", T(23.75), G.D, [.5, .52, .64], { from: "left" });
+  G.say("For *months*", "కొన్ని నెలలు అలాగే", T(23.8), G.D, .5, .06, 9, { mid: true });
+  G.months(T(25.2), G.D, 6);
+
+  G.done();
+</script></body></html>

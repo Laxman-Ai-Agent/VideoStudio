@@ -1,0 +1,17 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head><body>
+<!-- sa9_v04_oxygen (Zumba 010): myoglobin stores oxygen in the muscle -->
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="subscribe.js"></script><script src="sa.js"></script>
+<script>
+  const T = (x) => Math.max(0, x - 37.2), REST = 0, G = SA;
+
+  G.photo("S08", 0, T(43.3), "o"); G.shade("t", 0, G.D);
+  G.words("One more *thing*", "ఇంకో విషయం", .15, T(38.4), "t", 9);
+  G.words("*Myoglobin* grows", "ఆక్సిజన్ దాచే ప్రోటీన్ పెరుగుతుంది", T(38.55), T(43.2), "t", 8.5);
+  G.beads(T(38.6), T(43.3), .5, .62, 48);
+  G.photo("S09", T(43.35), G.D, "l");
+  G.words("Small jobs, *easy*", "తొందరగా అలసిపోదు", T(43.45), T(48.9), "t", 9);
+  G.words("A *doubt?*", "మీకు ఒక డౌట్", T(49.05), G.D, "t", 11);
+  G.charge(T(43.5), G.D, .35, .9, .36, .68);
+
+  G.done();
+</script></body></html>

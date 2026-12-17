@@ -1,0 +1,19 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head><body>
+<!-- gf_l08_doctor (Zumba 009): doctor's permission first; longer after a caesarean -->
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="subscribe.js"></script><script src="gf.js"></script>
+<script>
+  const T = (x) => Math.max(0, x - 148.1), REST = 0, G = GF;
+
+  G.ground(0);
+  G.print("L26", .1, T(149.8), [.62, .43, .6], { from: "right" });
+  G.say("One more *thing*", "ఇంకో ఇంపార్టెంట్ విషయం", .2, T(149.7), .04, .24, 7);
+  G.print("L27", T(149.85), T(156.7), [.63, .43, .66], { from: "zoom" });
+  G.say("*Doctor* first", "డాక్టర్ పర్మిషన్ తీసుకున్నాకే", T(150), T(156.6), .03, .18, 8);
+  G.seal("ACOG", "అనుమతి తర్వాతే", T(152.6), T(156.7), .08, .52);
+  G.print("L28", T(156.75), G.D, [.35, .43, .6], { from: "left", tilt: -1 });
+  G.say("After a *caesarean*", "సిజేరియన్ అయిన వాళ్లకి", T(156.85), T(158.9), .68, .24, 6.5);
+  G.say("more *time*", "కోలుకోవడానికి ఇంకాస్త ఎక్కువ", T(159), G.D, .68, .24, 9);
+  G.months(T(157.2), G.D, 9);
+
+  G.done();
+</script></body></html>

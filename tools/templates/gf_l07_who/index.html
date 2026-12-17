@@ -1,0 +1,22 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head><body>
+<!-- gf_l07_who (Zumba 009): 150 minutes a week, built up slowly; what aerobic means -->
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="subscribe.js"></script><script src="gf.js"></script>
+<script>
+  const T = (x) => Math.max(0, x - 123.87), REST = 3.0, G = GF;
+
+  G.act("*150* minutes", "డబ్ల్యూ. హెచ్. ఓ. 2020", REST);
+  G.ground(REST);
+  G.print("L23", T(128.1), T(137.2), [.73, .34, .46], { from: "right", tilt: 2 });
+  G.say("*WHO* 2020", "డెలివరీ అయిన మహిళలకు", T(128.2), T(130.3), .04, .18, 9);
+  G.week(T(130.5), T(137.2));
+  G.say("Moderate *aerobic*", "మీడియం ఇంటెన్సిటీ ఎక్సర్ సైజ్", T(133.5), T(137.2), .03, .18, 6.5);
+  G.print("L24", T(137.3), T(141.9), [.66, .43, .6], { from: "up" });
+  G.say("Not *all at once*", "ఒక్కసారిగా కాదు", T(137.35), T(139.3), .03, .2, 7.5);
+  G.say("Build up *slowly*", "రోజురోజుకీ మెల్లిగా", T(139.4), T(141.8), .03, .2, 7.5);
+  G.stairs(T(139), T(141.9), .06, 5);
+  G.print("L25", T(142), G.D, [.36, .43, .62], { from: "zoom" });
+  G.say("*Aerobic*", "ఊపిరి కొంచెం పెరిగేలా, ఎక్కువసేపు కదలడం", T(142.1), G.D, .69, .24, 8.5);
+  G.glide(T(143.5), T(147.8), .06, .94);
+
+  G.done();
+</script></body></html>

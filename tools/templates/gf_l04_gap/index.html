@@ -1,0 +1,22 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head><body>
+<!-- gf_l04_gap (Zumba 009): the two tummy muscles move apart; very common -->
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="subscribe.js"></script><script src="gf.js"></script>
+<script>
+  const T = (x) => Math.max(0, x - 54.12), REST = 3.0, G = GF;
+
+  G.act("The tummy *gap*", "డయాస్టాసిస్ రెక్టై", REST);
+  G.ground(REST);
+  G.print("L15", T(57.35), T(60.9), [.34, .43, .6], { from: "left" });
+  G.say("Baby *grows*", "కడుపులో బేబీ పెరిగే కొద్దీ", T(58.4), T(60.8), .68, .28, 8);
+  G.print("L16", T(60.9), T(63.6), [.6, .43, .66], { from: "zoom" });
+  G.say("Two *muscles*", "పొట్ట మధ్యలో రెండు కండరాలు", T(61), T(63.5), .03, .24, 7);
+  G.print("L04", T(63.6), T(70), [.5, .46, .62], { from: "up" });
+  G.apart(T(63.8), T(70), .5, .46);
+  G.say("*Diastasis* Recti", "డయాస్టాసిస్ రెక్టై", T(63.75), T(66), .5, .02, 7.5, { mid: true });
+  G.tag("A small gap", "కండరాల మధ్య చిన్న గ్యాప్", T(66.2), T(69.9), .05, .28, [.47, .52]);
+  G.print("L17", T(70.05), G.D, [.64, .43, .64], { from: "right", tilt: 1 });
+  G.say("Very *common*", "చాలామందిలో కామన్", T(70.2), G.D, .03, .22, 8);
+  G.note("you are not alone", T(72), G.D, .05, .56, 6.5);
+
+  G.done();
+</script></body></html>

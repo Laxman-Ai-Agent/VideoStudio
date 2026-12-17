@@ -1,0 +1,13 @@
+{
+ "name": "gf_v03_muscles",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Zumba 009; reuse only when the user asks",
+  "kit": "ground_kit"
+ },
+ "description": "the tummy muscles part and the floor below is stretched"
+}

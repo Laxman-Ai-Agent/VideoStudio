@@ -1,5 +1,5 @@
 {
- "name": "gf_s_gap",
+ "name": "gf_l08_doctor",
  "version": 1,
  "engine": "hyperframes",
  "visual_types": [
@@ -9,5 +9,5 @@
   "code": "written for Zumba 009; reuse only when the user asks",
   "kit": "ground_kit"
  },
- "description": "placeholder: not designed yet"
+ "description": "doctor's permission first; longer after a caesarean"
 }

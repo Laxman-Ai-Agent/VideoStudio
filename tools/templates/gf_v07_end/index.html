@@ -1,0 +1,18 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head><body>
+<!-- gf_v07_end (Zumba 009): not speed, a slow grounded step; comment and follow -->
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="subscribe.js"></script><script src="gf.js"></script>
+<script>
+  const T = (x) => Math.max(0, x - 93.7), REST = 0, G = GF;
+
+  G.ground(0);
+  G.print("S12", .1, T(100.7), [.5, .52, .62], { from: "zoom" });
+  G.say("Not *speed*", "కావాల్సింది వేగం కాదు", .2, T(97.1), .5, .06, 10, { mid: true });
+  G.say("A *grounded* step", "నేల వదలని నెమ్మదైన కదలిక", T(97.2), T(100.6), .5, .06, 8, { mid: true });
+  G.glide(T(95.1), T(100.6), .08, .92);
+  const p = G.print("S18", T(100.75), G.D, [.5, .45, .56], { from: "up" });
+  G.say("Next *topic?*", "కామెంట్ లో రాయండి", T(100.85), T(103.9), .5, .05, 9, { mid: true });
+  G.say("*Follow* us", "మన పేజీని ఫాలో అవ్వండి", T(104), G.D, .5, .05, 9, { mid: true });
+  G.subscribe(T(103.2));
+
+  G.done();
+</script></body></html>

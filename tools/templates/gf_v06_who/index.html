@@ -1,0 +1,20 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head><body>
+<!-- gf_v06_who (Zumba 009): 150 minutes, doctor's permission, more rest after a caesarean -->
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="subscribe.js"></script><script src="gf.js"></script>
+<script>
+  const T = (x) => Math.max(0, x - 78.2), REST = 0, G = GF;
+
+  G.ground(0);
+  G.print("S15", .1, T(85.7), [.5, .42, .5], { from: "up" });
+  G.say("*WHO* says", "డబ్ల్యూ. హెచ్. ఓ. ప్రకారం", .15, T(79.4), .5, .06, 9, { mid: true });
+  G.week(T(79.5), T(85.7));
+  G.print("S16", T(85.8), T(89.3), [.5, .54, .66], { from: "right" });
+  G.say("*Doctor* first", "పర్మిషన్ తీసుకున్నాకే", T(85.9), T(89.2), .5, .06, 9, { mid: true });
+  G.seal("OK?", "డాక్టర్ అనుమతి", T(86.8), T(89.3), .08, .72);
+  G.print("S17", T(89.4), G.D, [.5, .52, .64], { from: "left" });
+  G.say("*Caesarean?*", "సిజేరియన్ అయినవాళ్లు", T(89.5), T(91.4), .5, .06, 9, { mid: true });
+  G.say("Rest *longer*", "ఇంకొంచెం ఎక్కువ రెస్ట్", T(91.5), G.D, .5, .06, 9, { mid: true });
+  G.months(T(90.2), G.D, 8);
+
+  G.done();
+</script></body></html>

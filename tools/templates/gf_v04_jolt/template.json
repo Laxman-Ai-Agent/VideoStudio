@@ -1,5 +1,5 @@
 {
- "name": "gf_l05_lowimpact",
+ "name": "gf_v04_jolt",
  "version": 1,
  "engine": "hyperframes",
  "visual_types": [
@@ -9,5 +9,5 @@
   "code": "written for Zumba 009; reuse only when the user asks",
   "kit": "ground_kit"
  },
- "description": "yes you can: low impact, one foot stays on the floor"
+ "description": "a jump lands right there; why elders protect the new mother"
 }

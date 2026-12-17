@@ -1,0 +1,21 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head><body>
+<!-- sa9_l03_muscle (Zumba 010): the heart is a muscle; the left chamber grows with regular movement -->
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="subscribe.js"></script><script src="sa.js"></script>
+<script>
+  const T = (x) => Math.max(0, x - 31.66), REST = 3.0, G = SA;
+
+  G.title("The *heart* is a muscle", "గుండె కూడా ఒక కండరమే", REST);
+  G.photo("L07", T(34.9), T(39.1), "u"); G.shade("l", T(34.9), G.D);
+  G.words("A *muscle*", "మన గుండె కూడా ఒక కండరమే", T(37.2), T(39.1), "l", 10);
+  G.words("Remember *this*", "ఒక ముఖ్య విషయం", T(35), T(37.1), "l", 9);
+  G.photo("L09", T(39.15), T(44.6), "l");
+  G.words("Move *daily*", "రోజూ కదులుతూ ఉంటే", T(39.3), T(41.3), "l", 10);
+  G.words("It grows *stronger*", "గుండె కూడా మెల్లిగా బలపడుతుంది", T(41.4), T(44.5), "l", 8.5);
+  G.pulse(T(39.2), T(44.6), { tired: .8, calm: .2 });
+  G.photo("L08", T(44.65), G.D, "u");
+  G.words("A bigger *left* chamber", "గుండె ఎడమ గది కొంచెం పెద్దదవుతుంది", T(44.8), T(48.2), "l", 8);
+  G.words("Holds more *blood*", "ఎక్కువ రక్తాన్ని పట్టి ఉంచుతుంది", T(48.3), G.D, "l", 8.5);
+  G.beats(T(45), G.D, .5, .55, { rate: .9, push: 1.1 });
+
+  G.done();
+</script></body></html>

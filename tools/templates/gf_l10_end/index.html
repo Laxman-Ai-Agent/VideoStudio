@@ -1,0 +1,17 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head><body>
+<!-- gf_l10_end (Zumba 009): ask your doctor, comment the next topic, follow -->
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="subscribe.js"></script><script src="gf.js"></script>
+<script>
+  const T = (x) => Math.max(0, x - 184.55), REST = 0, G = GF;
+
+  G.ground(0);
+  G.print("L27", .1, T(188.8), [.63, .43, .62], { from: "right" });
+  G.say("Ask your *doctor*", "డాక్టర్ సలహా లేకుండా మొదలుపెట్టకండి", .2, T(188.7), .03, .2, 6.5);
+  const p = G.print("L30", T(188.85), G.D, [.5, .36, .52], { from: "zoom" });
+  G.say("Next *topic?*", "కామెంట్ లో రాయండి", T(188.95), T(192.2), .03, .2, 7);
+  G.move(p, T(192.3), [.5, .3, .4], .7);
+  G.say("*Follow* for more", "జుంబా ఫిట్‌నెస్ ని ఫాలో అవ్వండి", T(192.4), G.D, .03, .16, 5.5);
+  G.subscribe(T(192.6));
+
+  G.done();
+</script></body></html>

@@ -1,0 +1,25 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head><body>
+<!-- gf_l05_jolt (Zumba 009): the floor is stretched; a jump lands on it; go slowly; why elders protect the new mother -->
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="subscribe.js"></script><script src="gf.js"></script>
+<script>
+  const T = (x) => Math.max(0, x - 74.4), REST = 0, G = GF;
+
+  const line = G.ground(0);
+  const f = G.print("L05", .1, T(79.8), [.64, .43, .64], { from: "zoom" });
+  G.say("The floor *stretches*", "పెల్విక్ ఫ్లోర్ బాగా సాగుతుంది", T(74.5), T(79.7), .03, .2, 6.5);
+  G.print("L18", T(79.85), T(82), [.34, .43, .6], { from: "up" });
+  G.say("One sudden *jump*", "ఒక్కసారిగా ఎగిరి దూకితే", T(79.95), T(82), .68, .28, 7);
+  G.print("L19", T(82.1), T(85.8), [.64, .43, .64], { from: "zoom" });
+  G.jolt(line, T(82.3)); G.jolt(line, T(84.2));
+  G.say("The *jolt* hits here", "కుదుపు అంతా ఈ భాగాల మీదే", T(82.2), T(85.7), .03, .24, 7);
+  G.print("L10", T(85.85), T(91.6), [.66, .4, .56], { from: "right", tilt: 2 });
+  G.say("*Slowly,* step by step", "నెమ్మదిగా, స్టెప్ బై స్టెప్", T(86), T(91.5), .03, .16, 7);
+  G.stairs(T(86.6), T(91.6), .08, 5);
+  const g = G.print("L20", T(91.65), G.D, [.34, .43, .6], { from: "left", tilt: -2 });
+  G.say("Why *elders* stop her", "బాలింతను బరువులు ఎత్తనివ్వరు", T(91.8), T(96.5), .67, .22, 6.5);
+  G.move(g, T(94.2), [.24, .4, .42], .8, -2);
+  G.print("L21", T(94.3), G.D, [.74, .5, .44], { from: "up", tilt: 2 });
+  G.say("Same *reason*", "అసలు రీజన్ కూడా ఇదే", T(96.65), G.D, .5, .02, 7.5, { mid: true });
+
+  G.done();
+</script></body></html>

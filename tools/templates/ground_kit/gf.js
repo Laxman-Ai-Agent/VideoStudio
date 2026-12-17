@@ -4,13 +4,13 @@
   const Q = window.SCENE, W = Q.w, H = Q.h, D = Q.duration, tall = H > W, u = Math.min(W, H) / 100;
   const C = Q.colors, ink = C.text, clay = C.accent, gold = C.highlight, teal = C.primary, red = C.warning;
   const reel = gsap.timeline({ paused: true }), stage = document.getElementById("stage");
-  const names = Q.params.names || [], floor = H * (tall ? .78 : .86);
+  const names = Q.params.names || [], floor = H * (tall ? .9 : .86);
   const css = document.createElement("style");
   css.textContent = `
   html body,html body #root{background:${C.background}!important}
   #stage{position:absolute;inset:0;overflow:hidden;background:linear-gradient(180deg,#fff9ef,#f3e4cf)}
   .print{position:absolute;visibility:hidden;background:#fffdf8;padding:${u * .9}px;border-radius:${u * 1.2}px;box-shadow:0 ${u * 1.6}px ${u * 4}px #5a3a1a38;z-index:3}
-  .print img{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;border-radius:${u * .6}px}
+  .print img{display:block;width:100%;object-fit:contain;border-radius:${u * .6}px}
   .words{position:absolute;visibility:hidden;z-index:8;color:${ink};max-width:${W * (tall ? .9 : .5)}px}
   .words .en{font-family:var(--font-hero);font-weight:600;line-height:1.04;letter-spacing:-.01em}
   .words .en span{display:inline-block}.words .en i{font-style:normal;color:${clay}}
@@ -31,16 +31,17 @@
   const ground = (a = 0) => stroke(el("path", { d: `M ${-u} ${floor} L ${W + u} ${floor}`, stroke: ink, "stroke-width": u * .5, fill: "none", "stroke-linecap": "round" }), a, 1.1);
 
   // a print: box = [centre x, centre y, width] as fractions of the frame. It settles down softly (it never bounces).
-  const px = ([x, y, w]) => ({ left: x * W - w * W / 2, top: y * H - (w * W * 9 / 16) / 2, width: w * W });
+  // ratio = the picture's own shape (L stills 16:9, S stills 9:16), so nothing is ever cropped
+  const px = ([x, y, w], r = 9 / 16) => ({ left: x * W - w * W / 2, top: y * H - (w * W * r) / 2, width: w * W });
   const print = (key, a, b, box, { tilt = 0, from = "up" } = {}) => {
-    const n = div("print"), img = new Image(), url = (Q.images || [])[names.indexOf(key)]; if (url) { img.src = url; img.decoding = "sync"; } n.append(img);
-    Object.assign(n.style, Object.fromEntries(Object.entries(px(box)).map(([k, v]) => [k, v + "px"]))); n.style.boxSizing = "border-box";
+    const n = div("print"), img = new Image(), url = (Q.images || [])[names.indexOf(key)]; if (url) { img.src = url; img.decoding = "sync"; } n.append(img); const r = key[0] === "S" ? 16 / 9 : 9 / 16; n.dataset.r = r; img.style.aspectRatio = 1 / r;
+    Object.assign(n.style, Object.fromEntries(Object.entries(px(box, r)).map(([k, v]) => [k, v + "px"]))); n.style.boxSizing = "border-box";
     const d = { up: { y: -u * 9 }, left: { x: -u * 16 }, right: { x: u * 16 }, zoom: { scale: 1.12 } }[from];
     show(n, a, b); reel.fromTo(n, { opacity: 0, rotation: tilt * 2.5, ...d }, { opacity: 1, rotation: tilt, x: 0, y: 0, scale: 1, duration: .75, ease: "power3.out" }, a);
     reel.fromTo(img, { scale: 1 }, { scale: 1.025, duration: Math.max(1, b - a), ease: "none" }, a);
     return n;
   };
-  const move = (n, t, box, len = .8, tilt = 0) => reel.to(n, { ...px(box), rotation: tilt, duration: len, ease: "power3.inOut" }, t);
+  const move = (n, t, box, len = .8, tilt = 0) => reel.to(n, { ...px(box, +n.dataset.r), rotation: tilt, duration: len, ease: "power3.inOut" }, t);
 
   // English headline (word by word; *word* = terracotta) + the Telugu line under it
   const say = (en, te, a, b, x, y, size = 9, { mid = false } = {}) => {
@@ -74,14 +75,41 @@
       for (const k of [1, 2]) { const ring = el("ellipse", { cx: x0 * W + step * (i + 1), cy: floor, rx: u * 2, ry: u * .7, fill: "none", stroke: red, "stroke-width": u * .5, opacity: 0 });
         reel.fromTo(ring, { attr: { rx: u * 2, ry: u * .7 }, opacity: .9 }, { attr: { rx: u * 9 * k, ry: u * 2.4 * k }, opacity: 0, duration: .6, immediateRender: false }, t + one); } }
   };
-  const glide = (a, b, x0, x1) => {
-    const r = u * 2.6, trail = el("path", { d: `M ${x0 * W} ${floor - r} L ${x1 * W} ${floor - r}`, stroke: teal, "stroke-width": u * .9, fill: "none", "stroke-linecap": "round", opacity: .45 });
-    const dot = el("circle", { cx: 0, cy: 0, r, fill: teal }); show(dot, a, b); show(trail, a, b); reel.set(dot, { x: x0 * W, y: floor - r }, a).to(dot, { x: x1 * W, duration: b - a - .3, ease: "sine.inOut" }, a);
+  const glide = (a, b, x0, x1, col = teal) => {
+    const r = u * 2.6, trail = el("path", { d: `M ${x0 * W} ${floor - r} L ${x1 * W} ${floor - r}`, stroke: col, "stroke-width": u * .9, fill: "none", "stroke-linecap": "round", opacity: .45 });
+    const dot = el("circle", { cx: 0, cy: 0, r, fill: col }); show(dot, a, b); show(trail, a, b); reel.set(dot, { x: x0 * W, y: floor - r }, a).to(dot, { x: x1 * W, duration: b - a - .3, ease: "sine.inOut" }, a);
     const L = trail.getTotalLength(); trail.style.strokeDasharray = L; reel.fromTo(trail, { strokeDashoffset: L }, { strokeDashoffset: 0, duration: b - a - .3, ease: "sine.inOut" }, a);
   };
   // big cross drawn over something that must not be done
   const cross = (a, b, x, y, r = 9) => { const n = el("path", { d: `M ${x * W - r * u} ${y * H - r * u} l ${2 * r * u} ${2 * r * u} M ${x * W + r * u} ${y * H - r * u} l ${-2 * r * u} ${2 * r * u}`, stroke: red, "stroke-width": u * 2, "stroke-linecap": "round", fill: "none" }); show(n, a, b); stroke(n, a, .5); return n; };
 
+  // the silent beat before a new topic: a big heading alone on the paper
+  const act = (en, te, rest) => { if (!rest) return; const n = say(en, te, .15, rest + .1, .5, tall ? .36 : .3, tall ? 10 : 13, { mid: true }); n.style.zIndex = 12; return n; };
+  // seven day tiles standing on the floor line; they fill one by one and the minutes add up
+  const week = (a, b, total = "150 min") => { const bw = W * (tall ? .11 : .085), gap = W * .012, x0 = (W - 7 * bw - 6 * gap) / 2, h = u * (tall ? 14 : 12);
+    "MTWTFSS".split("").forEach((d, i) => { const g = el("g", {}); const bg = document.createElementNS(NS, "rect"), fill = document.createElementNS(NS, "rect"), t = document.createElementNS(NS, "text"), x = x0 + i * (bw + gap);
+      const at = { x, y: floor - h, width: bw, height: h, rx: u * 1.4 }; for (const k in at) { bg.setAttribute(k, at[k]); fill.setAttribute(k, at[k]); }
+      bg.setAttribute("fill", "#fffaf2"); bg.setAttribute("stroke", ink); bg.setAttribute("stroke-width", u * .3); fill.setAttribute("fill", i % 2 ? gold : teal);
+      for (const [k, v] of Object.entries({ x: x + bw / 2, y: floor - h / 2 + u * 1.6, "text-anchor": "middle", "font-size": u * 4.4, fill: ink })) t.setAttribute(k, v); t.textContent = d;
+      g.append(bg, fill, t); show(g, a + i * .08, b); reel.fromTo(g, { y: u * 6, opacity: 0 }, { y: 0, opacity: 1, duration: .4 }, a + i * .08);
+      reel.fromTo(fill, { scaleY: 0, transformOrigin: "50% 100%" }, { scaleY: i < 5 ? 1 : 0, duration: .45, ease: "power2.out" }, a + 1 + i * .45); });
+    const n = say(total, "వారానికి", a + 1.2, b, .5, floor / H - (h + u * 17) / H, tall ? 9 : 8, { mid: true }); return n; };
+  // ticks appearing along the line: months passing
+  const months = (a, b, count = 6, x0 = .08, x1 = .92) => { for (let i = 0; i < count; i++) { const x = (x0 + (x1 - x0) * i / (count - 1)) * W, c = el("circle", { cx: x, cy: floor, r: u * 1.7, fill: "#fffaf2", stroke: clay, "stroke-width": u * .6 });
+    show(c, a + i * .4, b); reel.fromTo(c, { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: .35, ease: "back.out(2)" }, a + i * .4); } };
+  // two arrows pushing apart: the gap between the tummy muscles
+  const apart = (a, b, x, y) => { for (const d of [-1, 1]) { const g = el("path", { d: `M ${x * W + d * u * 2} ${y * H} h ${d * u * 9} m ${-d * u * 3} ${-u * 2.6} l ${d * u * 3} ${u * 2.6} l ${-d * u * 3} ${u * 2.6}`, stroke: gold, "stroke-width": u * 1.3, fill: "none", "stroke-linecap": "round", "stroke-linejoin": "round" });
+    show(g, a, b); reel.fromTo(g, { x: -d * u * 2 }, { x: d * u * 2.5, duration: .7, repeat: Math.max(0, Math.floor((b - a) / .7) - 1), yoyo: true, ease: "sine.inOut" }, a); } };
+  // the floor line takes a jolt
+  const jolt = (line, t) => reel.to(line, { y: u * 2.4, duration: .09, yoyo: true, repeat: 5, ease: "power1.inOut" }, t);
+  // low stair steps rising on the line: go back step by step
+  const stairs = (a, b, x0, count = 5) => { const w = W * .055; for (let i = 0; i < count; i++) { const h = u * 3.4 * (i + 1), r = el("rect", { x: x0 * W + i * (w + u), y: floor - h, width: w, height: h, rx: u * .8, fill: i % 2 ? gold : teal });
+    show(r, a + i * .45, b); reel.fromTo(r, { scaleY: 0, transformOrigin: "50% 100%" }, { scaleY: 1, duration: .45, ease: "power2.out" }, a + i * .45); } };
+  // round permission seal
+  const seal = (top, te, a, b, x, y) => { const n = div("tag", `<b>${top}</b><span>${te}</span>`); Object.assign(n.style, { left: x * W + "px", top: y * H + "px", background: clay, border: `${u * .7}px double #fffaf2`, padding: `${u * 2.6}px ${u * 3.6}px` }); show(n, a, b);
+    reel.fromTo(n, { opacity: 0, scale: 1.9, rotation: -16 }, { opacity: 1, scale: 1, rotation: -7, duration: .5, ease: "power4.out" }, a); return n; };
+  const subscribe = (t) => window.WKSub && WKSub(stage, reel, t, { name: "Blaze Beats Zumba", handle: "@blazebeatszumba", bg: false, y: tall ? .8 : .72, size: .85, k: .9, acc: clay });
+
   window.WK = { tl: reel, D, W, H };
-  window.GF = { W, H, D, u, tall, reel, ground, print, move, say, note, tag, hops, glide, cross, done: () => finish(reel) };
+  window.GF = { W, H, D, u, tall, reel, ground, print, move, say, note, tag, hops, glide, cross, gold, act, week, months, apart, jolt, stairs, seal, subscribe, done: () => finish(reel) };
 })();

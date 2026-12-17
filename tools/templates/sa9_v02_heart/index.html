@@ -1,0 +1,17 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head><body>
+<!-- sa9_v02_heart (Zumba 010): with daily Zumba the heart grows stronger and pushes more per beat -->
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="subscribe.js"></script><script src="sa.js"></script>
+<script>
+  const T = (x) => Math.max(0, x - 9.79), REST = 2.0, G = SA;
+
+  G.title("Try *daily* Zumba", "రోజూ జుంబా చేస్తూ ఉంటే", REST);
+  G.photo("S04", T(12), T(18.6), "u"); G.shade("t", T(12), G.D);
+  G.words("The heart gets *stronger*", "కండరాల లాగే గుండె బలపడుతుంది", T(14.55), T(18.5), "t", 8);
+  G.words("Keep *dancing*", "జుంబా చేస్తూ ఉంటే", T(12.1), T(14.5), "t", 9);
+  G.pulse(T(12.1), T(18.6), { tired: .9, calm: .2, y: .84 });
+  G.photo("S05", T(18.65), G.D, "l");
+  G.words("More per *beat*", "ఒక్కసారి కొట్టుకున్నప్పుడే ఎక్కువ రక్తం", T(18.75), G.D, "t", 9);
+  G.beats(T(18.8), G.D, .5, .55, { rate: 1, push: 1.2 });
+
+  G.done();
+</script></body></html>

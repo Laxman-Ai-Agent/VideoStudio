@@ -1,0 +1,20 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head><body>
+<!-- sa9_l05_oxygen (Zumba 010): myoglobin: an oxygen store inside the muscle, so small jobs stop tiring you -->
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="subscribe.js"></script><script src="sa.js"></script>
+<script>
+  const T = (x) => Math.max(0, x - 73.35), REST = 3.0, G = SA;
+
+  G.title("Inside the *muscle*", "కండరాల లోపల ఒక మంచి మార్పు", REST);
+  G.photo("L13", T(76.55), T(79.3), "u"); G.shade("l", T(76.55), G.D);
+  G.words("A good *change*", "కండరాల లోపల కూడా", T(76.6), T(79.2), "l", 9);
+  G.photo("L14", T(79.3), T(88.6), "l");
+  G.words("*Myoglobin*", "ఆక్సిజన్ దాచి ఉంచే ప్రోటీన్", T(79.4), T(83.2), "l", 10);
+  G.words("More oxygen *stored*", "ఆక్సిజన్ స్టోరేజ్ ఎక్కువవుతుంది", T(83.4), T(86.1), "l", 8.5);
+  G.words("Used *better*", "అందిన ఆక్సిజన్ ని బాగా వాడుకుంటాయి", T(86.25), T(88.5), "l", 10);
+  G.beads(T(79.6), T(88.6), .72, .55);
+  G.photo("L15", T(88.65), G.D, "u");
+  G.words("Small jobs, *easy*", "చిన్న పనులకే అలసిపోదు", T(88.75), G.D, "l", 9);
+  G.charge(T(88.8), G.D, .35, .85);
+
+  G.done();
+</script></body></html>

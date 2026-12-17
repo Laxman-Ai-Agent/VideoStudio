@@ -1,0 +1,16 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head><body>
+<!-- sa9_v07_two (Zumba 010): two things: movement and sleep; strong heart, oxygen, sleep -->
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="subscribe.js"></script><script src="sa.js"></script>
+<script>
+  const T = (x) => Math.max(0, x - 76.2), REST = 2.0, G = SA;
+
+  G.title("Just *two* things", "కావాల్సింది రెండే", REST);
+  G.photo("S16", T(78.4), T(84.9), "u"); G.shade("t", T(78.4), G.D);
+  G.words("Move + *sleep*", "బాడీకి కదలిక, కంటినిండా నిద్ర", T(81.15), T(84.8), "t", 9.5);
+  G.words("Beat the *slump*", "నీరసం తగ్గాలంటే", T(78.5), T(81.05), "t", 9);
+  G.photo("S17", T(84.95), G.D, "l");
+  G.words("Real *energy*", "బలమైన గుండె, ఆక్సిజన్ కండరాలు, మంచి నిద్ర", T(85.05), G.D, "t", 9.5);
+  G.label("Heart", T(86.1), G.D, .08, .76); G.label("Oxygen", T(87.6), G.D, .38, .76); G.label("Sleep", T(89.2), G.D, .72, .76);
+
+  G.done();
+</script></body></html>

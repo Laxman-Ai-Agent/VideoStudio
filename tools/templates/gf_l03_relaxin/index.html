@@ -1,0 +1,24 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head><body>
+<!-- gf_l03_relaxin (Zumba 009): relaxin loosens the pelvic joints and the looseness lasts for months -->
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="subscribe.js"></script><script src="gf.js"></script>
+<script>
+  const T = (x) => Math.max(0, x - 33.2), REST = 3.0, G = GF;
+
+  G.act("Inside *pregnancy*", "ప్రెగ్నెన్సీలో ఏం జరుగుతుంది?", REST);
+  G.ground(REST);
+  G.print("L11", T(36.45), T(39.7), [.66, .43, .62], { from: "right" });
+  G.say("In *pregnancy*", "ఆ సమయంలో మన బాడీలో", T(36.6), T(39.6), .04, .2, 8);
+  const h = G.print("L12", T(39.75), T(43.4), [.34, .43, .6], { from: "zoom" });
+  G.say("*Relaxin*", "రిలాక్సిన్ అనే హార్మోన్ ఎక్కువవుతుంది", T(39.9), T(43.3), .68, .28, 9);
+  G.glide(T(40.2), T(43.4), .05, .95, G.gold);
+  const p = G.print("L13", T(43.45), T(48.8), [.62, .43, .64], { from: "up" });
+  G.tag("Pelvic joints", "నడుము కింది కీళ్లు", T(45.6), T(48.7), .08, .56, [.56, .5]);
+  G.say("It *loosens* them", "బేబీ బయటకు రావడానికి కొంచెం వదులు", T(45.9), T(48.7), .03, .16, 6.5);
+  G.say("Easier *birth*", "బేబీ ఈజీగా బయటకు రావడానికి", T(43.5), T(45.8), .03, .16, 6.5);
+  G.print("L14", T(48.85), G.D, [.34, .4, .56], { from: "left", tilt: -1 });
+  G.say("Even *after* delivery", "డెలివరీ అయిపోయిన తర్వాత కూడా", T(48.95), T(51.2), .65, .2, 6.5);
+  G.say("loose for *months*", "కొన్ని నెలల పాటు అలాగే", T(51.3), G.D, .65, .28, 8);
+  G.months(T(51.3), G.D, 6);
+
+  G.done();
+</script></body></html>

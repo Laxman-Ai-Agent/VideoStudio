@@ -1,0 +1,20 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head><body>
+<!-- sa9_l02_ask (Zumba 010): three questions and the source -->
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="subscribe.js"></script><script src="sa.js"></script>
+<script>
+  const T = (x) => Math.max(0, x - 14.55), REST = 0, G = SA;
+
+  G.sun(0, G.D, .2, .32);
+  G.photo("L04", 0, T(18), "o"); G.shade("l", 0, G.D);
+  G.words("Why so *fast?*", "గుండె ఎందుకు అంత వేగంగా కొట్టుకుంటుంది?", T(14.7), T(17.9), "l", 9);
+  G.pulse(.3, T(18), { tired: 1 });
+  G.photo("L05", T(18), T(21.7), "l");
+  G.words("What does *Zumba* change?", "గుండెను, కండరాలను ఎలా బలంగా మారుస్తుంది?", T(18.1), T(21.6), "l", 7.5);
+  G.photo("L06", T(21.7), T(26.3), "u");
+  G.words("And your *sleep?*", "రాత్రి నిద్రకు దీనికి సంబంధం ఏంటి?", T(21.8), T(26.2), "l", 8.5);
+  G.photo("L27", T(26.3), G.D, "l");
+  G.words("From the *CDC*", "సి. డి. సి. చెప్పిన విషయాలతో", T(26.4), G.D, "l", 9);
+  G.label("inside your body", T(29), G.D, .06, .72);
+
+  G.done();
+</script></body></html>

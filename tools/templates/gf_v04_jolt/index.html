@@ -1,0 +1,19 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head><body>
+<!-- gf_v04_jolt (Zumba 009): a jump lands right there; why elders protect the new mother -->
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="subscribe.js"></script><script src="gf.js"></script>
+<script>
+  const T = (x) => Math.max(0, x - 43.07), REST = 2.2, G = GF;
+
+  G.act("Don't *jolt* it", "ఎగిరి దూకితే?", REST);
+  const line = G.ground(REST);
+  G.print("S10", T(45.5), T(51.5), [.5, .54, .66], { from: "zoom" });
+  G.jolt(line, T(48.2)); G.jolt(line, T(49.8));
+  G.say("The *jolt* lands there", "కుదుపు ఈ భాగాల మీదే", T(48.1), T(51.4), .5, .06, 6.5, { mid: true });
+  G.say("If you *jump*", "ఒక్కసారిగా ఎగిరి దూకితే", T(45.6), T(48), .5, .06, 8, { mid: true });
+  G.hops(T(45.7), 4, .08, .92, .12);
+  G.print("S11", T(51.55), G.D, [.5, .54, .66], { from: "left" });
+  G.say("Elders *know*", "బాలింతను బరువులు ఎత్తనివ్వరు", T(51.7), T(56), .5, .06, 8.5, { mid: true });
+  G.say("Same *reason*", "అసలు రీజన్ ఇదే", T(56.2), G.D, .5, .06, 9, { mid: true });
+
+  G.done();
+</script></body></html>

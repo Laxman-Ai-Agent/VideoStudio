@@ -1,30 +1,31 @@
 <!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head><body>
-<!-- gf_l01_hook (Zumba 009): the hurry, the jump that is crossed out, the three parts still healing -->
-<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="gf.js"></script>
+<!-- gf_l01_hook (Zumba 009): the hurry, the jump crossed out, three parts still healing -->
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="subscribe.js"></script><script src="gf.js"></script>
 <script>
-  const T = (x) => Math.max(0, x - 0.0), G = GF;
+  const T = (x) => Math.max(0, x - 0), REST = 0, G = GF;
+
   G.ground(0);
   const a = G.print("L01", 0, T(6.7), [.64, .44, .62], { from: "zoom" });
-  G.say("After *delivery*", "డెలివరీ అయ్యాక...", .2, T(3.2), .05, .2, 9);
-  G.note("in a hurry to lose weight?", T(1.4), T(3.2), .05, .56);
-  G.move(a, T(3.3), [.73, .36, .46], .8, 2);
-  G.hops(T(3.4), 4, .04, .5, .34);
-  G.say("Jumping *steps?*", "ఎగిరి దూకే స్టెప్స్", T(3.5), T(5.2), .05, .14, 9);
-  G.cross(T(5.2), T(6.7), .25, .62, 11);
-  G.say("Not *yet.*", "అస్సలు కరెక్ట్ కాదు", T(5.25), T(6.7), .05, .18, 13);
+  G.say("After *delivery*", "డెలివరీ అయ్యాక...", .2, T(3.2), .04, .18, 9);
+  G.note("in a hurry to lose weight?", T(1.4), T(3.2), .05, .54);
+  G.move(a, T(3.3), [.74, .36, .46], .8, 2);
+  G.hops(T(3.4), 4, .04, .46, .34);
+  G.say("Jumping *steps?*", "ఎగిరి దూకే స్టెప్స్", T(3.5), T(5.2), .04, .14, 8.5);
+  G.cross(T(5.2), T(6.7), .24, .62, 11);
+  G.say("Not *yet.*", "అస్సలు కరెక్ట్ కాదు", T(5.25), T(6.7), .05, .16, 13);
   G.print("L02", T(6.75), T(9), [.34, .44, .6], { from: "left", tilt: -1 });
   G.say("Still *healing*", "శరీరం ఇంకా కోలుకోలేదు", T(6.9), T(8.9), .68, .3, 7);
-  const j = G.print("L03", T(8.9), T(15.2), [.5, .42, .6], { from: "up" });
+  const j = G.print("L03", T(8.9), T(15.2), [.5, .42, .6]);
   G.tag("Joints", "కీళ్లు", T(9), T(9.7), .08, .3, [.42, .45]);
-  G.move(j, T(9.75), [.2, .3, .3], .7, -2);
+  G.move(j, T(9.75), [.19, .3, .3], .7, -2);
   const m = G.print("L04", T(9.8), T(15.2), [.5, .42, .6], { from: "right" });
   G.tag("Tummy muscles", "పొట్ట కండరాలు", T(10), T(10.7), .72, .2, [.52, .45]);
-  G.move(m, T(10.8), [.8, .3, .3], .7, 2);
-  const f = G.print("L05", T(10.9), T(19.6), [.5, .45, .58], { from: "up" });
-  G.tag("Pelvic floor", "పెల్విక్ ఫ్లోర్", T(11.2), G.D, .05, .62, [.5, .57]);
+  G.move(m, T(10.8), [.81, .3, .3], .7, 2);
+  const f = G.print("L05", T(10.9), G.D, [.5, .45, .56]);
+  G.tag("Pelvic floor", "పెల్విక్ ఫ్లోర్", T(11.2), G.D, .04, .62, [.5, .57]);
   G.say("Not fully *recovered*", "ఇంకా పూర్తిగా కోలుకోలేదు", T(11.9), T(13.7), .5, .02, 6, { mid: true });
   G.move(f, T(15.2), [.66, .43, .62], .9);
-  G.say("The *floor* under your bladder", "మూత్రాశయాన్ని కింది నుంచి పట్టే కండరాల పొర", T(15.4), G.D, .04, .16, 7);
+  G.say("The *floor* below", "మూత్రాశయాన్ని కింది నుంచి పట్టే కండరాల పొర", T(15.4), G.D, .04, .16, 7);
 
   G.done();
 </script></body></html>
