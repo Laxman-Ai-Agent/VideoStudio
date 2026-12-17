@@ -2,6 +2,7 @@
 // a marigold dot that either jumps and lands hard or glides. Photos keep their own 16:9 shape (never cropped).
 (() => {
   const Q = window.SCENE, W = Q.w, H = Q.h, D = Q.duration, tall = H > W, u = Math.min(W, H) / 100;
+  // 2026-12-17: accent is the deep teal ink (clay), primary the terracotta of the pills and the glide (teal)
   const C = Q.colors, ink = C.text, clay = C.accent, gold = C.highlight, teal = C.primary, red = C.warning;
   const reel = gsap.timeline({ paused: true }), stage = document.getElementById("stage");
   const names = Q.params.names || [], floor = H * (tall ? .9 : .86);

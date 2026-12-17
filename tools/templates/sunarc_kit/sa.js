@@ -76,7 +76,7 @@
     layers.push((t) => {
       const a = fade(t, from, to); if (!a) return;
       const k = tired + (calm - tired) * ramp(t, from + .5, Math.max(.6, to - from - 1.5)), speed = rate * (.65 + .35 * k), head = ramp(t, from, 1.2) * VW, base = y * VH;
-      pen.save(); pen.globalAlpha = a; pen.lineWidth = unit * .65; pen.lineJoin = "round"; pen.strokeStyle = k > .5 ? pal.coral : pal.mint; pen.shadowColor = pen.strokeStyle; pen.shadowBlur = unit * 2;
+      pen.save(); pen.globalAlpha = a; pen.lineWidth = unit * .65; pen.lineJoin = "round"; pen.strokeStyle = k > .5 ? pal.amber : pal.mint; pen.shadowColor = pen.strokeStyle; pen.shadowBlur = unit * 2;
       pen.beginPath();
       for (let x = 0; x <= head; x += 4) {
         const phase = (x / (VW / (V ? 2.5 : 4.5)) - t * speed) % 1, p = phase < 0 ? phase + 1 : phase;
@@ -93,7 +93,7 @@
     layers.push((t) => {
       const a = fade(t, from, to); if (!a) return;
       const p = p0 + (p1 - p0) * ramp(t, from, to - from), x = VW * (.08 + .84 * p), y = VH * (V ? .075 : .14) - Math.sin(p * Math.PI) * VH * (V ? .04 : .08), r = unit * 3.4;
-      pen.save(); pen.globalAlpha = a; pen.fillStyle = p > .75 ? "#e8f0ff" : p > .5 ? pal.coral : pal.amber; pen.shadowColor = pen.fillStyle; pen.shadowBlur = unit * 5;
+      pen.save(); pen.globalAlpha = a; pen.fillStyle = p > .75 ? "#E8F0FF" : p > .5 ? "#FF9566" : pal.amber; pen.shadowColor = pen.fillStyle; pen.shadowBlur = unit * 5;
       pen.beginPath(); pen.arc(x, y, r, 0, 7); pen.fill();
       if (p > .75) { pen.shadowBlur = 0; pen.fillStyle = pal.bg; pen.beginPath(); pen.arc(x + r * .5, y - r * .35, r * .85, 0, 7); pen.fill(); }
       pen.restore();
@@ -106,7 +106,7 @@
       const level = a + (b - a) * ramp(t, from + .3, Math.max(.8, to - from - 1)), w = unit * 26, h = unit * 9, px = x * VW, py = y * VH;
       pen.save(); pen.globalAlpha = alpha; pen.fillStyle = pal.bg + "cc"; pen.beginPath(); pen.roundRect(px, py, w, h, unit * 1.6); pen.fill();
       pen.lineWidth = unit * .5; pen.strokeStyle = pal.text; pen.stroke(); pen.fillStyle = pal.text; pen.fillRect(px + w + unit * .4, py + h * .3, unit * 1.2, h * .4);
-      pen.fillStyle = level < .35 ? pal.coral : pal.mint; for (let i = 0; i < 6; i++) if (i / 6 < level) pen.fillRect(px + unit + i * (w - unit * 2) / 6, py + unit, (w - unit * 2) / 6 - unit * .7, h - unit * 2);
+      pen.fillStyle = level < .35 ? pal.amber : pal.mint; for (let i = 0; i < 6; i++) if (i / 6 < level) pen.fillRect(px + unit + i * (w - unit * 2) / 6, py + unit, (w - unit * 2) / 6 - unit * .7, h - unit * 2);
       pen.restore();
     });
   }
