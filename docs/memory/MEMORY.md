@@ -1,0 +1,62 @@
+- [Whisper on Kaggle only](whisper-on-kaggle-only.md) — audio-only: kaggle\run.cmd NN, Claude fixes words, then align_mms; never local Whisper
+- [Kaggle folder isolated](kaggle-folder-isolated.md) — all Kaggle code in kaggle/; tools/ never depends on it; ask before touching tools/
+- [Kaggle cleanup without asking](kaggle-cleanup-no-ask.md) — after a task, delete unneeded videostudio-* Kaggle items; never user's own
+- [JSON timing correction only](json-timing-correction-only.md) — audio + Gemini JSON: fix timings with align_mms, never change words
+- [Audio speed: atempo](audio-speed-atempo.md) — speed-up voice with ffmpeg atempo 192k into a new file; rubberband sounded bad
+- [Render once after images](preview-before-images.md) — Kaggle first, write + browser-check code meanwhile, one render when images land; batch fixes; placeholders only if images very late
+- [One format only](one-format-only.md) — render/work only the format the user names (16:9 or 9:16), never both
+- [Short replies after UI work](short-replies-after-ui-work.md) — UI tasks: 2-3 line reply, no long explanations
+- [Finals without asking](no-render-unless-told.md) — 2026-11-17: no questions; 480p -> QC -> 1080p final automatically
+- [Paired videos plan](paired-videos-plan.md) — next: same topic as long 16:9 + ~1 min 9:16 (input/16x9, input/9x16); frames feature first, shared theme + image pool
+- [Project folder layout](project-folder-layout.md) — agreed simple layout, no duplicates; user files -> assets/originals, Claude downloads deleted; output/script.txt
+- [audio.mp3 is final](audio-mp3-is-final.md) — user input folders: use only audio.mp3, ignore original/ and converted/
+- [Graphs differ per video](graphs-differ-per-video.md) — chart params.style (gauge/meter/dots/split); never the same graph look in every video
+- [Custom code, no templates](custom-code-no-templates.md) — STRICT: write new motion code per scene (catalog: .claude/skills/my-editor/motion.md), save as template, reuse only when the user says
+- [Wireless rebuild state](wireless-rebuild-state.md) — 03 rebuilt as written sequences 2026-11-11; preview render + QA pending (STATUS)
+- [Explainer = 06 look](explainer-style-for-news.md) — modes offered per video; explainer now = 06 dense light look (docs/EXPLAINER_STYLE.md, explainer2_kit)
+- [AI images photoreal](ai-images-photoreal.md) — Kaggle images as real-looking photos, never light 3D; Kaggle over web photos
+- [DarkWorld README.txt](darkworld-readme-txt.md) — only 6 paths (long/short: video, script, thumbnail in DarkWorld/16X9, 9X16); no README.md
+- [Light documentary = image-led](light-documentary-image-led.md) — big/full-screen real photos, not all in cards, 2D/3D + cinematic camera, experiment (07 brief)
+- [Cinematic documentary mode](cinematic-documentary-mode.md) — 07 look = mode 'cinematic'; offer 4 modes at every new project (docs/CINEMATIC_STYLE.md, moon_kit)
+- [Healthcare mode](healthcare-mode.md) — 09 look = mode 'healthcare' (dark + glossy 3D organ PNGs, glow, spring); offer at health topics, improve later
+- [Health Decode mode](health-decode-mode.md) — 10 look saved as a mode (channel brand): light clinical 3D renders + 2D overlays; docs/HEALTH_DECODE_STYLE.md
+- [Channel folders](channel-folders.md) — The Dark World / Health Decode copy folders at VideoStudio root; project-to-channel mapping
+- [Keep scene cache](keep-scene-cache.md) — never delete work/scenes after a final; user may edit finished videos later
+- [Upload metadata after final](upload-metadata-after-final.md) — every final: write output/metadata.json (docs/UPLOAD_METADATA.md), then studio.cmd sheet
+- [Unique sequence prefix](sequence-prefix-unique.md) — check tools/templates for the prefix before writing a video's sequences
+- [OmniVoice rejected](omnivoice-rejected.md) — Telugu TTS/clone/LoRA tested 2026-11-19, flat emotion, user dropped it; other voice options listed
+- [Zumba watermark](zumba-watermark.md) - handles, pill under captions y=1535, ffmpeg overlay to _wm.mp4
+- [ElevenLabs voice pro](elevenlabs-voice-pro.md) - default "pro_bass": no denoise, bass g=7 at 200 Hz, -14 LUFS, 192k
+- [Dark World publishing package](darkworld-publishing-package.md) — every DW final: publishing/LONG|SHORT files + audits (docs/DARKWORLD_PUBLISHING.md)
+- [No template descriptions](no-template-descriptions.md) — DW descriptions/captions fresh per video, own voice; tools/desc_check.py must PASS
+- [Kaggle: join the queued run](kaggle-join-queued-run.md) — job already queued: merge new prompts into it, one push, images split per project; never a second queue
+- [Own music per video](own-music-per-video.md) — compose a new copyright-free track in code per video -> music.mp3 (pipeline prefers it)
+- [Look limit 10%](identity-limit-10.md) — new video max 10% alike earlier ones (identity.py MAX_SIMILAR 0.10)
+- [Channel watermarks](darkworld-watermark.md) — DW + HD + Zumba own handles burned into future finals (auto); never mixed, none for others; old finals untouched
+- [Read with haiku](read-with-haiku.md) — exploration/reading via haiku Explore agent, short answers, save tokens
+- [Final named by title](hd-channel-folder-after-final.md) — every final (HD + DW): rename output/ video to its best title; channel folder Health_Decode_Channel too
+- [Documentary pauses](documentary-pauses.md) — next videos: 2-5 s narration pauses at new topic/heading, music rises + image/title, then continue
+- [Thumbnail rules](thumbnail-rules.md) — all channels: title-named JPG <2 MB, 3:4 on black 9:16, watermark removed; tools/thumb.py
+- [Work without asking](work-without-asking.md) — 2026-12-06: approved plans run end to end, no permission stops between phases
+- [Anatomy prompts](anatomy-prompts.md) — real terms, sagittal cross-section, one subject; lint enforces (32 S04-S10 failed)
+- [Skip fact check](skip-fact-check.md) — user's scripts are pre-checked; write fact_check.ok, don't report numbers
+- [Pending images: no wait](pending-images-no-wait.md) — <=5 failed/missing stills: prompts to output/images_pending.txt, finish final now; user makes them
+- [Assets first for Dark World](assets-first-dark-world.md) — DW: free real assets first, AI only for gaps; HD + Zumba mostly AI
+- [Auto commit + push](auto-commit-push.md) — every change: commit + git push automatically; fix rebase/conflicts/retries myself
+- [Real look + subscribe/bell press](subscribe-bell-animation.md) — every video: photographic full/half-screen visuals, animated Subscribe + bell press
+- [Photo licences + sources](photo-licences-and-sources.md) — real photos only PD/CC0/CC BY (no SA); credits + fact sources in the description
+- [Upload files, all channels](upload-files-all-channels.md) — DW + HD + Zumba: youtube-long/short-description.txt with FB/IG, no URLs, no description.txt
+- [Script-writing folder check](script-writing-folder-check.md) — in doubt about facts/script: look in scriprt writing/script-system first, do not ask
+- [Dark World monetization status](darkworld-monetization-status.md) — YPP suspended + appeal rejected ("unsatisfying / off-putting": no shock, no interchangeable videos; reapply from 2027-02-16), ~18 public watch hours, auto-reply OFF everywhere, no comment-for-link, 6 videos deleted
+- [Zumba + Dark World sheet texts](zumba-sheet-texts.md) — write to the Script-wring sheet J:R + 4 text files in <project>/upload_texts, after the video is generated; user updates the live channels
+- [Same name everywhere](same-name-everywhere.md) — sheet topic = script folder = VideoStudio project, numbered from 001; DW renumbered 2026-12-16
+- [Logs in the video's folder](logs-in-video-folder.md) — logs only in <project>/<fmt>/work, never loose in the channel folder; keep getreal.log (licences)
+- [Natural human voice](natural-human-voice.md) — titles/descriptions/captions must read like a person wrote them; docs/NATURAL_VOICE.md, checked before the sheet
+- [Video flow, all channels](video-flow-all-channels.md) - the 009/010 way (0% look, no dead 4 s, captions, one Kaggle batch, finals, sheet H) is the standard everywhere
+- [Fresh subscribe per video](subscribe-fresh-per-video.md) - Subscribe/bell drawn new in every video's kit, all channels
+- [Cover private parts](cover-private-parts.md) - clothing or a crop on every figure, anatomy included; monetization
+- [Zumba end card](zumba-end-card.md) - every Zumba video ends with Prashanth + BlazeBeats card and SFX
+- [Hollywood visuals by default](hollywood-visuals-default.md) - ALL channels: beat-synced audio+SFX, graded AI stills, parallax 3D, dynamic pacing, kinetic typography, match cuts
+- [Dark World logo](darkworld-logo.md) - use tools/templates/darkworld_brand/logo.png in new DW videos where needed
+- [Title style](title-style.md) - all channels: longer Telugu + English titles ending with | English keyword; pick without asking
+- [Mid-video CTA pop-ups](cta-mid-video-popups.md) - small Like/Subscribe/bell in a corner mid-video with SFX; ref sheet in tools/templates/cta_ref
