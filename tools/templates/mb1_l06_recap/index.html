@@ -1,0 +1,26 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head><body>
+<!-- mb1_l06_recap (Zumba 011): what really decides the burn: body weight and how fast you move -->
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="mb.js"></script>
+<script>
+  const T = (x) => Math.max(0, x - 157.81), REST = 3.0, G = MB;
+
+  G.title("What *decides* it", "ఏది నిర్ణయిస్తుంది", REST);
+  G.plate("L22", T(161.1), T(167.9), "full"); G.scrim("r", T(161.1), T(173.6));
+  G.words("MET and body *weight*", "మెట్ మీద, శరీర బరువు మీద", T(163.9), T(167.9), "r", 8);
+  G.words("Once *more*", "ఇప్పుడు ఒకసారి చూద్దాం", T(161.2), T(163.8), "r", 9);
+  G.plate("L08", T(167.98), T(173.6), "card");
+  G.twin(T(168.1), T(173.6), [60, .74], [80, 1]);
+  G.count(T(168.3), T(173.6), 0, 440, .07, .28, 11);
+  G.count(T(168.3), T(173.6), 0, 600, .76, .28, 11);
+  G.tick("60 kg", T(170.8), T(173.6), .07, .66); G.tick("80 kg", T(171.1), T(173.6), .76, .66);
+  G.plate("L17", T(173.68), T(177), "band");
+  G.words("Sweat only *cools*", "చెమట కేవలం చల్లబరిచే నీరు", T(173.8), T(176.9), "t", 8);
+  G.drip(T(173.9), T(177), .5, .14, 6);
+  G.plate("L23", T(177.06), G.D, "full"); G.scrim("l", T(177.06), G.D);
+  G.words("Weight and *speed*", "బరువు, కదలికల వేగం", T(177.3), T(180.1), "l", 9);
+  G.grow(T(177.6), G.D, {k: 1, y: .80, x: .06, w: .40});
+  G.words("Move *faster*, burn more", "వేగంగా కదిలితే ఎక్కువ కరుగుతుంది", T(180.2), G.D, "l", 7.5);
+  G.tick("not the sweat", T(180.4), G.D, .06, .24);
+
+  G.done();
+</script></body></html>

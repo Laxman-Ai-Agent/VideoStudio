@@ -1,0 +1,20 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head><body>
+<!-- lk2_l03_blood (Zumba 012): a big meal and the working muscle compete for the same blood -->
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="lk.js"></script>
+<script>
+  const T = (x) => Math.max(0, x - 65.0), REST = 3.0, G = LK;
+
+  G.title("Blood has to *choose*", "రక్తం ఎటు వెళ్తుంది", REST);
+  G.dish("L03", T(68.1), T(72.2), "pool", .55, .52); G.pool(T(68.1), T(72.2), .55, .52);
+  G.words("And a *big* meal?", "పెద్దగా తింటే ఇబ్బంది ఏంటి?", T(68.3), T(72.2), "l", 8);
+  G.dish("L10", T(72.32), T(77.3), "full"); G.pool(T(72.32), T(79.6), .5, .45);
+  G.words("Blood goes to the *muscles*", "రక్తం కండరాల వైపు వెళ్తుంది", T(72.5), T(77.3), "l", 7.5);
+  G.flow(T(72.6), T(87.6), 0, 1);
+  G.dish("L11", T(77.41), T(79.6), "strip");
+  G.words("Less for the *stomach*", "కడుపుకి వెళ్ళే రక్తం తగ్గుతుంది", T(77.6), T(79.6), "l", 7.5);
+  G.dish("L04", T(79.75), G.D, "pool", .42, .50); G.pool(T(79.75), G.D, .42, .50);
+  G.words("Slow digestion, *bloating*", "జీర్ణక్రియ నెమ్మది, కడుపు ఉబ్బరం", T(79.9), G.D, "l", 7);
+  G.note("not a full plate before class", T(81.5), G.D, .06, .78);
+
+  G.done();
+</script></body></html>

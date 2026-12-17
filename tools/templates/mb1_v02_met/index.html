@@ -1,0 +1,24 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head><body>
+<!-- mb1_v02_met (Zumba 011): about seven times resting energy, and weight is part of it -->
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="mb.js"></script>
+<script>
+  const T = (x) => Math.max(0, x - 17.85), REST = 2.0, G = MB;
+
+  G.title("*Seven* times", "ఏడు రెట్లు", REST);
+  G.plate("S04", T(17.8), T(29.2), "full"); G.scrim("b", T(17.8), T(37.4), .82);
+  G.words("Sitting still = *1*", "కూర్చున్నప్పుడు ఒకటి", T(20.5), T(22), "t", 9);
+  G.words("Dancing = about *7*", "డాన్స్ లో ఏడు రెట్లు", T(22.1), T(25.5), "t", 9);
+  G.words("*7x* the resting energy", "ఏడు రెట్లు ఎక్కువ ఎనర్జీ", T(25.6), T(29.2), "t", 8);
+  G.count(T(22.3), T(29.2), 1, 7, .36, .50, 22);
+  G.plate("S06", T(29.28), T(37.4), "full");
+  G.words("Your *weight* matters", "శరీర బరువు ముఖ్య పాత్ర", T(29.4), T(31.9), "t", 8.5);
+  G.words("Muscles work *harder*", "కండరాలు ఇంకా ఎక్కువ కష్టపడాలి", T(32), T(34.6), "t", 7.5);
+  G.words("Heavier body, more *work*", "బరువు ఎక్కువైతే శ్రమ ఎక్కువ", T(34.7), T(37.4), "t", 7.5);
+  G.grow(T(32.2), T(44), {k: 1, y: .86, x: .08, w: .84});
+  G.plate("S07", T(37.47), T(40.8), "full"); G.scrim("b", T(37.47), G.D, .82);
+  G.words("Arms up, *big* steps", "చేతులు పైకెత్తి పెద్ద స్టెప్స్", T(37.6), T(40.8), "t", 8);
+  G.plate("S08", T(40.87), G.D, "full");
+  G.words("More muscle, more *burn*", "ఎక్కువ కండరాలు, ఎక్కువ కేలరీస్", T(41), G.D, "t", 7.5);
+
+  G.done();
+</script></body></html>

@@ -1,0 +1,31 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head><body>
+<!-- lk2_l02_fuel (Zumba 012): glycogen: the fuel the muscle keeps for fast steps, and what an empty tank feels like -->
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="lk.js"></script>
+<script>
+  const T = (x) => Math.max(0, x - 28.67), REST = 3.0, G = LK;
+
+  G.title("The fuel *inside*", "కండరాల ఇంధనం", REST);
+  G.dish("L05", T(31.9), T(38.8), "pool", .50, .45); G.pool(T(31.9), T(46.8), .50, .45);
+  G.words("Muscle stores *glucose*", "కండరాలు గ్లూకోజ్ ని దాచుకుంటాయి", T(32.1), T(35.7), "l", 7.5);
+  G.words("Stored, ready to *use*", "నిల్వ రూపంలో దాచిపెట్టుకున్నది", T(35.8), T(38.8), "l", 7.5);
+  G.gauge(T(32.3), T(46.8), 1, 1);
+  G.dish("L06", T(38.92), T(46.8), "strip");
+  G.words("*Glycogen*", "గ్లైకోజెన్", T(39.1), T(41.2), "l", 13);
+  G.note("the muscle's own fuel", T(41.4), T(46.8), .07, .76);
+  G.words("Fuel for *fast* steps", "వేగమైన స్టెప్స్ కోసం", T(41.4), T(44.1), "l", 8);
+  G.words("Kept *ready* in the muscle", "కండరాల్లో దాచిపెట్టినది", T(44.2), T(46.8), "l", 8);
+  G.dish("L07", T(46.89), T(50.8), "full"); G.pool(T(46.89), T(56.7), .5, .44);
+  G.words("The *main* fuel of hard work", "ఎక్కువ శ్రమకు ఇదే ప్రధాన ఇంధనం", T(47.1), T(50.8), "l", 7);
+  G.gauge(T(47.1), T(62.1), 1, .12);
+  G.dish("L08", T(50.91), T(56.7), "pool", .60, .55);
+  G.words("Nothing since *last night*", "రాత్రంతా ఏమీ తినకుండా", T(51.1), T(54), "l", 7.5);
+  G.words("The tank runs *low*", "రక్తంలో గ్లూకోజ్ తగ్గుతుంది", T(54.1), T(56.7), "l", 8);
+  G.note("empty tank", T(54.3), T(56.7), .07, .78);
+  G.dish("L02", T(56.78), T(62.1), "full"); G.pool(T(56.78), G.D, .5, .42);
+  G.words("Low blood *glucose*", "రక్తంలో గ్లూకోజ్ తక్కువ", T(57), T(59.6), "l", 8);
+  G.words("Dizzy, tired *early*", "కళ్ళు తిరగడం, త్వరగా అలసట", T(59.7), T(62.1), "l", 8);
+  G.dish("L09", T(62.24), G.D, "strip");
+  G.words("*Some* people, not all", "అందరికీ కాదు, కొందరికి మాత్రమే", T(62.4), G.D, "l", 7.5);
+
+  G.done();
+</script></body></html>

@@ -1,0 +1,28 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head><body>
+<!-- mb1_l03_weight (Zumba 011): a heavier body asks more of the muscle, and the burning happens in the cell -->
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="mb.js"></script>
+<script>
+  const T = (x) => Math.max(0, x - 72.7), REST = 3.0, G = MB;
+
+  G.title("Why *weight* counts", "బరువు ఎందుకు కలుస్తుంది", REST);
+  G.plate("L09", T(75.9), T(84.2), "full"); G.scrim("r", T(75.9), T(93.1));
+  G.words("More body to *move*", "బరువైన శరీరాన్ని కదిలించాలంటే", T(78), T(81.1), "r", 7.5);
+  G.words("Muscles work *harder*", "కండరాలు ఎక్కువ శ్రమ పడాలి", T(81.2), T(84.2), "r", 8);
+  G.tick("every step", T(81.4), T(84.2), .66, .24);
+  G.words("So why *more?*", "బరువు ఎందుకు కలుస్తుంది?", T(76), T(77.9), "r", 9);
+  G.grow(T(78.2), T(93.1), {k: 1, y: .82, x: .06, w: .36});
+  G.plate("L11", T(84.31), T(88.5), "band");
+  G.words("More *fibres* pull", "ఎక్కువ కండర తంతువులు పని చేస్తాయి", T(84.5), T(88.5), "r", 7.5);
+  G.plate("L10", T(88.61), T(93.1), "full");
+  G.words("Arms up, *bigger* steps", "చేతులు పైకెత్తి పెద్ద స్టెప్స్", T(88.8), T(93.1), "r", 7.5);
+  G.plate("L12", T(93.22), T(96.5), "card");
+  G.words("Inside the muscle *cell*", "కండరాల కణాల లోపల", T(93.4), T(96.5), "t", 7.5);
+  G.plate("L13", T(96.64), G.D, "full"); G.scrim("l", T(96.64), G.D);
+  G.words("*Mitochondria* burn fuel", "మైటోకాండ్రియా ఇంధనాన్ని కాలుస్తుంది", T(96.8), T(103), "l", 7);
+  G.tick("ATP", T(101.2), T(103), .06, .24);
+  G.words("More work, more *coins*", "ఎక్కువ పని, ఎక్కువ కాయిన్స్", T(103.1), T(105.7), "l", 8);
+  G.words("More fuel *burned*", "ఎక్కువ ఇంధనం కాలుతుంది", T(105.8), G.D, "l", 9);
+  G.count(T(97), G.D, 0, 7, .06, .42, 18);
+
+  G.done();
+</script></body></html>

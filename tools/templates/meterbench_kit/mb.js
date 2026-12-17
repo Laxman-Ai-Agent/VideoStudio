@@ -19,6 +19,7 @@
     `.bit{position:absolute;z-index:14;visibility:hidden;white-space:nowrap}`,
     `.tk{font-family:var(--font-script);font-size:${unit * 3}px;color:${pal.bg};background:${pal.blue};padding:${unit * .5}px ${unit * 1.6}px;letter-spacing:.04em}`,
     `.ink{inset:0;z-index:10;pointer-events:none}`,
+    `.ink.under{z-index:1}`,   // the graph paper lives BEHIND the photographs
   ];
   const style = document.createElement("style"); style.textContent = rules.join("\n"); document.head.appendChild(style);
 
@@ -27,6 +28,8 @@
     line.set(node, { visibility: "visible" }, from);
     if (to < END - .05) line.to(node, { autoAlpha: 0, duration: .25 }, to - .1);
   }
+  const paper = document.createElement("canvas"); paper.width = VW; paper.height = VH; paper.className = "ink under"; root.appendChild(paper);
+  const chalk = paper.getContext("2d");
   const surface = document.createElement("canvas"); surface.width = VW; surface.height = VH; surface.className = "ink"; root.appendChild(surface);
   const pen = surface.getContext("2d");
   const probe = document.createElement("span");                 // canvas font() cannot read a CSS variable
@@ -39,13 +42,13 @@
   const fade = (t, from, to) => Math.max(0, Math.min(1, (t - from) / .3, to >= END - .05 ? 1 : (to - t) / .3));
   const ramp = (t, from, len) => { const k = Math.max(0, Math.min(1, (t - from) / len)); return k * k * (3 - 2 * k); };
   const grid = (a) => {                                   // the graph paper the whole video stands on
-    const step = unit * 5; pen.save(); pen.globalAlpha = a * .5; pen.strokeStyle = "#9FB4CC"; pen.lineWidth = 1;
-    pen.beginPath();
-    for (let x = 0; x <= VW; x += step) { pen.moveTo(x, 0); pen.lineTo(x, VH); }
-    for (let y = 0; y <= VH; y += step) { pen.moveTo(0, y); pen.lineTo(VW, y); }
-    pen.stroke(); pen.restore();
+    const step = unit * 5; chalk.save(); chalk.globalAlpha = a * .55; chalk.strokeStyle = "#8FA8C4"; chalk.lineWidth = 1;
+    chalk.beginPath();
+    for (let x = 0; x <= VW; x += step) { chalk.moveTo(x, 0); chalk.lineTo(x, VH); }
+    for (let y = 0; y <= VH; y += step) { chalk.moveTo(0, y); chalk.lineTo(VW, y); }
+    chalk.stroke(); chalk.restore();
   };
-  layers.push((t) => grid(Math.min(1, t / .6)));
+  const under = [(t) => grid(Math.min(1, t / .6))];      // painters on the paper, under the pictures
 
   // a photograph on the bench. mode: "full" (whole frame), "card" (inset plate with a rule under it),
   // "band" (a wide strip across the middle). A navy rule sweeps left to right and uncovers it.
@@ -179,7 +182,7 @@
   // Subscribe, drawn new for this video: two coral calipers close in on a navy outlined box, the box snaps shut,
   // fills coral on the press, and a blue bell with a ruler-tick clapper rings beside it.
   function subscribe(t) {
-    const w = unit * (V ? 70 : 44), h = unit * (V ? 12 : 10), x = VW / 2 - w / 2, y = VH * (V ? .70 : .64) - h / 2;
+    const w = unit * (V ? 70 : 44), h = unit * (V ? 12 : 10), x = VW / 2 - w / 2, y = VH * (V ? .58 : .64) - h / 2;
     const box = block("sbtn", `<u></u><b>SUBSCRIBE</b><em>SUBSCRIBED</em>`);
     Object.assign(box.style, { position: "absolute", left: x + "px", top: y + "px", width: w + "px", height: h + "px",
       border: `${unit * .45}px solid ${pal.ink}`, overflow: "hidden", zIndex: 15, visibility: "hidden",
@@ -221,7 +224,10 @@
     });
   }
   function done() {
-    const clock = { t: 0 }, paint = () => { pen.clearRect(0, 0, VW, VH); for (const f of layers) f(clock.t); };
+    const clock = { t: 0 }, paint = () => {
+      chalk.clearRect(0, 0, VW, VH); for (const f of under) f(clock.t);
+      pen.clearRect(0, 0, VW, VH); for (const f of layers) f(clock.t);
+    };
     line.fromTo(clock, { t: 0 }, { t: END, duration: END, ease: "none", onUpdate: paint }, 0); paint(); finish(line);
   }
   window.WK = { tl: line, D: END, W: VW, H: VH };

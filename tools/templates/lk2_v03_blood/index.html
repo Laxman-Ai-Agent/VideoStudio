@@ -1,0 +1,22 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head><body>
+<!-- lk2_v03_blood (Zumba 012): a full stomach and the muscles want the same blood -->
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="lk.js"></script>
+<script>
+  const T = (x) => Math.max(0, x - 34.23), REST = 2.0, G = LK;
+
+  G.title("Blood has to *choose*", "రక్తం ఎటు వెళ్తుంది", REST);
+  G.dish("S07", T(36.3), T(41.2), "full"); G.pool(T(36.3), T(45.7), .5, .42);
+  G.words("Ate a *full* plate?", "కడుపు నిండా తిని వెళ్తే?", T(36.4), T(38.2), "t", 8.5);
+  G.words("Blood goes to the *muscles*", "రక్త ప్రసరణ కండరాల వైపు", T(38.3), T(41.2), "t", 7.5);
+  G.flow(T(38.4), T(45.7), 0, 1);
+  G.dish("S08", T(41.31), T(45.7), "strip");
+  G.words("The stomach gets *less*", "కడుపుకు సరిపడా రక్తం అందదు", T(41.5), T(43.2), "t", 7.5);
+  G.words("Bloating, *nausea*", "ఉబ్బరం, వికారం", T(43.3), T(45.7), "t", 9);
+  G.dish("S09", T(45.74), G.D, "pool", .5, .40); G.pool(T(45.74), G.D, .5, .40);
+  G.words("Eat light *1-2 h* before", "ఒకటి రెండు గంటల ముందు తేలికగా", T(45.9), T(48.8), "t", 7);
+  G.dial(T(46), G.D, 2, 1, .5, .30);
+  G.words("*ACSM* nutrition guidelines", "ఏ. సి. ఎస్. ఎం. గైడ్‌లైన్స్", T(48.9), G.D, "t", 7);
+  G.note("light, not heavy", T(49.1), G.D, .10, .80);
+
+  G.done();
+</script></body></html>

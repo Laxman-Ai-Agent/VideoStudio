@@ -16,7 +16,7 @@ CARD = Path(__file__).resolve().parent / "templates/zumba_endcard"
 
 def probe(f: Path) -> dict:
     out = subprocess.run(["ffprobe", "-v", "error", "-show_streams", "-show_format", "-of", "json", str(f)],
-                         capture_output=True, text=True, check=True).stdout
+                         capture_output=True, text=True, encoding="utf-8", errors="replace", check=True).stdout
     d = json.loads(out)
     v = next(s for s in d["streams"] if s["codec_type"] == "video")
     a = next((s for s in d["streams"] if s["codec_type"] == "audio"), {})
@@ -36,7 +36,7 @@ def append(video: Path, fmt: str) -> Path:
         lst = video.with_suffix(".concat.txt")
         lst.write_text("".join(f"file '{p.as_posix()}'\n" for p in (video, end)), "utf-8")
         r = subprocess.run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(lst), "-c", "copy", str(out)],
-                           capture_output=True, text=True)
+                           capture_output=True, text=True, encoding="utf-8", errors="replace")
         lst.unlink(missing_ok=True)
         if r.returncode:
             same = False

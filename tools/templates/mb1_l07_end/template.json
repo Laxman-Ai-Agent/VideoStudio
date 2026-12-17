@@ -1,0 +1,13 @@
+{
+ "name": "mb1_l07_end",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Zumba 011; reuse only when the user asks",
+  "kit": "meterbench_kit"
+ },
+ "description": "see a doctor first if you have a condition; tell us the next workout"
+}

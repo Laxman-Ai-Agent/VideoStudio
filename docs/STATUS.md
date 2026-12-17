@@ -6,38 +6,36 @@ metadata, sheet. Health Decode finals up to 31, Dark World up to 22. Per-project
 (read only the project you need, `grep -n`), `docs/CHANGELOG.md`, git log. Commands: `docs/COMMANDS.md`.
 
 
-## Zumba 011 + 012 (2026-12-17) - WAITING FOR THE NARRATION AUDIO
-- Projects: `011_జుంబా కేలరీల లెక్క MET` (MET arithmetic, 60 kg ~440 / 80 kg ~590-600 kcal, sweat is water) and
-  `012_క్లాస్ ముందు తర్వాత ఏం తినాలి` (glycogen, empty stomach, heavy meal, carbs + protein after). Scripts and facts.md
-  copied from the script-writing folders into `<fmt>/input/script.txt`. Short folder names on purpose (009's lesson).
-- **Blocked: no narration mp3.** ElevenLabs is signed out in both browsers (the built-in pane and the user's Chrome ask
-  for the password). The scheduled run is not allowed to sign in, so the 10 part files
-  (`16x9/11labs/long_01..03.txt`, `9x16/11labs/short_1..2.txt` in each script folder) still have no mp3 next to them.
-  Everything after the transcript - pauses, scenes, music, render, finals, thumbnails, upload texts, sheet - waits on that.
-- Done ahead of the audio: both `theme.json` (011 light cool graph paper, Archivo Black / Mallanna / Space Mono,
-  slide + still + slide/cut; 012 dark plum kitchen, Shrikhand / NTR / Permanent Marker, pop + push + dip/flash),
-  both kits written fresh and checked in a browser, and **one Kaggle batch of 81 stills for both**
-  (`kaggle/.work/zumba_011_012.json`, 41 + 40, `img_qc lint` clean) -> each project's `assets/ai`.
-- Image QC done: auto QC 0/81, but reading the sheets found 11 to redo - bare thighs / briefs in four dance shots,
-  shirtless men at the wedding pandal, a European man where the cast is South Indian (012 L04 / L20 / L24), a pair of
-  skinless legs instead of one thigh, and parathas instead of idli. Prompts rewritten (full leggings, sarees and full
-  shirts, "South Indian ... brown skin", "a cross-section of one human thigh", "three steamed rice idlis") and
-  `zumba_011_012_redo.json` pushed: 11/11 back and clean. Both projects now hold every still (41 + 40).
-- Own music written for each (`<project>/scripts/make_music.py`, run after the transcript): 011 a measuring bench
-  (woodblock tick, marimba, bowed drone, glass counter in the pauses, C mixolydian 96 BPM), 012 one lamp before dawn
-  (felt piano, a pad made of filtered noise, rice shaker, round bass, Eb major 72 BPM). Both smoke-tested.
-- `kaggle/images.py` now writes utf-8 to the console: the last line crashed on a Telugu project path (images were
-  already written, so only the report was lost).
-- Kits: `tools/templates/meterbench_kit/mb.js` (prefix mb1_: measuring-rule photo reveals, coral calorie bar, counting
-  number, two weight columns, scale needle springing back, sweat drops turning to vapour, own Subscribe with calipers)
-  and `tools/templates/lampkitchen_kit/lk.js` (prefix lk2_: lamp-pool photo opens, green glycogen gauge, clock dial
-  4 h -> 1 h, blood swinging stomach -> legs, two plates fill / mend, own Subscribe with a spoon bell).
-- Learned while checking the kits: canvas `pen.font` cannot take a CSS variable (`var(--font-hero)` silently falls back
-  to 10px sans-serif) - resolve the family from a probe span first; and a `subscribe()` canvas layer must not paint
-  before its own start time. Both fixed in the two new kits; older kits that write canvas text have the same trap.
-- Next session, once the mp3s exist: ElevenLabs parts -> join -> `voice.py --preset pro_bass` (speed 1.0) ->
-  `<fmt>/input/original_audio.mp3` and `audio.mp3`, then the normal 009/010 flow (pauses, written sequences,
-  own music, preview, QC, 1080p finals, end card, thumbnails, upload texts, sheet).
+## Zumba 011 + 012 (2026-12-17) - DONE
+- 011 `011_జుంబా కేలరీల లెక్క MET` (MET arithmetic, 60 kg ~440 / 80 kg ~600 kcal, sweat is cooling water),
+  012 `012_క్లాస్ ముందు తర్వాత ఏం తినాలి` (glycogen, empty stomach, blood flow, carbs + protein after).
+- Four finals PASS, end card appended, watermark burned: 201.7 / 95.9 s (011) and 190.4 / 87.7 s (012).
+  Title-named mp4, thumbnails, channel folder, upload_texts (4 files each), sheet `Zumba-Fitness` rows 12 and 13
+  (9 cells each), `desc_check` PASS on all four.
+- Audio: the user generated the ElevenLabs parts, joined to `script.mp3` / `short.mp3` in the script folders;
+  `voice.convert(..., 1.15, "pro_bass")` -> `converted/audio_1.15x.mp3` -> `input/audio_nopause.mp3` + `audio.mp3`,
+  then `script_to_json.py` -> `align_mms` (361 / 200 / 325 / 217 words, old timings off 0.8-1.8 s on average)
+  -> `batch.py transcript` -> `batch.py pauses` (6 per long, 4 per short).
+- Looks: 011 `meterbench_kit` (mb1_, light cool graph paper, Archivo Black / Mallanna / Space Mono, measuring-rule
+  photo reveals, coral calorie bar, counting numbers, two weight columns, a scale needle springing back, sweat drops);
+  012 `lampkitchen_kit` (lk2_, dark plum kitchen, Shrikhand / NTR / Permanent Marker, lamp-pool photo opens, green
+  glycogen gauge, clock dial 4 h -> 1 h, blood swinging stomach -> legs, two plates fill / mend). Own Subscribe beat
+  in each kit. Own music per video (`scripts/make_music.py`): 011 a measuring bench (woodblock, marimba, bowed drone,
+  C mixolydian 96 BPM), 012 one lamp before dawn (felt piano, noise pad, shaker, Eb major 72 BPM).
+- 81 Kaggle stills in one batch + 11 redone after reading the sheets (bare thighs and briefs in four dance shots,
+  shirtless men at the wedding pandal, a European man where 012's cast is South Indian, two legs instead of one
+  thigh, parathas instead of idli). Every still in place, no pending images.
+- Learned this session:
+  - canvas `pen.font` silently ignores a CSS variable (`var(--font-hero)` -> 10px sans-serif): resolve the family
+    from a probe span first. A `subscribe()` canvas layer must not paint before its own start time.
+  - A kit's own canvas over the pictures washes them out; the graph paper needed its own canvas **under** the photos.
+  - Sharp high-frequency transients (a woodblock tick at 900-5200 Hz) make the AAC mix overshoot: the final measured
+    +1.5 dBTP even behind the double limiter. Softening the tick (420-2400 Hz, slower decay) fixed it, not the level.
+  - In 9:16 the Subscribe handle must sit at about .58 VH; lower than that it collides with the caption band.
+  - `tools/append.py` and `kaggle/images.py` read ffprobe / ffmpeg output as cp1252: both now force utf-8, or a
+    Telugu project path crashes them.
+  - `batch.py finish` renames whatever `final_<fmt>.mp4` it finds; run it **after** the end card, or the title-named
+    file is the one without the card (it happened here and was corrected).
 
 ## Zumba 009 + 010 (2026-12-17) - DONE
 - 009 `009_డెలివరీ తర్వాత Zumba` (pelvic floor after delivery), 010 heart stamina. Both formats: finals PASS, Zumba end card appended

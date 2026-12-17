@@ -1,0 +1,17 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head><body>
+<!-- lk2_v01_dawn (Zumba 012): hook: empty stomach or a heavy tiffin, both go wrong -->
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="lk.js"></script>
+<script>
+  const T = (x) => Math.max(0, x - 0), REST = 0, G = LK;
+
+  G.dish("S01", 0, T(3.5), "pool", .5, .42); G.pool(0, G.D, .5, .42);
+  G.words("Empty stomach at *dawn*", "ఉదయాన్నే ఖాళీ కడుపుతో", .2, T(3.5), "t", 8);
+  G.dish("S03", T(3.6), T(7), "full");
+  G.words("Poori and vada *instead?*", "హెవీ టిఫిన్ తిని వెళ్తే?", T(3.8), T(7), "t", 8);
+  G.dish("S02", T(7.09), G.D, "pool", .5, .40);
+  G.words("Food decides your *energy*", "తినే ఫుడ్ ఎనర్జీని నిర్ణయిస్తుంది", T(7.3), T(9.7), "t", 7.5);
+  G.words("And your *recovery*", "కండరాల రికవరీని కూడా", T(9.8), G.D, "t", 8);
+  G.gauge(T(7.5), G.D, .8, .3, .78, .30);
+
+  G.done();
+</script></body></html>

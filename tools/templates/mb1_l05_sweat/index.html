@@ -1,0 +1,27 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head><body>
+<!-- mb1_l05_sweat (Zumba 011): the soaked t-shirt is water for cooling, not melted fat -->
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="mb.js"></script>
+<script>
+  const T = (x) => Math.max(0, x - 126.54), REST = 3.0, G = MB;
+
+  G.title("Is *sweat* fat?", "చెమట కొవ్వేనా?", REST);
+  G.plate("L16", T(129.7), T(137), "full"); G.scrim("r", T(129.7), T(141.7));
+  G.words("Shirt soaked *through*", "టీ షర్ట్ మొత్తం తడిసిపోయింది", T(129.9), T(133.2), "r", 7.5);
+  G.words("So the fat *melted?*", "అంత కొవ్వు కరిగినట్టేనా?", T(133.3), T(137), "r", 7.5);
+  G.tick("the big question", T(133.5), T(137), .66, .24);
+  G.plate("L17", T(137.1), T(141.7), "card");
+  G.words("*No.*", "కాదు", T(137.2), T(137.6), "t", 14);
+  G.words("Water, to *cool* you", "శరీరాన్ని చల్లబరిచే నీరు మాత్రమే", T(137.7), T(141.7), "t", 7.5);
+  G.drip(T(137.9), T(146.9), .5, .16, 8);
+  G.plate("L18", T(142.12), T(146.9), "full"); G.scrim("l", T(142.12), G.D);
+  G.words("Weight lost *now* is fluid", "వెంటనే తగ్గే బరువు నీళ్ళదే", T(142.3), T(146.9), "l", 7);
+  G.tick("ACSM", T(143.6), T(146.9), .06, .22);
+  G.plate("L19", T(147.09), T(152.7), "full");
+  G.words("Sweating under a *pandal*", "పెళ్ళి పందిరి కింద నిలబడ్డా చెమట", T(147.3), T(151.2), "l", 7);
+  G.words("No fat melts *there*", "అక్కడ కొవ్వు కరగదు", T(151.3), T(152.7), "l", 9);
+  G.plate("L21", T(152.79), G.D, "full");
+  G.words("Drink water, it comes *back*", "నీళ్ళు తాగగానే మళ్ళీ వచ్చేస్తుంది", T(153), G.D, "l", 7);
+  G.needle(T(153.1), G.D, .8, .72, .52);
+
+  G.done();
+</script></body></html>

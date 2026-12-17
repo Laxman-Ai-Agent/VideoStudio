@@ -1,0 +1,29 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head><body>
+<!-- lk2_l01_dawn (Zumba 012): hook: empty stomach, heavy tiffin, and the three questions -->
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="lk.js"></script>
+<script>
+  const T = (x) => Math.max(0, x - 0), REST = 0, G = LK;
+
+  G.dish("L01", 0, T(3.3), "pool", .55, .45); G.pool(0, T(7.4), .55, .45);
+  G.words("Class on an *empty* stomach", "ఖాళీ కడుపుతో క్లాస్ కి వెళ్తే", .2, T(3.3), "l", 7.5);
+  G.dish("L03", T(3.38), T(7.4), "pool", .62, .55);
+  G.words("Or a heavy *tiffin*", "పెద్ద టిఫిన్ తిని వెళ్తే", T(3.5), T(7.4), "l", 8);
+  G.dish("L07", T(7.52), T(14.3), "full"); G.pool(T(7.52), T(14.3), .5, .42);
+  G.words("Food decides your *energy*", "తినే ఆహారం క్లాస్ లో శక్తిని నిర్ణయిస్తుంది", T(7.7), T(11), "l", 7);
+  G.words("And your *recovery* after", "ఆ తర్వాత కండరాల కోలుకోవడాన్ని", T(11.1), T(14.3), "l", 7);
+  G.note("before and after", T(11.3), T(14.3), .07, .76);
+  G.gauge(T(8), T(14.3), .9, .5);
+  G.dish("L02", T(14.43), T(19.1), "strip");
+  G.words("Why the *dizziness?*", "ఎందుకు కళ్ళు తిరుగుతాయి?", T(14.6), T(16.4), "l", 8.5);
+  G.note("question 1", T(14.9), T(16.4), .07, .74);
+  G.dish("L04", T(16.43), T(19.1), "pool", .40, .50);
+  G.words("Why the *bloating?*", "కడుపులో ఏం జరుగుతుంది?", T(16.6), T(19.1), "l", 8.5);
+  G.dish("L09", T(19.25), T(22.6), "pool", .55, .48); G.pool(T(19.25), G.D, .55, .48);
+  G.words("What does the body *want* after?", "క్లాస్ అయ్యాక ఏం కావాలి?", T(19.4), T(22.6), "l", 7);
+  G.dish("L23", T(22.77), G.D, "full");
+  G.words("The *ACSM* nutrition guidelines", "ఏ. సి. ఎస్. ఎం. మార్గదర్శకాలతో", T(23), T(25.9), "l", 6.5);
+  G.words("And the science *inside*", "కండరాల లోపల జరిగే సైన్స్ తో", T(26), G.D, "l", 7);
+  G.note("three answers", T(26.2), G.D, .07, .76);
+
+  G.done();
+</script></body></html>

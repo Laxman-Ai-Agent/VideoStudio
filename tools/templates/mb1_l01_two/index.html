@@ -1,0 +1,31 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head><body>
+<!-- mb1_l01_two (Zumba 011): hook: the same song, two different burns, and the three questions -->
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="mb.js"></script>
+<script>
+  const T = (x) => Math.max(0, x - 0), REST = 0, G = MB;
+
+  G.plate("L01", 0, T(6), "full"); G.scrim("l", 0, T(12.2));
+  G.words("Same *song*", "అదే పాట, అదే గంట", .05, T(2.9), "l", 9);
+  G.words("Not the same *burn*", "కానీ కరిగే కేలరీలు వేరు", T(3), T(6), "l", 8.5);
+  G.grow(T(0.35), T(12.2), {k: .74, y: .80, x: .05, w: .42});
+  G.count(T(1.2), T(6), 0, 440, .05, .40, 16);
+  G.plate("L02", T(6.06), T(12.2), "full");
+  G.words("*80* kg", "ఎనభై కిలోలు", T(6.2), T(8.9), "l", 11);
+  G.count(T(6.3), T(12.2), 440, 600, .05, .40, 16);
+  G.plate("L08", T(12.21), T(16.4), "card");
+  G.words("One hour, two *numbers*", "ఒకే గంట, రెండు లెక్కలు", T(12.4), T(16.3), "t", 7.5);
+  G.twin(T(12.6), T(16.4), [60, .74], [80, 1]);
+  G.plate("L09", T(16.47), T(20.3), "band");
+  G.words("How does it *add up?*", "ఈ లెక్క ఎలా వస్తుంది?", T(16.6), T(20.2), "l", 8);
+  G.tick("question 1", T(17), T(20.2), .05, .22);
+  G.plate("L03", T(20.31), T(24.9), "full"); G.scrim("l", T(20.31), T(31.9));
+  G.words("Soaked shirt = *fat?*", "చెమట అంటే కొవ్వు కరిగినట్టేనా?", T(20.5), T(24.8), "l", 7.5);
+  G.tick("question 3", T(21), T(24.8), .05, .22);
+  G.drip(T(21.2), T(24.9), .62, .12, 6);
+  G.plate("L14", T(24.92), G.D, "full");
+  G.words("From the *ACSM* journal", "ఏ. సి. ఎస్. ఎం. లెక్కలతో", T(25.1), T(28.2), "l", 7.5);
+  G.words("And the science *inside*", "శరీరం లోపల జరిగే సైన్స్ తో", T(28.3), G.D, "l", 7.5);
+  G.tick("three answers", T(28.5), G.D, .05, .22);
+
+  G.done();
+</script></body></html>

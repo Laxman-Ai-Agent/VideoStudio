@@ -1,0 +1,13 @@
+{
+ "name": "mb1_v01_two",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Zumba 011; reuse only when the user asks",
+  "kit": "meterbench_kit"
+ },
+ "description": "hook: same song, 440 against 600"
+}

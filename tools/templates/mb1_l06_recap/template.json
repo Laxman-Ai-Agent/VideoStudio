@@ -1,0 +1,13 @@
+{
+ "name": "mb1_l06_recap",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Zumba 011; reuse only when the user asks",
+  "kit": "meterbench_kit"
+ },
+ "description": "what really decides the burn: body weight and how fast you move"
+}

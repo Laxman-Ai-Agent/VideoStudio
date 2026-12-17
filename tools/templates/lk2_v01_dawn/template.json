@@ -1,0 +1,13 @@
+{
+ "name": "lk2_v01_dawn",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Zumba 012; reuse only when the user asks",
+  "kit": "lampkitchen_kit"
+ },
+ "description": "hook: empty stomach or a heavy tiffin, both go wrong"
+}

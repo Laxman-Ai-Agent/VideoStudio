@@ -1,0 +1,32 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head><body>
+<!-- mb1_l02_met (Zumba 011): MET: sitting is one, fast aerobic dance is about seven -->
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="mb.js"></script>
+<script>
+  const T = (x) => Math.max(0, x - 32.32), REST = 3.0, G = MB;
+
+  G.title("What one *MET* means", "మెట్ అంటే ఏంటి", REST);
+  G.plate("L05", T(32), T(46.3), "full"); G.scrim("r", T(32), T(46.3));
+  G.words("Sitting still = *1*", "కూర్చున్నప్పుడు ఒకటి", T(37.2), T(39.3), "r", 10);
+  G.words("A *measure*", "ఇది ఒక కొలత", T(32.1), T(37.1), "r", 10);
+  G.count(T(37.4), T(46.3), 0, 1, .66, .60, 22);
+  G.words("Everything else is *compared* to it", "మిగతా పనులను దానితో పోల్చే కొలత", T(39.4), T(42.6), "r", 6.5);
+  G.words("One *MET* = sitting still", "ఒక మెట్ అంటే కూర్చున్నప్పటి శక్తి", T(42.7), T(46.3), "r", 7);
+  G.tick("the unit", T(42.9), T(46.3), .66, .24);
+  G.plate("L06", T(46.39), T(54.8), "full"); G.scrim("l", T(46.39), T(61.6));
+  G.words("Fast dance = *7*", "వేగమైన డాన్స్ ఏడు మెట్", T(46.6), T(50.2), "l", 9);
+  G.count(T(46.8), T(54.8), 1, 7, .05, .40, 22);
+  G.words("*Seven* times resting", "ఏడు రెట్లు శక్తి", T(50.3), T(54.8), "l", 9.5);
+  G.plate("L07", T(54.91), T(61.6), "full");
+  G.words("Breathing *faster*, longer", "ఊపిరి వేగం పెరిగేలా ఎక్కువసేపు", T(55.1), T(58), "l", 7);
+  G.words("That is *aerobic* dance", "అదే ఏరోబిక్ డాన్స్", T(58.1), T(61.5), "l", 8.5);
+  G.grow(T(58.2), T(61.5), {k: .7, y: .80, x: .05, w: .40});
+  G.tick("aerobic dance", T(56), T(61.5), .05, .22);
+  G.plate("L08", T(61.7), G.D, "card");
+  G.words("Seven, times your *weight*", "ఏడు మెట్ ని శరీర బరువుతో కలిపి", T(61.9), T(66.1), "t", 7);
+  G.twin(T(62.1), G.D, [60, .74], [80, 1]);
+  G.count(T(66.3), G.D, 0, 440, .07, .30, 12);
+  G.count(T(66.3), G.D, 0, 590, .76, .30, 12);
+  G.tick("60 kg", T(69), G.D, .07, .68); G.tick("80 kg", T(69.4), G.D, .76, .68);
+
+  G.done();
+</script></body></html>

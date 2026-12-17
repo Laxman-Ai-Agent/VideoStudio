@@ -1,0 +1,23 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head><body>
+<!-- lk2_v02_fuel (Zumba 012): glycogen, and why an empty tank makes you dizzy -->
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="lk.js"></script>
+<script>
+  const T = (x) => Math.max(0, x - 13.56), REST = 2.0, G = LK;
+
+  G.title("The fuel *inside*", "కండరాల ఫ్యూయల్", REST);
+  G.dish("S04", T(15.8), T(22.5), "pool", .5, .40); G.pool(T(15.8), T(27.3), .5, .40);
+  G.words("Muscle stores *glucose*", "కండరాలు గ్లూకోజ్ దాచుకుంటాయి", T(15.9), T(18.5), "t", 7.5);
+  G.words("Stored, ready to *use*", "నిల్వ రూపంలో దాచుకుంటాయి", T(18.6), T(21.3), "t", 7.5);
+  G.note("the muscle tank", T(18.8), T(21.3), .10, .80);
+  G.words("*Glycogen*", "గ్లైకోజెన్", T(21.4), T(22.5), "t", 13);
+  G.gauge(T(16.1), T(27.3), 1, 1, .78, .30);
+  G.dish("S05", T(22.62), T(27.3), "full");
+  G.words("Ready for *fast* steps", "ఫాస్ట్ స్టెప్స్ కోసం దాచిపెట్టుకున్నది", T(22.8), T(27.3), "t", 7);
+  G.dish("S06", T(27.42), T(31.3), "pool", .5, .38); G.pool(T(27.42), G.D, .5, .38);
+  G.words("Nothing since *last night*", "రాత్రంతా ఏమీ తినకుండా", T(27.6), T(31.3), "t", 7.5);
+  G.gauge(T(27.6), G.D, 1, .1, .78, .30);
+  G.dish("S02", T(31.41), G.D, "strip");
+  G.words("Weak, and *dizzy*", "నీరసం, కళ్ళు తిరగడం", T(31.6), G.D, "t", 8.5);
+
+  G.done();
+</script></body></html>

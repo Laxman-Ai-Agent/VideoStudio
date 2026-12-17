@@ -1,0 +1,19 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head><body>
+<!-- mb1_l04_avg (Zumba 011): no single number for a class: one study measured about 9.5 kcal a minute -->
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="mb.js"></script>
+<script>
+  const T = (x) => Math.max(0, x - 109.56), REST = 2.6, G = MB;
+
+  G.title("No single *number*", "సగటు ఒక్కటే ఉండదు", REST);
+  G.plate("L14", T(112.3), T(115.2), "band");
+  G.words("Every class *differs*", "ఏ క్లాస్ లో అయినా ఒక్కటే ఉండదు", T(112.5), T(115.1), "t", 7.5);
+  G.plate("L15", T(115.27), G.D, "full"); G.scrim("l", T(115.27), G.D);
+  G.words("*9.5* kcal a minute", "నిమిషానికి తొమ్మిదిన్నర కేలరీలు", T(115.5), T(120.5), "l", 8);
+  G.count(T(115.7), T(120.5), 0, 9, .06, .40, 20);
+  G.words("About *570* an hour", "గంటకు సుమారు ఐదు వందల డెబ్బై", T(120.6), G.D, "l", 8);
+  G.count(T(120.8), G.D, 9, 570, .06, .40, 18);
+  G.grow(T(121), G.D, {k: .95, y: .80, x: .06, w: .40});
+  G.tick("an estimate only", T(123.1), G.D, .06, .22);
+
+  G.done();
+</script></body></html>

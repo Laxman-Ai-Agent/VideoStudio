@@ -1,0 +1,19 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head><body>
+<!-- mb1_v01_two (Zumba 011): hook: same song, 440 against 600 -->
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="mb.js"></script>
+<script>
+  const T = (x) => Math.max(0, x - 0), REST = 0, G = MB;
+
+  G.plate("S01", 0, T(5.8), "full"); G.scrim("b", 0, T(13), .8);
+  G.words("Same *song*", "అదే పాట", .2, T(2.8), "t", 9);
+  G.words("*440* kcal", "నాలుగు వందల నలభై", T(2.9), T(5.8), "t", 10);
+  G.count(T(0.8), T(5.8), 0, 440, .30, .52, 17);
+  G.plate("S02", T(5.84), T(13), "full");
+  G.words("*600* kcal", "దాదాపు ఆరు వందలు", T(6), T(10), "t", 10);
+  G.count(T(6.1), T(13), 440, 600, .30, .52, 17);
+  G.words("Not the *same* for everyone", "అందరికీ ఒకేలా కరగవు", T(10.1), T(13), "t", 7.5);
+  G.plate("S03", T(13.11), G.D, "full"); G.scrim("b", T(13.11), G.D, .8);
+  G.grow(T(13.3), G.D, {k: .8, y: .86, x: .08, w: .84});
+
+  G.done();
+</script></body></html>

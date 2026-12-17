@@ -1,0 +1,33 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head><body>
+<!-- lk2_l05_after (Zumba 012): after the class: carbohydrate refills the tank, protein mends the fibres -->
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="lk.js"></script>
+<script>
+  const T = (x) => Math.max(0, x - 107.19), REST = 3.0, G = LK;
+
+  G.title("After the *class*", "క్లాస్ తర్వాత", REST);
+  G.dish("L09", T(107), T(112.2), "strip");
+  G.words("And *after?*", "క్లాస్ తర్వాత ఏం జరుగుతుంది?", T(107.1), T(112.2), "l", 8.5);
+  G.note("the tank is empty", T(111.2), T(112.2), .07, .78);
+  G.dish("L05", T(112.25), T(115.9), "pool", .50, .45); G.pool(T(112.25), T(124.3), .5, .45);
+  G.words("The tank *refills*", "గ్లైకోజెన్ మళ్ళీ నిండుతుంది", T(112.4), T(115.9), "l", 8);
+  G.gauge(T(112.5), T(124.3), .1, 1);
+  G.dish("L16", T(116.01), T(118.7), "full");
+  G.words("*Carbohydrate* does that", "కార్బోహైడ్రేట్స్ ఉపయోగపడతాయి", T(116.2), T(118.7), "l", 7.5);
+  G.dish("L17", T(118.73), T(124.3), "pool", .55, .50);
+  G.words("Rice, roti, the *energy* food", "అన్నం, రొట్టె లాంటి శక్తినిచ్చేవి", T(118.9), T(121.5), "l", 7);
+  G.words("*Carbohydrate* refills it", "కార్బోహైడ్రేట్స్ నింపుతాయి", T(121.6), T(124.3), "l", 7.5);
+  G.dish("L19", T(124.37), T(129.8), "full"); G.pool(T(124.37), G.D, .5, .45);
+  G.words("Tiny tears want *protein*", "చిన్న పగుళ్ళకు ప్రోటీన్ కావాలి", T(124.5), T(127), "l", 7.5);
+  G.words("The *building* material", "కండరాల నిర్మాణ పదార్థం", T(127.1), T(129.8), "l", 8);
+  G.note("repair", T(127.3), T(129.8), .07, .78);
+  G.dish("L18", T(129.92), T(134), "pool", .58, .52);
+  G.words("Protein *repairs*", "కండరాలను బాగు చేసే పదార్థం", T(130.1), T(134), "l", 8);
+  G.words("Which one *matters?*", "రెండిట్లో ఏది ముఖ్యం?", T(134.16), T(136.2), "l", 8.5);
+  G.plates(T(136.3), G.D);
+  G.words("*Both* - different jobs", "రెండూ, కానీ పని వేరు వేరు", T(136.3), T(139.1), "t", 8);
+  G.words("Refuel, and *repair*", "ఇంధనం నింపడం, మరమ్మతు", T(139.2), G.D, "t", 8);
+  G.note("carbs", T(139.6), G.D, .28, .50);
+  G.note("protein", T(140), G.D, .62, .50);
+
+  G.done();
+</script></body></html>

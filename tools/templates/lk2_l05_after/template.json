@@ -1,0 +1,13 @@
+{
+ "name": "lk2_l05_after",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Zumba 012; reuse only when the user asks",
+  "kit": "lampkitchen_kit"
+ },
+ "description": "after the class: carbohydrate refills the tank, protein mends the fibres"
+}

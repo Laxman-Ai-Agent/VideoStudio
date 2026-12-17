@@ -1,0 +1,20 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head><body>
+<!-- lk2_v04_after (Zumba 012): after class: refill the tank and mend the fibres -->
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="lk.js"></script>
+<script>
+  const T = (x) => Math.max(0, x - 52.2), REST = 2.0, G = LK;
+
+  G.title("After the *class*", "క్లాస్ తర్వాత", REST);
+  G.dish("S12", T(54.2), T(57.8), "full"); G.pool(T(54.2), T(62.8), .5, .42);
+  G.words("The tank *refills*", "ఎనర్జీ నిల్వలు మళ్ళీ నిండుతాయి", T(54.4), T(57.8), "t", 8);
+  G.gauge(T(54.5), T(62.8), .1, 1, .78, .30);
+  G.dish("S14", T(57.86), T(62.8), "pool", .5, .40);
+  G.words("Tiny tears want *protein*", "చిన్న పగుళ్ళకు ప్రోటీన్", T(58), T(62.8), "t", 7.5);
+  G.dish("S13", T(62.83), T(67.9), "full"); G.pool(T(62.83), G.D, .5, .42);
+  G.words("Before or *after?*", "ముందా, తర్వాతా?", T(62.9), T(65.7), "t", 8.5);
+  G.words("*Both* - different jobs", "రెండూ ముఖ్యమే, పని వేరు", T(65.8), T(67.9), "t", 8);
+  G.plates(T(67.95), G.D, .62);
+  G.words("Energy, then *repair*", "ముందు ఎనర్జీ, తర్వాత రిపేర్", T(67.95), G.D, "t", 8);
+
+  G.done();
+</script></body></html>

@@ -1,0 +1,24 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head><body>
+<!-- lk2_l06_recap (Zumba 012): in short: fuel, empty stomach, blood, and food after -->
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="lk.js"></script>
+<script>
+  const T = (x) => Math.max(0, x - 144.02), REST = 3.0, G = LK;
+
+  G.title("In *short*", "ఒకసారి చూద్దాం", REST);
+  G.dish("L05", T(147.4), T(151.9), "pool", .5, .45); G.pool(T(147.4), T(159.2), .5, .45);
+  G.words("The fuel is *glycogen*", "కండరాల ఇంధనం గ్లైకోజెన్", T(150.1), T(151.9), "l", 8.5);
+  G.gauge(T(147.6), T(159.2), .2, .9);
+  G.dish("L02", T(151.99), T(155.1), "strip");
+  G.words("Empty? some get *dizzy*", "ఖాళీ కడుపుతో కళ్ళు తిరగొచ్చు", T(152.2), T(155.1), "l", 7.5);
+  G.dish("L10", T(155.19), T(159.2), "full");
+  G.words("Full? blood has to *share*", "పెద్దగా తింటే రక్తం కోసం పోటీ", T(155.4), T(159.2), "l", 7);
+  G.flow(T(155.5), T(159.2), 0, 1);
+  G.dish("L21", T(159.27), T(165.1), "pool", .55, .50); G.pool(T(159.27), G.D, .55, .50);
+  G.words("After class, *eat* again", "క్లాస్ తర్వాత మళ్ళీ ఆహారం", T(159.5), T(162.3), "l", 7.5);
+  G.words("Refuel, and *repair*", "ఇంధనం నింపడం, మరమ్మతు", T(162.4), T(165.1), "l", 8);
+  G.gauge(T(162.5), T(165.1), .3, 1);
+  G.dish("L15", T(165.18), G.D, "full");
+  G.words("Before for *energy*, after for *repair*", "ముందు శక్తి కోసం, తర్వాత కోలుకోవడం కోసం", T(165.4), G.D, "l", 6);
+
+  G.done();
+</script></body></html>

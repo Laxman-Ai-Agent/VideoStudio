@@ -1,0 +1,20 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head><body>
+<!-- mb1_v04_speed (Zumba 011): chase the speed of the steps, not the sweat -->
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="mb.js"></script>
+<script>
+  const T = (x) => Math.max(0, x - 70.05), REST = 2.0, G = MB;
+
+  G.title("Chase the *speed*", "వేగం కోసం కష్టపడాలి", REST);
+  G.plate("S15", T(72.3), T(78.2), "full"); G.scrim("b", T(72.3), G.D, .82);
+  G.words("So what *burns* more?", "ఎక్కువ కేలరీస్ కరగాలంటే?", T(72.4), T(74.6), "t", 8.5);
+  G.words("Not the *sweat*", "చెమట కోసం కాదు", T(74.7), T(76.3), "t", 9);
+  G.words("The *speed* of the steps", "స్టెప్స్ వేసే వేగం కోసం", T(76.4), T(78.2), "t", 8.5);
+  G.grow(T(76.5), G.D, {k: 1, y: .86, x: .08, w: .84});
+  G.plate("S16", T(78.31), G.D, "full");
+  G.words("Weight and *movement*", "శరీర బరువు, కదిలే వేగం", T(79.6), T(82.4), "t", 8);
+  G.words("Not the *sweat*", "చెమట కాదు", T(82.5), G.D, "t", 9.5);
+  G.count(T(82.6), G.D, 0, 440, .18, .46, 15);
+  G.words("Truth be *told*", "నిజం చెప్పాలంటే", T(78.4), T(79.5), "t", 9);
+
+  G.done();
+</script></body></html>

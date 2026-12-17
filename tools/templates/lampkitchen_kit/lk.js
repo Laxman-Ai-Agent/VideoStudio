@@ -167,7 +167,7 @@
   // Subscribe, drawn new for this video: the lamp pool narrows onto a green-outlined plate-shaped button, a butter
   // fill pours in from the left on the press, and a green bell made of two spoon curves rings beside it.
   function subscribe(t) {
-    const w = unit * (V ? 72 : 45), h = unit * (V ? 12.5 : 10.5), x = VW / 2 - w / 2, y = VH * (V ? .71 : .65) - h / 2;
+    const w = unit * (V ? 72 : 45), h = unit * (V ? 12.5 : 10.5), x = VW / 2 - w / 2, y = VH * (V ? .58 : .65) - h / 2;
     const box = block("sbtn", `<u></u><b>SUBSCRIBE</b><em>SUBSCRIBED</em>`);
     Object.assign(box.style, { position: "absolute", left: x + "px", top: y + "px", width: w + "px", height: h + "px",
       border: `${unit * .5}px solid ${pal.green}`, borderRadius: unit * 2 + "px", overflow: "hidden", zIndex: 15,

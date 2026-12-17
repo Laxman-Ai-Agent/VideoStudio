@@ -1,0 +1,16 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head><body>
+<!-- lk2_v05_end (Zumba 012): ask a dietitian; follow the page -->
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="lk.js"></script>
+<script>
+  const T = (x) => Math.max(0, x - 71.94), REST = 2.2, G = LK;
+
+  G.dish("S16", 0, G.D, "pool", .5, .38); G.pool(0, G.D, .5, .38);
+  G.words("Ask a *dietitian*", "డైటీషియన్ సలహా తీసుకోండి", .2, T(75.8), "t", 8.5);
+  G.words("Your body, your *plate*", "మీ బాడీకి సరిపోయే డైట్", T(75.9), T(78.1), "t", 8);
+  G.plates(T(76), T(78.1), .62);
+  G.words("*Follow* the page", "మన పేజీని ఫాలో అవ్వండి", T(78.2), G.D, "t", 9);
+  G.note("next food topic?", T(78.4), T(81.2), .08, .80);
+  G.subscribe(T(78.8));
+
+  G.done();
+</script></body></html>

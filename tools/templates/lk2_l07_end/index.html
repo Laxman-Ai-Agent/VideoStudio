@@ -1,0 +1,16 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head><body>
+<!-- lk2_l07_end (Zumba 012): general information only; ask a dietitian, tell us the next food topic -->
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="lk.js"></script>
+<script>
+  const T = (x) => Math.max(0, x - 170.32), REST = 2.5, G = LK;
+
+  G.dish("L23", T(173.1), T(179.5), "pool", .5, .45); G.pool(T(173.1), G.D, .5, .45);
+  G.words("General information *only*", "ఇది సాధారణ సమాచారం మాత్రమే", T(173.2), T(175.3), "l", 7.5);
+  G.words("Ask a *dietitian*", "డైటీషియన్ సలహా తీసుకోండి", T(175.4), T(179.5), "l", 8.5);
+  G.dish("L24", T(179.59), G.D, "full");
+  G.words("Next food *topic?*", "నెక్స్ట్ ఏ ఫుడ్ టాపిక్?", T(179.8), T(182.3), "t", 8.5);
+  G.note("comment below", T(180.5), T(182.3), .07, .76);
+  G.subscribe(T(182.6));
+
+  G.done();
+</script></body></html>

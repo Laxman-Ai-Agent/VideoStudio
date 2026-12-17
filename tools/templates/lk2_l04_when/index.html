@@ -1,0 +1,22 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head><body>
+<!-- lk2_l04_when (Zumba 012): eat one to four hours before, lighter the closer it gets -->
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="lk.js"></script>
+<script>
+  const T = (x) => Math.max(0, x - 84.77), REST = 2.6, G = LK;
+
+  G.title("*When* to eat", "ఎప్పుడు తినాలి", REST);
+  G.dish("L12", T(87.7), T(92.1), "pool", .30, .40); G.pool(T(87.7), G.D, .35, .45);
+  G.words("So *when* do we eat?", "మరి ఎప్పుడు తినాలి?", T(87.9), T(92.1), "r", 8);
+  G.dial(T(88), T(101.6), 4, 1, .80, .34);
+  G.dish("L16", T(92.23), T(97.6), "full");
+  G.words("*1 to 4* hours before", "ఒకటి నుంచి నాలుగు గంటల ముందు", T(92.4), T(94.9), "r", 7.5);
+  G.words("A normal *meal* is fine", "మామూలు భోజనం సరిపోతుంది", T(95), T(97.6), "r", 7.5);
+  G.note("4 hours out", T(95.2), T(97.6), .60, .80);
+  G.dish("L13", T(97.66), T(101.6), "pool", .60, .55);
+  G.words("Closer in? eat *lighter*", "దగ్గరగా ఉంటే తేలికగా", T(97.8), T(101.6), "r", 8);
+  G.dish("L14", T(101.68), G.D, "strip");
+  G.words("Smaller as the hour *nears*", "సమయం దగ్గర పడేకొద్దీ తక్కువ", T(101.9), G.D, "r", 7);
+  G.note("light and small", T(103.6), G.D, .62, .78);
+
+  G.done();
+</script></body></html>
