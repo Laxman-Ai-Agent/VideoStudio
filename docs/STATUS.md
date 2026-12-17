@@ -6,6 +6,26 @@ metadata, sheet. Health Decode finals up to 31, Dark World up to 22. Per-project
 (read only the project you need, `grep -n`), `docs/CHANGELOG.md`, git log. Commands: `docs/COMMANDS.md`.
 
 
+## Zumba 009 + 010 (2026-12-17) - previews pass, FINALS STILL TO RUN
+- Projects: `projects/Zumba Fitness/009_...` (pelvic floor after delivery) and `010_...` (heart stamina). Both formats set up,
+  narration aligned, documentary pauses in, own music, written sequences (kits `ground_kit/gf.js`, `sunarc_kit/sa.js`).
+- `studio.cmd theme`: both are **0% alike** every earlier video (the user's new bar, memory `identity-limit-10`).
+- 86 Kaggle stills + 2 redo rounds: the anatomy frames are now clothed (sports bra + leggings), no frame around the heart.
+- Previews: 009 16:9 PASS, 010 16:9 + 9:16 PASS. 009 9:16 failed the true-peak check twice (1.5 then 2.4 dBTP);
+  its music was restored to full level and the trailing click/bell cues dropped, re-mix running when the session ended.
+- NEXT: `studio.py run <project>/<fmt> --final` for all four, then `tools/append.py "<final>" <fmt>` (Zumba end card),
+  thumbnails + `tools/batch.py finish`, `studio.cmd sheet`, then `tools/sheet_status.py Zumba-Fitness 009 "VIDEO GENERATED"` (010 too).
+- Upload texts are already written and `desc_check` PASSes: `<fmt>/output/metadata.json` in both projects.
+
+## Zumba end card + sound library (2026-12-17)
+- `tools/templates/zumba_endcard/`: `build.py` makes `card_*.png` and `end_16x9.mp4` / `end_9x16.mp4` (4.6 s, the channel's own
+  logo cropped from the profile shot, the presenter photo untouched inside a rounded panel, sound made by `sfx_gen`).
+  `tools/append.py "<video.mp4>" <fmt>` puts it on the end of a finished video. **Zumba only.**
+- Sound effects are a shared library (`_library/sfx/`, `tools/sfx_gen.py`) and may be reused anywhere; background music stays
+  new per video and has to fit its content, on every channel.
+- Two more standing rules (`.claude/skills/my-editor/rules.md`): the Subscribe / bell beat is drawn fresh in each video's kit
+  (no shared WKSub pill), and no bare private parts in any still - clothing, a cover or a crop.
+
 ## Upload texts in the Surya voice (2026-12-17) - DONE
 - Dark World 001-016, Health Decode 001-031 (long + Shorts descriptions, 3 captions) and the flagged parts of Zumba 001-008: sheet + project files, compared equal. Titles, chapters, sources, credits, doctor / 108 / AI lines unchanged.
 - The user pastes the texts on the live pages; DW 014 has no video yet (Chapters + credits after the final).

@@ -36,6 +36,12 @@
 - 2026-12-16: projects may keep the script-writing folder name (`008_<title>`): project.py TITLED, sheet order, facts lookup + test.
 - 2026-12-12: Dark World 23 Undersea_Cables (tether_kit, uc_) and 24 Burj_Khalifa (plinth_kit, bj_), both formats; viz_lib/subscribe.js (Subscribe + bell press); photos PD / CC0 / CC BY only, page + licence links and fact sources in the description.
 - 2026-12-11: Dark World 21 Pyramid_Void (void_kit, pv_) and 22 Cabin_Pressure (hull_kit, cp_) finals, both formats; publishing packages; themes moved to topic-folder theme.json overrides.
+## 2026-12-17 - Zumba 009 / 010, the end card and three new rules
+- 009 and 010 built end to end: own kits, 0% look match, dead stretches filled, 86 Kaggle stills (clothed anatomy after two
+  redos), own music, upload texts. Previews pass except 009 9:16 (true peak), re-mixed.
+- New: `tools/templates/zumba_endcard/` (card built once, reused by every Zumba video), `tools/append.py`, `tools/sheet_status.py`.
+- Rules: fresh Subscribe beat per video, clothing over private parts, SFX library shared but music new per video.
+
 ## 2026-12-10 Assets first for Dark World
 - kaggle/images.py: ASSETS_FIRST channels (The Dark World) skip AI images for scenes resolve already filled with a free (no NC / ND / copyright), >= 720 px real asset; Health Decode / Zumba unchanged (AI). Test: kaggle/test_assets_first.py.
 - Dashboard: asset boxes Your images / clips / Screenshots / Match scenes / Missing -> AI list (29 steps, 10 per row), explanations in ui/steps.js.
