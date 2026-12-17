@@ -21,6 +21,7 @@ BLACK, PINK, CYAN, GOLD, WHITE = (10, 9, 16), (255, 45, 136), (64, 224, 255), (2
 FONTS = Path("C:/Windows/Fonts")
 BLACKF, BOLD, MED = FONTS / "seguibl.ttf", FONTS / "segoeuib.ttf", FONTS / "segoeui.ttf"
 DUR, FPS = 4.6, 30
+LOGO_BOX = (540, 68, 765, 293)   # the round profile logo inside instagram_profile.webp
 
 
 def font(f: Path, size: int) -> ImageFont.FreeTypeFont:
@@ -55,19 +56,14 @@ def portrait(box: tuple[int, int], radius: int) -> Image.Image:
 
 
 def monogram(size: int) -> Image.Image:
-    """The BB mark rebuilt as graphics: three sweeping rings and the letters, no screenshot pixels."""
-    s = size * 4
-    img = Image.new("RGBA", (s, s), (0, 0, 0, 0))
-    d = ImageDraw.Draw(img)
-    for i, (col, start, end, w) in enumerate([(PINK, 130, 330, 10), (CYAN, 150, 350, 7), (GOLD, 205, 300, 5)]):
-        pad = s * (0.06 + i * 0.055)
-        d.arc([pad, pad, s - pad, s - pad], start, end, fill=col + (255,), width=int(s * w / 260))
-    d.ellipse([s * .22, s * .22, s * .78, s * .78], fill=(14, 13, 22, 235))
-    f = font(BLACKF, int(s * .34))
-    t = "BB"
-    box = d.textbbox((0, 0), t, font=f)
-    d.text(((s - box[2] + box[0]) / 2, (s - box[3] + box[1]) / 2 - s * .03), t, font=f, fill=WHITE + (255,))
-    return img.resize((size, size), Image.LANCZOS)
+    """The channel's own logo, cropped round out of the profile screenshot (no taskbar, no counts)."""
+    src = Image.open(HERE / "instagram_profile.webp").convert("RGB").crop(LOGO_BOX)
+    src = src.resize((size, size), Image.LANCZOS)
+    mask = Image.new("L", (size, size), 0)
+    ImageDraw.Draw(mask).ellipse([0, 0, size - 1, size - 1], fill=255)
+    out = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+    out.paste(src, (0, 0), mask.filter(ImageFilter.GaussianBlur(size / 160)))
+    return out
 
 
 def card(w: int, h: int) -> Image.Image:
