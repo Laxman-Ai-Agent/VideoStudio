@@ -5,7 +5,7 @@
   // 2026-12-17: accent is the deep teal ink (clay), primary the terracotta of the pills and the glide (teal)
   const C = Q.colors, ink = C.text, clay = C.accent, gold = C.highlight, teal = C.primary, red = C.warning;
   const reel = gsap.timeline({ paused: true }), stage = document.getElementById("stage");
-  const names = Q.params.names || [], floor = H * (tall ? .9 : .86);
+  const names = Q.params.names || [], floor = H * (tall ? .88 : .80);  // above the caption band
   const css = document.createElement("style");
   css.textContent = `
   html body,html body #root{background:${C.background}!important}
@@ -47,8 +47,8 @@
   // English headline (word by word; *word* = terracotta) + the Telugu line under it
   const say = (en, te, a, b, x, y, size = 9, { mid = false } = {}) => {
     const n = div("words", `<div class="en"></div><div class="te"></div>`), E = n.firstChild, T = n.lastChild, k = tall ? 1.15 : 1;
-    E.style.fontSize = size * u * k + "px"; T.style.fontSize = Math.max(4, size * .48) * u * k + "px";
-    E.innerHTML = en.split(" ").map((w) => (w.startsWith("*") ? `<i><span>${w.replace(/\*/g, "")}</span></i>` : `<span>${w}</span>`)).join(" "); T.textContent = te;
+    E.style.fontSize = size * u * k + "px"; T.style.display = "none";  // Telugu lives in the captions now
+    void te; E.innerHTML = en.split(" ").map((w) => (w.startsWith("*") ? `<i><span>${w.replace(/\*/g, "")}</span></i>` : `<span>${w}</span>`)).join(" "); T.textContent = te;
     n.style.left = x * W + "px"; n.style.top = y * H + "px"; if (mid) { n.style.textAlign = "center"; n.style.transform = "translateX(-50%)"; n.style.width = "max-content"; }
     show(n, a, b); reel.fromTo(E.querySelectorAll("span"), { opacity: 0, y: u * 4 }, { opacity: 1, y: 0, duration: .55, stagger: .12, ease: "power3.out" }, a);
     reel.fromTo(T, { opacity: 0, x: -u * 3 }, { opacity: 1, x: 0, duration: .5, ease: "power2.out" }, a + .35);
@@ -58,7 +58,7 @@
 
   // label pill + a thin leader to the exact spot on the picture
   const tag = (en, te, a, b, x, y, to) => {
-    const n = div("tag", `<b>${en}</b><span>${te}</span>`); Object.assign(n.style, { left: x * W + "px", top: y * H + "px" });
+    const n = div("tag", `<b>${en}</b>`); void te; Object.assign(n.style, { left: x * W + "px", top: y * H + "px" });
     show(n, a, b); reel.fromTo(n, { opacity: 0, scale: .7 }, { opacity: 1, scale: 1, duration: .45, ease: "back.out(1.7)" }, a);
     if (to) { const g = el("g", {}); const l = document.createElementNS(NS, "path"), dot = document.createElementNS(NS, "circle");
       for (const [k, v] of Object.entries({ d: `M ${x * W + u * 4} ${y * H + u * 2} L ${to[0] * W} ${to[1] * H}`, stroke: gold, "stroke-width": u * .5, fill: "none" })) l.setAttribute(k, v);
@@ -107,7 +107,7 @@
   const stairs = (a, b, x0, count = 5) => { const w = W * .055; for (let i = 0; i < count; i++) { const h = u * 3.4 * (i + 1), r = el("rect", { x: x0 * W + i * (w + u), y: floor - h, width: w, height: h, rx: u * .8, fill: i % 2 ? gold : teal });
     show(r, a + i * .45, b); reel.fromTo(r, { scaleY: 0, transformOrigin: "50% 100%" }, { scaleY: 1, duration: .45, ease: "power2.out" }, a + i * .45); } };
   // round permission seal
-  const seal = (top, te, a, b, x, y) => { const n = div("tag", `<b>${top}</b><span>${te}</span>`); Object.assign(n.style, { left: x * W + "px", top: y * H + "px", background: clay, border: `${u * .7}px double #fffaf2`, padding: `${u * 2.6}px ${u * 3.6}px` }); show(n, a, b);
+  const seal = (top, te, a, b, x, y) => { const n = div("tag", `<b>${top}</b>`); void te; Object.assign(n.style, { left: x * W + "px", top: y * H + "px", background: clay, border: `${u * .7}px double #fffaf2`, padding: `${u * 2.6}px ${u * 3.6}px` }); show(n, a, b);
     reel.fromTo(n, { opacity: 0, scale: 1.9, rotation: -16 }, { opacity: 1, scale: 1, rotation: -7, duration: .5, ease: "power4.out" }, a); return n; };
   const subscribe = (t) => window.WKSub && WKSub(stage, reel, t, { name: "Blaze Beats Zumba", handle: "@blazebeatszumba", bg: false, y: tall ? .8 : .72, size: .85, k: .9, acc: clay });
 

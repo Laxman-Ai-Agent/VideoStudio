@@ -52,7 +52,7 @@
   // headline + Telugu at an anchor: "l", "r" (middle of that side), "t" (top), "c" (centre); *word* is coral
   function words(en, te, from, to, at = "l", size = 8) {
     const d = block("cap", `<h1>${en.replace(/\*([^*]+)\*/g, "<em>$1</em>")}</h1><p>${te}</p>`), big = V ? 1.15 : 1;
-    d.firstChild.style.fontSize = size * unit * big + "px"; d.lastChild.style.fontSize = Math.max(3.8, size * .46) * unit * big + "px";
+    d.firstChild.style.fontSize = size * unit * big + "px"; d.lastChild.style.display = "none";  // Telugu lives in the captions now
     const wide = V || at === "t" || at === "c";
     Object.assign(d.style, wide
       ? { left: VW * .06 + "px", width: VW * .88 + "px", textAlign: "center", top: (at === "c" ? VH * .36 : VH * (V ? .09 : .06)) + "px" }
@@ -72,7 +72,8 @@
   }
 
   // the pulse trace: ragged (tired = 1) .. calm (0); rate in beats per second
-  function pulse(from, to, { y = .9, tired = 1, calm = tired, rate = 1.6 } = {}) {
+  function pulse(from, to, { y = .8,  // above the caption band
+     tired = 1, calm = tired, rate = 1.6 } = {}) {
     layers.push((t) => {
       const a = fade(t, from, to); if (!a) return;
       const k = tired + (calm - tired) * ramp(t, from + .5, Math.max(.6, to - from - 1.5)), speed = rate * (.65 + .35 * k), head = ramp(t, from, 1.2) * VW, base = y * VH;
