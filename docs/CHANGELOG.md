@@ -1,5 +1,6 @@
 # Changelog
 
+- 2026-12-17: Upload texts in the Surya voice: Health Decode 001-031 (K, N, P, Q, R) and the flagged cells of Zumba 001-008, sheet + project files. English summary lines, emoji bullets and myth lists became spoken sentences. Health Decode also lost its "write your doubts in the comments" line (06-banned-words.md) and one comment-for-link line; 022-025 got their missing Short hashtags and an English search question.
 - 2026-12-16: Upload texts use the Surya DNA voice. Dark World 001-016: long description topics and all Facebook / Instagram captions rewritten in it (sheet K, P, Q, R + project files); Health Decode not yet.
 - 2026-12-16: `docs/NATURAL_VOICE.md`: titles, descriptions and captions written like a person (user); the check before the sheet also refuses stock phrases, "Label: explanation" lists, long dashes and emoji bullets.
 - 2026-12-16: Template check is automatic: before the sheet sync fills a row it compares lines, phrases, opening, headings, order of parts and title build with the channel's other rows (`pipeline/template_check.py`); a FAIL leaves that format's cells empty with the reasons. `desc_check.py` uses the same rules. The fixed description / title templates are gone from the docs. Facebook / Instagram captions are checked too, each against its own platform; a FAIL holds back only that caption.
