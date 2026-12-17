@@ -6,6 +6,29 @@ metadata, sheet. Health Decode finals up to 31, Dark World up to 22. Per-project
 (read only the project you need, `grep -n`), `docs/CHANGELOG.md`, git log. Commands: `docs/COMMANDS.md`.
 
 
+## Zumba 011 + 012 (2026-12-17) - WAITING FOR THE NARRATION AUDIO
+- Projects: `011_జుంబా కేలరీల లెక్క MET` (MET arithmetic, 60 kg ~440 / 80 kg ~590-600 kcal, sweat is water) and
+  `012_క్లాస్ ముందు తర్వాత ఏం తినాలి` (glycogen, empty stomach, heavy meal, carbs + protein after). Scripts and facts.md
+  copied from the script-writing folders into `<fmt>/input/script.txt`. Short folder names on purpose (009's lesson).
+- **Blocked: no narration mp3.** ElevenLabs is signed out in both browsers (the built-in pane and the user's Chrome ask
+  for the password). The scheduled run is not allowed to sign in, so the 10 part files
+  (`16x9/11labs/long_01..03.txt`, `9x16/11labs/short_1..2.txt` in each script folder) still have no mp3 next to them.
+  Everything after the transcript - pauses, scenes, music, render, finals, thumbnails, upload texts, sheet - waits on that.
+- Done ahead of the audio: both `theme.json` (011 light cool graph paper, Archivo Black / Mallanna / Space Mono,
+  slide + still + slide/cut; 012 dark plum kitchen, Shrikhand / NTR / Permanent Marker, pop + push + dip/flash),
+  both kits written fresh and checked in a browser, and **one Kaggle batch of 81 stills for both**
+  (`kaggle/.work/zumba_011_012.json`, 41 + 40, `img_qc lint` clean) -> each project's `assets/ai`.
+- Kits: `tools/templates/meterbench_kit/mb.js` (prefix mb1_: measuring-rule photo reveals, coral calorie bar, counting
+  number, two weight columns, scale needle springing back, sweat drops turning to vapour, own Subscribe with calipers)
+  and `tools/templates/lampkitchen_kit/lk.js` (prefix lk2_: lamp-pool photo opens, green glycogen gauge, clock dial
+  4 h -> 1 h, blood swinging stomach -> legs, two plates fill / mend, own Subscribe with a spoon bell).
+- Learned while checking the kits: canvas `pen.font` cannot take a CSS variable (`var(--font-hero)` silently falls back
+  to 10px sans-serif) - resolve the family from a probe span first; and a `subscribe()` canvas layer must not paint
+  before its own start time. Both fixed in the two new kits; older kits that write canvas text have the same trap.
+- Next session, once the mp3s exist: ElevenLabs parts -> join -> `voice.py --preset pro_bass` (speed 1.0) ->
+  `<fmt>/input/original_audio.mp3` and `audio.mp3`, then the normal 009/010 flow (pauses, written sequences,
+  own music, preview, QC, 1080p finals, end card, thumbnails, upload texts, sheet).
+
 ## Zumba 009 + 010 (2026-12-17) - DONE
 - 009 `009_డెలివరీ తర్వాత Zumba` (pelvic floor after delivery), 010 heart stamina. Both formats: finals PASS, Zumba end card appended
   (203.2 / 114.6 / 185.0 / 108.6 s), thumbnails, title-named mp4, channel folder, upload texts, sheet J-R, column H = VIDEO GENERATED.
