@@ -39,6 +39,11 @@ def _one(folder: Path, stem: str) -> Path | None:
     return found[0] if found else None
 
 
+def default_format(p: Path) -> str:
+    """A 9x16 variation folder renders 9:16 by default (a bare run there once made 1920x1080 Shorts)."""
+    return "9:16" if p.name.lower().replace("-", "x") == "9x16" else "16:9"
+
+
 def run_project(p: Path, final: bool = False, workers: int = 4, review: bool = False, only: str | None = None) -> int:
     """Run every stage in order. Finished stages with unchanged inputs are skipped (run_stage)."""
     w = p / "work"
@@ -367,8 +372,8 @@ def main() -> int:
     run.add_argument("--final", action="store_true", help="full resolution (default: 480p preview)")
     run.add_argument("--workers", type=int, default=4, help="parallel scene renders (default 4: measured 2 -> 4 = 25%% faster, 6 = no gain)")
     run.add_argument("--review", action="store_true", help="stop after the storyboard (no render)")
-    run.add_argument("--format", choices=["16:9", "9:16", "all"], default="16:9",
-                     help="aspect to render (default 16:9; all = every format in brand.json)")
+    run.add_argument("--format", choices=["16:9", "9:16", "all"], default=None,
+                     help="aspect to render (default: 9:16 in a 9x16 folder, else 16:9; all = every format in brand.json)")
     a = ap.parse_args()
 
     if a.cmd == "doctor":
@@ -378,7 +383,9 @@ def main() -> int:
         return 0
     if a.cmd == "run":
         try:
-            return run_project(find_project(a.project), a.final, a.workers, a.review, None if a.format == "all" else a.format)
+            proj = find_project(a.project)
+            fmt = a.format or default_format(proj)
+            return run_project(proj, a.final, a.workers, a.review, None if fmt == "all" else fmt)
         except Exception as e:  # run_stage already logged the traceback to work/logs/<stage>.log
             print(f"  FAILED: {type(e).__name__}: {e}")
             return 1
