@@ -54,3 +54,16 @@ Where a rule below clashes with an older user rule, the "Our stack" note says wh
 2. All stills share one grade and grain.
 3. All text (Telugu too) crisp, inside safe zones, synced to word times.
 4. SFX hits, cuts and music ducking locked together.
+
+## 8. Anti-repetition (user, 2026-12-18)
+- Never the same template, layout, intro or BGM in consecutive videos. Before designing: `tools\.venv\Scripts\python.exe tools\history.py show`
+  (repo-root `video_history.json`, last 5 videos), then `history.py check hook=... palette=... texture=... layout=... transition=... bgm=...` must say OK.
+  pipeline/identity.py still checks theme + kit code similarity (max 10%).
+- Five elements change every video:
+  1. Hook style rotates: kinetic question on dark with 2 s cuts / rembg cut-out with giant title behind / split
+     "myth vs reality" or "before vs after" / Vox document highlight.
+  2. Base + 10% accent and background texture (blueprint grid, radial gradient, dark bokeh, matte grain).
+  3. Layouts built for this script (left card, centred glass card, asymmetric split, full-bleed spotlight).
+  4. BGM: new motif, chords and tempo (docs/AUDIO_BGM.md).
+  5. Mixed formats in every video: AI hero stills + framed real photos + animated data + spotlight callouts.
+- After the final: `history.py add "<project>" hook=... palette=... texture=... layout=... transition=... bgm=...`.

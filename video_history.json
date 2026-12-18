@@ -1,0 +1,42 @@
+[
+ {
+  "project": "Zumba 011",
+  "date": "2026-12-18",
+  "hook": "other",
+  "palette": "light graph paper + coral",
+  "texture": "graph_paper",
+  "layout": "measuring-rule_photo_reveals",
+  "transition": "rule_wipe",
+  "bgm": "C mixolydian 96 BPM woodblock marimba"
+ },
+ {
+  "project": "Zumba 012",
+  "date": "2026-12-18",
+  "hook": "other",
+  "palette": "dark plum + green",
+  "texture": "lamp_pool",
+  "layout": "lamp-pool_photo_opens",
+  "transition": "lamp_fade",
+  "bgm": "Eb major 72 BPM felt piano"
+ },
+ {
+  "project": "Zumba 013",
+  "date": "2026-12-18",
+  "hook": "other",
+  "palette": "night indigo + moonlight",
+  "texture": "night_gradient",
+  "layout": "moon-arc_columns",
+  "transition": "dissolve",
+  "bgm": "night 013 own track"
+ },
+ {
+  "project": "Zumba 014",
+  "date": "2026-12-18",
+  "hook": "other",
+  "palette": "pale aqua + coral",
+  "texture": "caustic_light",
+  "layout": "tide_ripple_photos",
+  "transition": "tide_ripple_slip",
+  "bgm": "water 014 own track"
+ }
+]
