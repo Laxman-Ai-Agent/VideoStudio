@@ -40,6 +40,9 @@
 - 2026-12-16: projects may keep the script-writing folder name (`008_<title>`): project.py TITLED, sheet order, facts lookup + test.
 - 2026-12-12: Dark World 23 Undersea_Cables (tether_kit, uc_) and 24 Burj_Khalifa (plinth_kit, bj_), both formats; viz_lib/subscribe.js (Subscribe + bell press); photos PD / CC0 / CC BY only, page + licence links and fact sources in the description.
 - 2026-12-11: Dark World 21 Pyramid_Void (void_kit, pv_) and 22 Cabin_Pressure (hull_kit, cp_) finals, both formats; publishing packages; themes moved to topic-folder theme.json overrides.
+## 2026-12-18 - 9x16 default format fix
+- `studio run` in a 9x16 folder now defaults to `--format 9:16` (Zumba 009/010 Shorts were 1920x1080). Both re-rendered 1080x1920, QA PASS; stale renamed-folder image paths fixed in their 9x16 scene JSON.
+
 ## 2026-12-18 Editing rules 11-12
 - Rule 11: Remotion three / media-utils / motion-blur / flubber installed, pinned to 4.0.541.
 - Rule 12: STYLE.md AI image prompts rewritten (cinematography); img_qc lint bans buzzwords + hands close-ups (test).
