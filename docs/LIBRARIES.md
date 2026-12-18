@@ -29,6 +29,10 @@ Evaluation checklist for a new library: license (MIT/Apache/BSD ok; AGPL/custom 
 | remotion, @remotion/bundler, @remotion/renderer | 4.0.541 | Remotion License: free for individuals and companies of up to 3 people; bigger companies need a paid company license (remotion.dev/license) | engines/remotion | second render engine (React -> MP4) | isolated in `tools/engines/remotion` with its own lockfile; renders with system Chrome (`chromeMode: chrome-for-testing`), no browser download |
 | @remotion/cli | 4.0.541 | Remotion License (as above) | engines/remotion | Remotion Studio (`remotion.cmd`, `studio.mjs`) for previewing Remotion templates | dev preview only; render.mjs does not use it |
 | react, react-dom | 19.3.1 | MIT | engines/remotion | Remotion components | required by Remotion |
+| @remotion/three, @remotion/media-utils, @remotion/motion-blur | 4.0.541 | Remotion License (as above) | engines/remotion | ThreeCanvas 3D peaks, voice-amplitude glow (useAudioData/visualizeAudio), CameraMotionBlur on fast moves | EDITING_RULES 11 (user, 2026-12-18); always same version as remotion |
+| three, @types/three | 0.187.0 | MIT | engines/remotion | 3D scenes inside ThreeCanvas | peer of @remotion/three |
+| @react-three/fiber | 9.8.2 | MIT | engines/remotion | React renderer for three (ThreeCanvas needs it) | peer of @remotion/three, pinned |
+| flubber, @types/flubber | 0.4.2 / 0.4.0 | MIT | engines/remotion | SVG path morphing driven by spring() | EDITING_RULES 11; 2-3 wow moments per video |
 | google-auth (+ cryptography, pyasn1; requests already installed) | 2.62.2 | Apache-2.0 | upload_sheet | service-account login + HTTP session for the Google Sheets API (upload-path sheet) | official Google auth library; no extra Sheets client needed, the API is two REST calls |
 | esbuild (via @remotion/bundler) | 0.28.1 | MIT | engines/remotion | bundler internals | own copy, never shared with HyperFrames |
 

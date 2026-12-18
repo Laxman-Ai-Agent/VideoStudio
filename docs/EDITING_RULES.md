@@ -110,3 +110,15 @@ C. Word-level semantic sync
 4. `output/chapters.txt` after every final: `00:00` chapter times (same as metadata.json) + plain source names, no URLs.
 5. Speed: shared overlays (grain, dust, light leaks) and SFX from `_library/` (sfx, broll, lottie, ...), not re-made per video.
    GPU encode (`h264_nvenc`) only if a supported GPU appears; this machine has none, so libx264 CRF 18 stays.
+
+## 11. Remotion advanced packages (user, 2026-12-18)
+Applies to Remotion videos (`tools/engines/remotion`); HyperFrames/GSAP kits use their own canvas/GSAP equivalents.
+Installed and pinned there: `@remotion/three` + `three` + `@types/three`, `@remotion/media-utils`, `@remotion/motion-blur`,
+`flubber` + `@types/flubber`. Every `@remotion/*` must equal the `remotion` version exactly (check package.json first).
+1. 3D (`<ThreeCanvas>`): globe zoom into a place, 3D rising bars. Camera/rotation from `useCurrentFrame()` + `spring()`,
+   never `requestAnimationFrame` / `useFrame` deltas.
+2. Voice-reactive life: `useAudioData(voice)` + `visualizeAudio()` -> subtle low-opacity glow orb (scale/opacity)
+   or minimal waveform while the narrator speaks.
+3. Morphing: `flubber.interpolate(pathA, pathB)` driven by `spring()` 0->1 (pin -> info card, line -> bar chart), no hard cut.
+4. `<CameraMotionBlur>` only around fast zooms, whip-pans, rapid text slides.
+Restraint: audio glow subtle throughout, motion blur only on fast moves, 3D + morphing only for 2-3 peak "wow" moments per video.
