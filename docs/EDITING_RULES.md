@@ -67,3 +67,46 @@ Where a rule below clashes with an older user rule, the "Our stack" note says wh
   4. BGM: new motif, chords and tempo (docs/AUDIO_BGM.md).
   5. Mixed formats in every video: AI hero stills + framed real photos + animated data + spotlight callouts.
 - After the final: `history.py add "<project>" hook=... palette=... texture=... layout=... transition=... bgm=...`.
+
+## 9. Animation, motion graphics, word-level sync (user, 2026-12-18)
+Engine here is HyperFrames (HTML/GSAP kits), not Remotion: read every Remotion name below as its GSAP equivalent.
+Word times come from Kaggle Whisper + align_mms (gemini_corrected.json), not WhisperX.
+A. Motion physics
+- Zero linear motion: `power3.out` / `expo.out` (fast start, slow settle) or `back.out(1.4)` / `elastic` for spring feel.
+- Masked reveals: text and cards slide out of an `overflow:hidden` / `clip-path` mask; no plain opacity fades.
+- Stagger related items 0.1-0.15 s; follow-through: inner icon / sub-label settles 0.1-0.13 s after its card.
+- Rack focus: key fact over a photo -> background `blur(0) -> blur(8px)` while the card snaps in sharp.
+- Morph instead of cutting where it fits (pin -> photo card, line -> bar chart; SVG path / canvas tween).
+- Voice-reactive life: a soft glow orb or thin waveform pulsing with narration volume (per-frame RMS from the
+  audio, e.g. ffmpeg `astats`, baked into the kit; seek-safe, never live Web Audio).
+- Impact: shocking stat / twist / danger -> 0.15 s micro shake + light RGB split + low bass thud SFX. Sparing.
+B. Content-adaptive visuals (SVG / canvas / three.js, built for the script, not only stills)
+1. Maps: dark SVG maps or a 3D globe zoom; glowing dotted route drawn A -> B (stroke-dashoffset), pulsing pins.
+2. Data: line graphs drawing left -> right, bars growing (2D/3D), donut fills, number counters 0 -> target
+   (chart style varies per video, see graphs memory / viz.py).
+3. Blueprint callouts: pointer lines from the part to a clean label; glowing edge tracing for structures.
+4. Flow: glowing particles / arrows moving along SVG paths (blood flow, airflow, energy).
+5. Timelines and scale: virtual-camera slide across years with pop-up event cards; side-by-side scale with
+   animated measurement lines.
+6. Kinetic text: masked slide-up headings; marker strokes (lime / amber) sweeping quote lines on the narration.
+C. Word-level semantic sync
+- Meaning -> motion: deep / inside / closer -> zoom in; difference / versus / two -> split screen;
+  increase / rise / drop -> graph or bar moves; connect / link / travel -> line draws between two points.
+- Layered beats inside one 4-6 s scene: word 1 spotlight dims bg -> word 2 callout draws -> word 3 counter pops + soft SFX.
+- Kinetic captions: 2-4 words, current word in the accent with a 1.08 pop. Throughout 9:16; long 16:9 only
+  on the hook and key punchlines.
+- Pause / suspense: before a reveal slow motion and dim the bg; sharp zoom-in + SFX on the reveal word's frame.
+- Abstract words (pressure, speed, time, danger): minimal SVG metaphors (pressing arrows, red warning ring,
+  rotating clock), not generic stock photos.
+
+## 10. Production workflow, visual QA, deliverables (user, 2026-12-18)
+1. Storyboard first: scenes.json + the storyboard stage map every word-time segment to asset, animation type
+   (map / graph / cut-out / callout), camera move and SFX before kit code is written.
+2. Visual QA sheet: after the 480p preview, one frame every 15 s tiled into `work/qa_preview.jpg`:
+   `ffmpeg -i <preview.mp4> -vf "fps=1/15,scale=480:-1,tile=4x4" -frames:v 1 work/qa_preview.jpg`;
+   look for Telugu clipping, overlaps, safe zones (layout_qa.mjs still runs).
+3. Endings: 16:9 keeps the last 15-20 s clean for the YouTube end screen (no key text where cards / subscribe sit).
+   9:16 is a seamless loop: last frame and audio fade match back into the first frame.
+4. `output/chapters.txt` after every final: `00:00` chapter times (same as metadata.json) + plain source names, no URLs.
+5. Speed: shared overlays (grain, dust, light leaks) and SFX from `_library/` (sfx, broll, lottie, ...), not re-made per video.
+   GPU encode (`h264_nvenc`) only if a supported GPU appears; this machine has none, so libx264 CRF 18 stays.
