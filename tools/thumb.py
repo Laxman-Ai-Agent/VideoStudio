@@ -19,8 +19,9 @@ BOXES = {(1493, 2000): ("sparkle_34", 1354, 1858, 96), (1500, 2000): ("sparkle_3
          (2000, 1116): ("sparkle_169", 1876, 992, 86),
          (2000, 1125): ("sparkle_169m", 1889, 1015, 44),
          (896, 1200): ("sparkle_34s", 769, 1071, 57)}
-# some 1500x2000 images carry only a small sparkle instead
-SMALL = {(1500, 2000): ("sparkle_34m", 1373, 1872, 51)}
+# other sparkle sizes / spots seen on the same source size (the best fit wins)
+EXTRA = {(1500, 2000): [("sparkle_34m", 1373, 1872, 51), ("sparkle_34b", 1355, 1855, 96)],
+         (2000, 1125): [("sparkle_169b", 1873, 998, 86)]}
 PAD, MIN_GAIN = 24, 2.0
 DEBUG = bool(os.environ.get("THUMB_DEBUG"))
 
@@ -95,10 +96,10 @@ def remove_sparkle(region: np.ndarray, alpha: np.ndarray) -> np.ndarray:
     return np.where(ring[..., None], ndimage.median_filter(out, size=(5, 5, 1)), out)
 
 
-def make_alpha(src: Path) -> None:
+def make_alpha(src: Path, box: tuple | None = None) -> None:
     """Rebuild an alpha template from an image whose area behind the sparkle is smooth."""
     img = np.asarray(Image.open(src).convert("RGB"), float)
-    name, x, y, n = BOXES[img.shape[1::-1]]
+    name, x, y, n = box or BOXES[img.shape[1::-1]]
     obs = img[y:y + n, x:x + n]
     inner = np.zeros(obs.shape[:2], bool)
     inner[2:-2, 2:-2] = True
@@ -115,7 +116,7 @@ def clean(src: Path) -> Image.Image:
     if size not in BOXES:
         sys.exit(f"unknown thumbnail size {size}: add its watermark box to BOXES")
     fits = []
-    for name, x, y, n in [BOXES[size], *([SMALL[size]] if size in SMALL else [])]:
+    for name, x, y, n in [BOXES[size], *EXTRA.get(size, [])]:
         alpha = np.asarray(Image.open(ASSETS / f"{name}.png"), float) / 255
         box = slice(y - PAD, y + n + PAD), slice(x - PAD, x + n + PAD)
         fits.append((find_layer(img[box], [np.pad(alpha, PAD)])[0], box, alpha))
@@ -130,7 +131,8 @@ def clean(src: Path) -> Image.Image:
 
 
 def save(img: Image.Image, out_dir: Path) -> list[Path]:
-    video = next(out_dir.glob("*.mp4"))
+    # the titled video names the thumbnail; "final_16x9.mp4" sorts before Telugu titles
+    video = min(out_dir.glob("*.mp4"), key=lambda f: (f.name.startswith(("final_", "preview_")), f.name))
     fmt, project = out_dir.parent.name.upper(), out_dir.parents[1]
     for quality in (95, 90, 80, 70):
         buf = io.BytesIO()

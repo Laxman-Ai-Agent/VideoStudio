@@ -33,10 +33,20 @@ def test_double_sparkle_is_peeled():
 def test_small_sparkle_on_1500_wide_art(tmp_path):
     from PIL import Image
 
-    name, x, y, n = thumb.SMALL[(1500, 2000)]
+    name, x, y, n = thumb.EXTRA[(1500, 2000)][0]
     a = np.asarray(Image.open(thumb.ASSETS / f"{name}.png"), float)[..., None] / 255
     art = np.full((2000, 1500, 3), 40.0)
     art[y:y + n, x:x + n] = 40 * (1 - a) + 255 * a
     Image.fromarray(art.round().astype(np.uint8)).save(tmp_path / "a.png")
     out = np.asarray(thumb.clean(tmp_path / "a.png"), float)[300:1600]
     assert np.abs(out - 40).max() < 8
+
+
+def test_thumbnail_takes_the_titled_video_name(tmp_path):
+    from PIL import Image
+
+    out = tmp_path / "9x16" / "output"
+    out.mkdir(parents=True)
+    for name in ("final_16x9.mp4", "zzz title #shorts.mp4"):
+        (out / name).touch()
+    assert [p.name for p in thumb.save(Image.new("RGB", (8, 8)), out)] == ["zzz title #shorts.jpg"]
