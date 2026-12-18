@@ -39,6 +39,10 @@
 - 2026-12-16: projects may keep the script-writing folder name (`008_<title>`): project.py TITLED, sheet order, facts lookup + test.
 - 2026-12-12: Dark World 23 Undersea_Cables (tether_kit, uc_) and 24 Burj_Khalifa (plinth_kit, bj_), both formats; viz_lib/subscribe.js (Subscribe + bell press); photos PD / CC0 / CC BY only, page + licence links and fact sources in the description.
 - 2026-12-11: Dark World 21 Pyramid_Void (void_kit, pv_) and 22 Cabin_Pressure (hull_kit, cp_) finals, both formats; publishing packages; themes moved to topic-folder theme.json overrides.
+## 2026-12-18 - BGM rules
+- docs/AUDIO_BGM.md: user's music / SFX / mastering rules for all future videos.
+- assemble.py: music EQ (lowpass 2200 Hz, -4 dB at 1.5 kHz), fades 2 s in / 3 s out.
+
 ## 2026-12-18 - Zumba 013 + 014
 - Two videos built from narration audio in one pass: sleep and fat loss (013), water and fat burn (014).
 - New kits `bluehour_kit` and `caustic_kit`, fresh music per video, one Kaggle batch (65 prompts) + 7 redos.

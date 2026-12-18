@@ -18,6 +18,8 @@ MUSIC_UNDER, SFX_UNDER, POP_UNDER = 12.0, 10.0, 16.0  # LU below the narration b
 IMPACT_UNDER = 12.0  # sub drop at a documentary pause: felt, under the music swell (tools/sfx_gen.py makes them)
 # user 2026-12-03: music was inaudible at 18 LU + ratio 8; now low but heard under speech
 DUCK = "sidechaincompress=threshold=0.05:ratio=3:attack=30:release=500"
+# docs/AUDIO_BGM.md: music never fights the voice - highs cut at 2.2 kHz, a -4 dB dip at 1.5 kHz (speech band)
+MUSIC_EQ = "lowpass=f=2200,equalizer=f=1500:t=q:w=1.5:g=-4"
 SWELL = 4.0  # x music level in a documentary pause (+12 dB = narration level; user 2026-12-12: text without voice -> strong music)
 POP_GAP = 1.5  # s: at most one data pop per 1.5 s, none near a cut
 AUDIO_EXT = {".mp3", ".wav", ".m4a", ".aac", ".ogg", ".flac"}
@@ -135,9 +137,9 @@ def mix_graph(narration_lufs: float | None, length: float, music: Path | None,
     parts.append("[1:a]aresample=48000,asplit=2[nar][key]" if music else "[1:a]aresample=48000[nar]")
     if music:
         inputs += ["-stream_loop", "-1", "-i", str(music)]
-        fade = max(0.0, length - 2)
-        parts.append(f"[2:a]aresample=48000,atrim=0:{length:.3f},volume={_gain(base - MUSIC_UNDER, music)}dB,"
-                     f"afade=t=in:d=1,afade=t=out:st={fade:.3f}:d=2[m0]")
+        fade = max(0.0, length - 3)
+        parts.append(f"[2:a]aresample=48000,atrim=0:{length:.3f},{MUSIC_EQ},volume={_gain(base - MUSIC_UNDER, music)}dB,"
+                     f"afade=t=in:d=2,afade=t=out:st={fade:.3f}:d=3[m0]")
         parts.append(f"[m0][key]{DUCK}" + (f",volume='{swell_expr(list(swell))}':eval=frame" if swell else "") + "[mus]")
         mixin.append("[mus]")
     first = 2 + (1 if music else 0)
