@@ -73,6 +73,9 @@ WRITING = r"\b(signs?|signboards?|labels?|charts?|graphs?|titles?|posters?|banne
 LAY_ANATOMY = r"\b(food ?pipe|wind ?pipe|air ?pipe|pipes?|tubes?|hoses?|funnels?|spoons?|flaps?)\b"
 MEDICAL = r"\b(medical|anatom\w*|cutaway|cross[- ]section|organs?)\b"
 SECTION = r"\b(sagittal|cross[- ]section|midline section)\b"
+# STYLE.md: camera language, not buzzwords (plastic look); hands close-ups break
+BUZZ = r"\b(4k|8k|masterpiece|ultra[- ]detailed|hyper[- ]?realistic|trending on artstation)\b"
+HANDS = r"\bclose[- ]?ups? of (?:[\w'’-]+ ){0,3}hands?\b"
 COLLAGE = r"\b(split[- ]screen|collage|grid of|diptych|triptych|panels|side[- ]by[- ]side)\b"
 
 
@@ -85,6 +88,10 @@ def lint(job: Path) -> dict:
             faults.append(f"writing as subject: '{m.group(0)}'")
         if m := re.search(COLLAGE, p, re.I):
             faults.append(f"not one frame: '{m.group(0)}'")
+        if m := re.search(BUZZ, p, re.I):
+            faults.append(f"buzzword: '{m.group(0)}' (use real camera language)")
+        if m := re.search(HANDS, p, re.I):
+            faults.append(f"hands close-up: '{m.group(0)}' (silhouette / side profile instead)")
         if re.search(MEDICAL, p, re.I):
             if m := re.search(LAY_ANATOMY, p, re.I):
                 faults.append(f"lay anatomy word: '{m.group(0)}' (use esophagus / trachea / epiglottis)")

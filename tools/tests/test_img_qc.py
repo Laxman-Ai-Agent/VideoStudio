@@ -101,6 +101,17 @@ def test_lint_prompt_rules(tmp_path):
     assert img_qc.subject(ok) == "A lone lighthouse on black rocks, deep navy void, subject on the right third"
 
 
+def test_lint_buzzwords_and_hands(tmp_path):
+    items = [{"id": "z", "prompt": "A steel bridge at dusk, 8K masterpiece, hyperrealistic. " + img_qc.SUFFIX},
+             {"id": "h", "prompt": "Close-up of the chemist's hands on a burette. " + img_qc.SUFFIX},
+             {"id": "k", "prompt": "A steel bridge at dusk, shot on a 35mm lens, natural film grain. " + img_qc.SUFFIX}]
+    job = tmp_path / "j.json"
+    job.write_text(json.dumps(items), "utf-8")
+    bad = img_qc.lint(job)
+    assert set(bad) == {"z", "h"} and bad["z"][0] == "buzzword: '8K' (use real camera language)"
+    assert bad["h"][0].startswith("hands close-up")
+
+
 def test_lint_anatomy_rules(tmp_path):
     good = ("Medical illustration, sagittal cross-section of a human head and neck in profile, trachea in front of "
             "the esophagus, epiglottis folded over the larynx. " + img_qc.SUFFIX)

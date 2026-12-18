@@ -89,17 +89,35 @@ narration, assets and scene length; never every effect on every scene. Merges wi
 - The full catalog (23 word / moment categories, their motion and where the image goes, rules across all of them):
   `.claude/skills/my-editor/motion.md`.
 
-## AI image prompts (Kaggle Z-Image, 2026-12-06)
+## AI image prompts (Kaggle Z-Image, 2026-12-06; cinematography update 2026-12-18)
+- Master style lock: per video write ONE style prefix (light tone, lens, colour mood) in the job and reuse it in
+  every prompt of that video, so consecutive shots never clash. A new video gets a new prefix (10% look limit).
 - Order, one sentence each: subject + action -> environment + scale -> composition + free space -> light + palette
   -> camera + render style -> negatives. One subject idea per prompt; the subject sentence comes first (CLIP QC scores it).
+- Camera language, never buzzwords: "shot on a 35mm lens, shallow depth of field, natural film grain, realistic
+  surface textures, volumetric light, documentary photography". Banned (plastic look): 4k, 8k, masterpiece,
+  ultra-detailed, hyperrealistic, trending on artstation (lint refuses them).
 - Composition: one single wide frame of the asked aspect, never split-screen, collage, grid, diptych, panels or a frame
-  border. Subject off-centre with 25-30 % clean negative space (left, right or top third) for overlays; bottom band
-  free for captions.
-- Background follows the video's mode: dark modes (Dark World, cinematic, healthcare, dark HD themes) = deep dark
-  void + rim light; light modes (Health Decode light themes) stay light. Never force dark on a light theme.
+  border. Uncropped subject with generous breathing room on every edge (pan / zoom / tilt margin). Subject off-centre
+  with 25-30 % clean dark negative space (left or right) for callouts. 16:9 = "wide-angle 16:9 cinematic composition";
+  9:16 = subject in the centre-top, bottom third darker and clean for captions.
+- Cut-out (rembg / 2.5D parallax) heroes: "clean subject separation from the background, distinct rim light, crisp edges".
+- Palette slightly muted, controlled highlights, so bright overlays pop. Dark modes (Dark World, cinematic, healthcare,
+  dark HD themes) = deep shadows, dark void + rim light; light modes (Health Decode light themes) stay light and
+  clean. Never force dark on a light theme.
+- Shot variety: two consecutive stills never share an angle; rotate establishing wide, macro / extreme close-up,
+  low-angle hero, top-down / bird's-eye, as the line needs.
+- AI artifacts: no close-ups of hands, no tangled crowds, no messy gears. People as silhouettes, over-the-shoulder or
+  dramatic side profiles. Anatomy / machine interiors as clean 3D cross-section visualisation (see Anatomy below).
+- Style by topic: mystery / space / history / engineering = moody documentary photography, dark atmosphere, hard
+  shadows, wide architectural angles; health / science = clean 3D scientific visualisation, translucent glowing
+  detail, controlled studio light; fitness / nutrition = high-contrast natural editorial photography.
+- Light follows the line's mood: suspense / danger = chiaroscuro, cold harsh rim light, blue-black shadows, light haze;
+  reveal / solution / good fact = soft diffused key, warm golden rim, clean glow.
 - Never a writing thing as the subject: no sign, label, chart, graph, title, poster, book page, screen with text,
   newspaper, banner, packaging. Show the physical thing or an abstract shape (glow, waveform, structure) instead.
 - Every prompt ends with: "Pure visual imagery completely free of any letters, numbers, symbols, labels, watermarks, or frames."
+  (all typography is drawn by the kit).
 - Check before the Kaggle push: `img_qc.py lint JOB.json` (wording only, no model).
 
 ### Anatomy prompts (learned from 32 Polamaradam, 2026-12-08)

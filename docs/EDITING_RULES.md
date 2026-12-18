@@ -122,3 +122,8 @@ Installed and pinned there: `@remotion/three` + `three` + `@types/three`, `@remo
 3. Morphing: `flubber.interpolate(pathA, pathB)` driven by `spring()` 0->1 (pin -> info card, line -> bar chart), no hard cut.
 4. `<CameraMotionBlur>` only around fast zooms, whip-pans, rapid text slides.
 Restraint: audio glow subtle throughout, motion blur only on fast moves, 3D + morphing only for 2-3 peak "wow" moments per video.
+
+## 12. AI image prompting, cinematography (user, 2026-12-18)
+Merged into `docs/STYLE.md` "AI image prompts" (master style lock, camera language, no buzzwords, breathing room,
+negative space, muted palette, shot variety, no hands close-ups, style by topic, light by mood). `img_qc.py lint`
+refuses buzzwords and hands close-ups.
