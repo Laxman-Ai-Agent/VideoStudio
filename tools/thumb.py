@@ -113,15 +113,19 @@ def make_alpha(src: Path, box: tuple | None = None) -> None:
 def clean(src: Path) -> Image.Image:
     img = np.array(Image.open(src).convert("RGB"), float)
     size = img.shape[1::-1]
-    if size not in BOXES:
-        sys.exit(f"unknown thumbnail size {size}: add its watermark box to BOXES")
-    fits = []
-    for name, x, y, n in [BOXES[size], *EXTRA.get(size, [])]:
-        alpha = np.asarray(Image.open(ASSETS / f"{name}.png"), float) / 255
-        box = slice(y - PAD, y + n + PAD), slice(x - PAD, x + n + PAD)
-        fits.append((find_layer(img[box], [np.pad(alpha, PAD)])[0], box, alpha))
-    _, box, alpha = max(fits, key=lambda f: f[0])
-    img[box] = remove_sparkle(img[box], alpha)
+    band = (size[1] - size[0] * 4 // 3) // 2
+    if size[0] * 16 == size[1] * 9 and img[:band].max() < 40:  # 3:4 art already on black 9:16
+        img[:band], img[size[1] - band:] = 0, 0  # the sparkle sits in the black band
+    else:
+        if size not in BOXES:
+            sys.exit(f"unknown thumbnail size {size}: add its watermark box to BOXES")
+        fits = []
+        for name, x, y, n in [BOXES[size], *EXTRA.get(size, [])]:
+            alpha = np.asarray(Image.open(ASSETS / f"{name}.png"), float) / 255
+            box = slice(y - PAD, y + n + PAD), slice(x - PAD, x + n + PAD)
+            fits.append((find_layer(img[box], [np.pad(alpha, PAD)])[0], box, alpha))
+        _, box, alpha = max(fits, key=lambda f: f[0])
+        img[box] = remove_sparkle(img[box], alpha)
     out = Image.fromarray(np.round(img).astype(np.uint8))
     if size[1] > size[0]:  # 3:4 art, centred on black 1080x1920
         art = out.resize((1080, round(size[1] * 1080 / size[0])), Image.LANCZOS)
