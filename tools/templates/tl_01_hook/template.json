@@ -1,0 +1,13 @@
+{
+ "name": "tl_01_hook",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Samples 001; reuse only when the user asks",
+  "kit": "tracelab_kit"
+ },
+ "description": "hook: kinetic question on dark, then 2 s cuts through the lab, LOD and LOQ named"
+}

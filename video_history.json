@@ -38,5 +38,15 @@
   "layout": "tide_ripple_photos",
   "transition": "tide_ripple_slip",
   "bgm": "water 014 own track"
+ },
+ {
+  "project": "Samples 001 sampel ajdi",
+  "date": "2026-12-18",
+  "hook": "kinetic_question",
+  "palette": "graphite + acid lime",
+  "texture": "oscilloscope_grid_grain",
+  "layout": "chromatogram_rail_asymmetric_split",
+  "transition": "detector_scan_sweep",
+  "bgm": "D dorian 82 BPM e-piano + pad (FluidSynth)"
  }
 ]

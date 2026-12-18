@@ -1,0 +1,26 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head><body>
+<!-- tl_02_lod (Samples 001): what LOD is: detected, not measured; the impurity is there, the amount is not known -->
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="tl.js"></script>
+<script>
+  const T = (x) => Math.max(0, x - 13.45), REST = 3.0, G = TL;
+
+  G.title("01", "Limit of *Detection*", REST);
+  G.ask(["01", "What", "is", "*LOD?*"], [T(16.5), T(18.6), T(18.8), T(19.1)], T(20.4), 14, .32);
+  G.trace(T(20.5), T(27), {x: .5, w: .44, y: .62, peaks: [[T(20.5), 0], [T(22.9), 1.6]], mark: "detect", markAt: T(23.9)});
+  G.head("The *lowest* amount", T(20.5), T(23.8), "l", 8.4);
+  G.head("Detected, not *measured*", T(23.9), T(27), "l", 8.4);
+  G.pic("L04", T(27.1), T(30), "scan");
+  G.head("Limit of *Detection*", T(27.3), T(30), "l", 8.6, "LOD");
+  G.pic("L05", T(30), T(37.3), "cut", -1);
+  G.spot(T(31.3), T(34.1), .5, .5, .15);
+  G.head("It is *there*", T(31.4), T(34.1), "r", 8.6);
+  G.tag("exact quantity: unknown", T(34.2), T(37.3), .07, .66);
+  G.pic("L11", T(37.4), T(42.6), "cut");
+  G.head("Impurity *present*", T(38.2), T(39.5), "l", 8.6);
+  G.head("Amount? *Not sure*", T(39.5), T(42.6), "l", 8.6);
+  G.trace(T(42.7), T(49.73), {x: .5, w: .44, y: .6, peaks: [[T(42.7), 1.6]], mark: "detect", markAt: T(43)});
+  G.tag("present: yes", T(43.5), T(49.73), .08, .42);
+  G.tag("how much: no", T(45), T(49.73), .08, .52);
+
+  G.done();
+</script></body></html>

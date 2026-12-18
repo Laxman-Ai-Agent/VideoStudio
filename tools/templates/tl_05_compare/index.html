@@ -1,0 +1,26 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head><body>
+<!-- tl_05_compare (Samples 001): the two side by side, then the split: detect vs quantify -->
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="tl.js"></script>
+<script>
+  const T = (x) => Math.max(0, x - 117.66), REST = 3.0, G = TL;
+
+  G.title("04", "Side by *side*", REST);
+  G.pic("L13", T(120.7), T(127), "scan");
+  G.head("LOD: *detected*", T(120.8), T(127), "l", 9);
+  G.tag("not necessarily quantified", T(124.7), T(127), .07, .62);
+  G.trace(T(127), T(134.5), {x: .5, w: .44, y: .7, peaks: [[T(127), 3], [T(129), 10]], mark: "measure", markAt: T(130.2)});
+  G.head("LOQ: *quantified*", T(127.1), T(134.5), "l", 9);
+  G.tag("acceptable accuracy + precision", T(131.3), T(134.5), .07, .62);
+  G.split(T(134.6), T(139.5), [["LOD", "DETECT", "can see it"], ["LOQ", "QUANTIFY", "can measure it"]]);
+  G.trace(T(139.6), T(146.9), {x: .5, w: .44, y: .7, peaks: [[T(139.6), 4], [T(141), 10]], mark: "measure", markAt: T(141.9)});
+  G.head("LOQ: accuracy + *precision*", T(139.7), T(143), "l", 8);
+  G.head("Lowest *concentration*", T(143.1), T(146.9), "l", 8.6);
+  G.tag("measured", T(144.6), T(146.9), .07, .62);
+  G.card("L04", T(147), T(149.4), .3, .46, .4, 5);
+  G.head("LOD: *it is there*", T(147.1), T(149.4), "r", 8.6);
+  G.card("L08", T(149.5), T(157.755), .3, .46, .4, 5);
+  G.head("LOQ: there + *how much*", T(149.6), T(157.755), "r", 8.6);
+  G.tag("how much: yes", T(151.9), T(157.755), .6, .66);
+
+  G.done();
+</script></body></html>

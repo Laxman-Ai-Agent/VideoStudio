@@ -6,6 +6,14 @@ metadata, sheet. Health Decode finals up to 31, Dark World up to 22. Per-project
 (read only the project you need, `grep -n`), `docs/CHANGELOG.md`, git log. Commands: `docs/COMMANDS.md`.
 
 
+## Samples 001 `001_sampel ajdi` (2026-12-18) - DONE
+- Audio-only (Desktop `sampel ajdi.mpeg`, original speed, no voice chain): LOD vs LOQ in analytical chemistry.
+  New channel folder `projects/Samples/` (project folders need the `NNN_` prefix or find_project misses them).
+- Final 16x9 `output/sampel ajdi.mp4` PASS (172.4 s) + Desktop copy. New kit `tracelab_kit`, FluidSynth music,
+  16 Kaggle stills. No metadata / sheet / thumbnail: the user only asked for the video.
+- Learned: GSAP `tl.seek(t)` suppresses onUpdate, so canvas kits look blank in headless screenshots;
+  seek with `tl.seek(t, false)`.
+
 ## Zumba 013 + 014 (2026-12-18) - DONE
 - 013 `013_daiet, jumba sariggaa chesinaa nidra thakkuvaithe...` (sleep and fat loss: Chicago 5.5 h vs 8.5 h study,
   ghrelin / leptin, growth hormone in deep sleep, CDC seven hours); 014 `014_neellu thakkuvaithe kovvu karagadu`

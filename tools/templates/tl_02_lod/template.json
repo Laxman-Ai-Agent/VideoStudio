@@ -1,0 +1,13 @@
+{
+ "name": "tl_02_lod",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Samples 001; reuse only when the user asks",
+  "kit": "tracelab_kit"
+ },
+ "description": "what LOD is: detected, not measured; the impurity is there, the amount is not known"
+}

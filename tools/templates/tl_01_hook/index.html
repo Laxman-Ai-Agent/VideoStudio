@@ -1,0 +1,19 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head><body>
+<!-- tl_01_hook (Samples 001): hook: kinetic question on dark, then 2 s cuts through the lab, LOD and LOQ named -->
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="tl.js"></script>
+<script>
+  const T = (x) => Math.max(0, x - 0), REST = 0, G = TL;
+
+  G.ask(["How", "*little*", "can", "a lab", "*see?*"], [T(0.2), T(0.5), T(0.9), T(1.4), T(1.9)], T(2.4), 13, .3);
+  G.pic("L01", T(2.4), T(4.4), "scan");
+  G.head("LOD &middot; *LOQ*", T(2.5), T(4.4), "l", 11, "validation parameters");
+  G.pic("L02", T(4.4), T(6.1), "cut", -1);
+  G.head("*Analytical* chemistry", T(4.5), T(6.1), "r", 8);
+  G.pic("L03", T(6.1), T(8.3), "cut");
+  G.trace(T(6.3), T(11), {x: .52, w: .42, y: .66, peaks: [[T(6.3), 0], [T(9.6), 1.6]]});
+  G.head("LOD = Limit of *Detection*", T(8.4), T(11), "l", 7.6);
+  G.pic("L14", T(11), T(16.45), "push");
+  G.head("LOQ = Limit of *Quantification*", T(11.1), T(16.45), "l", 7.6);
+
+  G.done();
+</script></body></html>
