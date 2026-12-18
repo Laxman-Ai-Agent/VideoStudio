@@ -1,0 +1,21 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head><body>
+<!-- dz_01_hook (Samples 002): hook: Vox protocol document, highlighter marks LOD and LOQ; quick cuts: lab, two vials, confused, relieved -->
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="dz.js"></script>
+<script>
+  const T = (x) => Math.max(0, x - 0), REST = 0, G = DZ;
+
+  G.photo("P01", T(0), T(2.4), "iris");
+  G.head("Analytical|*chemistry*", T(0.06), T(2.4), "l", 9, "", .22);
+  G.photo("P19", T(2.4), T(8.8), "cut");
+  G.doc(T(2.4), T(8.8), "HPLC &middot; METHOD VALIDATION", "Validation protocol",
+    ["1. Specificity", "2. Linearity and range", "3. Accuracy and precision", "4. *Limit of Detection (LOD)*", "5. *Limit of Quantification (LOQ)*", "6. Robustness"],
+    [T(6), T(6.82)], .5, .46);
+  G.photo("P02", T(8.8), T(11.2), "slide");
+  G.head("Two terms you|hear *all the time*", T(8.85), T(11.2), "l", 7.4, "LOD &middot; LOQ");
+  G.photo("P03", T(11.2), T(14.4), "slide", -1);
+  G.head("A little|*confusing?*", T(11.25), T(14.4), "r", 8.6);
+  G.photo("P04", T(14.4), T(18.1), "lift");
+  G.head("Actually|*simple*", T(15.1), T(18.1), "l", 9.4);
+
+  G.done();
+</script></body></html>

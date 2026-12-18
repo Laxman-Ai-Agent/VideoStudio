@@ -1,0 +1,22 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head><body>
+<!-- dz_05_interview (Samples 002): interview: the question, the clear answer card for LOD, then for LOQ -->
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="dz.js"></script>
+<script>
+  const T = (x) => Math.max(0, x - 127.99), REST = 3, G = DZ;
+
+  G.chapter("04", "The interview|*answer*", REST);
+  G.photo("P15", T(131.3), T(137.45), "slide");
+  G.card("THE QUESTION", "LOD vs LOQ:|*what is the difference?*", T(133.37), T(137.45), .7, .34, .4, 2);
+  G.photo("P16", T(137.45), T(140.7), "lift");
+  G.head("Answer|*clearly*", T(137.93), T(140.7), "r", 9.4);
+  G.print("P17", T(140.7), T(148.5), .76, .5, .3, 3);
+  G.card("LOD", "The lowest concentration|you can *detect*", T(140.71), T(148.5), .33, .4, .4, -2);
+  G.stamp("Detected", T(142.95), T(148.5), .52, .2, "amb", 8, .8);
+  G.tag("but not *measured exactly*", T(145.65), T(148.5), .16, .66);
+  G.print("P09", T(148.5), T(157.8), .24, .5, .3, -3);
+  G.card("LOQ", "The lowest concentration|you can *measure*", T(149.32), T(157.8), .66, .38, .42, 2);
+  G.tag("acceptable *accuracy*", T(152.12), T(157.8), .5, .64);
+  G.tag("and *precision*", T(153.48), T(157.8), .5, .73);
+
+  G.done();
+</script></body></html>

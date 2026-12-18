@@ -1,0 +1,26 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head><body>
+<!-- dz_04_snr (Samples 002): signal to noise: noise = instrument background, signal = analyte peak; 3x for LOD, 10x for LOQ -->
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="dz.js"></script>
+<script>
+  const T = (x) => Math.max(0, x - 87.11), REST = 3, G = DZ;
+
+  G.chapter("03", "Signal to|*Noise*", REST);
+  G.photo("P12", T(90.4), T(97.2), "slide");
+  G.head("Signal-to-noise|*ratio*", T(91.92), T(97.2), "l", 8.4, "S / N");
+  G.tag("decides *both* limits", T(95.44), T(97.2), .08, .66);
+  G.photo("P13", T(97.2), T(101.8), "iris");
+  G.head("Noise =|*background*", T(97.58), T(101.8), "l", 8.8);
+  G.tag("the instrument's own *disturbance*", T(100), T(101.8), .08, .66);
+  G.photo("P14", T(101.8), T(106), "slide", -1);
+  G.head("Signal =|the *peak*", T(101.81), T(106), "r", 8.8);
+  G.tag("from your *analyte*", T(103.21), T(106), .62, .66);
+  G.plot(T(106), T(117.1), {x: .5, y: .58, w: .66, h: .46, draw: 1.6, peaks: [[.55, 3, T(108.3)]], ruler: 3, rulerAt: T(110.97)});
+  G.head("LOD: signal *3x* the noise", T(106.03), T(113), "c", 6, "", .05);
+  G.head("S/N = *3 : 1*", T(113), T(117.1), "c", 7.4, "", .04);
+  G.plot(T(117.1), T(131), {x: .36, y: .56, w: .56, h: .52, draw: 1.4, peaks: [[.55, 10, T(119.76)]], ruler: 10, rulerAt: T(121.9)});
+  G.head("LOQ: signal *10x* the noise", T(117.1), T(123.8), "c", 6, "", .04);
+  G.print("P01", T(123.8), T(131), .8, .5, .26, 4);
+  G.head("S/N = *10 : 1*", T(123.8), T(131), "c", 7.4, "", .04);
+
+  G.done();
+</script></body></html>

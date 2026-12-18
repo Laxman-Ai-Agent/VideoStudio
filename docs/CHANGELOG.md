@@ -40,6 +40,9 @@
 - 2026-12-16: projects may keep the script-writing folder name (`008_<title>`): project.py TITLED, sheet order, facts lookup + test.
 - 2026-12-12: Dark World 23 Undersea_Cables (tether_kit, uc_) and 24 Burj_Khalifa (plinth_kit, bj_), both formats; viz_lib/subscribe.js (Subscribe + bell press); photos PD / CC0 / CC BY only, page + licence links and fact sources in the description.
 - 2026-12-11: Dark World 21 Pyramid_Void (void_kit, pv_) and 22 Cabin_Pressure (hull_kit, cp_) finals, both formats; publishing packages; themes moved to topic-folder theme.json overrides.
+## 2026-12-18 - Samples 002 vasanth (LOD / LOQ, second narration)
+- New kit `dossier_kit` (paper dossier, highlighter, pen-plotter chromatogram, stamps, flip cards), own build script + 6 dz_ sequences, own music; 19 Kaggle stills (P10 fake digits, not used). Final 16x9 back in the user's vasanth folder.
+
 ## 2026-12-18 - Samples 001 (LOD / LOQ)
 - First Samples video from a Desktop audio file: Kaggle transcript, align_mms, 5 pauses, `tracelab_kit`, FluidSynth music, 16 stills, 1080p final PASS.
 

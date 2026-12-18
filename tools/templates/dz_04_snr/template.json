@@ -1,0 +1,13 @@
+{
+ "name": "dz_04_snr",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Samples 002; reuse only when the user asks",
+  "kit": "dossier_kit"
+ },
+ "description": "signal to noise: noise = instrument background, signal = analyte peak; 3x for LOD, 10x for LOQ"
+}

@@ -1,0 +1,19 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head><body>
+<!-- dz_06_formula (Samples 002): memory formula: flip cards D = detect, Q = quantify; concentration ruler LOD < LOQ; subscribe -->
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="dz.js"></script>
+<script>
+  const T = (x) => Math.max(0, x - 157.85), REST = 3, G = DZ;
+
+  G.chapter("05", "Memory|*formula*", REST);
+  G.print("P18", T(161.26), T(167.1), .62, .52, .46, -2);
+  G.head("Never|*forget* it", T(162.34), T(165), "l", 8.8, "", .3);
+  G.head("One small|*formula*", T(165), T(167.1), "l", 8.8, "", .3);
+  G.flip("LOD", "limit of detection", "DETECT", "it is there", T(167.13), T(168.33), T(176.9), .3, .46);
+  G.flip("LOQ", "limit of quantification", "QUANTIFY", "exactly how much", T(171.53), T(172.95), T(176.9), .7, .46);
+  G.ruler(T(176.97), G.D, T(180.06), T(181.3));
+  G.head("LOD is *always* lower", T(178.8), T(183.8), "c", 6.4, "", .08);
+  G.head("Detection limit *<* quantification limit", T(183.82), T(186.3), "c", 5, "", .08);
+  G.subscribe(T(186.36));
+
+  G.done();
+</script></body></html>

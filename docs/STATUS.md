@@ -6,6 +6,12 @@ metadata, sheet. Health Decode finals up to 31, Dark World up to 22. Per-project
 (read only the project you need, `grep -n`), `docs/CHANGELOG.md`, git log. Commands: `docs/COMMANDS.md`.
 
 
+## Samples 002 `002_vasanth` (2026-12-18)
+- Desktop folder `vasanth` (01.mp3 + 02.mp3 = one narration, script.txt; copied, folder untouched): LOD vs LOQ again,
+  built fresh on the user's word ("copy cheyaku, new ga rayu"): kit `dossier_kit` (DZ), scripts/dossier.py +
+  sequences.py, music.py. 174.6 s + 5 pauses = 189.6 s. Final -> the vasanth folder. No metadata / sheet asked.
+- Learned: a heading mask with overflow hidden clips the highlighter padding: give the mask side padding + negative margin.
+
 ## Samples 001 `001_sampel ajdi` (2026-12-18) - DONE
 - Audio-only (Desktop `sampel ajdi.mpeg`, original speed, no voice chain): LOD vs LOQ in analytical chemistry.
   New channel folder `projects/Samples/` (project folders need the `NNN_` prefix or find_project misses them).

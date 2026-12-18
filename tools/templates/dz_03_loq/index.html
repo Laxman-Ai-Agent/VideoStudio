@@ -1,0 +1,24 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head><body>
+<!-- dz_03_loq (Samples 002): LOQ: measured with accuracy and precision; present and exactly how much -->
+<div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="dz.js"></script>
+<script>
+  const T = (x) => Math.max(0, x - 59.17), REST = 3, G = DZ;
+
+  G.chapter("02", "Limit of|*Quantification*", REST);
+  G.head("And *LOQ*?", T(62.48), T(65.1), "c", 8.6, "", .1);
+  G.plot(T(62.5), T(65.1), {x: .5, y: .6, w: .62, h: .36, draw: 2.2});
+  G.photo("P09", T(65.1), T(68.6), "slide", -1);
+  G.head("Limit of|*Quantification*", T(65.12), T(68.6), "r", 8.4, "LOQ");
+  G.plot(T(68.6), T(74.45), {x: .4, y: .56, w: .58, h: .44, draw: 1.3, peaks: [[.55, 10, T(69.6)]], mark: "area", markAt: T(73.03)});
+  G.head("Measured, not just *seen*", T(68.65), T(74.45), "c", 6, "", .06);
+  G.tag("full *accuracy*", T(71.29), T(74.45), .74, .4);
+  G.tag("and *precision*", T(72.27), T(74.45), .74, .5);
+  G.photo("P11", T(74.45), T(80.2), "lift");
+  G.head("The lowest|*measurable* level", T(74.45), T(77.35), "r", 8);
+  G.head("Two things,|*confidently*", T(77.39), T(80.2), "r", 8.4);
+  G.card("FIRST", "The impurity|is *there*", T(80.23), T(87.1), .3, .44, .34, -2.5);
+  G.card("SECOND", "It is exactly|*this much*", T(83.19), T(87.1), .7, .44, .34, 2);
+  G.stamp("Quantified", T(85.62), T(87.1), .7, .74, "amb", -6);
+
+  G.done();
+</script></body></html>

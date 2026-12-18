@@ -1,15 +1,5 @@
 [
  {
-  "project": "Zumba 011",
-  "date": "2026-12-18",
-  "hook": "other",
-  "palette": "light graph paper + coral",
-  "texture": "graph_paper",
-  "layout": "measuring-rule_photo_reveals",
-  "transition": "rule_wipe",
-  "bgm": "C mixolydian 96 BPM woodblock marimba"
- },
- {
   "project": "Zumba 012",
   "date": "2026-12-18",
   "hook": "other",
@@ -48,5 +38,15 @@
   "layout": "chromatogram_rail_asymmetric_split",
   "transition": "detector_scan_sweep",
   "bgm": "D dorian 82 BPM e-piano + pad (FluidSynth)"
+ },
+ {
+  "project": "Samples 002 vasanth",
+  "date": "2026-12-18",
+  "hook": "document_highlight",
+  "palette": "midnight blue + cream paper + amber highlighter",
+  "texture": "bokeh_desk",
+  "layout": "dossier_paper_prints",
+  "transition": "paper_slide",
+  "bgm": "E minor 86 BPM felt piano + pizzicato (FluidSynth)"
  }
 ]
