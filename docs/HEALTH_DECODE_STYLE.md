@@ -27,7 +27,7 @@ new health / body topic; healthcare (09) is the dark version, Health Decode the 
    `whiten.py` -> `assets/3d/Hxx.png` (pure white background); scenes carry `params.grade: false`.
 4. Sequences: one written sequence per ~20 s (3-7 plan scenes); `make_sequences.py` gives beats p1..pN (plan scene starts)
    + word beats. Samples first (gate), then all, 480p previews, frame-sheet QA, finals on the user's word.
-5. Music: original synthesized loop `_library/music/calm/clinical_calm.mp3` (`make_music.py`), no copyright.
+5. Music: a new track per video, `scripts/make_music.py` -> `tools/midi_bgm.py` (FluidSynth), rules in docs/AUDIO_BGM.md.
 
 ## Kit + examples
 - `tools/templates/decode_kit`: kit.js (timeline core) + `hd.js` (this mode). Sequences `hd_l01..l15` (16:9), `hd_v01..v04` (9:16).
