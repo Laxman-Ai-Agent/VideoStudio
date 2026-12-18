@@ -173,7 +173,7 @@ def assemble(clips: list[Path], audio: Path, out: Path, fps: int, frames: int,
         p = subprocess.run(["ffmpeg", "-y", "-v", "error", *srcs, "-filter_complex",
                             graph + f";[mix]{loudnorm_filter(m)},{PEAK_GUARD},aresample=48000[a]",
                             "-map", "0:v:0", "-map", "[a]", "-frames:v", str(frames), "-r", str(fps),
-                            "-t", f"{length:.4f}", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
+                            "-t", f"{length:.4f}", "-c:v", "libx264", "-preset", "veryfast", "-crf", "18",
                             "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart",
                             str(tmp)], capture_output=True, text=True, encoding="utf-8", errors="replace")
     finally:
