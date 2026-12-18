@@ -6,9 +6,9 @@ Applies to every future video, all channels.
 1. Own track composed for this video (memory: own music per video) -> `music.mp3` in the topic folder.
 2. Composition method: MIDI (4-chord progression, soft velocity, no harsh drums) rendered with
    FluidSynth + a warm SoundFont (.sf2: soft e-piano, warm pad, lo-fi keys).
-   NEVER raw numpy sine / square / saw tones (robotic, 8-bit). Until FluidSynth + an .sf2 are
-   installed (not yet: needs the user's OK to download), numpy synthesis must use layered,
-   detuned, filtered, reverbed voices - never a bare oscillator.
+   NEVER raw numpy sine / square / saw tones (robotic, 8-bit).
+   Installed: `tools/midi_bgm.py` render(notes, programs, bpm, wav) -> FluidSynth 2.6.4 + GeneralUser GS
+   (`_library/`). Smoke test: `tools\.venv\Scripts\python.exe tools\midi_bgm.py out.wav`.
 3. 100% instrumental, no vocals, no lead melody that competes with the voice.
 
 ## Mood presets (pick from the script)

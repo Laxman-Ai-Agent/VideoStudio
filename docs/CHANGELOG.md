@@ -41,6 +41,7 @@
 - 2026-12-11: Dark World 21 Pyramid_Void (void_kit, pv_) and 22 Cabin_Pressure (hull_kit, cp_) finals, both formats; publishing packages; themes moved to topic-folder theme.json overrides.
 ## 2026-12-18 - BGM rules
 - docs/AUDIO_BGM.md: user's music / SFX / mastering rules for all future videos.
+- tools/midi_bgm.py: stdlib MIDI writer + FluidSynth 2.6.4 / GeneralUser GS render (in _library/).
 - assemble.py: music EQ (lowpass 2200 Hz, -4 dB at 1.5 kHz), fades 2 s in / 3 s out.
 
 ## 2026-12-18 - Zumba 013 + 014
