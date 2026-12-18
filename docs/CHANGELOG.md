@@ -1,6 +1,5 @@
 # Changelog
 
-
 - 2026-12-18: `docs/EDITING_RULES.md` sections 9-10 (user): motion physics, masked reveals, rack focus, content-adaptive maps / data / callouts, word-meaning sync, qa_preview.jpg contact sheet, end-screen / loop endings, output/chapters.txt; mapped to GSAP + align_mms, libx264 kept (no NVIDIA GPU).
 - 2026-12-18: Zumba 009 + 010 thumbnails from the user's art. `thumb.py`: two new sparkle sizes; the thumbnail takes the titled video's name, not `final_16x9.mp4`.
 - 2026-12-17: Zumba 011 (one hour of Zumba: MET, body weight, sweat) and 012 (food before and after class) are finished: four finals with the end card and watermark, thumbnails, upload texts, sheet rows 12 and 13. Two new kits (`meterbench_kit`, `lampkitchen_kit`), own music per video, 81 Kaggle stills plus 11 redone. Fixes found on the way: canvas `font` ignores CSS variables, a kit canvas over the pictures washes them out, sharp HF transients make the AAC mix overshoot, and `append.py` / `images.py` needed utf-8 for Telugu paths.
