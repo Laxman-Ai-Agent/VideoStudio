@@ -1,25 +1,5 @@
 [
  {
-  "project": "014_Perseverance Rover Mars రాయిపై చిరుత మచ్చలు, జీవం గుర్తులేనా in Telugu",
-  "date": "2026-12-19",
-  "hook": "cutout_title",
-  "palette": "basalt brown + vivianite indigo",
-  "texture": "mineral_spots",
-  "layout": "full_frame_spot_lenses",
-  "transition": "leopard_spot_bloom",
-  "bgm": "F sharp minor 68 BPM pads harp"
- },
- {
-  "project": "017_Mohenjo-daro Indus Cities in Telugu",
-  "date": "2026-12-19",
-  "hook": "split_compare",
-  "palette": "night teal + terracotta + turquoise glaze",
-  "texture": "fired_brick",
-  "layout": "full_frame_brick_courses",
-  "transition": "brick_by_brick",
-  "bgm": "C raga drone 72 BPM sitar flute dulcimer"
- },
- {
   "project": "018_Roman Concrete Self-Healing in Telugu",
   "date": "2026-12-19",
   "hook": "problem_first",
@@ -48,5 +28,25 @@
   "layout": "ring_gauges",
   "transition": "plasma_ring_beams",
   "bgm": "B minor 84 BPM 5/4 e-piano vibraphone pad"
+ },
+ {
+  "project": "021 3D Bioprinting Printed Heart",
+  "date": "2026-12-20",
+  "hook": "everyday_machine",
+  "palette": "blush agar + ink navy + arterial red",
+  "texture": "cell_grain",
+  "layout": "printed_layers",
+  "transition": "nozzle_rows",
+  "bgm": "A flat major 66 BPM 3/4 piano celesta oboe strings"
+ },
+ {
+  "project": "022 Space Solar Power",
+  "date": "2026-12-20",
+  "hook": "daily_problem",
+  "palette": "graphite + solar yellow + signal mint",
+  "texture": "engineering_grid",
+  "layout": "orbit_and_beam",
+  "transition": "solar_tiles_wavefront",
+  "bgm": "E mixolydian 92 BPM 7/8 pizzicato horn glockenspiel"
  }
 ]

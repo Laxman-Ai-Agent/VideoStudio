@@ -4,9 +4,11 @@
 <body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="cp.js"></script><script src="cp2.js"></script><script src="cp3.js"></script>
 <script>
 const { rhythm, say, slide, thud } = CP, END = CP.LAST, HOLD = 3.0, T = (x) => x;
-slide('L35', 0, .4, 'cut', [50, 45, 1.24, 50, 45, 1.24]);
-slide('L04', 0, T(10.360), 'beat', [50, 50, 1.04, 50, 45, 1.34], 'd');
-say('Why did it|never [pump]?', .5, T(10.260), .5, .2, 14, 'c');
+slide('L29', 0, .4, 'cut', [52, 45, 1.5, 52, 45, 1.5]);
+slide('L31', 0, T(6.060), 'beat', [50, 50, 1.04, 50, 45, 1.34], 'd');
+slide('R11', T(6.060), T(10.360), 'rows', [50, 50, 1.04, 60, 50, 1.22]);
+say('Tel Aviv,|[2019]', T(6.560), T(10.260), .06, .13, 11);
+say('Why did it|never [pump]?', .5, T(5.960), .5, .2, 14, 'c');
 rhythm(T(10.360), T(16.960), 'cut');
 say('Each cell: [yes]', T(10.760), T(13.560), .56, .03, 7.4);
 say('Together: [no]', T(14.360), T(16.860), .56, .03, 7.4);

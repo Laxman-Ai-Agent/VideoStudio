@@ -7,9 +7,8 @@ const { cliff, look, roof, tell } = SB, END = SB.FIN, HOLD = 0, T = (x) => x;
 roof(T(0.000), T(3.500), 'turn', { set: T(1.200), len: 2 });
 look('L02', T(3.500), T(6.100), 'cut', [50, 50, 1.2, 45, 50, 1.04]);
 tell('Still [idle]|at night', T(3.700), T(6.000), .07, .12, 11);
-cliff(T(6.100), T(10.400), 'beam', { far: T(8.000), lit: T(9.200) });
-look('L30', T(10.400), END, 'wave', [50, 50, 1.04, 50, 50, 1.24]);
-tell('A long way|[across]', T(11.200), END, .07, .12, 11);
+cliff(T(6.100), END, 'beam', { far: T(8.000), lit: T(9.200) });
+tell('A long way [across]', T(11.200), END, .5, .1, 9, 'c');
 SB.orbit(354.4, 400.79);
 SB.launch();
 </script></body></html>

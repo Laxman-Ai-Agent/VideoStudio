@@ -6,6 +6,15 @@ metadata, sheet. Health Decode finals up to 31, Dark World up to 22. Per-project
 (read only the project you need, `grep -n`), `docs/CHANGELOG.md`, git log. Commands: `docs/COMMANDS.md`.
 
 
+## Dark World 021 + 022 (2026-12-20) - DONE
+- 021 3D bioprinting (the printed heart that never pumped): 16x9 445.3 s + 9x16 92.7 s. Kit `cellprint_kit` (bp_), 28 + 7 sequences. Track "Quiet Pulse".
+- 022 Space based solar power (Caltech MAPLE, 2023): 16x9 400.8 s + 9x16 93.8 s. Kit `sunbeam_kit` (sp_), 29 + 8 sequences. Track "Thirty Six Thousand".
+- One Kaggle batch of 89 stills, none redone; weak ones swapped for other stills or real photos (PD / CC0 / CC BY, credited).
+- Shared: 017's `build.py` + `publish.py`; 021's `thumbs.py 021|022`.
+- Learned: chapter openings need a second picture (pacing stops at 8 s with nothing new). Fill every theme field (title_style, motion,
+  captions, background), else the defaults read 40%+ alike. One voice + music peak got past the double limiter (022 long, 179.2 s,
+  -0.6 dBTP): a short dip in that video's own music.mp3 fixed it; a true-peak limiter in `assemble.py` would be the general fix.
+
 ## Dark World 019 + 020 (2026-12-19) - DONE
 - 019 Easter Island moai walking: 16x9 334.9 s + 9x16 89.7 s. Kit `walkrope_kit` (wr_), 23 + 8 sequences. Track "Two Ropes".
 - 020 Nuclear fusion: 16x9 346.5 s + 9x16 68.3 s. Kit `plasmaring_kit` (pl_), 24 + 7 sequences. Track "Small Sun".
@@ -215,7 +224,6 @@ metadata, sheet. Health Decode finals up to 31, Dark World up to 22. Per-project
 - The 4 local stock videos of 01 are only 832x464 (validation warns); larger ones look better in a final.
 
 ## Pending, our side
-- Dark World 021 (3D bioprinting) + 022 (space solar power): own session started 2026-12-19, it waits for `work/dw_019_020_done.ok`, which the 019/020 session writes after its finals, sheet and commit. If that session is gone, start both from `scriprt writing/script-system/dark-world/scripts/021_*`, `022_*`. User (2026-12-19): after the 021 + 022 finals are done and pushed, shut the PC down (`shutdown /s /t 300`), one time only.
 - [ ] After 10_AI_Doctor is finished: Kaggle transcribe kernel on ONE T4 instead of T4 x2 (Whisper uses one GPU; a single-GPU slot queues less; 10's GPU work was ~2 min but ~47 min in the queue). Only `kaggle/` changes. (user 2026-11-10)
 - [x] Style plan from `docs/STYLE.md` (steps 1-4) built 2026-11-08. Not used in a real video yet: plan the next video with `meme`, `hero` / `pill` lines, `rows`, outline / backdrop / depth placements, and re-render 01 when asked.
 - [ ] Pro-level plan (agreed 2026-11-08, one phase per session, in this order):

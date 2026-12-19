@@ -4,7 +4,6 @@
 <body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="sb.js"></script><script src="sb2.js"></script><script src="sb3.js"></script>
 <script>
 const { look, mesh, tell } = SB, END = SB.FIN, HOLD = 0, T = (x) => x;
-look('L12', 0, .4, 'cut', [50, 50, 1.06, 50, 50, 1.06]);
 look('L10', T(0.000), T(2.500), 'net', [50, 50, 1.04, 50, 40, 1.2], 'd');
 tell('[Rectenna]', T(1.200), T(2.500), .5, .24, 17, 'c');
 mesh(T(2.500), T(9.500), 'beam', { beam: T(3.800) });
