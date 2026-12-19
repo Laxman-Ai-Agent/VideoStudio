@@ -42,3 +42,4 @@ kaggle/hf_token
 *.log
 /output/
 /thumbnails_clean/
+/work/

@@ -6,6 +6,13 @@ metadata, sheet. Health Decode finals up to 31, Dark World up to 22. Per-project
 (read only the project you need, `grep -n`), `docs/CHANGELOG.md`, git log. Commands: `docs/COMMANDS.md`.
 
 
+## Dark World 019 + 020 (2026-12-19) - DONE
+- 019 Easter Island moai walking: 16x9 334.9 s + 9x16 89.7 s. Kit `walkrope_kit` (wr_), 23 + 8 sequences. Track "Two Ropes".
+- 020 Nuclear fusion: 16x9 346.5 s + 9x16 68.3 s. Kit `plasmaring_kit` (pl_), 24 + 7 sequences. Track "Small Sun".
+- One Kaggle batch of 78 stills; the ones that did not match the words were swapped for real photos (PD / CC0 / CC BY, credited).
+- Shared: 017's `build.py` + `publish.py`; 019's `thumbs.py 019|020`. The render rewrites `credits.txt`, so run `publish.py` after the finals.
+- Learned: violet AI stills under a dimmed chapter card go almost black; ask for brighter stills in dark-palette videos.
+
 ## Dark World 017 + 018 (2026-12-19) - DONE
 - 017 Mohenjo-daro (why the Indus cities emptied): 16x9 384.7 s + 9x16 88.0 s. Kit `brickwell_kit` (ib_), 17 + 7 sequences, look max 9% alike. Track "Seven hundred wells".
 - 018 Roman concrete (self-healing lime lumps): 16x9 334.6 s + 9x16 75.2 s. Kit `limecrack_kit` (ql_), 20 + 7 sequences, look max 7% alike. Track "Quicklime".
@@ -208,6 +215,7 @@ metadata, sheet. Health Decode finals up to 31, Dark World up to 22. Per-project
 - The 4 local stock videos of 01 are only 832x464 (validation warns); larger ones look better in a final.
 
 ## Pending, our side
+- Dark World 021 (3D bioprinting) + 022 (space solar power): own session started 2026-12-19, it waits for `work/dw_019_020_done.ok`, which the 019/020 session writes after its finals, sheet and commit. If that session is gone, start both from `scriprt writing/script-system/dark-world/scripts/021_*`, `022_*`. User (2026-12-19): after the 021 + 022 finals are done and pushed, shut the PC down (`shutdown /s /t 300`), one time only.
 - [ ] After 10_AI_Doctor is finished: Kaggle transcribe kernel on ONE T4 instead of T4 x2 (Whisper uses one GPU; a single-GPU slot queues less; 10's GPU work was ~2 min but ~47 min in the queue). Only `kaggle/` changes. (user 2026-11-10)
 - [x] Style plan from `docs/STYLE.md` (steps 1-4) built 2026-11-08. Not used in a real video yet: plan the next video with `meme`, `hero` / `pill` lines, `rows`, outline / backdrop / depth placements, and re-render 01 when asked.
 - [ ] Pro-level plan (agreed 2026-11-08, one phase per session, in this order):
