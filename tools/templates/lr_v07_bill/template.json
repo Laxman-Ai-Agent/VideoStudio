@@ -1,0 +1,13 @@
+{
+ "name": "lr_v07_bill",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World 014; reuse only when the user asks",
+  "kit": "spotrock_kit"
+ },
+ "description": "the problem: the return plan lost its money; evidence ready, way home stopped"
+}

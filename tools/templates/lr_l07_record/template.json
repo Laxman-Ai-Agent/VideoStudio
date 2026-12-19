@@ -1,0 +1,13 @@
+{
+ "name": "lr_l07_record",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World 014; reuse only when the user asks",
+  "kit": "spotrock_kit"
+ },
+ "description": "45.22 km beats Opportunity; more than 90% AutoNav, like a driverless car; what was the treasure"
+}

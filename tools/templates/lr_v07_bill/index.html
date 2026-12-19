@@ -1,0 +1,23 @@
+<!doctype html>
+<!-- Dark World 014, lr_v07_bill: the problem: the return plan lost its money; evidence ready, way home stopped -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="sr.js"></script>
+<script>
+const { jolt, pile, view, word } = SR, END = SR.D, HOLD = 0, T = (x) => x;
+view('R43', T(0.000), T(2.600), { by: 'rise', f: [62, 45, 1.05], g: [80, 40, 1.2], dim: 't' });
+word('One big|*problem*', T(0.600), T(2.600), { al: 'center', y: .1, s: 15 });
+view('R44', T(2.600), T(4.600), { by: 'side', f: [50, 45, 1.05], g: [50, 35, 1.25], dim: 't' });
+word('Bring them|*home?*', T(2.800), T(4.600), { al: 'center', y: .09, s: 13 });
+view('R50', T(4.600), T(6.500), { by: 'spots', len: .7, f: [54, 45, 1.05], g: [56, 40, 1.2], dim: 't' });
+word('January|*2026*', T(4.800), T(6.500), { al: 'center', y: .09, s: 14 });
+view('R51', T(6.500), T(8.800), { by: 'cut', f: [50, 50, 1.1], g: [50, 60, 1.25], dim: 'c' });
+pile(T(6.500), T(8.800), { at: T(6.200), len: .15, cutAt: T(7.500), x: .5 });
+word('Funding almost|all *cut*', T(6.800), T(8.800), { al: 'center', y: .08, s: 12 });
+jolt(T(7.800));
+view('L28', T(8.800), T(12.400), { by: 'spots', f: [50, 60, 1.05], g: [50, 65, 1.3], dim: 't' });
+word('The evidence|is *ready*', T(10.600), T(12.400), { al: 'center', y: .1, s: 13 });
+view('R37', T(12.400), END, { by: 'through', f: [50, 70, 1.1], g: [50, 80, 1.25], dim: 't' });
+word('The way home|has *stopped*', T(12.900), END, { al: 'center', y: .1, s: 12 });
+SR.core(68.4, 94.46, [0.0, 0.0942, 0.1524, 0.2541, 0.3981, 0.5727, 0.7241, 0.8797]);
+SR.end();
+</script></body></html>

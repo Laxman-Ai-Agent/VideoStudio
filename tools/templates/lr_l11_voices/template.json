@@ -1,0 +1,13 @@
+{
+ "name": "lr_l11_voices",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World 014; reuse only when the user asks",
+  "kit": "spotrock_kit"
+ },
+ "description": "Katie Stack Morgan: cannot rule it out, not proof; Sean Duffy: never this close"
+}

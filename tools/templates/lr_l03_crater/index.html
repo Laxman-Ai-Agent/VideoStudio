@@ -1,0 +1,21 @@
+<!doctype html>
+<!-- Dark World 014, lr_l03_crater: cross-section: impact, 45 km, lake, river, delta; then the real delta and a hand fan -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="sr.js"></script>
+<script>
+const { crater, jolt, lens, tag, view, word } = SR, END = SR.D, HOLD = 0, T = (x) => x;
+crater(T(0.000), T(16.400), { hit: T(3.100), ruler: T(7.600), water: T(10.400), river: T(12.300), fan: T(13.600) });
+word('What is a *crater?*', T(0.400), T(2.800), { al: 'center', y: .13, s: 9.6 });
+jolt(T(3.100));
+word('A round hole left by an impact', T(4.600), T(7.500), { al: 'center', y: .1, s: 6.4 });
+word('Once, a *lake*', T(10.500), T(12.200), { al: 'center', y: .1, s: 9 });
+view('L22', T(15.100), T(17.700), { by: 'spots', f: [50, 40, 1.02], g: [50, 55, 1.22], dim: 'l' });
+word('River meets|lake', T(16.100), T(17.700), { y: .22, s: 9.4 });
+view('R12', T(17.700), END, { by: 'through', f: [60, 42, 1.06], g: [56, 46, 1.2], dim: 'l' });
+word('Mud piles up', T(17.900), T(19.300), { y: .2, s: 9 });
+lens('L03', T(19.150), END, .2, .5, 46, '48% 50%');
+word('like a *hand fan*', T(19.600), END, { y: .1, s: 7 });
+tag('Jezero delta', .62, .5, .72, .24, T(19.800), END, 9);
+SR.core(47.4, 341.55, [0, 0.0723, 0.3148, 0.4439, 0.5532, 0.7351, 0.8453]);
+SR.end();
+</script></body></html>

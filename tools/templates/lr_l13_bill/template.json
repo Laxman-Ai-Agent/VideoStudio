@@ -1,0 +1,13 @@
+{
+ "name": "lr_l13_bill",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World 014; reuse only when the user asks",
+  "kit": "spotrock_kit"
+ },
+ "description": "chapter: the bill: Mars Sample Return about 11 billion dollars; funding almost all cut"
+}

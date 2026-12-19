@@ -1,0 +1,13 @@
+{
+ "name": "lr_l12_stain",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World 014; reuse only when the user asks",
+  "kit": "spotrock_kit"
+ },
+ "description": "a stain on your wall needs a lab test; so do the Mars samples; ten tubes left at Three Forks"
+}

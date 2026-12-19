@@ -1,0 +1,25 @@
+<!doctype html>
+<!-- Dark World 014, lr_l13_bill: chapter: the bill: Mars Sample Return about 11 billion dollars; funding almost all cut -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="sr.js"></script>
+<script>
+const { jolt, num, pile, source, view, word } = SR, END = SR.D, HOLD = 2.8, T = (x) => x;
+view('R46', 0, .4, { f: [50, 60, 1.2], g: [50, 60, 1.2], dim: 't' });
+view('R43', 0, T(5.210), { by: 'spots', f: [50, 40, 1.02], g: [62, 34, 1.25], dim: 'c' });
+word('Then came|the *bill*', .5, T(4.810), { al: 'center', y: .2, s: 14 });
+view('R44', T(5.210), T(7.910), { by: 'rise', f: [50, 45, 1.05], g: [50, 35, 1.3], dim: 'l' });
+word('Mars|Sample|*Return*', T(6.610), T(7.910), { y: .14, s: 9 });
+view('R54', T(7.910), T(13.010), { by: 'cut', f: [50, 50, 1.5], g: [44, 50, 1.8], soft: T(7.910) });
+pile(T(7.910), T(13.010), { at: T(8.010), len: 3.6, x: .74 });
+num(0, 11, T(9.710), 2.0, T(8.710), T(13.010), { s: 38, y: .14, x: .07, pre: '$' });
+word('*billion*, by one estimate', T(10.310), T(13.010), { y: .625, s: 6.4 });
+view('R50', T(13.010), T(16.510), { by: 'side', f: [40, 45, 1.04], g: [54, 40, 1.22], dim: 'l' });
+word('January|*2026*', T(14.110), T(16.510), { y: .2, s: 12 });
+source('news reports', T(13.310));
+view('R51', T(16.510), END, { by: 'cut', f: [50, 50, 1.1], g: [50, 60, 1.25], dim: 'c' });
+pile(T(16.510), END, { at: T(16.310) - .3, len: .15, cutAt: T(17.810), x: .74 });
+word('Almost all|funding *cut*', T(17.210), END, { y: .2, s: 10 });
+jolt(T(18.110));
+SR.core(251.09, 341.55, [0, 0.0723, 0.3148, 0.4439, 0.5532, 0.7351, 0.8453]);
+SR.end();
+</script></body></html>

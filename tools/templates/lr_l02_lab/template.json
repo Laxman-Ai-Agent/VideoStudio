@@ -1,0 +1,13 @@
+{
+ "name": "lr_l02_lab",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World 014; reuse only when the user asks",
+  "kit": "spotrock_kit"
+ },
+ "description": "what a rover is; launch on Atlas V; landing in Jezero"
+}

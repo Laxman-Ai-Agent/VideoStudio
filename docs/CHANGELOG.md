@@ -1,5 +1,6 @@
 # Changelog
 
+- 2026-12-19: Dark World 014 Perseverance rover: both finals, new kit `spotrock_kit` + 24 `lr_` sequences, own music, publishing package, sheet row.
 - 2026-12-19: Dark World 011, 013, 014, 015, 016: user thumbnails (16:9 + 9:16), old ones in `<project>/assets/old_thumbnails`. `thumb.py`: full-size Gemini downloads (2688x1512, 1728x2304) with an exact mask; an untitled final takes the metadata title.
 - 2026-12-18: `docs/EDITING_RULES.md` sections 9-10 (user): motion physics, masked reveals, rack focus, content-adaptive maps / data / callouts, word-meaning sync, qa_preview.jpg contact sheet, end-screen / loop endings, output/chapters.txt; mapped to GSAP + align_mms, libx264 kept (no NVIDIA GPU).
 - 2026-12-18: Zumba 009 + 010 thumbnails from the user's art. `thumb.py`: two new sparkle sizes; the thumbnail takes the titled video's name, not `final_16x9.mp4`.

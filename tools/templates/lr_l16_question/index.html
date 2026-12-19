@@ -1,0 +1,29 @@
+<!doctype html>
+<!-- Dark World 014, lr_l16_question: recap: old lake, spotted rock, question reopened, tubes must reach Earth; life or chemistry; Subscribe -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="sr.js"></script>
+<script>
+const { lens, subscribe, tag, view, word } = SR, END = SR.D, HOLD = 0, T = (x) => x;
+view('R37', 0, .4, { f: [50, 70, 1.3], g: [50, 70, 1.3] });
+view('L21', T(0.000), T(3.800), { by: 'spots', f: [50, 60, 1.02], g: [50, 66, 1.22], dim: 't' });
+word('An ancient *lake*', T(2.400), T(3.800), { al: 'center', y: .09, s: 10 });
+view('R08', T(3.800), T(5.800), { by: 'spots', len: .8, f: [40, 40, 1.45], g: [50, 45, 1.7], dim: 't' });
+word('A *spotted* rock', T(4.300), T(5.800), { al: 'center', y: .09, s: 10 });
+view('R54', T(5.800), T(9.300), { by: 'through', f: [50, 50, 1.2], g: [50, 46, 1.42], dim: 'l' });
+word('Was there|*life* here?', T(6.400), T(9.300), { y: .24, s: 10.5 });
+view('R45', T(9.300), T(11.600), { by: 'side', f: [60, 40, 1.12], g: [40, 45, 1.3] });
+view('R47', T(11.600), T(13.700), { by: 'spots', len: .8, f: [50, 30, 1.05], g: [50, 20, 1.35] });
+word('The tubes must reach *Earth*', T(11.800), T(13.700), { al: 'center', y: .58, s: 7.6 });
+view('R05', T(13.700), T(18.700), { by: 'rise', f: [50, 50, 1.02], g: [48, 70, 1.35], dim: 't' });
+word('What do *you* think?', T(14.200), T(18.700), { al: 'center', y: .09, s: 9.6 });
+tag('why these spots?', .47, .6, .72, .42, T(16.800), T(18.700), 9);
+view('R09', T(18.700), T(25.700), { by: 'cut', f: [50, 45, 1.4], g: [40, 40, 1.65], dim: 'c' });
+lens('L25', T(19.300), T(25.700), .3, .34, 44, '50% 50%');
+lens('L08', T(20.400), T(25.700), .7, .34, 44, '46% 55%');
+word('*Life?*', T(19.400), T(25.700), { x: .245, y: .61, s: 8 });
+word('*Chemistry?*', T(20.700), T(25.700), { x: .58, y: .61, s: 8 });
+view('R02', T(25.700), END, { by: 'spots', f: [70, 25, 1.02], g: [60, 20, 1.2], soft: T(27.000) });
+subscribe(T(27.400));
+SR.core(307.2, 341.55, [0, 0.0723, 0.3148, 0.4439, 0.5532, 0.7351, 0.8453]);
+SR.end();
+</script></body></html>

@@ -1,0 +1,13 @@
+{
+ "name": "lr_v06_notyet",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World 014; reuse only when the user asks",
+  "kit": "spotrock_kit"
+ },
+ "description": "so, life? not yet; not proof; Earth's labs; 29 tubes sealed"
+}

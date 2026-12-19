@@ -1,0 +1,25 @@
+<!doctype html>
+<!-- Dark World 014, lr_l15_wait: chapter: patience; seal it, store it, wait; no rushed verdict -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="sr.js"></script>
+<script>
+const { cut, rack, view, word } = SR, END = SR.D, HOLD = 3.0, T = (x) => x;
+view('L29', 0, .4, { f: [36, 46, 1.12], g: [36, 46, 1.12], dim: 'r' });
+view('L28', 0, T(5.100), { by: 'spots', f: [50, 60, 1.05], g: [50, 66, 1.3], dim: 't' });
+word('The *lesson*', .5, T(5.100), { al: 'center', y: .07, s: 13 });
+view('R14', T(5.100), T(7.300), { by: 'rise', f: [60, 50, 1.05], g: [40, 45, 1.2], dim: 't' });
+word('No answer *yet*', T(5.700), T(7.300), { al: 'center', y: .12, s: 10 });
+view('R54', T(7.300), T(10.100), { by: 'cut', f: [50, 50, 1.4], g: [55, 45, 1.6], soft: T(7.350) });
+cut('C05', T(7.400), T(10.100), .5, .43, 120, { from: 'r', rot: 6, spin: 24, turn: -3 });
+word('*Seal* it', T(8.600), T(10.100), { x: .12, y: .1, s: 9 });
+word('*Store* it', T(9.300), T(10.100), { al: 'right', x: .88, y: .6, s: 9 });
+view('L15', T(10.100), T(12.500), { by: 'spots', f: [60, 45, 1.1], g: [56, 60, 1.4], dim: 'l' });
+word('*Wait*', T(10.300), T(12.500), { y: .24, s: 15 });
+view('L11', T(12.500), T(14.600), { by: 'side', f: [80, 40, 1.3], g: [80, 30, 1.5], dim: 'l' });
+word('No rushed|*verdict*', T(13.200), T(14.600), { y: .22, s: 10 });
+view('R37', T(14.600), END, { by: 'through', f: [50, 80, 1.2], g: [50, 70, 1.3], soft: T(14.600) });
+rack(T(14.600), END, { in: T(14.600) - .5, fillAt: T(14.500) - .5, len: .5, fill: 29, star: 17, starAt: T(15.100), box: [.38, .08, .56, .62] });
+word('Wait for|*evidence*', T(15.000), END, { y: .24, s: 8.6, x: .06 });
+SR.core(288.7, 341.55, [0, 0.0723, 0.3148, 0.4439, 0.5532, 0.7351, 0.8453]);
+SR.end();
+</script></body></html>

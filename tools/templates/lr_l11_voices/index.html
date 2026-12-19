@@ -1,0 +1,16 @@
+<!doctype html>
+<!-- Dark World 014, lr_l11_voices: Katie Stack Morgan: cannot rule it out, not proof; Sean Duffy: never this close -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="sr.js"></script>
+<script>
+const { say, view, word } = SR, END = SR.D, HOLD = 0, T = (x) => x;
+view('L11', 0, .4, { f: [84, 34, 1.3], g: [84, 34, 1.3], dim: 'l' });
+view('R55', T(0.000), T(8.000), { by: 'spots', f: [62, 45, 1.1], g: [66, 50, 1.32], dim: 'l' });
+say('Life cannot be ruled out. But this is not proof either.', 'Katie Stack Morgan', 'NASA scientist', T(2.700), T(8.000), { y: .18, w: .3, s: 5.6, gap: .36, who: T(2.900) });
+word('What does|*NASA* say?', T(0.300), T(2.600), { y: .24, s: 9 });
+view('R56', T(8.000), END, { by: 'side', f: [60, 30, 1.04], g: [64, 28, 1.2], dim: 'l' });
+word('*Sean Duffy*', T(9.800), T(11.100), { y: .28, s: 10 });
+say('We have never been this close to finding life on Mars.', 'Sean Duffy', 'then acting NASA administrator', T(11.100), END, { y: .18, w: .33, s: 5.6, gap: .3, who: T(11.300) });
+SR.core(207.9, 341.55, [0, 0.0723, 0.3148, 0.4439, 0.5532, 0.7351, 0.8453]);
+SR.end();
+</script></body></html>

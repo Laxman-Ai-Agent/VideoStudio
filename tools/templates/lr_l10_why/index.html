@@ -1,0 +1,21 @@
+<!doctype html>
+<!-- Dark World 014, lr_l10_why: chapter: why the excitement: low heat, no acid, microbes can make such minerals -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="sr.js"></script>
+<script>
+const { lens, lowheat, view, word } = SR, END = SR.D, HOLD = 2.6, T = (x) => x;
+view('R08', 0, .4, { f: [40, 45, 1.7], g: [40, 45, 1.7], dim: 'c' });
+view('R08', 0, T(5.550), { by: 'spots', f: [60, 45, 1.45], g: [45, 40, 1.8], dim: 'c' });
+word('Why so much|*excitement?*', .5, T(5.550), { al: 'center', y: .2, s: 13 });
+view('L07', T(5.550), T(12.150), { by: 'rise', f: [50, 60, 1.15], g: [45, 60, 1.28], soft: T(5.750) });
+lowheat(T(5.650), T(12.150), T(6.350), T(9.050), T(9.750));
+word('Made at|*low* heat', T(6.350), T(8.950), { y: .2, s: 9.4 });
+word('No extreme|heat. No *acid*', T(9.050), T(12.150), { y: .2, s: 7.2 });
+view('L25', T(12.150), T(16.450), { by: 'spots', f: [65, 45, 1.1], g: [40, 55, 1.35], dim: 'l' });
+word('Microbes *can*|make minerals|like these', T(13.850), T(16.450), { y: .16, s: 8.4 });
+lens('L08', T(14.650), T(16.450), .76, .4, 40, '46% 55%');
+view('L11', T(16.450), END, { by: 'side', f: [80, 40, 1.12], g: [84, 34, 1.3], dim: 'l' });
+word('That is why|scientists *care*', T(16.850), END, { y: .24, s: 9 });
+SR.core(188.95, 341.55, [0, 0.0723, 0.3148, 0.4439, 0.5532, 0.7351, 0.8453]);
+SR.end();
+</script></body></html>

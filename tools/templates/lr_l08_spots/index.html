@@ -1,0 +1,29 @@
+<!doctype html>
+<!-- Dark World 014, lr_l08_spots: chapter: the spotted rock at Bright Angel; leopard spots; the Sapphire Canyon core; two minerals -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="sr.js"></script>
+<script>
+const { beam, lens, tag, veil, view, word } = SR, END = SR.D, HOLD = 3.0, T = (x) => x;
+view('R03', 0, .4, { f: [48, 48, 1.4], g: [48, 48, 1.4], dim: 'l' });
+view('R10', 0, T(5.500), { by: 'spots', f: [55, 55, 1.15], g: [75, 58, 1.3], dim: 'c' });
+word('The spotted|*rock*', .5, HOLD + .1, { al: 'center', y: .18, s: 15 });
+word('July *2024*', T(3.100), T(5.500), { al: 'center', y: .28, s: 13 });
+view('R33', T(5.500), T(8.300), { by: 'rise', f: [80, 60, 1.05], g: [35, 55, 1.2], dim: 't' });
+word('*Bright Angel*, an old river valley', T(6.700), T(8.300), { al: 'center', y: .1, s: 6.6 });
+view('R05', T(8.300), T(11.400), { by: 'through', f: [50, 66, 1.1], g: [48, 72, 1.3] });
+tag('Cheyava Falls', .47, .62, .2, .3, T(8.500), T(11.400), 9);
+view('L26', T(11.400), T(13.100), { by: 'spots', len: .8, f: [40, 50, 1.1], g: [55, 50, 1.4] });
+view('R08', T(13.100), T(14.500), { by: 'spots', len: .7, f: [35, 45, 1.45], g: [45, 50, 1.75], dim: 't' });
+word('Leopard *spots*, on a rock', T(13.150), T(14.500), { al: 'center', y: .09, s: 8 });
+view('R39', T(14.500), T(18.200), { by: 'side', f: [50, 60, 1.05], g: [46, 70, 1.3], dim: 'l' });
+word('The sample:|*Sapphire*|*Canyon*', T(15.500), T(18.200), { y: .14, s: 8.6 });
+view('R09', T(18.200), END, { by: 'through', f: [40, 40, 1.4], g: [50, 45, 1.6] });
+beam(.5, .42, 26, T(18.400), T(19.700));
+veil('c', T(19.700), END);
+lens('L08', T(20.100), END, .31, .36, 42, '46% 55%');
+lens('L09', T(20.900), END, .69, .36, 42, '50% 40%');
+word('*vivianite*', T(20.200), END, { x: .23, y: .62, s: 5.8 });
+word('*greigite*', T(21.000), END, { x: .63, y: .62, s: 5.8 });
+SR.core(151.6, 341.55, [0, 0.0723, 0.3148, 0.4439, 0.5532, 0.7351, 0.8453]);
+SR.end();
+</script></body></html>

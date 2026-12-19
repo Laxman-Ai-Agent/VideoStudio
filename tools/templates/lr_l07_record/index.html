@@ -1,0 +1,27 @@
+<!doctype html>
+<!-- Dark World 014, lr_l07_record: 45.22 km beats Opportunity; more than 90% AutoNav, like a driverless car; what was the treasure -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="sr.js"></script>
+<script>
+const { cut, nudge, num, source, tag, trek, view, word } = SR, END = SR.D, HOLD = 0, T = (x) => x;
+view('L16', 0, .4, { f: [60, 20, 1.55], g: [60, 20, 1.55], dim: 't' });
+view('R37', T(0.000), T(10.400), { f: [50, 70, 1.05], g: [50, 80, 1.2], soft: T(0.300) });
+trek(T(0.100), T(10.400), { at: T(1.400), len: 4.2, mark: T(7.100) });
+num(0, 45.22, T(2.600), 2.0, T(2.200), T(5.800), { s: 26, y: .08, x: .07, dec: 2, unit: 'km' });
+source('NASA', T(0.600));
+cut('C04', T(5.800), T(10.400), .2, .33, 48, { from: 'l', dx: 3, turn: 1 });
+word('Opportunity|record *passed*', T(7.050), T(10.400), { al: 'right', x: .88, y: .07, s: 7.4 });
+view('R20', T(10.400), T(15.400), { by: 'spots', f: [50, 80, 1.05], g: [45, 88, 1.15], soft: T(10.600) });
+trek(T(10.500), T(15.400), { at: T(10.500), len: .9, autoAt: T(11.400) });
+num(0, 90, T(11.200), 1.0, T(11.100), T(15.400), { s: 30, y: .07, x: .07, suf: '%+' });
+word('AutoNav:|it drives *itself*', T(12.800), T(15.400), { al: 'right', x: .9, y: .1, s: 7.4 });
+view('L12', T(15.400), T(21.200), { by: 'side', f: [60, 50, 1.05], g: [45, 62, 1.32], dim: 't' });
+word('It sees the *pothole*', T(16.200), T(17.300), { al: 'center', y: .08, s: 8 });
+word('No *driver* at the wheel', T(17.300), T(21.200), { al: 'center', y: .08, s: 8 });
+tag('steers itself', .52, .55, .74, .34, T(18.800), T(21.200), 7);
+view('R03', T(21.200), END, { by: 'spots', f: [50, 60, 1.05], g: [48, 48, 1.4], dim: 'l' });
+word('And the real|*treasure?*', T(23.200), END, { y: .24, s: 10.5 });
+nudge(T(21.500));
+SR.core(126.6, 341.55, [0, 0.0723, 0.3148, 0.4439, 0.5532, 0.7351, 0.8453]);
+SR.end();
+</script></body></html>

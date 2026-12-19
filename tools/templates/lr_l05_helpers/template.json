@@ -1,0 +1,13 @@
+{
+ "name": "lr_l05_helpers",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World 014; reuse only when the user asks",
+  "kit": "spotrock_kit"
+ },
+ "description": "MOXIE makes oxygen; Ingenuity flew 72 times; the rover still works"
+}

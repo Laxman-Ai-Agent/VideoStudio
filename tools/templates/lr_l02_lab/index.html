@@ -1,0 +1,26 @@
+<!doctype html>
+<!-- Dark World 014, lr_l02_lab: what a rover is; launch on Atlas V; landing in Jezero -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="sr.js"></script>
+<script>
+const { source, view, word } = SR, END = SR.D, HOLD = 2.8, T = (x) => x;
+view('L16', 0, .4, { f: [60, 22, 1.5], g: [60, 22, 1.5] });
+view('R60', T(0.000), T(7.320), { by: 'spots', f: [40, 70, 1.02], g: [52, 88, 1.2], dim: 'l' });
+word('What is|a *rover?*', .5, T(5.220), { y: .22, s: 11.5 });
+word('A laboratory|on *wheels*', T(5.220), T(7.320), { y: .22, s: 10 });
+view('R41', T(7.320), T(10.320), { by: 'side', f: [50, 60, 1.05], g: [40, 70, 1.22], dim: 't' });
+word('It drives, it stops, it *studies*', T(7.620), T(10.320), { al: 'center', y: .09, s: 6.6 });
+view('R59', T(10.320), T(12.620), { f: [40, 60, 1.05], g: [60, 50, 1.2] });
+source('NASA', T(10.520));
+view('R26', T(12.620), T(15.520), { by: 'rise', f: [40, 45, 1.04], g: [42, 30, 1.25], dim: 'r' });
+word('30 July|*2020*', T(13.320), T(15.520), { al: 'right', x: .9, y: .2, s: 11 });
+view('R25', T(15.520), T(17.520), { by: 'through', f: [55, 60, 1.05], g: [57, 35, 1.3], dim: 'l' });
+word('Atlas V', T(15.670), T(17.520), { y: .3, s: 13 });
+view('R27', T(17.520), T(18.820), { f: [32, 50, 1.1], g: [31, 20, 1.4] });
+view('R23', T(18.820), T(20.720), { by: 'spots', len: .8, f: [50, 50, 1.05], g: [56, 55, 1.4], dim: 'l' });
+word('18 February|*2021*', T(19.320), T(20.720), { y: .24, s: 9.6 });
+view('R11', T(20.720), END, { by: 'rise', f: [50, 60, 1.02], g: [45, 70, 1.2], dim: 't' });
+word('*Jezero* Crater', T(21.170), END, { al: 'center', y: .08, s: 10.5 });
+SR.core(24.68, 341.55, [0, 0.0723, 0.3148, 0.4439, 0.5532, 0.7351, 0.8453]);
+SR.end();
+</script></body></html>

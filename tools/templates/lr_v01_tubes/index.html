@@ -1,0 +1,21 @@
+<!doctype html>
+<!-- Dark World 014, lr_v01_tubes: hook: tube over a giant 43; parachute; rover; 43 tubes; Jezero -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="sr.js"></script>
+<script>
+const { cut, num, rack, view, word } = SR, END = SR.D, HOLD = 0, T = (x) => x;
+view('R54', T(0.000), T(1.600), { f: [50, 50, 1.2], g: [44, 46, 1.5], soft: T(0.050) });
+num(0, 43, T(0.000), .5, T(0.000), T(1.600), { s: 62, y: .1, al: 'center', z: 9 });
+cut('C05', T(0.000), T(1.700), .5, .33, 112, { from: 'l', rot: -14, spin: -40, d: .8, turn: 5 });
+word('tubes on *Mars*', T(0.300), T(1.600), { al: 'center', y: .545, s: 10 });
+view('R23', T(1.600), T(3.100), { by: 'spots', len: .8, f: [50, 50, 1.05], g: [50, 54, 1.35], dim: 't' });
+word('February|*2021*', T(1.750), T(3.100), { al: 'center', y: .09, s: 14 });
+view('R01', T(3.100), T(4.600), { by: 'side', last: 1, f: [76, 50, 1.04], g: [74, 46, 1.2], dim: 't' });
+word('*Perseverance*', T(3.300), T(4.600), { al: 'center', y: .1, s: 12 });
+rack(T(4.600), T(6.800), { in: T(4.600), fillAt: 99, fill: 0, len: 1, star: -1, starAt: 99, box: [.1, .26, .8, .36] });
+word('*43* empty tubes', T(4.750), T(6.800), { al: 'center', y: .13, s: 10.5 });
+view('R11', T(6.700), END, { by: 'spots', len: .8, f: [46, 60, 1.02], g: [40, 70, 1.2], dim: 't' });
+word('*Jezero*|Crater', T(7.400), END, { al: 'center', y: .1, s: 14 });
+SR.core(0, 94.46, [0.0, 0.0942, 0.1524, 0.2541, 0.3981, 0.5727, 0.7241, 0.8797]);
+SR.end();
+</script></body></html>

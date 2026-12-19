@@ -1,0 +1,12 @@
+<!doctype html>
+<!-- Dark World 014, lr_v02_lake: cross-section: lake, river, delta -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="sr.js"></script>
+<script>
+const { crater, word } = SR, END = SR.D, HOLD = 0, T = (x) => x;
+crater(T(0.000), END, { hit: -3, ruler: 99, water: T(1.500), river: T(3.300), fan: T(4.100) });
+word('Once, a|big *lake*', T(1.400), T(3.300), { al: 'center', y: .1, s: 13 });
+word('and a *river*', T(3.500), END, { al: 'center', y: .13, s: 13 });
+SR.core(8.9, 94.46, [0.0, 0.0942, 0.1524, 0.2541, 0.3981, 0.5727, 0.7241, 0.8797]);
+SR.end();
+</script></body></html>

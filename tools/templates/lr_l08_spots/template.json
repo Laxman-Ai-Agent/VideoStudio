@@ -1,0 +1,13 @@
+{
+ "name": "lr_l08_spots",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World 014; reuse only when the user asks",
+  "kit": "spotrock_kit"
+ },
+ "description": "chapter: the spotted rock at Bright Angel; leopard spots; the Sapphire Canyon core; two minerals"
+}

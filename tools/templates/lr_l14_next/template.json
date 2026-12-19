@@ -1,0 +1,13 @@
+{
+ "name": "lr_l14_next",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World 014; reuse only when the user asks",
+  "kit": "spotrock_kit"
+ },
+ "description": "China's own mission; extended to 2028; Lac de Charmes, Idubi hills, Rainbow Falls 100 m"
+}

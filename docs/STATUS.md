@@ -6,6 +6,12 @@ metadata, sheet. Health Decode finals up to 31, Dark World up to 22. Per-project
 (read only the project you need, `grep -n`), `docs/CHANGELOG.md`, git log. Commands: `docs/COMMANDS.md`.
 
 
+## Dark World 014 (2026-12-19) - DONE
+- 014 Perseverance / Cheyava Falls: finals 16x9 (341.5 s) + 9x16 (94.5 s) PASS, sheet row 17 VIDEO GENERATED, K + N got chapters and photo credits. Thumbnails are the user's own.
+- Kit `spotrock_kit` (SR, lr_), 46 real photos + Kaggle stills; 7% alike 016, 1% shared code. Own FluidSynth track.
+- Learned: the spoken text is `11labs/*.txt`, not the folder's `script.txt` (older; aligning to it goes wrong). Browser previews need `<fmt>/work/theme.json` (copy it from `work/` after `studio theme`), else the brand colours show. Written sequences must emit `T(x)` for the pacing check. Open a chapter over the last picture of the sequence before, or the bloom starts on black.
+- Open (user): the Short's voice says ONLY microbes make such minerals; the long says they CAN (on screen: can). 015: 11labs texts rewritten 2026-12-19 without a new mp3, its finals are from the older voice.
+
 ## Samples 002 `002_vasanth` (2026-12-18)
 - Desktop folder `vasanth` (01.mp3 + 02.mp3 = one narration, script.txt; copied, folder untouched): LOD vs LOQ again,
   built fresh on the user's word ("copy cheyaku, new ga rayu"): kit `dossier_kit` (DZ), scripts/dossier.py +
@@ -89,7 +95,7 @@ metadata, sheet. Health Decode finals up to 31, Dark World up to 22. Per-project
 
 ## Upload texts in the Surya voice (2026-12-17) - DONE
 - Dark World 001-016, Health Decode 001-031 (long + Shorts descriptions, 3 captions) and the flagged parts of Zumba 001-008: sheet + project files, compared equal. Titles, chapters, sources, credits, doctor / 108 / AI lines unchanged.
-- The user pastes the texts on the live pages; DW 014 has no video yet (Chapters + credits after the final).
+- The user pastes the texts on the live pages.
 - Old texts and scripts (`*_before_surya.json`, `put_hd.py`, `put_zumba.py`): `%APPDATA%/Claude/side-session-notes/local_fc9aabb5-849b-4872-95c1-2090bfcb751b/`.
 
 ## YouTube policy audit (2026-12-16) - report ready, fixes not applied

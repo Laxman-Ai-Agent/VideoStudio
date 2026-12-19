@@ -1,15 +1,5 @@
 [
  {
-  "project": "Zumba 012",
-  "date": "2026-12-18",
-  "hook": "other",
-  "palette": "dark plum + green",
-  "texture": "lamp_pool",
-  "layout": "lamp-pool_photo_opens",
-  "transition": "lamp_fade",
-  "bgm": "Eb major 72 BPM felt piano"
- },
- {
   "project": "Zumba 013",
   "date": "2026-12-18",
   "hook": "other",
@@ -48,5 +38,15 @@
   "layout": "dossier_paper_prints",
   "transition": "paper_slide",
   "bgm": "E minor 86 BPM felt piano + pizzicato (FluidSynth)"
+ },
+ {
+  "project": "014_Perseverance Rover Mars రాయిపై చిరుత మచ్చలు, జీవం గుర్తులేనా in Telugu",
+  "date": "2026-12-19",
+  "hook": "cutout_title",
+  "palette": "basalt brown + vivianite indigo",
+  "texture": "mineral_spots",
+  "layout": "full_frame_spot_lenses",
+  "transition": "leopard_spot_bloom",
+  "bgm": "F sharp minor 68 BPM pads harp"
  }
 ]

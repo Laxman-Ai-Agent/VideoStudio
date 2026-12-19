@@ -1,0 +1,13 @@
+{
+ "name": "lr_v03_rock",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World 014; reuse only when the user asks",
+  "kit": "spotrock_kit"
+ },
+ "description": "July 2024, the old river valley, the strange rock, leopard spots"
+}

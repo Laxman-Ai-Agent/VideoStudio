@@ -1,0 +1,23 @@
+<!doctype html>
+<!-- Dark World 014, lr_l04_goals: what it looks for: signs of ancient microbes, rocks, old climate, sealed samples for Earth -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="sr.js"></script>
+<script>
+const { view, word } = SR, END = SR.D, HOLD = 0, T = (x) => x;
+view('R12', 0, .4, { f: [56, 46, 1.2], g: [56, 46, 1.2], dim: 'l' });
+view('R10', T(0.000), T(2.600), { by: 'cut', f: [10, 60, 1.25], g: [60, 62, 1.3], dim: 't' });
+word('What is it *looking for?*', T(0.300), T(2.600), { al: 'center', y: .11, s: 9 });
+view('L25', T(2.600), T(8.200), { by: 'spots', f: [70, 60, 1.1], g: [35, 40, 1.4], dim: 'l', soft: T(6.500) });
+word('Main target', T(2.800), T(4.100), { y: .28, s: 10 });
+word('Signs of|ancient *microbes*', T(4.700), T(8.200), { y: .24, s: 9.6 });
+view('R39', T(8.200), T(9.900), { by: 'side', f: [50, 55, 1.05], g: [45, 62, 1.25], dim: 'l' });
+word('Rocks', T(9.000), T(9.900), { y: .3, s: 13 });
+view('R36', T(9.900), T(12.200), { by: 'rise', f: [10, 60, 1.08], g: [60, 60, 1.16], dim: 'l' });
+word('Old *climate*', T(10.100), T(12.200), { y: .3, s: 11 });
+view('R48', T(12.200), T(14.500), { by: 'cut', f: [60, 70, 1.1], g: [40, 64, 1.28], dim: 't' });
+word('Samples, *sealed*', T(12.400), T(14.500), { al: 'center', y: .08, s: 9.4 });
+view('R47', T(14.500), END, { by: 'through', f: [50, 30, 1.0], g: [50, 22, 1.22] });
+word('for *Earth*, one day', T(15.000), END, { al: 'center', y: .6, s: 7.6 });
+SR.core(68.7, 341.55, [0, 0.0723, 0.3148, 0.4439, 0.5532, 0.7351, 0.8453]);
+SR.end();
+</script></body></html>
