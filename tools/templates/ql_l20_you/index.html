@@ -1,0 +1,16 @@
+<!doctype html>
+<!-- Dark World 018, ql_l20_you: more stories like this; the cracked Subscribe block heals, bell; quiet end screen -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="ql.js"></script><script src="ql2.js"></script>
+<script>
+const { mend, pic, slab, stamp } = QL, END = QL.LEN, HOLD = 0, T = (x) => x;
+pic('L01', 0, .4, 'cut', [50, 60, 1.2, 50, 60, 1.2], 'd');
+pic('R25', T(0.000), T(4.000), 'crack', [40, 50, 1.02, 60, 50, 1.2]);
+slab('More [stories] like this?', T(0.300), T(4.000), .06, .1, 9);
+pic('R17', T(4.000), T(6.300), 'trowel', [50, 20, 1.02, 50, 25, 1.14], 'd');
+stamp('What history [hides]', T(4.200), T(6.300), .5, .26, 11);
+pic('R02', T(6.300), END, 'pour', [50, 50, 1.02, 50, 50, 1.4], 'd');
+mend(T(6.500), .4);
+QL.along(321.3, 334.59);
+QL.close();
+</script></body></html>

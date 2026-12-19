@@ -1,0 +1,25 @@
+<!doctype html>
+<!-- Dark World 018, ql_l07_clasts: chapter: white lumps the size of millimetres; lime clasts; taken for bad mixing -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="ql.js"></script><script src="ql2.js"></script>
+<script>
+const { cast, note, pic, slab, stamp, thump } = QL, END = QL.LEN, HOLD = 2.8, T = (x) => x;
+pic('R01', 0, .4, 'cut', [50, 52, 1.5, 50, 52, 1.5], 'd');
+pic('L14', 0, T(6.510), 'crack', [30, 40, 1.04, 45, 50, 1.3], 'd');
+stamp('The secret,|[found]', .4, T(6.510), .5, .16, 17);
+pic('R09', T(6.510), T(8.810), 'trowel', [50, 50, 1.1, 50, 45, 1.5]);
+slab('Look [closer]', T(7.510), T(8.810), .06, .1, 10);
+pic('L14', T(8.810), T(13.010), 'crack', [50, 50, 1.2, 62, 50, 1.75]);
+note('white lumps', .55, .42, .7, .16, T(10.910), T(13.010));
+pic('L15', T(13.010), T(17.810), 'pour', [50, 50, 1.04, 55, 50, 1.3]);
+cast('1', T(13.210), T(15.610), .06, .1, 24, 'mm or so');
+slab('[Lime clasts]', T(15.810), T(17.810), .06, .1, 12);
+pic('L17', T(17.810), T(23.110), 'trowel', [50, 50, 1.04, 40, 60, 1.28]);
+slab('"Badly [mixed]"', T(19.210), T(21.110), .06, .1, 11);
+slab('said everyone, for [years]', T(21.310), T(23.110), .06, .1, 8.4);
+pic('R37', T(23.110), END, 'drop', [50, 50, 1.04, 45, 60, 1.25]);
+thump(T(23.410));
+slab('Not found in [ours]', T(23.810), END, .06, .1, 10);
+QL.along(92.89, 334.59);
+QL.close();
+</script></body></html>

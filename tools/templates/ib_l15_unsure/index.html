@@ -1,0 +1,23 @@
+<!doctype html>
+<!-- Dark World 017, ib_l15_unsure: nobody can be certain: the script is unread, no record; UNESCO site, salt eats the bricks -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="land.js"></script><script src="ib.js"></script><script src="ib2.js"></script>
+<script>
+const { plate, say, show } = IB, END = IB.LEN, HOLD = 0, T = (x) => x, TURM = IBX.TURM;
+show('L25', 0, .4, 'cut', [60, 60, 1.2, 60, 60, 1.2], 'l');
+show('R11', T(0.000), T(3.600), 'bricks', [50, 4, 1.02, 50, 10, 1.12], 'r');
+say('Nobody can be|[certain]', T(1.800), T(3.600), .93, .16, 10, 'right');
+show('R07', T(3.600), T(7.300), 'well', [50, 50, 1.1, 60, 60, 1.35], 'c', { soft: T(3.900) });
+plate('R12', T(4.400), T(7.300), .5, .5, 118, 3.05, -1.5);
+say('A script no one can [read]', T(5.600), T(7.300), .5, .08, 9.4, 'center');
+show('R10', T(7.300), T(12.300), 'shove', [50, 4, 1.02, 50, 10, 1.12], 'l');
+say('What really|happened?', T(8.700), T(9.900), .07, .2, 10);
+say('They left us|no [record]', T(10.100), T(12.300), .07, .2, 10);
+show('R01', T(12.300), T(15.800), 'bricks', [60, 50, 1.1, 40, 55, 1.25], 't');
+say('UNESCO [World Heritage]', T(13.500), T(15.800), .5, .09, 9.6, 'center');
+show('L27', T(15.800), END, 'flood', [50, 50, 1.05, 60, 50, 1.4], 'l');
+say('[Salt] water|below', T(16.700), T(18.500), .07, .2, 11);
+say('still eats|the [bricks]', T(18.700), END, .07, .2, 11);
+IB.shaft(315.1, 384.67);
+IB.close();
+</script></body></html>

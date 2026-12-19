@@ -1,0 +1,19 @@
+<!doctype html>
+<!-- Dark World 018, ql_l10_heal: chapter: the crack runs through the lumps, water dissolves calcium, it hardens again as calcium carbonate -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="ql.js"></script><script src="ql2.js"></script>
+<script>
+const { cutaway, note, slab, stamp } = QL, END = QL.LEN, HOLD = 2.8, T = (x) => x;
+cutaway(0, T(7.600), 'trowel', [10, 10, .85, 0, 0, 1.05], {});
+stamp('How do lumps|[save] a wall?', .4, T(7.500), .5, .12, 14);
+cutaway(T(7.600), T(10.800), 'cut', [0, -34, 1.2, 0, 4, 1.45], { crack: T(8.200) });
+slab('The crack picks|the [lumps]', T(8.500), T(10.800), .06, .1, 8.6);
+cutaway(T(10.800), T(14.500), 'cut', [0, 4, 1.45, 0, 8, 2.1], { crack: T(6.900), water: T(11.100), melt: T(12.400) });
+slab('[Water] gets in', T(11.200), T(12.500), .06, .1, 9);
+note('calcium dissolves', .52, .42, .68, .2, T(12.700), T(14.500));
+cutaway(T(14.500), END, 'cut', [0, 8, 2.1, 0, 4, 1.15], { crack: T(6.900), water: T(8.900), melt: T(10.900), heal: T(15.800) });
+slab('It sets again as|[calcium carbonate]', T(14.900), T(17.100), .06, .1, 8);
+slab('Crack [closed]', T(17.300), END, .06, .1, 10);
+QL.along(149.5, 334.59);
+QL.close();
+</script></body></html>

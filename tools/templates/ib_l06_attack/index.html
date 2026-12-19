@@ -1,0 +1,25 @@
+<!doctype html>
+<!-- Dark World 017, ib_l06_attack: chapter: theories; one: an attack; Wheeler 1953, 37 skeletons, old battle verses -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="land.js"></script><script src="ib.js"></script><script src="ib2.js"></script>
+<script>
+const { say, show, thud, tiles } = IB, END = IB.LEN, HOLD = 2.6, T = (x) => x, TURM = IBX.TURM;
+show('L05', 0, .4, 'cut', [60, 60, 1.35, 60, 60, 1.35], 'l');
+show('L15', 0, T(7.590), 'well', [50, 20, 1.1, 50, 70, 1.35], 'c');
+say('But [why]?', .4, T(4.490), .5, .24, 17, 'center');
+say('Many [theories]', T(4.590), T(6.590), .5, .3, 11, 'center');
+say('Theory [1]', T(6.690), T(7.590), .5, .24, 17, 'center');
+show('L11', T(7.590), T(9.190), 'shove', [60, 60, 1.05, 40, 60, 1.3], 't');
+say('An [attack] from outside', T(7.790), T(9.190), .5, .1, 9, 'center');
+thud(T(8.690));
+show('R05', T(9.190), T(13.390), 'bricks', [50, 50, 1.04, 40, 60, 1.25], 'l');
+tiles('1953', T(9.390), T(13.390), .07, .14, 20);
+say('Mortimer [Wheeler]', T(10.790), T(13.390), .07, .42, 8.4);
+show('L12', T(13.390), T(16.290), 'flood', [50, 60, 1.04, 40, 65, 1.26], 'l');
+tiles('37', T(14.290), T(16.290), .07, .16, 24, 'skeletons');
+show('L11', T(16.290), END, 'bricks', [30, 70, 1.35, 60, 60, 1.5], 'l');
+say('Old texts,|[battle] scenes', T(16.490), END, .07, .18, 10);
+say('his evidence', T(18.190), END, .07, .46, 7);
+IB.shaft(115.11, 384.67);
+IB.close();
+</script></body></html>

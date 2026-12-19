@@ -1,0 +1,20 @@
+<!doctype html>
+<!-- Dark World 017, ib_l04_town: forty thousand people (an estimate); a well per three houses; the Great Bath 12 x 7 x 2.4 m, bitumen -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="land.js"></script><script src="ib.js"></script><script src="ib2.js"></script>
+<script>
+const { bath, say, show, tiles, wells } = IB, END = IB.LEN, HOLD = 0, T = (x) => x, TURM = IBX.TURM;
+show('L28', T(0.000), T(5.800), 'bricks', [50, 60, 1.04, 60, 55, 1.3], 'l');
+tiles('40,000', T(1.100), T(5.800), .07, .14, 19, 'people');
+say('a rough [estimate]', T(2.800), T(5.800), .07, .42, 7.6);
+wells(T(5.800), T(8.800), T(5.900));
+say('3 houses, [1 well]', T(6.800), T(8.800), .5, .06, 8.4, 'center');
+show('R04', T(8.800), T(12.000), 'bricks', [50, 50, 1.02, 50, 62, 1.3], 't');
+say('The [Great Bath]', T(9.600), T(12.000), .5, .09, 11, 'center');
+bath(T(12.000), T(18.900), { len: T(12.800), wid: T(13.800), dep: T(15.200), tar: T(17.800) });
+say('So the water|never [leaks]', T(16.900), T(18.900), .05, .5, 6.6);
+show('L07', T(18.900), END, 'flood', [50, 50, 1.05, 60, 50, 1.35], 'l');
+say('Black [bitumen]', T(19.100), END, .07, .2, 11);
+IB.shaft(68.2, 384.67);
+IB.close();
+</script></body></html>

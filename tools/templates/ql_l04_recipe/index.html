@@ -1,0 +1,27 @@
+<!doctype html>
+<!-- Dark World 018, ql_l04_recipe: chapter: what is inside: lime, volcanic ash, rock; Pozzuoli; pozzolana -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="ql.js"></script><script src="ql2.js"></script>
+<script>
+const { pic, slab, stamp, thump } = QL, END = QL.LEN, HOLD = 2.8, T = (x) => x;
+pic('L12', 0, .4, 'cut', [45, 60, 1.35, 45, 60, 1.35], 'd');
+pic('R08', 0, T(5.810), 'pour', [50, 30, 1.03, 50, 60, 1.22], 'd');
+stamp("What is|[inside]?", .4, T(5.710), .5, .16, 17);
+pic('L07', T(5.810), T(6.510), 'trowel', [50, 50, 1.05, 50, 50, 1.3]);
+slab('[Lime]', T(5.910), T(6.610), .06, .1, 13);
+pic('L08', T(6.510), T(8.410), 'trowel', [50, 50, 1.05, 50, 50, 1.3]);
+slab('Volcanic [ash]', T(6.710), T(8.410), .06, .1, 13);
+pic('L09', T(8.410), T(10.510), 'trowel', [50, 50, 1.05, 60, 50, 1.3]);
+slab('Broken [rock]', T(8.510), T(10.510), .06, .1, 13);
+pic('R49', T(10.510), T(12.910), 'crack', [50, 50, 1.02, 48, 46, 1.5]);
+slab('Near [Naples], Italy', T(11.110), T(12.910), .06, .1, 9.4);
+pic('R40', T(12.910), T(14.810), 'trowel', [50, 40, 1.04, 45, 30, 1.25]);
+slab('[Pozzuoli]', T(13.310), T(14.810), .06, .1, 13);
+pic('R42', T(14.810), T(17.810), 'pour', [50, 50, 1.04, 60, 50, 1.4]);
+slab('[Pozzolana]', T(15.210), T(17.810), .06, .1, 13);
+pic('R10', T(17.810), END, 'drop', [50, 60, 1.05, 50, 45, 1.3]);
+thump(T(18.110));
+slab('+ lime = [hard as rock]', T(18.210), END, .06, .1, 9.4);
+QL.along(44.49, 334.59);
+QL.close();
+</script></body></html>

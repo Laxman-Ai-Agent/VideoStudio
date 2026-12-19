@@ -1,0 +1,13 @@
+{
+ "name": "ib_l09_rain",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World 017; reuse only when the user asks",
+  "kit": "brickwell_kit"
+ },
+ "description": "chapter: theory three: weak monsoon; Giosan 2012; the Ghaggar-Hakra, fed by rain not snow, flows only a few months"
+}

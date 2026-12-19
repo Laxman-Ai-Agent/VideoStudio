@@ -1,0 +1,13 @@
+{
+ "name": "ib_v07_you",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World 017; reuse only when the user asks",
+  "kit": "brickwell_kit"
+ },
+ "description": "only rain, or something stronger with it? comment, follow; loops back to the city"
+}

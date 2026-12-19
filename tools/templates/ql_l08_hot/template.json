@@ -1,0 +1,13 @@
+{
+ "name": "ql_l08_hot",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World 018; reuse only when the user asks",
+  "kit": "limecrack_kit"
+ },
+ "description": "Masic and MIT test a 2 cm piece from Privernum: hot mixing with quicklime"
+}

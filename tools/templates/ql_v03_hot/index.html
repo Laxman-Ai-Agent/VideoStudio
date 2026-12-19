@@ -1,0 +1,21 @@
+<!doctype html>
+<!-- Dark World 018, ql_v03_hot: MIT 2023: made on purpose by hot mixing dry quicklime -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="ql.js"></script><script src="ql2.js"></script>
+<script>
+const { cast, pic, slab, thump } = QL, END = QL.LEN, HOLD = 0, T = (x) => x;
+pic('S02', 0, .4, 'cut', [50, 45, 1.2, 50, 45, 1.2], 'd');
+pic('R33', T(0.000), T(3.300), 'trowel', [50, 50, 1.03, 50, 40, 1.22]);
+cast('2023', T(0.800), T(3.300), .5, .07, 27, '', 'c');
+slab('[MIT]', T(1.900), T(3.300), .5, .25, 11, 'c');
+pic('S09', T(3.300), T(5.000), 'crack', [50, 50, 1.04, 50, 55, 1.25]);
+slab('Not by [accident]', T(3.500), T(5.000), .5, .07, 11, 'c');
+pic('L07', T(5.000), T(7.600), 'drop', [50, 50, 1.05, 50, 55, 1.3]);
+thump(T(5.300));
+slab('Dry [quicklime]', T(5.300), T(7.600), .5, .07, 12, 'c');
+pic('S05', T(7.600), END, 'pour', [50, 55, 1.04, 50, 40, 1.35]);
+slab('The mix got [hot]', T(8.200), T(9.900), .5, .07, 11, 'c');
+slab('Heat made|the [lumps]', T(10.200), END, .5, .07, 12, 'c');
+QL.along(20.6, 75.23);
+QL.close();
+</script></body></html>

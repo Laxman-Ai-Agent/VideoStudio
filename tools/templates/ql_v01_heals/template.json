@@ -1,0 +1,13 @@
+{
+ "name": "ql_v01_heals",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World 018; reuse only when the user asks",
+  "kit": "limecrack_kit"
+ },
+ "description": "hook: two thousand year old concrete closes its own cracks"
+}

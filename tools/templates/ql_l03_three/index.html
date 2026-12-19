@@ -1,0 +1,24 @@
+<!doctype html>
+<!-- Dark World 018, ql_l03_three: MIT 2023 answer; three questions -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="ql.js"></script><script src="ql2.js"></script>
+<script>
+const { cast, cite, cutaway, pic, slab, stamp } = QL, END = QL.LEN, HOLD = 0, T = (x) => x;
+pic('R32', 0, .4, 'cut', [30, 60, 1.28, 30, 60, 1.28]);
+pic('R33', T(0.000), T(2.700), 'trowel', [50, 60, 1.03, 50, 45, 1.25]);
+cast('2023', T(0.100), T(2.700), .06, .1, 22);
+slab('[MIT] researchers', T(1.300), T(2.700), .06, .46, 7.6);
+pic('L09', T(2.700), T(6.100), 'pour', [40, 50, 1.04, 55, 60, 1.24]);
+cite('Science Advances, 2023', T(2.900));
+slab('A new [answer]', T(4.300), T(6.100), .06, .1, 10);
+pic('L06', T(6.100), T(8.200), 'crack', [50, 50, 1.04, 60, 55, 1.3]);
+slab('1. What went [in]?', T(6.500), T(8.200), .06, .1, 9.5);
+cutaway(T(8.200), T(10.700), 'crack', [0, -30, 1.25, 0, 6, 1.6], { crack: T(8.400), heal: T(9.500) });
+slab('2. How does it [close]?', T(8.500), T(10.700), .06, .1, 9.5);
+pic('L04', T(10.700), T(13.800), 'trowel', [60, 70, 1.3, 40, 60, 1.1]);
+slab('3. Why did the [sea]|not break it?', T(11.100), T(13.800), .06, .1, 9.5);
+pic('L12', T(13.800), END, 'pour', [50, 50, 1.02, 45, 60, 1.35], 'd');
+stamp('It is all in|the [recipe]', T(14.500), END, .5, .18, 12);
+QL.along(26.1, 334.59);
+QL.close();
+</script></body></html>

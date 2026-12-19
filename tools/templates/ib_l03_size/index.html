@@ -1,0 +1,20 @@
+<!doctype html>
+<!-- Dark World 017, ib_l03_size: chapter: how big; Harappan; 2600-1900 BCE; a million square km -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="land.js"></script><script src="ib.js"></script><script src="ib2.js"></script>
+<script>
+const { chart, plate, say, show, tiles, years } = IB, END = IB.LEN, HOLD = 2.8, T = (x) => x, TURM = IBX.TURM;
+show('L15', 0, .4, 'cut', [50, 80, 1.3, 50, 80, 1.3], 'l');
+show('L02', 0, T(6.000), 'flood', [20, 100, 1.15, 70, 90, 1.35], 'l');
+say('How [big]|was it?', .4, T(6.000), .07, .18, 15);
+show('R04', T(6.000), T(9.600), 'bricks', [50, 60, 1.05, 50, 45, 1.2], 'c');
+plate('R06', T(6.200), T(9.600), .76, .42, 46, .97, 3);
+say('The [Indus Valley]', T(6.800), T(9.600), .07, .22, 9.4);
+say('or [Harappan]|civilisation', T(7.800), T(9.600), .07, .4, 7.4);
+years(T(9.600), T(14.600), { build: T(9.900), len: 2.4, from: 1, marks: [[.02, '2600', T(12.400), 'BCE'], [.98, '1900', T(13.600), 'BCE']] });
+say('Its [best] years', T(10.400), T(11.900), .5, .08, 8.4, 'center');
+chart(T(14.600), END, { cam: [[70, 27, 24], [72, 28.6, 33]], indus: T(14.500), hakra: T(15.100), towns: T(15.500), realm: T(18.200), names: [['Pakistan', 67.2, 29.2, T(14.700)], ['north-west India', 76.2, 26, T(15.800)], ['Afghanistan', 66, 34, T(17.100)]] });
+tiles('1,000,000', T(18.400), END, .045, .64, 10.5, '+ sq km');
+IB.shaft(46.5, 384.67);
+IB.close();
+</script></body></html>

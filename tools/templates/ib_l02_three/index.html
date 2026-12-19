@@ -1,0 +1,30 @@
+<!doctype html>
+<!-- Dark World 017, ib_l02_three: the question, the PNAS study, the three questions -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="land.js"></script><script src="ib.js"></script><script src="ib2.js"></script>
+<script>
+const { credit, say, show, tiles } = IB, END = IB.LEN, HOLD = 0, T = (x) => x, TURM = IBX.TURM;
+show('L05', 0, .4, 'cut', [50, 60, 1.24, 50, 60, 1.24], 'l');
+show('L10', T(0.000), T(4.200), 'shove', [60, 50, 1.04, 50, 55, 1.22], 'l', { way: -1 });
+say('Where did the|[people] go?', T(0.800), T(3.000), .07, .2, 10);
+say('An answer nobody|[expected]', T(3.100), T(4.200), .07, .2, 9);
+show('L26', T(4.200), T(6.900), 'flood', [30, 60, 1.05, 60, 55, 1.25], 't');
+say('Stay till the [end]', T(4.900), T(6.900), .5, .1, 9, 'center');
+show('R27', T(6.900), T(12.200), 'well', [50, 40, 1.05, 55, 60, 1.5], 'l');
+credit('PNAS, 2012', T(7.100));
+say('One big [study]', T(8.900), T(10.200), .07, .2, 10);
+say('One new [angle]', T(10.500), T(12.200), .07, .2, 10);
+show('L03', T(12.200), T(14.200), 'bricks', [50, 70, 1.2, 46, 76, 1.4], 't');
+say('Drains this [good]...', T(12.500), T(14.200), .5, .1, 9, 'center');
+show('L05', T(14.200), T(15.300), 'cut', [50, 50, 1.3, 50, 50, 1.1], 'c');
+say('so why [empty]?', T(14.300), T(15.300), .5, .36, 14, 'center');
+show('L11', T(15.300), T(16.700), 'shove', [50, 60, 1.05, 40, 60, 1.3], 't');
+say('An [attack]?', T(15.400), T(16.700), .5, .1, 11, 'center');
+show('L16', T(16.700), T(18.400), 'flood', [50, 40, 1.04, 50, 30, 1.2], 'c');
+say('Or did [nature] change?', T(17.100), T(18.400), .5, .34, 10, 'center');
+show('L15', T(18.400), END, 'bricks', [50, 10, 1.15, 50, 80, 1.3], 'l');
+say('Dig it open|[layer by layer]', T(19.400), END, .07, .16, 9);
+tiles('3', T(20.700), END, .07, .46, 18, 'questions');
+IB.shaft(24.1, 384.67);
+IB.close();
+</script></body></html>

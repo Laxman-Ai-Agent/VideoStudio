@@ -1,0 +1,28 @@
+<!doctype html>
+<!-- Dark World 017, ib_l14_east: chapter: they did not vanish: 3,900 years ago east to the Ganges; sites in India 218 -> 853 -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="land.js"></script><script src="ib.js"></script><script src="ib2.js"></script>
+<script>
+const { chart, hamlets, say, show, tiles } = IB, END = IB.LEN, HOLD = 3.0, T = (x) => x, TURM = IBX.TURM;
+show('L10', 0, .4, 'cut', [50, 50, 1.05, 50, 50, 1.05], 'l');
+show('L26', 0, T(8.365), 'flood', [20, 60, 1.05, 70, 55, 1.35], 'c');
+say('So where did|they [go]?', .4, T(6.265), .5, .2, 14, 'center');
+say('They did not [vanish]', T(6.765), T(8.365), .5, .28, 11, 'center');
+show('L10', T(8.365), T(11.265), 'bricks', [50, 50, 1.1, 60, 60, 1.3], 'l');
+tiles('3,900', T(9.065), T(11.265), .07, .16, 20, '');
+say('years ago', T(10.265), T(11.265), .07, .44, 8);
+chart(T(11.265), T(17.865), { cam: [[72.5, 28.5, 22], [79, 27, 27]], indus: T(9.265), hakra: T(9.265), dry: T(9.265), towns: T(10.265), ganga: T(11.865), walk: T(11.565), rainE: T(14.865), names: [['Ganges plain', 82.6, 28.8, T(13.165), 5, TURM], ['Indus', 68.2, 30.2, T(11.465), 3.6]] });
+say('They walked [east]', T(11.365), T(14.065), .5, .06, 9, 'center');
+say('Rain there was still [reliable]', T(15.865), T(17.865), .5, .06, 8, 'center');
+hamlets(T(17.865), T(25.065), T(20.465), T(22.665));
+say('Harappan sites|in [India]', T(18.465), T(25.065), .55, .05, 6.4);
+tiles('218', T(20.765), T(22.965), .07, .04, 19);
+tiles('853', T(23.065), T(25.065), .07, .04, 19);
+show('L05', T(25.065), T(27.265), 'cut', [50, 60, 1.05, 50, 60, 1.2], 'l');
+say('Cities [emptied]', T(25.565), T(27.265), .07, .2, 11);
+show('L25', T(27.265), END, 'bricks', [40, 60, 1.05, 60, 60, 1.2], 'l');
+say('Villages', T(27.365), END, .07, .16, 9);
+tiles('4', T(28.065), END, .07, .3, 24, 'times, almost');
+IB.shaft(285.335, 384.67);
+IB.close();
+</script></body></html>

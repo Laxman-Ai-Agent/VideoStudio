@@ -1,0 +1,16 @@
+<!doctype html>
+<!-- Dark World 017, ib_v06_walk: did they vanish? no: they walked to where the water was -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="land.js"></script><script src="ib.js"></script><script src="ib2.js"></script>
+<script>
+const { say, show, thud } = IB, END = IB.LEN, HOLD = 0, T = (x) => x, TURM = IBX.TURM;
+show('S10', T(0.000), T(5.200), 'bricks', [50, 60, 1.04, 50, 50, 1.4], 't');
+say('Did they|[vanish]?', T(0.500), T(1.800), .5, .09, 16, 'center');
+say('[No.]', T(1.900), T(3.300), .5, .1, 24, 'center');
+thud(T(2.000));
+say('Nobody|vanished', T(3.600), T(5.200), .5, .09, 15, 'center');
+show('S09', T(5.200), END, 'flood', [50, 60, 1.1, 50, 60, 1.25], 't');
+say('They walked|to the [water]', T(5.500), END, .5, .09, 14, 'center');
+IB.shaft(67.3, 87.96);
+IB.close();
+</script></body></html>

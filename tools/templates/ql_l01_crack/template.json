@@ -1,0 +1,13 @@
+{
+ "name": "ql_l01_crack",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World 018; reuse only when the user asks",
+  "kit": "limecrack_kit"
+ },
+ "description": "hook: a crack on our terrace needs a mason; Roman concrete closes its own"
+}

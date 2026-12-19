@@ -1,0 +1,18 @@
+<!doctype html>
+<!-- Dark World 018, ql_v04_close: how it heals: crack through the lump, water, calcium hardens -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="ql.js"></script><script src="ql2.js"></script>
+<script>
+const { cutaway, slab } = QL, END = QL.LEN, HOLD = 0, T = (x) => x;
+cutaway(T(0.000), T(2.300), 'crack', [6, 0, .95, 0, 0, 1.1], {});
+slab('But [how]?', T(0.400), T(2.300), .5, .06, 14, 'c');
+cutaway(T(2.300), T(4.700), 'cut', [0, -34, 1.1, 0, 0, 1.35], { crack: T(2.400) });
+slab('Cracks hit|the [lumps]', T(2.800), T(4.700), .5, .06, 11, 'c');
+cutaway(T(4.700), T(7.800), 'cut', [0, 0, 1.35, 0, 6, 1.9], { crack: -3, water: T(4.800), melt: T(6.100) });
+slab('[Water] gets in', T(5.000), T(6.300), .5, .06, 11, 'c');
+slab('Calcium [dissolves]', T(6.500), T(7.800), .5, .06, 10, 'c');
+cutaway(T(7.800), END, 'cut', [0, 6, 1.9, 0, 4, 1.1], { crack: -5, water: -3, melt: -3, heal: T(8.000) });
+slab('and turns back|to [stone]', T(8.300), END, .5, .06, 11, 'c');
+QL.along(32.9, 75.23);
+QL.close();
+</script></body></html>

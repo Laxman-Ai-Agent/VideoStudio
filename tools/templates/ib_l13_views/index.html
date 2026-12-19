@@ -1,0 +1,33 @@
+<!doctype html>
+<!-- Dark World 017, ib_l13_views: sudden or slow? Giosan: rivers shrank, people left; Brooke 2014: rain weakened while cities grew, 300-400 years, then villages -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="land.js"></script><script src="ib.js"></script><script src="ib2.js"></script>
+<script>
+const { duel, say, show, tiles, years } = IB, END = IB.LEN, HOLD = 0, T = (x) => x, TURM = IBX.TURM;
+show('L24', 0, .4, 'cut', [50, 50, 1.4, 50, 50, 1.4], 'l');
+show('L10', T(0.000), T(2.600), 'bricks', [60, 55, 1.05, 50, 55, 1.2], 'l');
+say('All at [once]?', T(0.800), T(2.600), .07, .2, 12);
+duel('L17', 'L25', T(2.600), T(4.600), T(3.100));
+say('Two [views]', T(3.200), T(4.600), .5, .3, 13, 'center');
+show('L17', T(4.600), T(7.300), 'cut', [50, 50, 1.05, 50, 60, 1.3], 'l');
+say('Giosan: the|rivers [shrank]', T(5.500), T(7.300), .07, .2, 10);
+show('L26', T(7.300), T(10.100), 'shove', [40, 60, 1.05, 60, 60, 1.25], 't');
+say('so people [left] the cities', T(7.600), T(10.100), .5, .1, 9, 'center');
+show('L28', T(10.100), T(14.100), 'bricks', [40, 60, 1.05, 60, 55, 1.25], 'l');
+tiles('2014', T(10.800), T(14.100), .07, .14, 20);
+say('[Brooke] disagrees', T(11.800), T(14.100), .07, .42, 8.4);
+show('L02', T(14.100), T(16.000), 'shove', [60, 50, 1.1, 40, 45, 1.3], 't');
+say('Cities were still [growing]', T(14.300), T(16.000), .5, .1, 9, 'center');
+show('L16', T(16.000), T(18.000), 'flood', [50, 40, 1.1, 50, 30, 1.3], 'c');
+say('as the rain [weakened]', T(16.100), T(18.000), .5, .28, 10, 'center');
+years(T(18.000), T(22.000), { build: T(18.000), len: 2.2, from: 1 });
+tiles('300-400', T(19.400), T(22.000), .5, .06, 17, 'years', 'center');
+show('L25', T(22.000), T(24.700), 'bricks', [50, 60, 1.05, 55, 60, 1.22], 't');
+say('Then, small [villages]', T(22.900), T(24.700), .5, .1, 10, 'center');
+show('R01', T(24.700), T(27.300), 'shove', [30, 50, 1.1, 60, 50, 1.25], 't');
+say('No sudden [collapse]', T(25.800), T(27.300), .5, .1, 10, 'center');
+show('L10', T(27.300), END, 'flood', [60, 60, 1.2, 50, 50, 1.05], 'l');
+say('A slow [move]', T(28.200), END, .07, .2, 12);
+IB.shaft(254.7, 384.67);
+IB.close();
+</script></body></html>

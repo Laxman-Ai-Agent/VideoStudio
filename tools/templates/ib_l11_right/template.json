@@ -1,0 +1,13 @@
+{
+ "name": "ib_l11_right",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World 017; reuse only when the user asks",
+  "kit": "brickwell_kit"
+ },
+ "description": "Goldilocks civilisation; Tso Moriri lake mud, 2018: less water in the Indus"
+}

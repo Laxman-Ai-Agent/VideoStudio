@@ -1,0 +1,20 @@
+<!doctype html>
+<!-- Dark World 018, ql_l02_sea: Roman harbour piers against modern concrete in the same salt water -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="ql.js"></script><script src="ql2.js"></script>
+<script>
+const { cast, pic, slab, thump } = QL, END = QL.LEN, HOLD = 0, T = (x) => x;
+pic('L14', 0, .4, 'cut', [60, 50, 1.35, 60, 50, 1.35]);
+pic('L04', T(0.000), T(2.400), 'pour', [50, 60, 1.03, 60, 55, 1.22]);
+slab('Built in the [sea]', T(0.200), T(2.400), .06, .1, 9.5);
+pic('R14', T(2.400), T(5.300), 'crack', [70, 50, 1.02, 80, 40, 1.22]);
+cast('2,000', T(2.500), T(5.300), .06, .1, 18, 'years');
+slab('hardly [worn]', T(3.900), T(5.300), .06, .42, 8);
+pic('L05', T(5.300), T(7.600), 'drop', [50, 50, 1.04, 40, 60, 1.25]);
+thump(T(5.600));
+slab('Our [concrete]', T(6.600), T(9.700), .06, .1, 9.5);
+pic('R32', T(7.600), END, 'trowel', [40, 50, 1.03, 30, 60, 1.28]);
+slab('fails in [decades]', T(8.000), END, .06, .27, 9.5);
+QL.along(16.4, 334.59);
+QL.close();
+</script></body></html>

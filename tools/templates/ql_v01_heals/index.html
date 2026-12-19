@@ -1,0 +1,19 @@
+<!doctype html>
+<!-- Dark World 018, ql_v01_heals: hook: two thousand year old concrete closes its own cracks -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="ql.js"></script><script src="ql2.js"></script>
+<script>
+const { cast, cutaway, pic, slab, thump } = QL, END = QL.LEN, HOLD = 0, T = (x) => x;
+cutaway(T(0.000), T(2.200), 'cut', [0, -30, 1.1, 0, -8, 1.5], { crack: T(0.000) });
+cast('2,000', T(0.350), T(2.200), .5, .06, 22, '', 'c');
+slab('years old', T(1.000), T(2.200), .5, .21, 8, 'c');
+cutaway(T(2.200), T(4.900), 'cut', [0, -8, 1.5, 0, 6, 1.25], { crack: -3, heal: T(3.000) });
+slab('It [heals]|itself', T(2.800), T(4.900), .5, .06, 13, 'c');
+thump(T(3.900));
+pic('S01', T(4.900), T(7.000), 'crack', [50, 50, 1.05, 50, 50, 1.3]);
+slab('Yes, [really]', T(5.100), T(7.000), .5, .07, 12, 'c');
+pic('L02', T(7.000), END, 'trowel', [60, 50, 1.04, 55, 45, 1.22]);
+slab('No [mason]|needed', T(7.300), END, .5, .07, 12, 'c');
+QL.along(0, 75.23);
+QL.close();
+</script></body></html>

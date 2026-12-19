@@ -1,0 +1,13 @@
+{
+ "name": "ql_v05_weeks",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World 018; reuse only when the user asks",
+  "kit": "limecrack_kit"
+ },
+ "description": "the lab test: two weeks; without quicklime it stayed open"
+}

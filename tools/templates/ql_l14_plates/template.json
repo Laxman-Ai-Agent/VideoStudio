@@ -1,0 +1,13 @@
+{
+ "name": "ql_l14_plates",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World 018; reuse only when the user asks",
+  "kit": "limecrack_kit"
+ },
+ "description": "aluminous tobermorite: interlocking plates; not in ordinary modern concrete; Roman kept gaining strength"
+}

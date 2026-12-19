@@ -1,0 +1,13 @@
+{
+ "name": "ql_l20_you",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World 018; reuse only when the user asks",
+  "kit": "limecrack_kit"
+ },
+ "description": "more stories like this; the cracked Subscribe block heals, bell; quiet end screen"
+}

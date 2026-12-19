@@ -1,0 +1,13 @@
+{
+ "name": "ib_l15_unsure",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World 017; reuse only when the user asks",
+  "kit": "brickwell_kit"
+ },
+ "description": "nobody can be certain: the script is unread, no record; UNESCO site, salt eats the bricks"
+}

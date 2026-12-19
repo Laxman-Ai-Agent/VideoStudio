@@ -1,0 +1,13 @@
+{
+ "name": "ql_l15_pliny",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World 018; reuse only when the user asks",
+  "kit": "limecrack_kit"
+ },
+ "description": "Pliny: a single stone mass; the lab agrees; modern steel rods rust, Roman concrete mostly had none"
+}

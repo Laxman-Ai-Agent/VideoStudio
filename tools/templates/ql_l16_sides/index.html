@@ -1,0 +1,20 @@
+<!doctype html>
+<!-- Dark World 018, ql_l16_sides: chapter: two opinions: ash, or hot mixing; intent and exact recipes are not in the texts -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="ql.js"></script><script src="ql2.js"></script>
+<script>
+const { balance, pic, slab, stamp } = QL, END = QL.LEN, HOLD = 2.6, T = (x) => x;
+pic('L10', 0, T(6.770), 'crack', [40, 50, 1.03, 60, 45, 1.22], 'd');
+stamp('Two [opinions]', .4, T(6.770), .5, .24, 16);
+balance(T(6.770), T(16.470), 'trowel', { left: T(7.570), right: T(12.970), even: T(15.370) });
+slab('Volcanic [ash]', T(7.570), T(16.470), .2, .06, 6.6, 'c');
+slab('older view', T(9.370), T(16.470), .2, .165, 4.6, 'c');
+slab('[Lime] lumps', T(11.770), T(16.470), .8, .06, 6.6, 'c');
+slab('MIT team', T(14.770), T(16.470), .8, .165, 4.6, 'c');
+pic('L11', T(16.470), T(21.170), 'pour', [40, 50, 1.2, 55, 45, 1.04], 'd');
+stamp("On purpose?|Texts don't [say]", T(17.570), T(21.170), .5, .18, 12);
+pic('R47', T(21.170), END, 'trowel', [50, 50, 1.03, 60, 45, 1.2]);
+slab('Exact recipes: [unknown]', T(21.870), END, .06, .1, 9);
+QL.along(236.43, 334.59);
+QL.close();
+</script></body></html>

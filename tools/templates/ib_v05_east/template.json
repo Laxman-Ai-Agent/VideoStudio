@@ -1,0 +1,13 @@
+{
+ "name": "ib_v05_east",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World 017; reuse only when the user asks",
+  "kit": "brickwell_kit"
+ },
+ "description": "floods stop, people go east to the Ganges, cities empty, four times the villages"
+}

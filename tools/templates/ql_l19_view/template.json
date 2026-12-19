@@ -1,0 +1,13 @@
+{
+ "name": "ql_l19_view",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World 018; reuse only when the user asks",
+  "kit": "limecrack_kit"
+ },
+ "description": "my view: borrow the healing trick, not the whole recipe; question to the viewer"
+}

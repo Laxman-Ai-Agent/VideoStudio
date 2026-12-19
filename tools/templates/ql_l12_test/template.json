@@ -1,0 +1,13 @@
+{
+ "name": "ql_l12_test",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World 018; reuse only when the user asks",
+  "kit": "limecrack_kit"
+ },
+ "description": "water through both samples: the hot-mixed one closes in two weeks, the other never"
+}

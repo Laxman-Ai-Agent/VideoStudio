@@ -1,0 +1,19 @@
+<!doctype html>
+<!-- Dark World 018, ql_l05_ratio: 150 BCE; Vitruvius; one bucket of lime to three of ash, two under water -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="ql.js"></script><script src="ql2.js"></script>
+<script>
+const { cast, pails, pic, slab } = QL, END = QL.LEN, HOLD = 0, T = (x) => x;
+pic('R10', 0, .4, 'cut', [50, 45, 1.3, 50, 45, 1.3]);
+pic('R46', T(0.000), T(4.500), 'trowel', [40, 60, 1.04, 60, 50, 1.22]);
+cast('150', T(0.700), T(4.500), .06, .1, 23, 'BCE');
+slab('used [everywhere]', T(2.700), T(4.500), .06, .46, 7.6);
+pic('L11', T(4.500), T(7.900), 'crack', [60, 40, 1.04, 50, 45, 1.22]);
+slab('[Vitruvius], engineer', T(4.700), T(7.900), .06, .1, 8.6);
+slab('wrote the exact mix', T(6.500), T(7.900), .06, .25, 7);
+pails(T(7.900), T(17.000), 'pour', { lime: T(8.100), ash: T(9.200), wet: T(13.900) });
+slab('1 : 3', T(11.100), T(13.700), .5, .06, 10, 'c');
+slab('Under water, [1 : 2]', T(14.600), T(17.000), .5, .06, 9, 'c');
+QL.along(65.4, 334.59);
+QL.close();
+</script></body></html>

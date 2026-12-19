@@ -1,0 +1,22 @@
+<!doctype html>
+<!-- Dark World 017, ib_v03_rain: Giosan, PNAS: weak monsoon; Ghaggar-Hakra from all year to a few months -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="land.js"></script><script src="ib.js"></script><script src="ib2.js"></script>
+<script>
+const { chart, credit, months, rain, say, show } = IB, END = IB.LEN, HOLD = 0, T = (x) => x, TURM = IBX.TURM;
+show('S06', 0, .4, 'cut', [50, 70, 1.3, 50, 70, 1.3], 't');
+show('R27', T(0.000), T(5.300), 'well', [50, 40, 1.1, 55, 60, 1.5], 't');
+credit('PNAS, 2012', T(0.700));
+say('[Giosan] and team', T(1.800), T(3.300), .5, .1, 11, 'center');
+say('The real|[reason]', T(3.400), T(5.300), .5, .09, 16, 'center');
+show('S07', T(5.300), T(8.000), 'flood', [50, 50, 1.04, 50, 30, 1.25], 't');
+rain(T(5.300), T(8.000), 130, T(6.800));
+say('The monsoon|grew [weak]', T(5.900), T(8.000), .5, .09, 13, 'center');
+chart(T(8.000), T(11.500), { cam: [[74.5, 29.6, 15], [73.2, 29.4, 9]], indus: T(5.600), hakra: T(7.000), rainW: T(7.600), stopW: T(8.600), dry: T(9.600), names: [['Ghaggar-Hakra', 74.6, 28.2, T(10.000), 6, TURM]] });
+say('A river fed only|by [rain]', T(8.900), T(11.500), .5, .07, 11, 'center');
+months(T(11.500), END, T(12.500));
+say('All year long', T(11.600), T(12.700), .5, .1, 12, 'center');
+say('then a [few months]', T(12.900), END, .5, .1, 11, 'center');
+IB.shaft(26.4, 87.96);
+IB.close();
+</script></body></html>

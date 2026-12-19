@@ -1,0 +1,16 @@
+<!doctype html>
+<!-- Dark World 018, ql_v07_you: question to the viewer, healed Subscribe block and bell -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="ql.js"></script><script src="ql2.js"></script>
+<script>
+const { mend, pic, slab, stamp } = QL, END = QL.LEN, HOLD = 0, T = (x) => x;
+pic('S13', T(0.000), T(2.100), 'trowel', [40, 50, 1.03, 55, 50, 1.2]);
+slab('Our homes,|our [bridges]', T(0.300), T(2.100), .5, .07, 11, 'c');
+pic('S12', T(2.100), T(4.100), 'pour', [50, 50, 1.2, 50, 50, 1.04]);
+slab('Bring the [recipe]|back?', T(2.500), T(4.100), .5, .07, 11, 'c');
+pic('R04', T(4.100), END, 'crack', [50, 40, 1.02, 50, 30, 1.3], 'd');
+stamp('Tell me [below]', T(4.300), END, .5, .1, 11);
+mend(T(5.500), .3);
+QL.along(64.1, 75.23);
+QL.close();
+</script></body></html>

@@ -1,0 +1,13 @@
+{
+ "name": "ib_l12_twist",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World 017; reuse only when the user asks",
+  "kit": "brickwell_kit"
+ },
+ "description": "chapter: the twist: they built drains out of the city, but no canals into the fields"
+}

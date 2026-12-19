@@ -1,0 +1,25 @@
+<!doctype html>
+<!-- Dark World 017, ib_l11_right: Goldilocks civilisation; Tso Moriri lake mud, 2018: less water in the Indus -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="land.js"></script><script src="ib.js"></script><script src="ib2.js"></script>
+<script>
+const { chart, hint, say, show, tiles } = IB, END = IB.LEN, HOLD = 0, T = (x) => x, TURM = IBX.TURM;
+show('L19', 0, .4, 'cut', [50, 35, 1.3, 50, 35, 1.3], 'l');
+show('L21', T(0.000), T(9.700), 'well', [50, 50, 1.02, 50, 55, 1.2], 't');
+say('The [Goldilocks] civilisation', T(1.500), T(4.200), .5, .08, 9, 'center');
+say('Not too [much]', T(4.500), T(5.800), .5, .08, 10, 'center');
+say('not too [little]', T(6.000), T(7.400), .5, .08, 10, 'center');
+say('[just right]', T(7.500), T(9.700), .5, .08, 13, 'center');
+show('L22', T(9.700), T(12.500), 'flood', [50, 50, 1.04, 60, 45, 1.22], 'l');
+tiles('2018', T(10.300), T(12.500), .07, .12, 18);
+say('[Tso Moriri] lake', T(11.700), T(12.500), .07, .4, 8);
+show('L23', T(12.500), T(14.900), 'shove', [50, 50, 1.05, 55, 55, 1.3], 't');
+say('Mud from the [lake bed]', T(12.700), T(14.900), .5, .09, 9, 'center');
+hint(T(13.800));
+chart(T(14.900), T(17.700), { cam: [[72, 29.5, 20], [70, 27.6, 13]], indus: T(13.300), hakra: T(13.300), dry: T(13.500), low: T(16.100), rainW: T(14.300), stopW: T(15.900), names: [['Indus', 67.4, 28.4, T(15.100), 5]] });
+say('Less water in the [Indus]', T(16.300), T(17.700), .5, .07, 9, 'center');
+show('L18', T(17.700), END, 'bricks', [40, 60, 1.1, 60, 70, 1.3], 'l');
+say('Farms [fail]', T(17.900), END, .07, .2, 12);
+IB.shaft(209.7, 384.67);
+IB.close();
+</script></body></html>

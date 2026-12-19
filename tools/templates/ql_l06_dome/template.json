@@ -1,0 +1,13 @@
+{
+ "name": "ql_l06_dome",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World 018; reuse only when the user asks",
+  "kit": "limecrack_kit"
+ },
+ "description": "the Pantheon dome, about 1,900 years old, still the largest without steel rods"
+}

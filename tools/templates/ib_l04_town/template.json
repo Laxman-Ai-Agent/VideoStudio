@@ -1,0 +1,13 @@
+{
+ "name": "ib_l04_town",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World 017; reuse only when the user asks",
+  "kit": "brickwell_kit"
+ },
+ "description": "forty thousand people (an estimate); a well per three houses; the Great Bath 12 x 7 x 2.4 m, bitumen"
+}

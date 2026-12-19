@@ -1,0 +1,26 @@
+<!doctype html>
+<!-- Dark World 017, ib_l05_fade: chapter: how it faded: 1900 BCE change starts, drains and baths unrepaired, poor houses, empty by 1700 BCE, 200 slow years -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="land.js"></script><script src="ib.js"></script><script src="ib2.js"></script>
+<script>
+const { say, show, tiles, years } = IB, END = IB.LEN, HOLD = 2.8, T = (x) => x, TURM = IBX.TURM;
+show('L07', 0, .4, 'cut', [60, 50, 1.35, 60, 50, 1.35], 'l');
+show('L05', 0, T(5.790), 'bricks', [50, 40, 1.02, 50, 65, 1.3], 'c');
+say('How a city|[fades]', .4, T(5.790), .5, .2, 15, 'center');
+years(T(5.790), T(9.390), { build: T(4.890), len: .8, from: .5, fall: T(7.990), slow: 1.6, marks: [[.5, '1900 BCE', T(6.590), 'the change begins']] });
+show('L08', T(9.390), T(10.390), 'shove', [50, 60, 1.05, 40, 70, 1.25], 't');
+say('[Drains]...', T(9.490), T(10.390), .5, .1, 11, 'center');
+show('R03', T(10.390), T(13.290), 'bricks', [50, 50, 1.04, 45, 65, 1.3], 't');
+say('baths...', T(10.590), T(11.890), .5, .1, 11, 'center');
+say('no more [repairs]', T(11.990), T(13.290), .5, .1, 10, 'center');
+show('L09', T(13.290), T(17.090), 'bricks', [50, 55, 1.04, 45, 60, 1.28], 'l');
+say('New houses', T(13.890), T(17.090), .07, .2, 9);
+say('[poorly] built', T(15.290), T(17.090), .07, .34, 11);
+years(T(17.090), T(21.090), { build: T(15.890), len: .8, from: .25, fall: T(17.590), slow: 2.2, marks: [[.98, '1700 BCE', T(18.190), 'most cities empty']] });
+show('L05', T(21.090), END, 'flood', [40, 60, 1.1, 60, 60, 1.35], 'l');
+say('Not in|[one night]', T(21.690), T(23.790), .07, .2, 12);
+tiles('200', T(23.790), END, .07, .16, 24, 'years');
+say('very [slowly]', T(24.990), END, .07, .5, 8);
+IB.shaft(88.91, 384.67);
+IB.close();
+</script></body></html>

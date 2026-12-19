@@ -1,0 +1,13 @@
+{
+ "name": "ib_l05_fade",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World 017; reuse only when the user asks",
+  "kit": "brickwell_kit"
+ },
+ "description": "chapter: how it faded: 1900 BCE change starts, drains and baths unrepaired, poor houses, empty by 1700 BCE, 200 slow years"
+}

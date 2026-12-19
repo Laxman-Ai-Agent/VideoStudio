@@ -1,0 +1,14 @@
+<!doctype html>
+<!-- Dark World 017, ib_v04_canal: drains out, but no canals in; a crop only after a flood -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="land.js"></script><script src="ib.js"></script><script src="ib2.js"></script>
+<script>
+const { plumb, say, show } = IB, END = IB.LEN, HOLD = 0, T = (x) => x, TURM = IBX.TURM;
+plumb(T(0.000), T(6.700), { out: T(0.600), field: T(4.300), miss: T(5.100) });
+say('Dirty water [out]: yes', T(0.700), T(3.800), .5, .07, 9.4, 'center');
+say('River water [in]: no', T(4.100), T(6.700), .5, .07, 9.4, 'center');
+show('S09', T(6.700), END, 'flood', [50, 60, 1.04, 50, 65, 1.25], 't');
+say('No flood,|no [crop]', T(7.600), END, .5, .09, 15, 'center');
+IB.shaft(41.9, 87.96);
+IB.close();
+</script></body></html>

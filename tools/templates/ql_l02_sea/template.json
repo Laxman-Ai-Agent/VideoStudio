@@ -1,0 +1,13 @@
+{
+ "name": "ql_l02_sea",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World 018; reuse only when the user asks",
+  "kit": "limecrack_kit"
+ },
+ "description": "Roman harbour piers against modern concrete in the same salt water"
+}

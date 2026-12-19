@@ -1,0 +1,25 @@
+<!doctype html>
+<!-- Dark World 018, ql_l17_why: chapter: cement makes about eight percent of greenhouse gases; 50 or 100 more years of life -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="ql.js"></script><script src="ql2.js"></script>
+<script>
+const { cast, hundred, nudge, pic, slab, spans, stamp } = QL, END = QL.LEN, HOLD = 2.8, T = (x) => x;
+pic('R47', 0, .4, 'cut', [60, 45, 1.2, 60, 45, 1.2]);
+pic('R27', 0, T(5.430), 'pour', [50, 50, 1.02, 60, 35, 1.22], 'd');
+stamp('Why it [matters]', .4, T(5.430), .5, .24, 16);
+hundred(T(5.430), T(10.230), 'crack', T(7.930));
+slab('Greenhouse gases', T(5.830), T(7.830), .06, .08, 8.4);
+cast('8%', T(7.930), T(10.230), .06, .05, 19, 'from cement');
+spans(T(10.230), T(13.630), 'trowel', { fifty: T(11.230), hundred: T(12.030) });
+slab('[Years] added to its life', T(10.530), T(13.630), .06, .07, 7.4);
+pic('R44', T(13.630), T(16.630), 'drop', [50, 50, 1.04, 45, 55, 1.25]);
+slab('Less [demolition]', T(13.830), T(16.630), .06, .1, 10);
+slab('less repair, less material', T(15.030), T(16.630), .06, .26, 6.6);
+pic('R34', T(16.630), T(18.530), 'trowel', [50, 35, 1.25, 50, 50, 1.06]);
+slab('says [Masic]', T(17.230), T(18.530), .06, .1, 10);
+pic('L30', T(18.530), END, 'pour', [50, 50, 1.04, 55, 60, 1.28]);
+slab('A new cement,|heading to [market]', T(19.830), END, .06, .1, 8.8);
+nudge(T(21.230), .83, .18);
+QL.along(260.57, 334.59);
+QL.close();
+</script></body></html>

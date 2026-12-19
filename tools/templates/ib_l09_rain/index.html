@@ -1,0 +1,28 @@
+<!doctype html>
+<!-- Dark World 017, ib_l09_rain: chapter: theory three: weak monsoon; Giosan 2012; the Ghaggar-Hakra, fed by rain not snow, flows only a few months -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="land.js"></script><script src="ib.js"></script><script src="ib2.js"></script>
+<script>
+const { chart, credit, months, rain, say, show, tiles } = IB, END = IB.LEN, HOLD = 2.8, T = (x) => x, TURM = IBX.TURM;
+show('R29', 0, .4, 'cut', [60, 70, 1.25, 60, 70, 1.25], 't');
+show('L16', 0, T(6.720), 'flood', [50, 60, 1.02, 50, 30, 1.25], 'l');
+rain(.2, T(6.720), 130, T(5.620));
+say('Theory [3]', .4, T(4.720), .07, .18, 16);
+say('The monsoon|grows [weak]', T(4.820), T(6.720), .07, .18, 11);
+show('R24', T(6.720), T(13.020), 'well', [40, 50, 1.05, 45, 65, 1.5], 'l');
+tiles('2012', T(6.920), T(10.420), .07, .14, 20);
+say('Liviu [Giosan]|and team', T(8.220), T(10.420), .07, .42, 8);
+credit('PNAS, 2012', T(10.620));
+say('Printed in|[PNAS]', T(10.520), T(13.020), .07, .18, 11);
+chart(T(13.020), T(17.620), { cam: [[74.6, 29.4, 22], [73.2, 28.4, 13]], indus: T(10.520), hakra: T(11.920), rainW: T(12.520), stopW: T(14.420), dry: T(15.120), names: [['Ghaggar-Hakra', 75.4, 27.9, T(14.320), 5, TURM], ['Indus', 68.4, 29, T(13.520), 3.6]] });
+say('The river [shrinks]', T(15.620), T(17.620), .5, .07, 9, 'center');
+show('L31', T(17.620), T(19.420), 'shove', [50, 50, 1.05, 50, 40, 1.25], 't');
+say('Not fed by [snow]', T(18.020), T(19.420), .5, .1, 10, 'center');
+show('R19', T(19.420), T(21.920), 'flood', [50, 40, 1.05, 60, 30, 1.25], 't');
+rain(T(19.420), T(21.920), 120);
+say('Only by [monsoon rain]', T(19.620), T(21.920), .5, .1, 10, 'center');
+months(T(21.920), END, T(23.120));
+say('A river for only a [few months]', T(23.620), END, .5, .1, 8, 'center');
+IB.shaft(171.48, 384.67);
+IB.close();
+</script></body></html>

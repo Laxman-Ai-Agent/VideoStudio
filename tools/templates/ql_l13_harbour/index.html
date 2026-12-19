@@ -1,0 +1,20 @@
+<!doctype html>
+<!-- Dark World 018, ql_l13_harbour: chapter: the sea made harbour walls stronger; salt water, ash and lime grew crystals at sea temperature -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="ql.js"></script><script src="ql2.js"></script>
+<script>
+const { pic, slab, stamp, thump } = QL, END = QL.LEN, HOLD = 2.8, T = (x) => x;
+pic('R12', 0, T(5.790), 'pour', [40, 50, 1.02, 55, 40, 1.25], 'd');
+stamp('And the [sea]?', .4, T(5.690), .5, .24, 17);
+pic('R45', T(5.790), T(8.790), 'crack', [50, 55, 1.03, 60, 50, 1.25]);
+slab('It gave them [strength]', T(7.290), T(8.790), .06, .1, 9);
+thump(T(7.590));
+pic('L24', T(8.790), T(12.090), 'pour', [50, 50, 1.04, 45, 55, 1.28]);
+slab('Salt water + ash|+ [lime]', T(9.990), T(12.090), .06, .1, 9);
+pic('R23', T(12.090), T(14.790), 'crack', [50, 50, 1.02, 50, 45, 1.5]);
+slab('New [crystals]', T(12.790), T(14.790), .06, .1, 11);
+pic('R15', T(14.790), END, 'trowel', [50, 60, 1.03, 60, 50, 1.2]);
+slab('at plain [sea] temperature', T(14.990), END, .06, .1, 8.6);
+QL.along(187.81, 334.59);
+QL.close();
+</script></body></html>

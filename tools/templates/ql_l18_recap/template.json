@@ -1,0 +1,13 @@
+{
+ "name": "ql_l18_recap",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World 018; reuse only when the user asks",
+  "kit": "limecrack_kit"
+ },
+ "description": "recap: lumps were a mistake, now repair tins; sea was an enemy, now a friend"
+}

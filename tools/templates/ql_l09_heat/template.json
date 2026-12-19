@@ -1,0 +1,13 @@
+{
+ "name": "ql_l09_heat",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World 018; reuse only when the user asks",
+  "kit": "limecrack_kit"
+ },
+ "description": "lime that smokes in the drum in our villages; hot mixed concrete sets fast, makes new compounds"
+}

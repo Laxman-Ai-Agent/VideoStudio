@@ -1,0 +1,30 @@
+<!doctype html>
+<!-- Dark World 017, ib_l01_mound: hook: the mound above, the city below; Banerji; 4,500 years; 700 wells, covered drains; empty by 1700 BCE -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="land.js"></script><script src="ib.js"></script><script src="ib2.js"></script>
+<script>
+const { ground, say, show, thud, tiles } = IB, END = IB.LEN, HOLD = 0, T = (x) => x, TURM = IBX.TURM;
+ground('L01', 'L02', T(0.000), T(2.900), .64, .34);
+tiles('1919', T(0.100), T(2.900), .07, .08, 21);
+say('Under this [mound]...', T(1.200), T(2.900), .07, .66, 9);
+show('L01', T(2.900), T(8.200), 'shove', [62, 60, 1.12, 50, 62, 1.3], 'l');
+say('Sindh, [Pakistan]', T(3.100), T(5.400), .07, .2, 9);
+say('R. D. [Banerji]|walks up to it', T(6.500), T(8.200), .07, .2, 9);
+show('L29', T(8.200), T(12.100), 'bricks', [40, 50, 1.04, 58, 60, 1.2], 'l');
+tiles('4,500', T(9.200), T(12.100), .07, .16, 20);
+say('years old, [hidden] below', T(10.300), T(12.100), .07, .44, 7);
+show('R01', T(12.100), T(14.400), 'bricks', [50, 40, 1.02, 50, 62, 1.2], 't');
+say('[Mohenjo-daro]', T(12.350), T(14.400), .5, .1, 16, 'center');
+thud(T(12.500));
+show('L04', T(14.400), T(16.100), 'well', [50, 50, 1.02, 50, 50, 1.3], 'l');
+tiles('700+', T(14.700), T(16.100), .06, .2, 21, 'wells');
+show('L03', T(16.100), T(19.300), 'shove', [40, 60, 1.04, 56, 72, 1.3], 't');
+say('Streets with [covered drains]', T(16.900), T(19.300), .5, .09, 8.4, 'center');
+show('L02', T(19.300), T(21.300), 'bricks', [40, 100, 1.2, 60, 95, 1.38], 't');
+say('Planned, [block by block]', T(19.800), T(21.300), .5, .09, 8.6, 'center');
+show('L05', T(21.300), END, 'flood', [50, 50, 1.02, 50, 60, 1.24], 'l');
+tiles('1700', T(21.800), END, .07, .16, 20, 'BCE');
+say('and it stood [empty]', T(22.900), END, .07, .44, 8);
+IB.shaft(0, 384.67);
+IB.close();
+</script></body></html>

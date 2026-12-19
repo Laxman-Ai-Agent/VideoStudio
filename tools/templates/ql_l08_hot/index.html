@@ -1,0 +1,25 @@
+<!doctype html>
+<!-- Dark World 018, ql_l08_hot: Masic and MIT test a 2 cm piece from Privernum: hot mixing with quicklime -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="ql.js"></script><script src="ql2.js"></script>
+<script>
+const { cast, pic, slab, stamp, thump } = QL, END = QL.LEN, HOLD = 0, T = (x) => x;
+pic('R37', 0, .4, 'cut', [45, 60, 1.25, 45, 60, 1.25]);
+pic('R34', T(0.000), T(2.700), 'trowel', [50, 50, 1.03, 50, 35, 1.25]);
+slab('Admir [Masic], MIT', T(0.300), T(2.700), .06, .1, 9.4);
+pic('L15', T(2.700), T(7.000), 'crack', [55, 45, 1.1, 50, 55, 1.4]);
+slab('From [Privernum], Italy', T(3.000), T(4.600), .06, .1, 8.6);
+cast('2 cm', T(4.700), T(7.000), .06, .1, 22, 'piece');
+pic('L17', T(7.000), T(9.300), 'trowel', [40, 60, 1.28, 50, 50, 1.1], 'd');
+stamp('Not a [mistake]', T(7.700), T(9.300), .5, .28, 14);
+thump(T(7.900));
+pic('L16', T(9.300), T(12.500), 'pour', [50, 60, 1.04, 50, 45, 1.25]);
+slab('[Hot] mixing', T(9.500), T(12.500), .06, .1, 13);
+pic('R20', T(12.500), T(14.800), 'trowel', [50, 50, 1.02, 50, 40, 1.2]);
+slab('Not [slaked] lime', T(13.100), T(14.800), .06, .1, 10);
+pic('L07', T(14.800), END, 'drop', [50, 50, 1.05, 45, 55, 1.3]);
+thump(T(15.100));
+slab('Dry [quicklime],|straight in', T(15.200), END, .06, .1, 10);
+QL.along(118.5, 334.59);
+QL.close();
+</script></body></html>

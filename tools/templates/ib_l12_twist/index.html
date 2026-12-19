@@ -1,0 +1,25 @@
+<!doctype html>
+<!-- Dark World 017, ib_l12_twist: chapter: the twist: they built drains out of the city, but no canals into the fields -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="land.js"></script><script src="ib.js"></script><script src="ib2.js"></script>
+<script>
+const { plumb, say, show, thud } = IB, END = IB.LEN, HOLD = 2.6, T = (x) => x, TURM = IBX.TURM;
+show('L18', 0, .4, 'cut', [60, 70, 1.3, 60, 70, 1.3], 'l');
+show('L03', 0, T(6.000), 'bricks', [50, 60, 1.05, 45, 75, 1.35], 'c');
+say('Wait. One [doubt]', .4, T(4.300), .5, .24, 13, 'center');
+say('Such clever [drains]...', T(4.500), T(6.000), .5, .28, 10, 'center');
+show('L24', T(6.000), T(10.900), 'flood', [50, 50, 1.02, 50, 50, 1.25], 'c');
+say('and no canals for [farms]?', T(6.200), T(8.400), .5, .28, 10, 'center');
+say('Here is the [twist]', T(9.300), T(10.900), .5, .24, 14, 'center');
+thud(T(9.600));
+plumb(T(10.900), T(20.700), { out: T(11.600), field: T(14.900), miss: T(15.700), stop: T(19.400) });
+say('Dirty water [out]: yes', T(12.100), T(13.300), .5, .03, 7, 'center');
+say('River water [in]: no', T(15.700), T(18.500), .5, .03, 7, 'center');
+say('They trusted the [floods]', T(18.700), T(20.700), .5, .03, 7, 'center');
+show('L18', T(20.700), T(23.000), 'flood', [60, 60, 1.05, 45, 70, 1.25], 'l');
+say('Then the floods|[stopped]', T(21.600), T(23.000), .07, .2, 10.5);
+show('L24', T(23.000), END, 'shove', [60, 50, 1.2, 50, 50, 1.4], 'l');
+say('No canal|to [save] them', T(23.400), END, .07, .2, 11);
+IB.shaft(229.6, 384.67);
+IB.close();
+</script></body></html>

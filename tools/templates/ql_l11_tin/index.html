@@ -1,0 +1,15 @@
+<!doctype html>
+<!-- Dark World 018, ql_l11_tin: every lump is a little tin of cement; the lab samples -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="ql.js"></script><script src="ql2.js"></script>
+<script>
+const { pic, slab, tin } = QL, END = QL.LEN, HOLD = 0, T = (x) => x;
+tin(T(0.000), T(5.000), 'crack', T(1.600));
+slab('A tiny [tin] of cement', T(0.800), T(3.000), .06, .07, 8.6);
+slab('that opens [on time]', T(3.100), T(5.000), .06, .07, 8.6);
+pic('L21', T(5.000), T(8.700), 'trowel', [50, 50, 1.04, 60, 55, 1.25]);
+slab('The [lab] test', T(5.200), T(6.400), .06, .1, 10);
+slab('cracked [on purpose]', T(6.500), T(8.700), .06, .1, 9);
+QL.along(168.2, 334.59);
+QL.close();
+</script></body></html>

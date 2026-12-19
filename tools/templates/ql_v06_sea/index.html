@@ -1,0 +1,18 @@
+<!doctype html>
+<!-- Dark World 018, ql_v06_sea: salt water and volcanic ash grow crystals; the enemy does the repair -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="ql.js"></script><script src="ql2.js"></script>
+<script>
+const { crystals, pic, slab, tide } = QL, END = QL.LEN, HOLD = 0, T = (x) => x;
+pic('S10', T(0.000), T(2.600), 'pour', [50, 50, 1.04, 50, 45, 1.25]);
+slab('In the [sea]?', T(0.300), T(2.600), .5, .07, 13, 'c');
+crystals(T(2.600), T(5.500), 'crack', { grow: T(2.800), span: 1.8, grip: T(4.900) });
+slab('Salt water|grows [crystals]', T(3.000), T(5.500), .5, .07, 11, 'c');
+pic('R14', T(5.500), T(7.500), 'trowel', [80, 50, 1.03, 75, 45, 1.2]);
+slab('Walls get [harder]', T(5.700), T(7.500), .5, .07, 11, 'c');
+tide(T(7.500), END, 'crack', { rot: T(9.500), grow: T(11.300) });
+slab('Our [enemy]...', T(9.300), T(11.000), .5, .06, 11, 'c');
+slab('their [repairman]', T(11.100), END, .5, .06, 11, 'c');
+QL.along(50.7, 75.23);
+QL.close();
+</script></body></html>
