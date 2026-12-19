@@ -4,6 +4,7 @@ python tools/thumb.py IMAGE "<project>/<16x9|9x16>/output"
 Saves "<video title>.jpg" (< 2 MB) there and in the project's *_Channel folder, then syncs the upload sheet.
 """
 import io
+import json
 import os
 import sys
 from itertools import product
@@ -18,7 +19,9 @@ ASSETS = Path(__file__).parent / "thumb_assets"
 BOXES = {(1493, 2000): ("sparkle_34", 1354, 1858, 96), (1500, 2000): ("sparkle_34", 1360, 1859, 96),
          (2000, 1116): ("sparkle_169", 1876, 992, 86),
          (2000, 1125): ("sparkle_169m", 1889, 1015, 44),
-         (896, 1200): ("sparkle_34s", 769, 1071, 57)}
+         (896, 1200): ("sparkle_34s", 769, 1071, 57),
+         # full-size Gemini downloads: 96 px sparkle, 64 px from both edges
+         (1728, 2304): ("sparkle_full", 1568, 2144, 96), (2688, 1512): ("sparkle_full", 2528, 1352, 96)}
 # other sparkle sizes / spots seen on the same source size (the best fit wins)
 EXTRA = {(1500, 2000): [("sparkle_34m", 1373, 1872, 51), ("sparkle_34b", 1355, 1855, 96)],
          (2000, 1125): [("sparkle_169b", 1873, 998, 86)]}
@@ -116,6 +119,13 @@ def clean(src: Path) -> Image.Image:
     band = (size[1] - size[0] * 4 // 3) // 2
     if size[0] * 16 == size[1] * 9 and img[:band].max() < 40:  # 3:4 art already on black 9:16
         img[:band], img[size[1] - band:] = 0, 0  # the sparkle sits in the black band
+    elif BOXES.get(size, ("",))[0] == "sparkle_full":  # never resized: exact spot and strength, no search
+        name, x, y, n = BOXES[size]
+        alpha = np.asarray(Image.open(ASSETS / f"{name}.png"), float) / 255
+        box = slice(y, y + n), slice(x, x + n)
+        plain, weight = unblend(img[box], alpha), np.hypot(*np.gradient(alpha))
+        if edge_score(img[box], weight) - edge_score(plain, weight) >= MIN_GAIN:
+            img[box] = plain
     else:
         if size not in BOXES:
             sys.exit(f"unknown thumbnail size {size}: add its watermark box to BOXES")
@@ -137,6 +147,10 @@ def clean(src: Path) -> Image.Image:
 def save(img: Image.Image, out_dir: Path) -> list[Path]:
     # the titled video names the thumbnail; "final_16x9.mp4" sorts before Telugu titles
     video = min(out_dir.glob("*.mp4"), key=lambda f: (f.name.startswith(("final_", "preview_")), f.name))
+    stem, meta = video.stem, out_dir / "metadata.json"
+    if stem.startswith(("final_", "preview_")) and meta.exists():  # video not renamed yet
+        from batch import title_file
+        stem = Path(title_file(json.loads(meta.read_text("utf-8"))["title"])).stem
     fmt, project = out_dir.parent.name.upper(), out_dir.parents[1]
     for quality in (95, 90, 80, 70):
         buf = io.BytesIO()
@@ -144,7 +158,7 @@ def save(img: Image.Image, out_dir: Path) -> list[Path]:
         if buf.tell() < 2_000_000:
             break
     dirs = [out_dir, *project.glob(f"*_Channel/{fmt}")]
-    paths = [d / f"{video.stem}.jpg" for d in dirs]
+    paths = [d / f"{stem}.jpg" for d in dirs]
     for p in paths:
         p.write_bytes(buf.getvalue())
     return paths

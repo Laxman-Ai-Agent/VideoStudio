@@ -62,3 +62,27 @@ def test_black_framed_9x16_drops_band_sparkle(tmp_path):
     Image.fromarray(a).save(tmp_path / "t.png")
     out = np.asarray(clean(tmp_path / "t.png"))
     assert out.shape == (1920, 1080, 3) and out[1700:].max() == 0 and out[960, 540, 0] == 120
+
+
+def test_untitled_final_uses_the_metadata_title(tmp_path):
+    import json
+
+    from PIL import Image
+
+    out = tmp_path / "16x9" / "output"
+    out.mkdir(parents=True)
+    (out / "preview_16x9.mp4").touch()
+    (out / "metadata.json").write_text(json.dumps({"title": "Rover: life? in Telugu"}), "utf-8")
+    assert [p.name for p in thumb.save(Image.new("RGB", (8, 8)), out)] == ["Rover life in Telugu.jpg"]
+
+
+def test_full_size_gemini_sparkle_is_reversed_and_clean_art_untouched(tmp_path):
+    from PIL import Image
+
+    name, x, y, n = thumb.BOXES[(2688, 1512)]
+    a = np.asarray(Image.open(thumb.ASSETS / f"{name}.png"), float)[..., None] / 255
+    art = np.full((1512, 2688, 3), 40.0)
+    for _ in range(2):  # first without, then with the sparkle
+        Image.fromarray(art.round().astype(np.uint8)).save(tmp_path / "a.png")
+        assert np.abs(np.asarray(thumb.clean(tmp_path / "a.png"), float) - 40).max() <= 2
+        art[y:y + n, x:x + n] = 40 * (1 - a) + 255 * a
