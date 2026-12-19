@@ -1,25 +1,5 @@
 [
  {
-  "project": "Zumba 013",
-  "date": "2026-12-18",
-  "hook": "other",
-  "palette": "night indigo + moonlight",
-  "texture": "night_gradient",
-  "layout": "moon-arc_columns",
-  "transition": "dissolve",
-  "bgm": "night 013 own track"
- },
- {
-  "project": "Zumba 014",
-  "date": "2026-12-18",
-  "hook": "other",
-  "palette": "pale aqua + coral",
-  "texture": "caustic_light",
-  "layout": "tide_ripple_photos",
-  "transition": "tide_ripple_slip",
-  "bgm": "water 014 own track"
- },
- {
   "project": "Samples 001 sampel ajdi",
   "date": "2026-12-18",
   "hook": "kinetic_question",
@@ -48,5 +28,25 @@
   "layout": "full_frame_spot_lenses",
   "transition": "leopard_spot_bloom",
   "bgm": "F sharp minor 68 BPM pads harp"
+ },
+ {
+  "project": "017_Mohenjo-daro Indus Cities in Telugu",
+  "date": "2026-12-19",
+  "hook": "split_compare",
+  "palette": "night teal + terracotta + turquoise glaze",
+  "texture": "fired_brick",
+  "layout": "full_frame_brick_courses",
+  "transition": "brick_by_brick",
+  "bgm": "C raga drone 72 BPM sitar flute dulcimer"
+ },
+ {
+  "project": "018_Roman Concrete Self-Healing in Telugu",
+  "date": "2026-12-19",
+  "hook": "problem_first",
+  "palette": "pale lime plaster + charcoal + sea cobalt",
+  "texture": "cast_concrete",
+  "layout": "plaster_slab_labels",
+  "transition": "crack_parts_open",
+  "bgm": "E flat lydian 78 BPM 6/8 marimba clarinet cello"
  }
 ]

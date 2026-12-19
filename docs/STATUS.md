@@ -1,10 +1,17 @@
 # Status
 
-Updated 2026-12-18. Pipeline: transcript (Kaggle Whisper + align_mms) -> fact check -> scenes -> assets brief -> Kaggle stills + image QC
+Updated 2026-12-19. Pipeline: transcript (Kaggle Whisper + align_mms) -> fact check -> scenes -> assets brief -> Kaggle stills + image QC
 -> precheck / pacing / hook / layout QA -> render (HyperFrames, depth parallax) -> mix (own music, SFX, -14 LUFS) -> QA -> finals,
 metadata, sheet. Health Decode finals up to 31, Dark World up to 22. Per-project history: `docs/STATUS_ARCHIVE_2026-11.md`
 (read only the project you need, `grep -n`), `docs/CHANGELOG.md`, git log. Commands: `docs/COMMANDS.md`.
 
+
+## Dark World 017 + 018 (2026-12-19) - DONE
+- 017 Mohenjo-daro (why the Indus cities emptied): 16x9 384.7 s + 9x16 88.0 s. Kit `brickwell_kit` (ib_), 17 + 7 sequences, look max 9% alike. Track "Seven hundred wells".
+- 018 Roman concrete (self-healing lime lumps): 16x9 334.6 s + 9x16 75.2 s. Kit `limecrack_kit` (ql_), 20 + 7 sequences, look max 7% alike. Track "Quicklime".
+- One Kaggle batch of 90 stills for both, 7 redone after the contact sheets. Real photos PD / CC0 / CC BY, credits in the descriptions.
+- Shared: 018 reuses 017's `scripts/build.py`, `publish.py` and `thumbs.py` (`thumbs.py 017|018`).
+- Learned: canvas text needs a warm-up (`document.fonts.load(...)` then redraw) or the first frames use a fallback font. A hand-written project still needs a minimal `<fmt>/visual-assets.json`, else the run stops at assets. Rolling digit tiles set off "text off the frame" in the layout QA: look at the frames, then `work/layout_qa.ok`. Prompt "street with a covered drain" gives a modern road; "excavated ruins" works.
 
 ## Dark World 014 (2026-12-19) - DONE
 - 014 Perseverance / Cheyava Falls: finals 16x9 (341.5 s) + 9x16 (94.5 s) PASS, sheet row 17 VIDEO GENERATED, K + N got chapters and photo credits. Thumbnails are the user's own.

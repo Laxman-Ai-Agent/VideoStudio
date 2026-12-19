@@ -1,5 +1,6 @@
 # Changelog
 
+- 2026-12-19: Dark World 017 Mohenjo-daro and 018 Roman concrete: four finals, two new kits (`brickwell_kit` + 24 `ib_`, `limecrack_kit` + 27 `ql_` sequences), own music, thumbnails, publishing packages, sheet rows.
 - 2026-12-19: Dark World 014 Perseverance rover: both finals, new kit `spotrock_kit` + 24 `lr_` sequences, own music, publishing package, sheet row.
 - 2026-12-19: Dark World 011, 013, 014, 015, 016: user thumbnails (16:9 + 9:16), old ones in `<project>/assets/old_thumbnails`. `thumb.py`: full-size Gemini downloads (2688x1512, 1728x2304) with an exact mask; an untitled final takes the metadata title.
 - 2026-12-18: `docs/EDITING_RULES.md` sections 9-10 (user): motion physics, masked reveals, rack focus, content-adaptive maps / data / callouts, word-meaning sync, qa_preview.jpg contact sheet, end-screen / loop endings, output/chapters.txt; mapped to GSAP + align_mms, libx264 kept (no NVIDIA GPU).
