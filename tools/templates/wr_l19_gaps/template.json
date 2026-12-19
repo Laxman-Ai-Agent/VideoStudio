@@ -1,0 +1,13 @@
+{
+ "name": "wr_l19_gaps",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World 019; reuse only when the user asks",
+  "kit": "walkrope_kit"
+ },
+ "description": "only replicas; critics show no full alternative; the forests; nobody has proved it"
+}

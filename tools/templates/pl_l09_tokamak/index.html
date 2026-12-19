@@ -1,0 +1,14 @@
+<!doctype html>
+<!-- Dark World 020, pl_l09_tokamak: the tokamak: magnets round a ring, plasma never touches the wall -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="pl.js"></script><script src="pl2.js"></script><script src="pl3.js"></script>
+<script>
+const { glow, torus, view } = PR, END = PR.end, HOLD = 0, T = (x) => x;
+torus(T(0.000), T(4.100), 'ring', { wall: T(0.100), coils: T(0.500), spin: T(2.200) });
+glow('*Tokamak*', T(0.200), T(2.100), .5, .04, 9, 'c');
+glow('No *touching* the walls', T(2.300), T(4.100), .5, .04, 6.6, 'c');
+view('R11', T(4.100), END, 'heat', [50, 50, 1.02, 60, 50, 1.24]);
+glow('Round and *round*', T(4.300), END, .07, .12, 9);
+PR.charge(124.6, 346.46);
+PR.ignite();
+</script></body></html>

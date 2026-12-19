@@ -1,0 +1,13 @@
+{
+ "name": "wr_l17_fall",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World 019; reuse only when the user asks",
+  "kit": "walkrope_kit"
+ },
+ "description": "would it not fall? It does, and that is their clue: 51.6 % lie within 2 km of the quarry"
+}

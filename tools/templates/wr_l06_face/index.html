@@ -1,0 +1,27 @@
+<!doctype html>
+<!-- Dark World 019, wr_l06_face: the face: deep eyes, long nose, heavy brow; red hats from Puna Pau; 1979: the coral eyes -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="wr.js"></script><script src="wr2.js"></script><script src="wr3.js"></script>
+<script>
+const { say, shot, stone } = RN, END = RN.STOP, HOLD = 0, T = (x) => x;
+shot('R11', 0, .4, 'cut', [85, 50, 1.45, 85, 50, 1.45]);
+shot('L06', T(0.000), T(6.000), 'raise', [50, 45, 1.02, 50, 40, 1.16]);
+say('Ash-grey [faces]', T(0.200), T(2.000), .07, .13, 9);
+say('deep [eyes]', T(2.100), T(3.400), .07, .13, 9);
+say('a long [nose]', T(3.500), T(4.600), .07, .13, 9);
+say('a heavy [brow]', T(4.700), T(6.000), .07, .13, 9);
+shot('R23', T(6.000), T(8.900), 'haul', [60, 20, 1.02, 75, 10, 1.25]);
+say('And red [hats]', T(6.400), T(8.900), .07, .13, 10);
+shot('R13', T(8.900), T(10.500), 'dig', [50, 50, 1.04, 55, 55, 1.25]);
+say('[Puna Pau] quarry', T(9.300), T(10.500), .07, .13, 9);
+shot('R12', T(10.500), T(12.300), 'roll', [60, 50, 1.02, 65, 55, 1.22]);
+stone('1979', T(12.500), T(14.900), .07, .12, 22);
+shot('R08', T(12.300), T(14.900), 'step', [80, 20, 1.15, 88, 18, 1.4]);
+shot('R23', T(14.900), T(17.500), 'topple', [80, 40, 1.5, 85, 50, 2.1]);
+say('Their [eyes],|found', T(15.500), T(17.500), .07, .13, 10);
+shot('L07', T(17.500), END, 'raise', [50, 50, 1.04, 50, 50, 1.4]);
+say('White [coral]', T(17.700), T(19.000), .07, .13, 10);
+say('Dark stone [pupils]', T(19.200), END, .07, .13, 9);
+RN.trail(72.9, 334.95);
+RN.roll();
+</script></body></html>

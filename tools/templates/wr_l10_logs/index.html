@@ -1,0 +1,20 @@
+<!doctype html>
+<!-- Dark World 019, wr_l10_logs: chapter: moving them for kilometres; theory one: logs, 50-150 people; a sledge would need 1,500 -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="wr.js"></script><script src="wr2.js"></script><script src="wr3.js"></script>
+<script>
+const { crowd, rollers, say, shot, stone } = RN, END = RN.STOP, HOLD = 2.6, T = (x) => x;
+shot('L10', 0, .4, 'cut', [50, 75, 1.3, 50, 75, 1.3], 'd');
+shot('L17', 0, T(6.280), 'step', [40, 60, 1.04, 60, 55, 1.28], 'd');
+say('How did they|[move] them?', .5, T(5.080), .5, .2, 13, 'c');
+say('Theory [one]', T(6.080), T(7.580), .5, .05, 8, 'c');
+rollers(T(6.280), T(14.380), 'roll', { start: T(7.480), crew: T(11.680), people: 21 });
+say('[Roll] it on logs', T(7.680), T(11.580), .07, .13, 9);
+stone('50-150', T(11.780), T(14.380), .07, .1, 16, 'people');
+rollers(T(14.380), T(16.680), 'step', { sled: 1, start: T(14.680) });
+say('Or [drag] a sledge', T(14.680), T(16.680), .07, .13, 9);
+crowd(T(16.680), END, 'dig', [[T(16.780), 1500]]);
+stone('1,500', T(17.480), END, .07, .3, 20, 'people', 'l', 0);
+RN.trail(137.12, 334.95);
+RN.roll();
+</script></body></html>

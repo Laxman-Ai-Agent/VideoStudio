@@ -1,0 +1,16 @@
+<!doctype html>
+<!-- Dark World 019, wr_l11_sixty: 1999: Van Tilburg's team, a 9-tonne replica on logs, 60 people -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="wr.js"></script><script src="wr2.js"></script><script src="wr3.js"></script>
+<script>
+const { crowd, say, shot, stone } = RN, END = RN.STOP, HOLD = 0, T = (x) => x;
+shot('L13', T(0.000), T(3.700), 'raise', [50, 50, 1.04, 45, 55, 1.24]);
+stone('1999', T(0.300), T(2.300), .07, .12, 22);
+say("Van [Tilburg]'s team", T(2.400), T(3.700), .07, .13, 9);
+shot('L11', T(3.700), T(6.800), 'roll', [50, 50, 1.04, 55, 50, 1.22]);
+stone('9', T(3.900), T(6.800), .07, .12, 24, 'tonne copy');
+crowd(T(6.800), END, 'haul', [[T(6.800), 60]]);
+stone('60', T(7.000), END, .07, .66, 12, 'people');
+RN.trail(157.1, 334.95);
+RN.roll();
+</script></body></html>

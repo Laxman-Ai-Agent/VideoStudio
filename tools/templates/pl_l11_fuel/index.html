@@ -1,0 +1,16 @@
+<!doctype html>
+<!-- Dark World 020, pl_l11_fuel: a fifth of a milligram of fuel; over 100,000 shots; JET closes in December 2023 -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="pl.js"></script><script src="pl2.js"></script><script src="pl3.js"></script>
+<script>
+const { glow, meter, view } = PR, END = PR.end, HOLD = 0, T = (x) => x;
+view('R30', 0, .4, 'cut', [60, 50, 1.2, 60, 50, 1.2]);
+view('L14', T(0.000), T(3.800), 'squeeze', [50, 50, 1.04, 50, 50, 1.36]);
+meter(.2, T(1.000), T(3.800), .26, .37, 25, 'milligram of fuel', { fix: 1, run: .7 });
+view('R39', T(3.800), T(6.300), 'ring', [50, 40, 1.02, 50, 50, 1.16]);
+meter(100000, T(3.900), T(6.300), .26, .37, 27, '+ shots');
+view('L15', T(6.300), END, 'heat', [50, 50, 1.04, 60, 50, 1.2]);
+glow('December 2023:|*closed*', T(6.600), END, .07, .12, 8.6);
+PR.charge(148.9, 346.46);
+PR.ignite();
+</script></body></html>

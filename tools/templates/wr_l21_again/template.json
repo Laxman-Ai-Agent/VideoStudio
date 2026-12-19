@@ -1,0 +1,13 @@
+{
+ "name": "wr_l21_again",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World 019; reuse only when the user asks",
+  "kit": "walkrope_kit"
+ },
+ "description": "chapter: look again: hundreds dragging, or fifteen in rhythm; not strength but how weight swings"
+}

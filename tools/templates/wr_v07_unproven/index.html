@@ -1,0 +1,17 @@
+<!doctype html>
+<!-- Dark World 019, wr_v07_unproven: critics called the old test a stunt; only replicas; not proven -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="wr.js"></script><script src="wr2.js"></script><script src="wr3.js"></script>
+<script>
+const { say, shot, thud } = RN, END = RN.STOP, HOLD = 0, T = (x) => x;
+shot('S06', T(0.000), T(4.800), 'topple', [50, 45, 1.2, 50, 50, 1.04], 'd');
+say('Critics:', T(0.300), T(2.300), .5, .1, 13, 'c');
+say('just a [stunt]', T(2.400), T(4.800), .5, .1, 13, 'c');
+thud(T(2.700), 1);
+shot('S09', T(4.800), T(7.700), 'roll', [50, 50, 1.04, 50, 50, 1.2]);
+say('Only [copies]|were tested', T(5.200), T(7.700), .5, .1, 11, 'c');
+shot('S10', T(7.700), END, 'raise', [50, 60, 1.04, 50, 50, 1.16]);
+say('Still [not proven]', T(8.000), END, .5, .1, 11, 'c');
+RN.trail(64.1, 89.72);
+RN.roll();
+</script></body></html>

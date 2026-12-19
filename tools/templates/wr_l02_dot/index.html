@@ -1,0 +1,20 @@
+<!doctype html>
+<!-- Dark World 019, wr_l02_dot: a small Chilean island in the Pacific, 900+ moai, carved by the Rapa Nui -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="wr.js"></script><script src="wr2.js"></script><script src="wr3.js"></script>
+<script>
+const { say, shot, stone } = RN, END = RN.STOP, HOLD = 0, T = (x) => x;
+shot('L21', 0, .4, 'cut', [50, 40, 1.24, 50, 40, 1.24]);
+shot('R24', T(0.000), T(2.800), 'dig', [60, 40, 1.12, 50, 45, 1.5]);
+say('Alone in the [Pacific]', T(0.500), T(2.800), .07, .13, 9);
+shot('R10', T(2.800), T(5.300), 'haul', [40, 70, 1.04, 45, 75, 1.22]);
+stone('900', T(3.300), T(5.300), .07, .1, 22, '+ statues', 'l', 0);
+shot('R05', T(5.300), T(7.100), 'step', [60, 40, 1.03, 80, 35, 1.22]);
+say('[Moai]', T(5.500), T(7.100), .07, .13, 15);
+shot('L04', T(7.100), T(11.400), 'roll', [50, 50, 1.04, 60, 45, 1.26]);
+say('A giant head,|cut from [rock]', T(8.300), T(11.400), .07, .13, 8.6);
+shot('L28', T(11.400), END, 'raise', [50, 55, 1.04, 50, 45, 1.2]);
+say('The [Rapa Nui] people', T(11.800), END, .07, .13, 9);
+RN.trail(15.1, 334.95);
+RN.roll();
+</script></body></html>

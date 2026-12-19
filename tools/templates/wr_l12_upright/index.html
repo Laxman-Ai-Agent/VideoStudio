@@ -1,0 +1,19 @@
+<!doctype html>
+<!-- Dark World 019, wr_l12_upright: chapter: theory two, Lipo and Hunt: stand it up, two ropes, rock it side to side -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="wr.js"></script><script src="wr2.js"></script><script src="wr3.js"></script>
+<script>
+const { say, shot, walker } = RN, END = RN.STOP, HOLD = 3.0, T = (x) => x;
+shot('L11', 0, .4, 'cut', [55, 50, 1.22, 55, 50, 1.22]);
+shot('L27', 0, T(6.420), 'raise', [50, 55, 1.04, 50, 45, 1.26], 'd');
+say('Theory two:|they [walked]', .5, T(6.320), .5, .2, 13, 'c');
+shot('L25', T(6.420), T(10.120), 'haul', [50, 50, 1.04, 60, 50, 1.3]);
+say('Carl [Lipo]', T(6.620), T(8.120), .07, .13, 10);
+say('Terry [Hunt]', T(7.320), T(10.120), .07, .34, 10);
+walker(T(10.120), END, 'step', { l: 6, r: 6, back: 3, rope: T(11.220), start: T(12.620), x: .6 });
+say('Stand it [up]', T(10.320), T(11.220), .06, .13, 8.6);
+say('Tie the [ropes]', T(11.320), T(12.520), .06, .13, 8.6);
+say('Rock it|[side to side]', T(12.720), END, .06, .13, 8.6);
+RN.trail(165.48, 334.95);
+RN.roll();
+</script></body></html>

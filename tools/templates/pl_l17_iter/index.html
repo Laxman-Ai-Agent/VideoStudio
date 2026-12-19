@@ -1,0 +1,15 @@
+<!doctype html>
+<!-- Dark World 020, pl_l17_iter: the biggest project: ITER in France; India, China, Europe, Japan, Russia, South Korea, USA -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="pl.js"></script><script src="pl2.js"></script><script src="pl3.js"></script>
+<script>
+const { glow, partners, view } = PR, END = PR.end, HOLD = 0, T = (x) => x;
+view('R31', 0, .4, 'cut', [60, 50, 1.2, 60, 50, 1.2]);
+view('R15', T(0.000), T(2.900), 'ring', [50, 50, 1.02, 55, 50, 1.26]);
+glow('The *biggest* of all', T(0.400), T(2.900), .07, .12, 8.6);
+view('L22', T(2.900), T(5.000), 'heat', [50, 50, 1.04, 50, 50, 1.2]);
+glow('*ITER*, France', T(3.200), T(5.000), .07, .12, 10);
+partners(T(5.000), END, 'fuse', [T(5.200), T(6.000), T(6.500), T(7.100), T(7.600), T(8.100), T(9.000)]);
+PR.charge(224.5, 346.46);
+PR.ignite();
+</script></body></html>

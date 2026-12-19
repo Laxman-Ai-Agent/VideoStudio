@@ -1,0 +1,24 @@
+<!doctype html>
+<!-- Dark World 020, pl_l02_sun: the artificial sun; power cuts; a catch to be told later; the facts come from the US Department of Energy -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="pl.js"></script><script src="pl2.js"></script><script src="pl3.js"></script>
+<script>
+const { glow, src, view } = PR, END = PR.end, HOLD = 0, T = (x) => x;
+view('R28', 0, .4, 'cut', [55, 50, 1.2, 55, 50, 1.2]);
+view('L03', T(0.000), T(4.400), 'ring', [50, 50, 1.04, 50, 48, 1.3]);
+glow('The *artificial* sun', T(0.500), T(2.600), .07, .12, 8.4);
+glow('Nuclear *fusion*', T(2.700), T(4.400), .07, .12, 9);
+view('L04', T(4.400), T(6.400), 'heat', [40, 50, 1.04, 60, 50, 1.2]);
+glow('No more *power cuts*?', T(4.700), T(6.400), .07, .12, 8);
+view('L05', T(6.400), T(8.900), 'ring', [50, 50, 1.04, 50, 45, 1.24]);
+glow('Scientists *believe* it', T(6.800), T(8.900), .07, .12, 8);
+view('R03', T(8.900), T(12.000), 'squeeze', [40, 50, 1.02, 60, 50, 1.2]);
+glow('But there is|a *catch*', T(9.600), T(12.000), .07, .12, 10);
+view('R09', T(12.000), T(13.700), 'beams', [50, 50, 1.02, 55, 45, 1.16]);
+glow('Wait for the *end*', T(12.200), T(13.700), .07, .12, 8.4);
+view('R05', T(13.700), END, 'heat', [50, 50, 1.02, 40, 50, 1.22]);
+src('U.S. Department of Energy', T(14.200));
+glow('The *official* figures', T(14.400), END, .07, .12, 8);
+PR.charge(15.0, 346.46);
+PR.ignite();
+</script></body></html>

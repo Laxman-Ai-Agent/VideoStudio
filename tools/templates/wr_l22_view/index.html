@@ -1,0 +1,16 @@
+<!doctype html>
+<!-- Dark World 019, wr_l22_view: my view: the D base and the lean make me think they walked; and you? -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="wr.js"></script><script src="wr2.js"></script><script src="wr3.js"></script>
+<script>
+const { beads, foot, say, shot, versus } = RN, END = RN.STOP, HOLD = 0, T = (x) => x;
+foot(T(0.000), T(3.800), 'cut', { print: T(0.600), lean: T(1.900), step: T(2.600) });
+say('My [view]', T(0.200), T(1.700), .42, .1, 8);
+say('That base. That [lean].', T(1.900), T(3.800), .42, .1, 6.4);
+shot('L01', T(3.800), T(6.100), 'step', [50, 50, 1.04, 50, 50, 1.2]);
+say('I think they [walked]', T(4.200), T(6.100), .07, .13, 9.4);
+versus(T(6.100), END, 'raise', [T(7.300), T(9.600)]);
+beads(T(6.400), .5, .4);
+RN.trail(311.4, 334.95);
+RN.roll();
+</script></body></html>

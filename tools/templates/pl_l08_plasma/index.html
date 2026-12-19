@@ -1,0 +1,21 @@
+<!doctype html>
+<!-- Dark World 020, pl_l08_plasma: gas becomes a glowing cloud, plasma; strong magnets hold it in the air -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="pl.js"></script><script src="pl2.js"></script><script src="pl3.js"></script>
+<script>
+const { glow, view } = PR, END = PR.end, HOLD = 0, T = (x) => x;
+view('R40', 0, .4, 'cut', [50, 55, 1.2, 50, 55, 1.2]);
+view('R22', T(0.000), T(2.800), 'ring', [50, 50, 1.02, 40, 50, 1.2]);
+glow('A *clever* way', T(0.400), T(2.800), .07, .12, 9.4);
+view('R16', T(2.800), T(5.900), 'heat', [50, 50, 1.02, 50, 50, 1.24]);
+glow('Gas turns into|a *glowing* cloud', T(3.100), T(5.800), .07, .12, 8.4);
+view('R12', T(5.900), T(7.400), 'fuse', [50, 45, 1.02, 50, 50, 1.16]);
+glow('*Plasma*', T(6.000), T(7.400), .07, .12, 14);
+view('L10', T(7.400), T(11.700), 'ring', [50, 50, 1.04, 50, 50, 1.26]);
+glow('Strong *magnets*', T(7.700), T(9.700), .07, .12, 8.6);
+glow('It *floats*', T(9.800), T(11.700), .07, .12, 11);
+view('L11', T(11.700), END, 'squeeze', [40, 50, 1.04, 60, 50, 1.2]);
+glow('Like a *doughnut*', T(12.100), END, .07, .12, 9);
+PR.charge(109.7, 346.46);
+PR.ignite();
+</script></body></html>

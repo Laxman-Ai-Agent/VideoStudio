@@ -1,0 +1,13 @@
+{
+ "name": "wr_v07_unproven",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World 019; reuse only when the user asks",
+  "kit": "walkrope_kit"
+ },
+ "description": "critics called the old test a stunt; only replicas; not proven"
+}

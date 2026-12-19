@@ -1,0 +1,21 @@
+<!doctype html>
+<!-- Dark World 020, pl_l04_core: chapter: inside the Sun, 15 million degrees; hydrogen nuclei collide and become helium -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="pl.js"></script><script src="pl2.js"></script><script src="pl3.js"></script>
+<script>
+const { fusing, glow, jolt, meter, view } = PR, END = PR.end, HOLD = 2.8, T = (x) => x;
+view('L06', 0, .4, 'cut', [50, 45, 1.3, 50, 45, 1.3]);
+view('R37', 0, T(5.910), 'fuse', [50, 50, 1.02, 50, 50, 1.3], 'd');
+glow('Inside the *Sun*', .5, T(5.810), .5, .26, 13, 'c');
+view('R29', T(5.910), T(8.710), 'ring', [50, 50, 1.02, 50, 50, 1.4]);
+glow('At the *centre*', T(6.410), T(8.710), .07, .12, 8.6);
+view('L07', T(8.710), T(12.510), 'heat', [50, 50, 1.04, 60, 50, 1.3]);
+meter(15, T(8.810), T(12.510), .26, .37, 27, 'million °C');
+view('R25', T(12.510), T(13.910), 'squeeze', [50, 50, 1.02, 50, 45, 1.14]);
+glow('*Hydrogen*...', T(12.610), T(13.910), .07, .12, 9);
+fusing(T(13.910), END, 'ring', { meet: T(15.510), name: T(16.910) });
+jolt(T(15.510), 1);
+glow('A lot of *energy*', T(18.510), END, .5, .06, 6.6, 'c');
+PR.charge(42.29, 346.46);
+PR.ignite();
+</script></body></html>

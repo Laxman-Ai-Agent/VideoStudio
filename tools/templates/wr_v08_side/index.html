@@ -1,0 +1,17 @@
+<!doctype html>
+<!-- Dark World 019, wr_v08_side: rhythm instead of strength; walked or rolled; the topknot says Subscribe -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="wr.js"></script><script src="wr2.js"></script><script src="wr3.js"></script>
+<script>
+const { say, shot, topknot, versus, walker } = RN, END = RN.STOP, HOLD = 0, T = (x) => x;
+walker(T(0.000), T(4.200), 'step', { l: 4, r: 4, back: 3, start: T(0.000) });
+say('Not [strength].', T(0.400), T(1.700), .5, .1, 12, 'c');
+say('[Rhythm].', T(1.900), T(4.200), .5, .1, 16, 'c');
+versus(T(4.200), T(9.100), 'haul', [T(4.600), T(7.200)]);
+shot('R26', T(9.100), T(10.600), 'topple', [50, 30, 1.02, 50, 30, 1.14]);
+say('Tell me [below]', T(9.200), T(10.600), .5, .1, 12, 'c');
+shot('S10', T(10.600), END, 'dig', [50, 60, 1.04, 50, 50, 1.2], 'd');
+topknot(T(10.700));
+RN.trail(73.9, 89.72);
+RN.roll();
+</script></body></html>

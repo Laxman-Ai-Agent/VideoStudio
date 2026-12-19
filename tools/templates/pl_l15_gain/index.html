@@ -1,0 +1,18 @@
+<!doctype html>
+<!-- Dark World 020, pl_l15_gain: 2.05 MJ in, 3.15 MJ out, about one and a half times; February 2024: 5.2 MJ -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="pl.js"></script><script src="pl2.js"></script><script src="pl3.js"></script>
+<script>
+const { glow, jars, jolt, meter, view } = PR, END = PR.end, HOLD = 0, T = (x) => x;
+jars(T(0.000), T(11.700), 'ring', [['Lasers in', 2.05, 'MJ', T(1.800), '255,179,107'], ['Energy out', 3.15, 'MJ', T(5.600), '255,77,157']], 4.2);
+glow('That *day*', T(0.200), T(3.100), .05, .05, 6.6);
+glow('What came *out*?', T(4.200), T(7.400), .05, .05, 6.6);
+glow('1.5 *times* more', T(8.200), T(11.700), .05, .05, 7.4);
+jolt(T(6.200), 1);
+view('R01', T(11.700), T(14.200), 'beams', [50, 50, 1.02, 60, 50, 1.2]);
+glow('February *2024*', T(12.000), T(14.200), .07, .12, 9);
+view('R02', T(14.200), END, 'fuse', [50, 50, 1.2, 50, 50, 1.02]);
+meter(5.2, T(14.300), END, .26, .37, 27, 'megajoules', { fix: 1, from: 3.15, run: .9 });
+PR.charge(186.8, 346.46);
+PR.ignite();
+</script></body></html>

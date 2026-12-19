@@ -1,0 +1,13 @@
+{
+ "name": "pl_l02_sun",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World 020; reuse only when the user asks",
+  "kit": "plasmaring_kit"
+ },
+ "description": "the artificial sun; power cuts; a catch to be told later; the facts come from the US Department of Energy"
+}

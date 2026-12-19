@@ -1,0 +1,13 @@
+{
+ "name": "wr_l14_hour",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World 019; reuse only when the user asks",
+  "kit": "walkrope_kit"
+ },
+ "description": "2012: 18 people, 3 ropes, a 4.4-tonne replica, 100 m in under an hour"
+}

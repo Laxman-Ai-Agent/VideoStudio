@@ -1,0 +1,18 @@
+<!doctype html>
+<!-- Dark World 019, wr_v05_fifteen: 2025: the journal paper; long ropes and at least 15 people -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="wr.js"></script><script src="wr2.js"></script><script src="wr3.js"></script>
+<script>
+const { crowd, field, origin, say, shot, stone } = RN, END = RN.STOP, HOLD = 0, T = (x) => x;
+field(T(0.000), T(5.600), 'dig', { road: T(2.400) });
+stone('2025', T(0.300), T(4.200), .5, .07, 26, '962 statues studied', 'c');
+origin('Journal of Archaeological Science', T(1.400));
+say('One step [further]', T(4.300), T(5.600), .5, .1, 9.6, 'c');
+shot('S07', T(5.600), T(6.900), 'haul', [50, 50, 1.04, 50, 50, 1.16]);
+say('Longer [ropes]', T(5.700), T(6.900), .5, .1, 12, 'c');
+crowd(T(6.900), END, 'step', [[T(6.900), 15]]);
+stone('15', T(7.300), END, .5, .07, 20, '', 'c');
+say('people are [enough]', T(8.500), END, .5, .21, 8, 'c');
+RN.trail(46.2, 89.72);
+RN.roll();
+</script></body></html>

@@ -1,0 +1,13 @@
+{
+ "name": "wr_l04_size",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World 019; reuse only when the user asks",
+  "kit": "walkrope_kit"
+ },
+ "description": "chapter: how big; 1250 to 1500 CE; 4 m and 12.5 tonnes, a full lorry"
+}

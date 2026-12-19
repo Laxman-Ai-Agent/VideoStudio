@@ -1,0 +1,13 @@
+{
+ "name": "pl_l16_twist",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World 020; reuse only when the user asks",
+  "kit": "plasmaring_kit"
+ },
+ "description": "chapter: the catch; the lasers took far more current from the grid than they delivered"
+}

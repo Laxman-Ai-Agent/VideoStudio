@@ -1,0 +1,19 @@
+<!doctype html>
+<!-- Dark World 020, pl_l24_which: which road wins first: pellets or the ring; the fused atoms say Subscribe, the bell rings -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="pl.js"></script><script src="pl2.js"></script><script src="pl3.js"></script>
+<script>
+const { glow, ignition, roads, view } = PR, END = PR.end, HOLD = 0, T = (x) => x;
+view('L30', 0, .4, 'cut', [50, 45, 1.16, 50, 45, 1.16]);
+view('R36', T(0.000), T(1.400), 'beams', [50, 40, 1.02, 50, 50, 1.14]);
+glow('What do *you*|think?', T(0.100), T(1.400), .07, .12, 10);
+roads(T(1.400), T(5.500), 'ring', [T(1.600), T(3.400)], ['PELLETS', 'TOKAMAK']);
+glow('Who wins *first*?', T(1.700), T(5.500), .5, .02, 7, 'c');
+view('R32', T(5.500), T(7.700), 'squeeze', [50, 50, 1.02, 55, 50, 1.2]);
+glow('I read *every* one', T(5.800), T(7.700), .07, .12, 8.6);
+view('L08', T(7.700), END, 'fuse', [50, 50, 1.04, 50, 45, 1.3], 'd');
+ignition(T(8.000));
+glow('Thanks for *watching*', T(11.200), END, .5, .6, 6, 'c');
+PR.charge(330.0, 346.46);
+PR.ignite();
+</script></body></html>

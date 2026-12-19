@@ -1,0 +1,18 @@
+<!doctype html>
+<!-- Dark World 020, pl_l03_three: three questions, three steps -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="pl.js"></script><script src="pl2.js"></script><script src="pl3.js"></script>
+<script>
+const { glow, view } = PR, END = PR.end, HOLD = 0, T = (x) => x;
+view('R05', 0, .4, 'cut', [40, 50, 1.22, 40, 50, 1.22]);
+view('R26', T(0.000), T(2.000), 'fuse', [50, 50, 1.02, 50, 50, 1.16]);
+glow('1. What does|the Sun *do*?', T(0.200), T(2.000), .07, .12, 8.6);
+view('R08', T(2.000), T(4.300), 'ring', [50, 50, 1.02, 55, 55, 1.2]);
+glow('2. Why so *hard*|on Earth?', T(2.200), T(4.300), .07, .12, 8.6);
+view('L05', T(4.300), T(6.700), 'heat', [60, 45, 1.3, 50, 50, 1.06]);
+glow('3. *When* does it|reach home?', T(4.500), T(6.700), .07, .12, 8.6);
+view('L06', T(6.700), END, 'squeeze', [50, 60, 1.04, 50, 45, 1.3]);
+glow('Step by *step*', T(7.000), END, .07, .12, 9);
+PR.charge(33.4, 346.46);
+PR.ignite();
+</script></body></html>

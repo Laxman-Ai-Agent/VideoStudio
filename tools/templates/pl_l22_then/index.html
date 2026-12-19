@@ -1,0 +1,23 @@
+<!doctype html>
+<!-- Dark World 020, pl_l22_then: chapter: put together: once only in books; now the pellet gives more; seconds became 18 minutes -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="pl.js"></script><script src="pl2.js"></script><script src="pl3.js"></script>
+<script>
+const { charges, glow, meter, view } = PR, END = PR.end, HOLD = 2.8, T = (x) => x;
+view('L03', 0, T(5.510), 'fuse', [50, 50, 1.3, 50, 50, 1.04], 'd');
+glow('The *whole* story', .5, T(5.410), .5, .24, 12, 'c');
+view('L27', T(5.510), T(9.010), 'ring', [50, 50, 1.04, 55, 50, 1.2]);
+glow('Once, only|in *books*', T(5.910), T(9.010), .07, .12, 9.4);
+view('L19', T(9.010), T(13.010), 'squeeze', [50, 50, 1.04, 50, 50, 1.3]);
+glow('Now a pellet|gave *more*', T(10.010), T(13.010), .07, .12, 9);
+view('R42', T(13.010), T(15.210), 'heat', [50, 50, 1.02, 50, 55, 1.14]);
+glow('Once, a few *seconds*', T(13.210), T(15.210), .07, .12, 8);
+view('L10', T(15.210), T(17.710), 'fuse', [50, 50, 1.2, 50, 50, 1.04]);
+meter(18, T(15.510), T(17.710), .26, .37, 26, 'minutes now');
+view('L28', T(17.710), END, 'ring', [50, 60, 1.04, 50, 45, 1.3]);
+glow('Brick by *brick*', T(17.910), T(19.810), .07, .12, 9);
+glow('a house like|the *Sun*', T(19.910), END, .07, .12, 9);
+charges(T(18.110));
+PR.charge(293.69, 346.46);
+PR.ignite();
+</script></body></html>

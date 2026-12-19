@@ -1,0 +1,21 @@
+<!doctype html>
+<!-- Dark World 019, wr_l18_stunt: chapter: not everyone agrees; Van Tilburg of UCLA called the 2012 test a stunt -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="wr.js"></script><script src="wr2.js"></script><script src="wr3.js"></script>
+<script>
+const { say, shot, thud, walker } = RN, END = RN.STOP, HOLD = 2.8, T = (x) => x;
+shot('R17', 0, .4, 'cut', [70, 60, 1.25, 70, 60, 1.25]);
+shot('R09', 0, T(5.300), 'haul', [60, 40, 1.04, 45, 40, 1.22], 'd');
+say('Not everyone|[agrees]', .5, T(5.200), .5, .2, 14, 'c');
+walker(T(5.300), T(8.600), 'step', { l: 6, r: 6, back: 3, start: T(5.400), x: .6 });
+say('Now the [leading]|answer', T(6.000), T(8.600), .06, .13, 8);
+shot('L21', T(8.600), T(13.400), 'raise', [50, 45, 1.04, 50, 40, 1.24]);
+say('[Van Tilburg], UCLA', T(9.800), T(11.400), .07, .13, 8.6);
+say('On the [2012] test:', T(11.500), T(13.400), .07, .13, 8.6);
+shot('L15', T(13.400), END, 'topple', [50, 50, 1.2, 50, 55, 1.05], 'd');
+say('Not an experiment', T(13.500), T(14.800), .5, .26, 10, 'c');
+say('Just a [stunt]', T(14.900), END, .5, .24, 16, 'c');
+thud(T(15.200), 1);
+RN.trail(243.8, 334.95);
+RN.roll();
+</script></body></html>

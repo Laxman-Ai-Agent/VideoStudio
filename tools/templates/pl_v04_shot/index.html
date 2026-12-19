@@ -1,0 +1,18 @@
+<!doctype html>
+<!-- Dark World 020, pl_v04_shot: 2022: NIF in California, 192 lasers hit the pellet; 2 in, over 3 out -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="pl.js"></script><script src="pl2.js"></script><script src="pl3.js"></script>
+<script>
+const { capsule, glow, jars, jolt, view } = PR, END = PR.end, HOLD = 0, T = (x) => x;
+view('R36', T(0.000), T(1.600), 'ring', [50, 40, 1.02, 50, 50, 1.14]);
+glow('*2022*', T(0.100), T(1.600), .5, .1, 20, 'c');
+view('S04', T(1.600), T(3.600), 'beams', [50, 50, 1.04, 50, 50, 1.2]);
+glow('*NIF*, California', T(1.800), T(3.600), .5, .1, 10.5, 'c');
+capsule(T(3.600), T(6.600), 'beams', { can: T(3.600), cold: T(3.600), fire: T(4.000), crush: T(4.900), flash: T(5.800) });
+glow('*192* lasers', T(3.700), T(6.600), .5, .07, 13, 'c');
+jolt(T(5.800), 1.4);
+jars(T(6.600), END, 'fuse', [['In', 2.05, 'MJ', T(8.400), '255,179,107'], ['Out', 3.15, 'MJ', T(9.700), '255,77,157']], 4);
+glow('More came *out*', T(9.800), END, .5, .06, 10, 'c');
+PR.charge(28.4, 68.31);
+PR.ignite();
+</script></body></html>

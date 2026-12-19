@@ -1,0 +1,16 @@
+<!doctype html>
+<!-- Dark World 020, pl_l12_east: EAST in Hefei, China, January 2025: plasma for 1,066 seconds, nearly 18 minutes -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="pl.js"></script><script src="pl2.js"></script><script src="pl3.js"></script>
+<script>
+const { glow, view, watch } = PR, END = PR.end, HOLD = 0, T = (x) => x;
+view('L15', 0, .4, 'cut', [60, 50, 1.2, 60, 50, 1.2]);
+view('L16', T(0.000), T(3.200), 'ring', [50, 50, 1.04, 55, 50, 1.2]);
+glow('*EAST*|Hefei, China', T(0.400), T(3.200), .07, .12, 9);
+watch(T(3.200), T(8.400), 'heat', T(4.400), 1.8, 1066, 'seconds', 3);
+glow('January *2025*', T(3.400), T(4.800), .05, .06, 6.6);
+view('L13', T(8.400), END, 'fuse', [50, 45, 1.04, 50, 50, 1.2]);
+glow('Almost *18 minutes*', T(8.600), END, .07, .12, 8.6);
+PR.charge(157.2, 346.46);
+PR.ignite();
+</script></body></html>

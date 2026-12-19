@@ -1,0 +1,25 @@
+<!doctype html>
+<!-- Dark World 019, wr_l17_fall: would it not fall? It does, and that is their clue: 51.6 % lie within 2 km of the quarry -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="wr.js"></script><script src="wr2.js"></script><script src="wr3.js"></script>
+<script>
+const { field, island, say, shot, stone, thud, walker } = RN, END = RN.STOP, HOLD = 0, T = (x) => x;
+shot('R05', T(0.000), T(1.700), 'topple', [80, 40, 1.1, 70, 35, 1.3]);
+say('One [doubt]', T(0.300), T(1.700), .07, .13, 11);
+walker(T(1.700), T(5.800), 'step', { l: 5, r: 5, start: T(1.700), fall: T(4.900), x: .56, pace: 1.5 });
+say("Won't it [fall]?", T(2.200), T(4.500), .06, .13, 10);
+thud(T(5.600), 1.4);
+say('Yes. It [does]', T(4.800), T(6.000), .06, .13, 10);
+shot('L19', T(6.000), T(8.700), 'raise', [50, 50, 1.04, 55, 60, 1.26]);
+say('And that is|a [clue]', T(6.500), T(8.700), .07, .13, 10);
+field(T(8.700), T(11.900), 'dig', { down: T(9.700) });
+stone('51.6%', T(10.300), T(11.900), .05, .04, 16, 'of them');
+island(T(11.900), T(16.100), 'haul', { zoom: T(12.000), near: T(13.000) });
+say('within [2 km]|of the quarry', T(13.400), T(16.100), .05, .13, 8);
+shot('L20', T(16.100), T(18.400), 'topple', [50, 40, 1.04, 50, 60, 1.25]);
+say('Fell on|the [way]?', T(16.600), T(18.400), .07, .13, 10);
+shot('R17', T(18.400), END, 'step', [60, 60, 1.04, 70, 60, 1.25]);
+say('So they [think]', T(18.600), END, .07, .13, 10);
+RN.trail(223.4, 334.95);
+RN.roll();
+</script></body></html>

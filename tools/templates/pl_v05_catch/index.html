@@ -1,0 +1,17 @@
+<!doctype html>
+<!-- Dark World 020, pl_v05_catch: so is the shortage over? No; the grid gave the lasers far more -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="pl.js"></script><script src="pl2.js"></script><script src="pl3.js"></script>
+<script>
+const { glow, gridload, jolt, view } = PR, END = PR.end, HOLD = 0, T = (x) => x;
+view('S07', T(0.000), T(2.100), 'heat', [50, 50, 1.04, 50, 45, 1.2]);
+glow('No more|*power cuts*?', T(0.200), T(2.100), .5, .08, 12, 'c');
+view('S06', T(2.100), T(2.900), 'cut', [50, 50, 1.04, 50, 50, 1.1]);
+glow('*No.*', T(2.150), T(2.900), .5, .1, 26, 'c');
+jolt(T(2.200), 1.4);
+gridload(T(2.900), END, 'heat', { grid: T(3.100), pellet: T(2.900) });
+glow('The lasers took', T(3.100), T(5.200), .5, .06, 10, 'c');
+glow('*far more* power', T(5.300), END, .5, .06, 11, 'c');
+PR.charge(39.6, 68.31);
+PR.ignite();
+</script></body></html>

@@ -1,0 +1,19 @@
+<!doctype html>
+<!-- Dark World 020, pl_l14_shot: the pellet at -250 C in a small can; 192 beams; it is crushed and fusion starts -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="pl.js"></script><script src="pl2.js"></script><script src="pl3.js"></script>
+<script>
+const { capsule, glow, jolt, meter, view } = PR, END = PR.end, HOLD = 0, T = (x) => x;
+view('R10', 0, .4, 'cut', [60, 50, 1.16, 60, 50, 1.16]);
+view('L17', T(0.000), T(2.300), 'heat', [50, 50, 1.04, 50, 50, 1.24]);
+meter(-250, T(0.100), T(2.300), .26, .37, 25, '°C cold', { run: .9 });
+view('R27', T(2.300), T(4.800), 'ring', [50, 50, 1.02, 50, 50, 1.24]);
+glow('In a tiny *can*', T(3.200), T(4.800), .07, .12, 9);
+capsule(T(4.800), T(10.400), 'beams', { can: T(4.800), cold: T(4.800), fire: T(5.600), crush: T(7.600), flash: T(9.200) });
+jolt(T(9.200), 1.4);
+glow('*192* beams', T(4.900), T(7.500), .06, .07, 7);
+glow('*Crushed* inward', T(7.700), T(9.100), .06, .07, 7);
+glow('*Fusion*', T(9.300), T(10.400), .06, .07, 9);
+PR.charge(176.4, 346.46);
+PR.ignite();
+</script></body></html>

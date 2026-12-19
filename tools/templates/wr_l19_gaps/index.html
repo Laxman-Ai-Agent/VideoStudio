@@ -1,0 +1,20 @@
+<!doctype html>
+<!-- Dark World 019, wr_l19_gaps: only replicas; critics show no full alternative; the forests; nobody has proved it -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="wr.js"></script><script src="wr2.js"></script><script src="wr3.js"></script>
+<script>
+const { say, shot } = RN, END = RN.STOP, HOLD = 0, T = (x) => x;
+shot('L15', 0, .4, 'cut', [50, 55, 1.05, 50, 55, 1.05], 'd');
+shot('L13', T(0.000), T(2.900), 'roll', [50, 50, 1.04, 55, 50, 1.22]);
+say('All tests used|[copies]', T(0.800), T(2.900), .07, .13, 9);
+shot('R28', T(2.900), T(6.600), 'step', [50, 22, 1.02, 50, 12, 1.1]);
+say('But no better|answer [either]', T(3.800), T(6.600), .07, .13, 8.6);
+shot('L22', T(6.600), T(12.500), 'haul', [50, 50, 1.04, 60, 55, 1.26]);
+say('The lost [forests]', T(7.200), T(8.800), .07, .13, 9.4);
+say('Part of it? Still|[argued] over', T(9.000), T(12.500), .07, .13, 8.6);
+shot('L26', T(12.500), END, 'raise', [50, 60, 1.04, 50, 50, 1.2]);
+say('How they moved:', T(13.300), T(15.600), .07, .13, 9);
+say('[not proven]', T(15.700), END, .07, .13, 14);
+RN.trail(260.6, 334.95);
+RN.roll();
+</script></body></html>

@@ -1,0 +1,15 @@
+<!doctype html>
+<!-- Dark World 020, pl_l07_hot: 100 to 200 million degrees; about ten times the Sun's centre -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="pl.js"></script><script src="pl2.js"></script><script src="pl3.js"></script>
+<script>
+const { glow, heat2, view } = PR, END = PR.end, HOLD = 0, T = (x) => x;
+heat2(T(0.000), T(7.700), 'ring', [['Sun centre', '15', 'million °C', .1, T(0.400)], ['Fusion lab', '100-200', 'million °C', .96, T(1.500)]]);
+glow('About *10 times* hotter', T(4.500), T(7.700), .5, .04, 6.4, 'c');
+view('L09', T(7.700), T(11.000), 'heat', [50, 50, 1.04, 50, 55, 1.24]);
+glow('Which *pot*|can hold it?', T(8.200), T(11.000), .07, .12, 9.4);
+view('R40', T(11.000), END, 'squeeze', [50, 40, 1.02, 50, 55, 1.2]);
+glow('Any metal *melts*', T(11.300), END, .07, .12, 9);
+PR.charge(95.6, 346.46);
+PR.ignite();
+</script></body></html>

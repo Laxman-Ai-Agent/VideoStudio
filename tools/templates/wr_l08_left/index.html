@@ -1,0 +1,20 @@
+<!doctype html>
+<!-- Dark World 019, wr_l08_left: half are still there; hard rock stopped the carvers; the 21 m, 270 t giant -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="wr.js"></script><script src="wr2.js"></script><script src="wr3.js"></script>
+<script>
+const { say, scale, shot, stone } = RN, END = RN.STOP, HOLD = 0, T = (x) => x;
+shot('R02', 0, .4, 'cut', [60, 75, 1.4, 60, 75, 1.4]);
+shot('R01', T(0.000), T(2.200), 'step', [60, 50, 1.03, 70, 50, 1.22]);
+say('Half [never] left', T(0.200), T(2.200), .07, .13, 10);
+shot('L08', T(2.200), T(4.100), 'dig', [60, 45, 1.3, 70, 50, 1.6]);
+say('Hard rock|in the [way]', T(2.400), T(4.100), .07, .13, 9);
+shot('R04', T(4.100), T(5.900), 'topple', [50, 50, 1.02, 55, 50, 1.2]);
+say('Left [unfinished]', T(4.300), T(5.900), .07, .13, 9.4);
+shot('L09', T(5.900), T(8.000), 'raise', [50, 50, 1.04, 55, 55, 1.24]);
+stone('21', T(6.400), T(8.000), .07, .12, 22, '+ metres');
+scale(T(8.000), END, 'step', [['man', 1.7, 'you', T(8.100)], ['moai', 4, 'average', T(8.200)], ['cap', 10, 'Paro', T(8.400)], ['moai', 21.6, 'unfinished', T(8.700)]], 23.5);
+stone('270', T(9.400), END, .05, .1, 17, 'tonnes');
+RN.trail(111.4, 334.95);
+RN.roll();
+</script></body></html>

@@ -1,0 +1,24 @@
+<!doctype html>
+<!-- Dark World 020, pl_l16_twist: chapter: the catch; the lasers took far more current from the grid than they delivered -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="pl.js"></script><script src="pl2.js"></script><script src="pl3.js"></script>
+<script>
+const { glow, gridload, jolt, meter, view } = PR, END = PR.end, HOLD = 3.0, T = (x) => x;
+view('R02', 0, .4, 'cut', [50, 50, 1.02, 50, 50, 1.02]);
+view('L20', 0, T(6.030), 'heat', [50, 50, 1.04, 50, 50, 1.3], 'd');
+glow('The *catch*', .5, T(5.930), .5, .24, 15, 'c');
+view('R03', T(6.030), T(9.130), 'ring', [60, 50, 1.2, 40, 50, 1.02]);
+glow('*Remember* this?', T(6.330), T(9.130), .07, .12, 9.4);
+view('L18', T(9.130), T(11.530), 'beams', [50, 50, 1.04, 50, 50, 1.3]);
+meter(2, T(9.230), T(11.530), .26, .37, 26, 'MJ on the pellet');
+gridload(T(11.530), T(16.230), 'heat', { grid: T(11.930), pellet: T(11.530) });
+glow('But from the *grid*...', T(11.830), T(14.130), .05, .05, 6.8);
+glow('*Many times* more', T(14.330), T(16.230), .05, .05, 8);
+jolt(T(14.330), 1.2);
+view('L01', T(16.230), T(19.230), 'squeeze', [50, 50, 1.3, 50, 50, 1.06]);
+glow('A win only|at the *pellet*', T(16.530), T(19.230), .07, .12, 9);
+view('R31', T(19.230), END, 'heat', [50, 50, 1.02, 60, 50, 1.2]);
+glow('Not for the *plant*', T(19.530), END, .07, .12, 8.6);
+PR.charge(203.27, 346.46);
+PR.ignite();
+</script></body></html>

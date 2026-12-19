@@ -1,0 +1,18 @@
+<!doctype html>
+<!-- Dark World 019, wr_v04_test: 2012: 18 people, 3 ropes, 4 tonnes, 100 m in under an hour -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="wr.js"></script><script src="wr2.js"></script><script src="wr3.js"></script>
+<script>
+const { shot, stone, walker } = RN, END = RN.STOP, HOLD = 0, T = (x) => x;
+shot('S05', 0, .4, 'cut', [50, 50, 1.24, 50, 50, 1.24]);
+shot('S06', T(0.000), T(2.400), 'haul', [50, 50, 1.04, 50, 45, 1.2]);
+stone('2012', T(1.200), T(2.400), .5, .1, 30, '', 'c');
+walker(T(2.400), T(6.700), 'step', { l: 5, r: 5, back: 4, start: T(2.500), pace: 1.3 });
+stone('18', T(2.600), T(3.900), .5, .08, 28, 'people', 'c');
+stone('3', T(4.000), T(5.100), .5, .08, 28, 'ropes', 'c');
+stone('4', T(5.200), T(6.700), .5, .08, 28, 'tonnes', 'c');
+shot('S04', T(6.700), END, 'raise', [50, 70, 1.3, 50, 50, 1.04]);
+stone('100 m', T(7.500), END, .5, .08, 24, 'in under an hour', 'c');
+RN.trail(36.8, 89.72);
+RN.roll();
+</script></body></html>

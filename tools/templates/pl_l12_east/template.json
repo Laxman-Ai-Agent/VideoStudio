@@ -1,0 +1,13 @@
+{
+ "name": "pl_l12_east",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World 020; reuse only when the user asks",
+  "kit": "plasmaring_kit"
+ },
+ "description": "EAST in Hefei, China, January 2025: plasma for 1,066 seconds, nearly 18 minutes"
+}

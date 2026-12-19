@@ -1,0 +1,19 @@
+<!doctype html>
+<!-- Dark World 020, pl_v06_steps: many more steps, says the US Department of Energy; a win at the pellet, not at the plant -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="pl.js"></script><script src="pl2.js"></script><script src="pl3.js"></script>
+<script>
+const { glow, nought, src, view } = PR, END = PR.end, HOLD = 0, T = (x) => x;
+view('S08', T(0.000), T(2.900), 'ring', [50, 60, 1.04, 50, 45, 1.3]);
+glow('Many *steps*|to go', T(1.400), T(2.900), .5, .08, 12, 'c');
+glow('To your *home*?', T(0.100), T(1.400), .5, .1, 11, 'c');
+view('R07', T(2.900), T(5.500), 'beams', [50, 50, 1.02, 55, 50, 1.16]);
+src('U.S. Department of Energy', T(3.000));
+glow('They say it *too*', T(3.200), T(5.500), .5, .1, 10.5, 'c');
+view('S01', T(5.500), T(7.800), 'squeeze', [50, 45, 1.04, 50, 50, 1.3]);
+glow('Won at the|*pellet*', T(5.700), T(7.800), .5, .08, 13, 'c');
+nought(T(7.800), END, 'heat', T(8.800));
+glow('Not at the *plant*', T(8.100), END, .5, .08, 10, 'c');
+PR.charge(47.1, 68.31);
+PR.ignite();
+</script></body></html>

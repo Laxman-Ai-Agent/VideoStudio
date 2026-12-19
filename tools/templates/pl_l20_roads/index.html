@@ -1,0 +1,23 @@
+<!doctype html>
+<!-- Dark World 020, pl_l20_roads: chapter: two roads: lasers on pellets, or magnets holding a steady ring -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="pl.js"></script><script src="pl2.js"></script><script src="pl3.js"></script>
+<script>
+const { capsule, glow, roads, torus, view } = PR, END = PR.end, HOLD = 2.6, T = (x) => x;
+roads(0, T(5.150), 'ring', [.9, 1.7], ['', '']);
+glow('Two *roads*', .4, T(5.050), .5, .02, 8.6, 'c');
+view('R09', T(5.150), T(7.950), 'beams', [40, 50, 1.02, 60, 50, 1.2]);
+glow('Road 1: *lasers*', T(5.450), T(7.950), .07, .12, 9);
+capsule(T(7.950), T(10.950), 'squeeze', { can: T(7.950), cold: T(7.950), fire: T(8.150), crush: T(9.050), flash: T(9.950) });
+glow('*Pellet* after pellet', T(8.150), T(10.950), .06, .07, 7);
+view('R17', T(10.950), T(12.750), 'ring', [50, 50, 1.02, 50, 50, 1.16]);
+glow('Road 2: *magnets*', T(11.350), T(12.750), .07, .12, 9);
+view('R22', T(12.750), T(14.550), 'heat', [50, 50, 1.2, 50, 50, 1.02]);
+glow('ITER, JET, *EAST*', T(12.850), T(14.550), .07, .12, 8.6);
+torus(T(14.550), T(17.050), 'fuse', { wall: T(14.550) - 1, coils: T(14.550) - 1, spin: T(14.550) });
+glow('Hold it *steady*', T(14.750), T(17.050), .5, .04, 7.4, 'c');
+view('R33', T(17.050), END, 'ring', [50, 50, 1.02, 55, 50, 1.2]);
+glow('The road to|a *power plant*?', T(17.250), END, .07, .12, 8.6);
+PR.charge(260.45, 346.46);
+PR.ignite();
+</script></body></html>

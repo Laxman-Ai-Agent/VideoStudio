@@ -1,0 +1,13 @@
+{
+ "name": "wr_l06_face",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World 019; reuse only when the user asks",
+  "kit": "walkrope_kit"
+ },
+ "description": "the face: deep eyes, long nose, heavy brow; red hats from Puna Pau; 1979: the coral eyes"
+}

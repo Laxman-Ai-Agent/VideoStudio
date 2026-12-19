@@ -1,0 +1,21 @@
+<!doctype html>
+<!-- Dark World 019, wr_l03_questions: the 2025 paper brings the old question back; three questions; the answer is in the soil -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="wr.js"></script><script src="wr2.js"></script><script src="wr3.js"></script>
+<script>
+const { origin, say, shot, walker } = RN, END = RN.STOP, HOLD = 0, T = (x) => x;
+shot('L28', 0, .4, 'cut', [50, 45, 1.2, 50, 45, 1.2]);
+shot('R03', T(0.000), T(4.700), 'topple', [30, 40, 1.04, 20, 35, 1.22]);
+origin('Journal of Archaeological Science, 2025', T(0.400));
+say('An old question,|[again]', T(2.100), T(4.700), .52, .13, 8.4);
+shot('L02', T(4.700), T(7.900), 'step', [40, 55, 1.04, 60, 50, 1.2]);
+say('1. No machines.|[How]?', T(5.200), T(7.900), .07, .13, 9);
+walker(T(7.900), T(9.700), 'haul', { l: 5, r: 5, x: .6, start: T(7.900) });
+say('2. Did they|[walk]?', T(8.100), T(9.700), .07, .13, 9);
+shot('L16', T(9.700), T(11.300), 'raise', [50, 50, 1.04, 50, 45, 1.2]);
+say('3. How strong|is the [proof]?', T(9.800), T(11.300), .07, .13, 8.6);
+shot('L10', T(11.300), END, 'dig', [50, 30, 1.04, 50, 70, 1.3]);
+say('Look in the [soil]', T(12.000), END, .07, .13, 9.4);
+RN.trail(28.8, 334.95);
+RN.roll();
+</script></body></html>

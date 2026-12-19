@@ -1,0 +1,19 @@
+<!doctype html>
+<!-- Dark World 020, pl_l21_needs: either way: keep plasma still, walls must survive, enough fuel; and no unit has ever reached the grid -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="pl.js"></script><script src="pl2.js"></script><script src="pl3.js"></script>
+<script>
+const { demands, glow, jolt, nought, view } = PR, END = PR.end, HOLD = 0, T = (x) => x;
+demands(T(0.000), T(2.700), 'ring', [['Still plasma', T(1.000)], ['Tough walls', T(2.300)], ['Enough fuel', 999]]);
+view('L25', T(2.700), T(5.700), 'heat', [50, 50, 1.04, 60, 50, 1.3]);
+glow('Walls under *fire*', T(3.000), T(5.700), .07, .12, 8.6);
+view('L26', T(5.700), T(7.800), 'squeeze', [50, 50, 1.04, 50, 50, 1.24]);
+glow('Enough *fuel*', T(5.900), T(7.800), .07, .12, 9.4);
+view('L31', T(7.800), T(9.700), 'ring', [50, 50, 1.04, 45, 55, 1.2]);
+glow('One thing is *clear*', T(8.000), T(9.700), .07, .12, 8.4);
+nought(T(9.700), END, 'heat', T(11.300));
+jolt(T(11.300), .8);
+glow('Not *one* unit yet', T(11.500), END, .5, .05, 7.4, 'c');
+PR.charge(279.9, 346.46);
+PR.ignite();
+</script></body></html>

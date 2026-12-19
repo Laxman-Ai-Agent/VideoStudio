@@ -1,0 +1,13 @@
+<!doctype html>
+<!-- Dark World 019, wr_v06_base: the statues by the road lean forward and have a D-shaped base -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="wr.js"></script><script src="wr2.js"></script><script src="wr3.js"></script>
+<script>
+const { foot, say } = RN, END = RN.STOP, HOLD = 0, T = (x) => x;
+foot(T(0.000), END, 'raise', { lean: T(2.400), print: T(4.200), step: T(5.200) });
+say('The [clue]', T(0.200), T(2.200), .5, .08, 13, 'c');
+say('They lean|[forward]', T(2.400), T(4.100), .5, .08, 11, 'c');
+say('on a [D-shaped]|base', T(4.300), END, .5, .06, 10, 'c');
+RN.trail(57.2, 89.72);
+RN.roll();
+</script></body></html>

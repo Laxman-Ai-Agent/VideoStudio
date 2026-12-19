@@ -1,0 +1,15 @@
+<!doctype html>
+<!-- Dark World 020, pl_v03_heat: 15 million degrees in the Sun, over 100 million on Earth, since we lack its weight -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="pl.js"></script><script src="pl2.js"></script><script src="pl3.js"></script>
+<script>
+const { glow, heat2, press } = PR, END = PR.end, HOLD = 0, T = (x) => x;
+heat2(T(0.000), T(7.600), 'heat', [['Sun', '15', 'million °C', .14, T(0.800)], ['Earth', '100+', 'million °C', .95, T(5.600)]]);
+glow('How *hot*?', T(0.100), T(3.300), .5, .05, 11, 'c');
+glow('Here, much *hotter*', T(3.600), T(7.600), .5, .05, 9.4, 'c');
+press(T(7.600), END, 'squeeze', { press: T(8.500), free: T(10.400) });
+glow('The Sun *squeezes*', T(7.800), T(10.200), .5, .07, 10, 'c');
+glow('We *cannot*', T(10.400), END, .5, .07, 13, 'c');
+PR.charge(16.4, 68.31);
+PR.ignite();
+</script></body></html>

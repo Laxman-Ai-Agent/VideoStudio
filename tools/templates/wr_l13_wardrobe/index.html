@@ -1,0 +1,15 @@
+<!doctype html>
+<!-- Dark World 019, wr_l13_wardrobe: like walking a heavy steel wardrobe across a room -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="wr.js"></script><script src="wr2.js"></script><script src="wr3.js"></script>
+<script>
+const { say, shot, walker } = RN, END = RN.STOP, HOLD = 0, T = (x) => x;
+shot('L14', T(0.000), T(3.400), 'topple', [50, 50, 1.04, 45, 50, 1.24]);
+say('A heavy [wardrobe]|at home', T(0.600), T(3.400), .07, .13, 8.6);
+shot('L18', T(3.400), T(5.700), 'step', [50, 60, 1.04, 55, 55, 1.3]);
+say('No lifting.|Just [tilting]', T(3.600), T(5.700), .07, .13, 9);
+walker(T(5.700), END, 'raise', { start: T(5.700), x: .62, tall: 56 });
+say('The [same] trick', T(5.800), END, .06, .13, 9);
+RN.trail(180.6, 334.95);
+RN.roll();
+</script></body></html>

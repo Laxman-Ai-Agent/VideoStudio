@@ -1,0 +1,18 @@
+<!doctype html>
+<!-- Dark World 020, pl_v07_when: in our lifetime or the next generation; fused atoms say Subscribe, the bell rings -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="pl.js"></script><script src="pl2.js"></script><script src="pl3.js"></script>
+<script>
+const { glow, ignition, view } = PR, END = PR.end, HOLD = 0, T = (x) => x;
+view('S01', 0, .4, 'cut', [50, 50, 1.3, 50, 50, 1.3]);
+view('S05', T(0.000), T(1.300), 'ring', [50, 50, 1.04, 50, 50, 1.14]);
+glow('What do *you*|say?', T(0.100), T(1.300), .5, .08, 13, 'c');
+view('S09', T(1.300), T(4.600), 'fuse', [50, 50, 1.04, 50, 40, 1.24]);
+glow('In *our* lifetime?', T(1.400), T(3.200), .5, .1, 10.5, 'c');
+glow('Or the *next*?', T(3.300), T(4.600), .5, .1, 12, 'c');
+view('S03', T(4.600), END, 'heat', [50, 50, 1.2, 50, 50, 1.04], 'd');
+glow('Comment *below*', T(4.800), T(5.900), .5, .1, 11, 'c');
+ignition(T(5.900));
+PR.charge(57.6, 68.31);
+PR.ignite();
+</script></body></html>

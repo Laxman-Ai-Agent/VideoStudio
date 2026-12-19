@@ -1,0 +1,13 @@
+{
+ "name": "wr_l15_study",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World 019; reuse only when the user asks",
+  "kit": "walkrope_kit"
+ },
+ "description": "2025: 962 statues, 62 of them beside the old roads; 20-30 m ropes; at least 15 people"
+}

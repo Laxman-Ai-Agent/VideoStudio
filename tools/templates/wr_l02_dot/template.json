@@ -1,0 +1,13 @@
+{
+ "name": "wr_l02_dot",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World 019; reuse only when the user asks",
+  "kit": "walkrope_kit"
+ },
+ "description": "a small Chilean island in the Pacific, 900+ moai, carved by the Rapa Nui"
+}
