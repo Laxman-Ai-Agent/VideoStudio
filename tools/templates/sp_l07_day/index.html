@@ -1,0 +1,13 @@
+<!doctype html>
+<!-- Dark World 022, sp_l07_day: sunshine nearly 24 hours; no night, no clouds in the way -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="sb.js"></script><script src="sb2.js"></script><script src="sb3.js"></script>
+<script>
+const { geo, look, tell } = SB, END = SB.FIN, HOLD = 0, T = (x) => x;
+geo(T(0.000), T(2.900), 'cut', { phase: .6, day: T(0.300) });
+tell('Sun for nearly|[24] hours', T(0.600), T(2.800), .05, .1, 7.6);
+look('R11', T(2.900), END, 'dawn', [50, 50, 1.2, 50, 50, 1.04]);
+tell('Nothing in|the [way]', T(3.200), END, .07, .12, 10);
+SB.orbit(84.2, 400.79);
+SB.launch();
+</script></body></html>

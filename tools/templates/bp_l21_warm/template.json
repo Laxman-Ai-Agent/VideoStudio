@@ -1,0 +1,13 @@
+{
+ "name": "bp_l21_warm",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World 021; reuse only when the user asks",
+  "kit": "cellprint_kit"
+ },
+ "description": "warm it from room to body heat and the gel melts away; valve parts and a small chamber that contracts"
+}

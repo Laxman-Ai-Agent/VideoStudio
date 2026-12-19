@@ -1,0 +1,20 @@
+<!doctype html>
+<!-- Dark World 021, bp_l26_journey: chapter: the journey from paper and ink to an ear; the heart is stuck at shape; small step, big step -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="cp.js"></script><script src="cp2.js"></script><script src="cp3.js"></script>
+<script>
+const { rhythm, say, sheet, slide, stairs } = CP, END = CP.LAST, HOLD = 2.6, T = (x) => x;
+slide('R18', 0, .4, 'cut', [55, 45, 1.2, 55, 45, 1.2]);
+slide('L02', 0, T(7.070), 'rows', [50, 50, 1.04, 45, 55, 1.26], 'd');
+say('From [paper]...', .5, T(6.970), .5, .26, 14, 'c');
+sheet(T(7.070), T(14.170), 'rain', { len: 2.8, turn: T(11.570) });
+slide('L23', T(14.170), T(17.970), 'beat', [50, 50, 1.2, 50, 50, 1.04]);
+say('...to an [ear]', T(15.570), T(17.870), .06, .13, 12);
+slide('L11', T(17.970), T(21.370), 'laser', [50, 50, 1.2, 50, 45, 1.04]);
+say('The heart has|the [shape]', T(18.570), T(21.270), .06, .13, 9.4);
+rhythm(T(21.370), T(24.570), 'cut');
+say('Not the [rhythm]', T(21.770), T(24.470), .56, .03, 7.4);
+stairs(T(24.570), END, 'rows', { ear: T(24.670), heart: T(26.770) });
+CP.column(379.63, 445.29);
+CP.press();
+</script></body></html>

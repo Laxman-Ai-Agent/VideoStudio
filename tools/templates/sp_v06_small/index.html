@@ -1,0 +1,16 @@
+<!doctype html>
+<!-- Dark World 022, sp_v06_small: but so small it was only detected; NASA in 2024: far more expensive than the ground -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="sb.js"></script><script src="sb2.js"></script><script src="sb3.js"></script>
+<script>
+const { count, faint, look, price, tell } = SB, END = SB.FIN, HOLD = 0, T = (x) => x;
+faint(T(0.000), T(6.100), 'cut', { read: T(0.600), no: T(4.200) });
+tell('So [small]...', T(0.200), T(2.000), .5, .06, 11, 'c');
+tell('Only [detected]', T(2.300), T(6.000), .5, .06, 10, 'c');
+look('S08', T(6.100), T(8.800), 'dawn', [50, 45, 1.04, 50, 55, 1.2]);
+count(2024, T(6.300), T(8.700), .5, .14, 28, 'NASA report', { text: '2024' });
+price(T(8.800), END, 'wave', { low: T(9.200), high: T(11.200) });
+tell('Far more [costly]', T(11.600), END, .5, .05, 9, 'c');
+SB.orbit(61.2, 93.75);
+SB.launch();
+</script></body></html>

@@ -1,0 +1,20 @@
+<!doctype html>
+<!-- Dark World 022, sp_l19_tiny: chapter, the answer: the power that reached Earth was very small; only detected; of no use for any work -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="sb.js"></script><script src="sb2.js"></script><script src="sb3.js"></script>
+<script>
+const { faint, look, tell } = SB, END = SB.FIN, HOLD = 3.0, T = (x) => x;
+look('L20', 0, .4, 'cut', [50, 50, 1.04, 50, 50, 1.04], 'd');
+look('R31', 0, T(6.470), 'turn', [50, 50, 1.04, 50, 45, 1.22], 'd');
+tell('So how [small]?', .5, T(6.370), .5, .24, 14, 'c');
+faint(T(6.470), T(13.670), 'beam', { read: T(7.470), no: T(12.570) });
+tell('Only [detected]', T(10.070), T(13.570), .5, .03, 6, 'c');
+look('R38', T(13.670), T(16.670), 'dawn', [50, 50, 1.04, 45, 50, 1.2]);
+tell('We can [aim] it', T(16.670) - 1.3, T(16.670), .07, .12, 10);
+look('L18', T(16.670), T(19.270), 'wave', [55, 50, 1.2, 45, 50, 1.04]);
+tell('Aim: [yes]', T(17.070), T(19.170), .07, .12, 12);
+look('L23', T(19.270), END, 'cut', [50, 50, 1.22, 50, 50, 1.04]);
+tell('Light a home:|[not yet]', T(19.670), END, .07, .12, 10);
+SB.orbit(243.93, 400.79);
+SB.launch();
+</script></body></html>

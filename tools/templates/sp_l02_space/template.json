@@ -1,0 +1,13 @@
+{
+ "name": "sp_l02_space",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World 022; reuse only when the user asks",
+  "kit": "sunbeam_kit"
+ },
+ "description": "what about a place with no night and no clouds? space. send the current down without a wire: space based solar power"
+}

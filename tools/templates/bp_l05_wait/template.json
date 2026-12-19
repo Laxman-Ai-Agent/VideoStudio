@@ -1,0 +1,13 @@
+{
+ "name": "bp_l05_wait",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World 021; reuse only when the user asks",
+  "kit": "cellprint_kit"
+ },
+ "description": "chapter: why we need it; 4,000+ people in the US waiting for a heart; a transplant is the only way"
+}

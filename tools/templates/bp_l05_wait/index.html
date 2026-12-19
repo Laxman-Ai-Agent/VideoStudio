@@ -1,0 +1,18 @@
+<!doctype html>
+<!-- Dark World 021, bp_l05_wait: chapter: why we need it; 4,000+ people in the US waiting for a heart; a transplant is the only way -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="cp.js"></script><script src="cp2.js"></script><script src="cp3.js"></script>
+<script>
+const { queue, say, slide, tally } = CP, END = CP.LAST, HOLD = 2.8, T = (x) => x;
+slide('L03', 0, .4, 'cut', [50, 50, 1.3, 50, 50, 1.3]);
+slide('L07', 0, T(6.050), 'beat', [50, 50, 1.04, 45, 50, 1.2], 'd');
+say('Why do we|[need] this?', .5, T(5.950), .5, .22, 13, 'c');
+slide('R12', T(6.050), T(8.550), 'rows', [50, 50, 1.04, 45, 55, 1.2]);
+say('[Carnegie Mellon]', T(6.350), T(8.450), .06, .13, 8.6);
+queue(T(8.550), T(12.550), 'cut', { fill: T(8.650), len: 2 });
+tally(4000, T(9.750), T(12.550), .5, .33, 24, 'waiting for a heart, USA', { plus: 1, run: 1.2 });
+slide('L08', T(12.550), T(16.550), 'laser', [50, 50, 1.04, 55, 50, 1.24]);
+say('Only one way:|a [transplant]', T(13.050), T(16.450), .06, .13, 9.4);
+CP.column(59.35, 445.29);
+CP.press();
+</script></body></html>

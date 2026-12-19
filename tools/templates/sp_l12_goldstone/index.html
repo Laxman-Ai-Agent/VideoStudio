@@ -1,0 +1,21 @@
+<!doctype html>
+<!-- Dark World 022, sp_l12_goldstone: 1975: William Brown, who invented the rectenna, at Goldstone, California: 30 kW across about 1.5 km, over 80% came back -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="sb.js"></script><script src="sb2.js"></script><script src="sb3.js"></script>
+<script>
+const { count, desert, look, tell } = SB, END = SB.FIN, HOLD = 0, T = (x) => x;
+look('L14', 0, .4, 'cut', [55, 50, 1.22, 55, 50, 1.22]);
+look('R10', T(0.000), T(3.800), 'wave', [50, 50, 1.02, 45, 45, 1.2]);
+count(1975, T(0.200), T(3.700), .24, .26, 21, 'William Brown', { text: '1975' });
+look('R11', T(3.800), T(7.100), 'turn', [50, 50, 1.04, 55, 45, 1.2]);
+tell('[Goldstone],|California', T(4.100), T(7.000), .07, .12, 10);
+desert(T(7.100), T(16.200), 'net', { send: T(11.200), km: T(11.900) });
+count(30, T(9.100), T(16.100), .5, .18, 18, 'kilowatts, no wire', { run: .8 });
+look('L13', T(16.200), T(18.700), 'dawn', [50, 50, 1.04, 50, 45, 1.2]);
+tell('The lamps|[lit up]', T(16.500), T(18.600), .07, .12, 10);
+desert(T(18.700), T(22.100), 'cut', { send: T(13.300), km: T(13.300), pct: T(19.300) });
+look('L13', T(22.100), END, 'beam', [50, 50, 1.3, 50, 50, 1.08]);
+tell('It can be [done]', T(23.600), END, .07, .12, 10);
+SB.orbit(154.9, 400.79);
+SB.launch();
+</script></body></html>

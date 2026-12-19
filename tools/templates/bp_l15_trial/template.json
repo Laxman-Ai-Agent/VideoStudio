@@ -1,0 +1,13 @@
+{
+ "name": "bp_l15_trial",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World 021; reuse only when the user asks",
+  "kit": "cellprint_kit"
+ },
+ "description": "only a trial; five more years of watching; no full FDA approval yet"
+}

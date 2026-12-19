@@ -1,0 +1,18 @@
+<!doctype html>
+<!-- Dark World 021, bp_l15_trial: only a trial; five more years of watching; no full FDA approval yet -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="cp.js"></script><script src="cp2.js"></script><script src="cp3.js"></script>
+<script>
+const { say, slide, tally } = CP, END = CP.LAST, HOLD = 0, T = (x) => x;
+slide('L24', 0, .4, 'cut', [50, 50, 1.1, 50, 50, 1.1]);
+slide('L23', T(0.000), T(2.000), 'rain', [50, 50, 1.04, 55, 45, 1.2]);
+say('Only a [trial]', T(0.300), T(1.900), .06, .13, 10.4);
+slide('L38', T(2.000), T(4.900), 'rows', [50, 50, 1.04, 45, 50, 1.22]);
+tally(5, T(2.300), T(4.800), .2, .28, 26, 'years of watching', { run: .7 });
+slide('R15', T(4.900), T(7.700), 'laser', [50, 60, 1.02, 50, 45, 1.2]);
+say('The US [FDA]', T(5.800), T(7.600), .06, .13, 10.4);
+slide('R16', T(7.700), END, 'melt', [40, 50, 1.04, 55, 50, 1.2]);
+say('Not fully|[approved]', T(8.700), END, .06, .13, 10);
+CP.column(213.5, 445.29);
+CP.press();
+</script></body></html>

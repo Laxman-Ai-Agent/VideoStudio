@@ -1,0 +1,18 @@
+<!doctype html>
+<!-- Dark World 022, sp_v03_chain: catch that sunshine, turn it into microwaves, send it down to a wire net that makes current again -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="sb.js"></script><script src="sb2.js"></script><script src="sb3.js"></script>
+<script>
+const { chain, look, mesh, tell } = SB, END = SB.FIN, HOLD = 0, T = (x) => x;
+look('S02', T(0.000), T(3.100), 'beam', [50, 60, 1.2, 50, 45, 1.04]);
+tell('Catch the [sun]...', T(0.400), T(3.000), .5, .07, 11, 'c');
+look('S01', T(3.100), T(6.000), 'wave', [50, 40, 1.04, 50, 60, 1.22]);
+tell('...send it [down]', T(3.400), T(5.900), .5, .07, 11, 'c');
+chain(T(6.000), T(14.500), 'turn', { on: [T(6.100), T(7.200), T(10.200), T(13.000), T(383.600)] });
+look('S04', T(14.500), T(18.900), 'net', [50, 45, 1.04, 50, 55, 1.22]);
+tell('A wire net:|[rectenna]', T(15.600), T(18.800), .5, .07, 11, 'c');
+mesh(T(18.900), END, 'cut', { beam: T(19.100) });
+tell('Back to [current]', T(20.200), END, .5, .05, 9.4, 'c');
+SB.orbit(19.2, 93.75);
+SB.launch();
+</script></body></html>

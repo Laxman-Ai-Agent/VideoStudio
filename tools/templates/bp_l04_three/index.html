@@ -1,0 +1,18 @@
+<!doctype html>
+<!-- Dark World 021, bp_l04_three: three questions: how do living cells go in, is any printed organ in a person, why are heart and kidney so hard -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="cp.js"></script><script src="cp2.js"></script><script src="cp3.js"></script>
+<script>
+const { say, slide } = CP, END = CP.LAST, HOLD = 0, T = (x) => x;
+slide('R03', 0, .4, 'cut', [55, 50, 1.2, 55, 50, 1.2]);
+slide('L14', T(0.000), T(3.000), 'rain', [50, 50, 1.04, 45, 50, 1.22]);
+say('1. How do|cells go [in]?', T(0.300), T(2.900), .07, .13, 9.6);
+slide('L39', T(3.000), T(6.600), 'laser', [50, 50, 1.04, 50, 45, 1.2]);
+say('2. Is one in|a [person] yet?', T(3.400), T(6.500), .07, .13, 9.6);
+slide('L28', T(6.600), T(9.900), 'melt', [50, 50, 1.04, 55, 50, 1.22]);
+say('3. Why is a heart|so [hard]?', T(6.900), T(9.800), .07, .13, 9.6);
+slide('L03', T(9.900), END, 'rows', [50, 60, 1.04, 50, 50, 1.3]);
+say('The first [layer]', T(13.000), END, .07, .13, 10);
+CP.column(44.9, 445.29);
+CP.press();
+</script></body></html>

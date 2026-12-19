@@ -1,0 +1,13 @@
+{
+ "name": "bp_l14_ear",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World 021; reuse only when the user asks",
+  "kit": "cellprint_kit"
+ },
+ "description": "has any printed organ gone into a person? yes, an ear; March 2022, 3DBio Therapeutics, a 20-year-old woman, her own cells; microtia"
+}

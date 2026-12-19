@@ -1,0 +1,16 @@
+<!doctype html>
+<!-- Dark World 022, sp_v04_real: does it work? 1975: William Brown sent 30 kW through the air -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="sb.js"></script><script src="sb2.js"></script><script src="sb3.js"></script>
+<script>
+const { count, desert, look, tell } = SB, END = SB.FIN, HOLD = 0, T = (x) => x;
+look('S04', 0, .4, 'cut', [50, 55, 1.22, 50, 55, 1.22]);
+look('S05', T(0.000), T(2.200), 'dawn', [50, 45, 1.04, 50, 50, 1.2], 'd');
+tell('Does it [work]?', T(0.200), T(2.100), .5, .14, 13, 'c');
+look('S05', T(2.200), T(4.900), 'cut', [50, 50, 1.24, 50, 45, 1.06]);
+count(1975, T(2.400), T(4.800), .5, .14, 28, 'William Brown', { text: '1975' });
+desert(T(4.900), END, 'beam', { send: T(6.000) });
+count(30, T(6.700), END, .5, .14, 26, 'kilowatts through air', { run: .8 });
+SB.orbit(42.0, 93.75);
+SB.launch();
+</script></body></html>

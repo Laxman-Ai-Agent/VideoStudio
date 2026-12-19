@@ -1,0 +1,14 @@
+<!doctype html>
+<!-- Dark World 022, sp_v08_vote: space or the ground? comment; the satellite powers up Subscribe -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="sb.js"></script><script src="sb2.js"></script><script src="sb3.js"></script>
+<script>
+const { look, power, tell, vote } = SB, END = SB.FIN, HOLD = 0, T = (x) => x;
+vote(T(0.000), T(4.900), 'net', { sky: T(0.600), ground: T(3.000) });
+look('S09', T(4.900), T(6.700), 'dawn', [50, 50, 1.04, 50, 40, 1.14]);
+tell('Tell me [below]', T(5.100), T(6.700), .5, .07, 12, 'c');
+look('S03', T(6.700), END, 'wave', [50, 45, 1.04, 50, 50, 1.16], 'd');
+power(T(6.900));
+SB.orbit(81.4, 93.75);
+SB.launch();
+</script></body></html>

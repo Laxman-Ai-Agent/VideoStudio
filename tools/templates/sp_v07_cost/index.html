@@ -1,0 +1,14 @@
+<!doctype html>
+<!-- Dark World 022, sp_v07_cost: the physics passed long ago; the real test is the price of the rockets -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="sb.js"></script><script src="sb2.js"></script><script src="sb3.js"></script>
+<script>
+const { lift, look, tell } = SB, END = SB.FIN, HOLD = 0, T = (x) => x;
+look('S08', 0, .4, 'cut', [50, 55, 1.2, 50, 55, 1.2]);
+look('S07', T(0.000), T(2.400), 'turn', [50, 55, 1.2, 50, 45, 1.04]);
+tell('Physics: [passed]', T(0.500), T(2.300), .5, .07, 11, 'c');
+lift(T(2.400), END, 'beam', { go: T(4.000) });
+tell('The [price]?|Stuck here', T(4.500), END, .5, .06, 11, 'c');
+SB.orbit(74.4, 93.75);
+SB.launch();
+</script></body></html>

@@ -1,0 +1,18 @@
+<!doctype html>
+<!-- Dark World 021, bp_l10_bath: then a bioreactor: a special box where the cells grow and the tissue firms up -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="cp.js"></script><script src="cp2.js"></script><script src="cp3.js"></script>
+<script>
+const { printer, say, slide } = CP, END = CP.LAST, HOLD = 0, T = (x) => x;
+slide('L03', 0, .4, 'cut', [45, 60, 1.3, 45, 60, 1.3]);
+slide('R30', T(0.000), T(2.100), 'laser', [50, 35, 1.02, 50, 50, 1.2]);
+say('Not ready [yet]', T(0.400), T(2.100), .06, .13, 9.6);
+slide('L17', T(2.100), T(4.900), 'melt', [50, 50, 1.04, 50, 45, 1.22]);
+say('The [bioreactor]', T(2.400), T(4.900), .06, .13, 9.6);
+slide('R27', T(4.900), T(6.800), 'rain', [50, 50, 1.02, 40, 50, 1.2]);
+say('Cells [grow]', T(5.200), T(6.800), .06, .13, 10);
+printer(T(6.800), END, 'cut', { from: T(2.900), to: T(6.400), x: .64, kind: 'kidney', mode: 'sync', r: 27 });
+say('...and firm [up]', T(6.900), END, .05, .13, 8.6);
+CP.column(141.5, 445.29);
+CP.press();
+</script></body></html>

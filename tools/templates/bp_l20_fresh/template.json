@@ -1,0 +1,13 @@
+{
+ "name": "bp_l20_fresh",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World 021; reuse only when the user asks",
+  "kit": "cellprint_kit"
+ },
+ "description": "chapter: Adam Feinberg's way; collagen in air collapses; print it inside a support gel: FRESH"
+}

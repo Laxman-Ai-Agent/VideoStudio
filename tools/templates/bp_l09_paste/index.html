@@ -1,0 +1,15 @@
+<!doctype html>
+<!-- Dark World 021, bp_l09_paste: like toothpaste from a tube, thin lines in layers: extrusion, the most used way; inkjet is fast, laser is fine but costly -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="cp.js"></script><script src="cp2.js"></script><script src="cp3.js"></script>
+<script>
+const { heads, say, slide } = CP, END = CP.LAST, HOLD = 0, T = (x) => x;
+slide('L14', 0, .4, 'cut', [55, 50, 1.05, 55, 50, 1.05]);
+slide('R23', T(0.000), T(3.900), 'rain', [50, 50, 1.02, 30, 60, 1.25]);
+say('Like [toothpaste]', T(2.300), T(3.900), .06, .12, 9.6);
+slide('L03', T(3.900), T(7.800), 'rows', [50, 50, 1.04, 45, 60, 1.3]);
+say('Thin lines,|[layer] on layer', T(4.900), T(7.700), .06, .13, 9);
+heads(T(7.800), END, 'cut', [T(8.100), T(11.300), T(14.500)]);
+CP.column(121.3, 445.29);
+CP.press();
+</script></body></html>

@@ -1,0 +1,19 @@
+<!doctype html>
+<!-- Dark World 022, sp_l21_for: chapter: strong arguments on both sides; ESA, JAXA and Caltech: if launches get cheaper, clean power day and night -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="sb.js"></script><script src="sb2.js"></script><script src="sb3.js"></script>
+<script>
+const { look, roof, tell } = SB, END = SB.FIN, HOLD = 2.6, T = (x) => x;
+look('L22', 0, .4, 'cut', [50, 45, 1.2, 50, 45, 1.2]);
+look('L27', 0, T(5.040), 'net', [50, 50, 1.04, 45, 50, 1.2], 'd');
+tell('Two [sides]', .5, T(4.940), .5, .24, 16, 'c');
+look('R34', T(5.040), T(8.640), 'dawn', [50, 50, 1.02, 55, 45, 1.2]);
+tell('For: ESA, JAXA,|[Caltech]', T(5.540), T(8.540), .07, .12, 9.4);
+look('L24', T(8.640), T(10.440), 'beam', [50, 60, 1.04, 50, 45, 1.18]);
+tell('[Cheaper] rockets', T(8.840), T(10.440), .07, .12, 10);
+roof(T(10.440), T(11.740), 'cut', { set: T(8.540), len: 1 });
+look('L23', T(11.740), END, 'wave', [50, 50, 1.04, 50, 45, 1.2]);
+tell('Clean power,|day and [night]', T(11.840), END, .07, .12, 10);
+SB.orbit(285.06, 400.79);
+SB.launch();
+</script></body></html>

@@ -1,0 +1,16 @@
+<!doctype html>
+<!-- Dark World 022, sp_l16_pasadena: then it turned its beam to Earth; on a roof in Pasadena the Caltech team really detected it -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="sb.js"></script><script src="sb2.js"></script><script src="sb3.js"></script>
+<script>
+const { look, tell } = SB, END = SB.FIN, HOLD = 0, T = (x) => x;
+look('L17', 0, .4, 'cut', [50, 50, 1.04, 50, 50, 1.04]);
+look('R14', T(0.000), T(3.300), 'dawn', [50, 50, 1.02, 50, 45, 1.24]);
+tell('Then it turned|to [Earth]', T(0.500), T(3.200), .07, .12, 9.4);
+look('R40', T(3.300), T(5.100), 'turn', [50, 60, 1.04, 50, 35, 1.2]);
+tell('[Pasadena]', T(3.600), T(5.100), .07, .12, 12);
+look('L18', T(5.100), END, 'beam', [50, 50, 1.04, 45, 50, 1.22]);
+tell('On a roof they|[heard] it', T(6.500), END, .07, .12, 10);
+SB.orbit(208.9, 400.79);
+SB.launch();
+</script></body></html>

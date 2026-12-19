@@ -1,0 +1,13 @@
+{
+ "name": "sp_v02_night",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World 022; reuse only when the user asks",
+  "kit": "sunbeam_kit"
+ },
+ "description": "on Earth night and clouds stop solar power; in space there is no night and no cloud"
+}

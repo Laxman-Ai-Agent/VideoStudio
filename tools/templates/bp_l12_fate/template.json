@@ -1,0 +1,13 @@
+{
+ "name": "bp_l12_fate",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World 021; reuse only when the user asks",
+  "kit": "cellprint_kit"
+ },
+ "description": "cells and the matter around them are split; the matter becomes jelly; cells become stem cells, then heart and vessel cells"
+}

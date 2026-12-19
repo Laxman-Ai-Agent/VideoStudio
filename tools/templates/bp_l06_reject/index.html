@@ -1,0 +1,16 @@
+<!doctype html>
+<!-- Dark World 021, bp_l06_reject: the body may attack a stranger's organ; own cells lower that risk -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="cp.js"></script><script src="cp2.js"></script><script src="cp3.js"></script>
+<script>
+const { guards, say, slide } = CP, END = CP.LAST, HOLD = 0, T = (x) => x;
+guards(T(0.000), T(6.600), 'rain', { in: T(0.200), war: T(3.500), x: .6 });
+say("Someone else's|organ", T(0.400), T(2.500), .05, .12, 7);
+say('The body|[fights] it', T(3.500), T(6.400), .05, .12, 9);
+slide('L09', T(6.600), T(7.900), 'cut', [50, 50, 1.2, 50, 50, 1.05]);
+guards(T(7.900), END, 'melt', { in: T(6.900), war: T(5.900), own: T(8.700), x: .6 });
+say('Your [own]|cells?', T(8.000), T(10.100), .05, .12, 9.4);
+say('Less of|a [fight]', T(10.200), END, .05, .12, 9);
+CP.column(75.9, 445.29);
+CP.press();
+</script></body></html>

@@ -1,0 +1,20 @@
+<!doctype html>
+<!-- Dark World 021, bp_l02_organs: heart and kidney from a printer; the name is 3D bioprinting; 2019, Tel Aviv University -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="cp.js"></script><script src="cp2.js"></script><script src="cp3.js"></script>
+<script>
+const { say, slide, tally } = CP, END = CP.LAST, HOLD = 0, T = (x) => x;
+slide('L06', 0, .4, 'cut', [60, 45, 1.24, 60, 45, 1.24]);
+slide('L04', T(0.000), T(2.900), 'beat', [50, 45, 1.04, 50, 50, 1.24]);
+say('A [heart]?', T(2.000), T(2.900), .07, .13, 12);
+slide('L05', T(2.900), T(5.700), 'laser', [50, 50, 1.04, 55, 50, 1.22]);
+say('A [kidney]?', T(3.100), T(5.700), .07, .13, 12);
+slide('R02', T(5.700), T(8.300), 'rows', [50, 40, 1.02, 50, 55, 1.2], 'd');
+say('3D [bioprinting]', T(6.800), T(8.300), .5, .28, 13, 'c');
+slide('R11', T(8.300), T(11.600), 'melt', [50, 50, 1.04, 65, 50, 1.2]);
+tally(2019, T(8.500), T(11.600), .8, .28, 20, 'Tel Aviv University', { from: 1990, text: '2019' });
+slide('L04', T(11.600), T(14.900), 'rain', [50, 50, 1.22, 50, 45, 1.04]);
+say('They printed|a small [heart]', T(11.900), T(14.700), .06, .13, 9.4);
+CP.column(17.3, 445.29);
+CP.press();
+</script></body></html>

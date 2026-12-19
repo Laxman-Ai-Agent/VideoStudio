@@ -1,0 +1,20 @@
+<!doctype html>
+<!-- Dark World 021, bp_l22_rhythm: chapter, the twist: its cells could contract one by one but never beat together; only a model in the shape of a heart -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="cp.js"></script><script src="cp2.js"></script><script src="cp3.js"></script>
+<script>
+const { rhythm, say, slide, thud } = CP, END = CP.LAST, HOLD = 3.0, T = (x) => x;
+slide('L35', 0, .4, 'cut', [50, 45, 1.24, 50, 45, 1.24]);
+slide('L04', 0, T(10.360), 'beat', [50, 50, 1.04, 50, 45, 1.34], 'd');
+say('Why did it|never [pump]?', .5, T(10.260), .5, .2, 14, 'c');
+rhythm(T(10.360), T(16.960), 'cut');
+say('Each cell: [yes]', T(10.760), T(13.560), .56, .03, 7.4);
+say('Together: [no]', T(14.360), T(16.860), .56, .03, 7.4);
+thud(T(14.960), .9);
+slide('L22', T(16.960), T(19.560), 'melt', [50, 50, 1.2, 50, 50, 1.04]);
+say('Not a [working]|heart', T(17.560), T(19.460), .06, .13, 9.6);
+slide('L11', T(19.560), END, 'laser', [50, 50, 1.04, 55, 50, 1.2]);
+say('Only a [model]', T(20.960), END, .06, .13, 11);
+CP.column(312.04, 445.29);
+CP.press();
+</script></body></html>

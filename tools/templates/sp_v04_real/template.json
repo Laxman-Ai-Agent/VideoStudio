@@ -1,0 +1,13 @@
+{
+ "name": "sp_v04_real",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World 022; reuse only when the user asks",
+  "kit": "sunbeam_kit"
+ },
+ "description": "does it work? 1975: William Brown sent 30 kW through the air"
+}

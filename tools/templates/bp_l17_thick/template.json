@@ -1,0 +1,13 @@
+{
+ "name": "bp_l17_thick",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World 021; reuse only when the user asks",
+  "kit": "cellprint_kit"
+ },
+ "description": "chapter: why not heart and kidney? thickness; an ear is thin and needs few vessels"
+}

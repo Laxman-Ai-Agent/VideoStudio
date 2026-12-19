@@ -1,0 +1,19 @@
+<!doctype html>
+<!-- Dark World 021, bp_l07_scan: chapter: step by step; CT or MRI scan gives the measurements, a computer model, cells from the patient -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="cp.js"></script><script src="cp2.js"></script><script src="cp3.js"></script>
+<script>
+const { say, slices, slide } = CP, END = CP.LAST, HOLD = 2.6, T = (x) => x;
+slide('L09', 0, .4, 'cut', [50, 50, 1.05, 50, 50, 1.05]);
+slide('L12', 0, T(6.160), 'rows', [50, 50, 1.04, 55, 50, 1.22], 'd');
+say('[Inside]|the printer', .5, T(6.060), .5, .2, 14, 'c');
+slide('L10', T(6.160), T(8.860), 'laser', [50, 50, 1.04, 45, 50, 1.2]);
+say('[CT] or MRI', T(6.460), T(8.760), .07, .13, 11);
+slices(T(8.860), T(15.360), 'cut', { scan: T(9.160), len: 3, model: T(12.760), x: .64 });
+say('Measure', T(9.360), T(12.260), .05, .13, 8);
+say('A computer|[model]', T(12.560), T(15.160), .05, .13, 9);
+slide('R20', T(15.360), END, 'rain', [50, 45, 1.05, 50, 50, 1.3]);
+say('And a few|of their [cells]', T(15.960), END, .05, .13, 9);
+CP.column(88.24, 445.29);
+CP.press();
+</script></body></html>

@@ -1,0 +1,17 @@
+<!doctype html>
+<!-- Dark World 021, bp_v04_ear: was any printed organ put in a person? yes, an ear, 2022, her own cells, in a trial -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="cp.js"></script><script src="cp2.js"></script><script src="cp3.js"></script>
+<script>
+const { printer, say, slide, tally } = CP, END = CP.LAST, HOLD = 0, T = (x) => x;
+slide('S06', T(0.000), T(4.100), 'melt', [50, 45, 1.04, 50, 50, 1.22]);
+say('In a [person]|yet?', T(0.500), T(4.000), .5, .08, 12, 'c');
+slide('S05', T(4.100), T(7.400), 'beat', [50, 50, 1.3, 50, 50, 1.04]);
+say('Yes. An [ear]', T(4.300), T(7.300), .5, .08, 13, 'c');
+printer(T(7.400), T(11.100), 'cut', { kind: 'ear', tone: 'pink', from: T(7.400), to: T(10.500) });
+tally(2022, T(7.600), T(11.000), .5, .11, 20, 'her own cells', { text: '2022' });
+slide('S06', T(11.100), END, 'rows', [40, 40, 1.2, 50, 50, 1.04]);
+say('Part of a [trial]', T(11.500), END, .5, .08, 10, 'c');
+CP.column(37.7, 92.73);
+CP.press();
+</script></body></html>

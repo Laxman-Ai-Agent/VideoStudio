@@ -1,0 +1,18 @@
+<!doctype html>
+<!-- Dark World 022, sp_l28_view: my view: until rockets get cheap it will not reach our homes; physics passed 50 years ago, only the cost is left -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="sb.js"></script><script src="sb2.js"></script><script src="sb3.js"></script>
+<script>
+const { look, price, tell } = SB, END = SB.FIN, HOLD = 0, T = (x) => x;
+look('L30', 0, .4, 'cut', [50, 50, 1.24, 50, 50, 1.24]);
+look('L24', T(0.000), T(3.400), 'dawn', [50, 60, 1.04, 50, 45, 1.22]);
+tell('Until [rockets]|get cheap...', T(1.700), T(3.300), .07, .12, 10);
+look('L23', T(3.400), T(5.600), 'net', [50, 50, 1.2, 50, 50, 1.04]);
+tell('...not in|our [homes]', T(3.800), T(5.500), .07, .12, 10);
+look('R13', T(5.600), T(9.000), 'turn', [50, 50, 1.02, 45, 45, 1.2]);
+tell('Physics: [passed]', T(6.600), T(8.900), .07, .12, 11);
+price(T(9.000), END, 'cut', { low: T(9.000), high: T(9.400) });
+tell('Only the [cost] is left', T(9.800), END, .05, .07, 6.4);
+SB.orbit(367.6, 400.79);
+SB.launch();
+</script></body></html>

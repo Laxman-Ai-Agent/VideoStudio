@@ -1,0 +1,13 @@
+{
+ "name": "bp_l28_you",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World 021; reuse only when the user asks",
+  "kit": "cellprint_kit"
+ },
+ "description": "ten years, or much longer? comment, share; the syringe prints the Subscribe button and the bell"
+}

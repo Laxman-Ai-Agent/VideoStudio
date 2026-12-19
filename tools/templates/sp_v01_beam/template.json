@@ -1,0 +1,13 @@
+{
+ "name": "sp_v01_beam",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World 022; reuse only when the user asks",
+  "kit": "sunbeam_kit"
+ },
+ "description": "hook: can current come from space to Earth without a single wire?"
+}

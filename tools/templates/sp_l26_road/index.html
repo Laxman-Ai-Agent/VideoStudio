@@ -1,0 +1,15 @@
+<!doctype html>
+<!-- Dark World 022, sp_l26_road: chapter: 50 years in one line: an idea in a journal, then a small transmitter that aimed at Earth -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="sb.js"></script><script src="sb2.js"></script><script src="sb3.js"></script>
+<script>
+const { look, tell, years } = SB, END = SB.FIN, HOLD = 2.6, T = (x) => x;
+look('L26', 0, .4, 'cut', [45, 50, 1.04, 45, 50, 1.04]);
+look('R04', 0, T(7.290), 'net', [50, 50, 1.02, 50, 45, 1.2], 'd');
+tell('Fifty years,|one [road]', .5, T(7.090), .5, .2, 14, 'c');
+years(T(7.290), T(13.290), 'wave', [[T(7.490), '1968', 'an idea'], [T(9.290), '1975', '30 kW, desert'], [T(10.990), '2015', '1.8 kW, Japan'], [T(12.290), '2023', 'from orbit']]);
+look('L06', T(13.290), T(17.290), 'dawn', [50, 50, 1.2, 45, 50, 1.04]);
+tell('It [aimed]|at Earth', T(14.690), T(17.190), .07, .12, 11);
+SB.orbit(337.11, 400.79);
+SB.launch();
+</script></body></html>

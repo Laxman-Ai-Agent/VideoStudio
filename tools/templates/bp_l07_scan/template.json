@@ -1,0 +1,13 @@
+{
+ "name": "bp_l07_scan",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World 021; reuse only when the user asks",
+  "kit": "cellprint_kit"
+ },
+ "description": "chapter: step by step; CT or MRI scan gives the measurements, a computer model, cells from the patient"
+}

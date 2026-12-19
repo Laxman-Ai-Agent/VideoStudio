@@ -1,0 +1,16 @@
+<!doctype html>
+<!-- Dark World 021, bp_l18_pipes: in Hyderabad every house needs a water pipe in every lane; so does every heart cell -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="cp.js"></script><script src="cp2.js"></script><script src="cp3.js"></script>
+<script>
+const { lanes, say, slide, thick } = CP, END = CP.LAST, HOLD = 0, T = (x) => x;
+slide('R24', T(0.000), T(2.500), 'rows', [50, 50, 1.04, 50, 40, 1.22]);
+say('Think of|[Hyderabad]', T(0.700), T(2.400), .06, .13, 10);
+slide('L30', T(2.500), T(3.800), 'cut', [50, 50, 1.04, 50, 50, 1.16]);
+lanes(T(3.800), T(8.700), 'rain', { water: T(3.700), len: 1.6, turn: T(6.300) });
+slide('R21', T(8.700), T(10.500), 'melt', [50, 50, 1.02, 60, 50, 1.25]);
+say('Food. [Oxygen].', T(8.800), T(10.400), .06, .13, 9.4);
+thick(T(10.500), END, 'cut', { thin: T(-2.100), block: T(-2.100), starve: T(-2.100), vessels: T(10.600) });
+CP.column(255.9, 445.29);
+CP.press();
+</script></body></html>

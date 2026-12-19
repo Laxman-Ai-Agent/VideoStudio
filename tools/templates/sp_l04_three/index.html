@@ -1,0 +1,18 @@
+<!doctype html>
+<!-- Dark World 022, sp_l04_three: three questions: how does current cross the air, who catches it, why is it not real yet -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="sb.js"></script><script src="sb2.js"></script><script src="sb3.js"></script>
+<script>
+const { look, tell } = SB, END = SB.FIN, HOLD = 0, T = (x) => x;
+look('R17', 0, .4, 'cut', [50, 55, 1.2, 50, 55, 1.2]);
+look('L05', T(0.000), T(3.400), 'beam', [50, 60, 1.2, 50, 45, 1.04]);
+tell('1. How does it|cross the [air]?', T(0.200), T(3.300), .07, .12, 9);
+look('L12', T(3.400), T(5.600), 'net', [50, 50, 1.04, 50, 45, 1.18]);
+tell('2. Who [catches] it?', T(3.700), T(5.500), .07, .12, 9.4);
+look('L30', T(5.600), T(9.000), 'wave', [45, 50, 1.04, 55, 50, 1.2]);
+tell('3. Why is it|not [real] yet?', T(5.900), T(8.900), .07, .12, 9);
+look('R24', T(9.000), END, 'turn', [50, 45, 1.04, 50, 55, 1.2]);
+tell('Step by [step]', T(10.200), END, .07, .12, 10);
+SB.orbit(39.8, 400.79);
+SB.launch();
+</script></body></html>

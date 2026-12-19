@@ -1,0 +1,19 @@
+<!doctype html>
+<!-- Dark World 022, sp_l10_rectenna: its name is rectenna: a net that catches the beam and turns it back into current; sun and rain pass through -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="sb.js"></script><script src="sb2.js"></script><script src="sb3.js"></script>
+<script>
+const { look, mesh, tell } = SB, END = SB.FIN, HOLD = 0, T = (x) => x;
+look('L12', 0, .4, 'cut', [50, 50, 1.06, 50, 50, 1.06]);
+look('L10', T(0.000), T(2.500), 'net', [50, 50, 1.04, 50, 40, 1.2], 'd');
+tell('[Rectenna]', T(1.200), T(2.500), .5, .24, 17, 'c');
+mesh(T(2.500), T(9.500), 'beam', { beam: T(3.800) });
+tell('A [net] for the beam', T(4.200), T(9.300), .07, .08, 7);
+look('L10', T(9.500), T(14.000), 'turn', [45, 60, 1.22, 55, 45, 1.04]);
+tell('Thin wires,|laid [wide]', T(11.400), T(13.900), .07, .12, 9.4);
+mesh(T(14.000), T(17.200), 'cut', { sun: T(15.700), rain: T(16.300) });
+look('L11', T(17.200), END, 'wave', [50, 50, 1.04, 45, 55, 1.24]);
+tell('Sun and rain|fall [through]', T(17.300), END, .07, .12, 9);
+SB.orbit(119.6, 400.79);
+SB.launch();
+</script></body></html>

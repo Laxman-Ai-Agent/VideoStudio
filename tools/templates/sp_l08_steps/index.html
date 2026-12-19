@@ -1,0 +1,17 @@
+<!doctype html>
+<!-- Dark World 022, sp_l08_steps: chapter: how it comes down; solar cells make current; a transmitter turns it into microwaves you cannot see -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="sb.js"></script><script src="sb2.js"></script><script src="sb3.js"></script>
+<script>
+const { chain, look, tell } = SB, END = SB.FIN, HOLD = 2.6, T = (x) => x;
+look('R11', 0, .4, 'cut', [50, 50, 1.04, 50, 50, 1.04]);
+look('L04', 0, T(6.250), 'wave', [50, 50, 1.04, 45, 55, 1.24], 'd');
+tell('How does it|come [down]?', .5, T(6.050), .5, .2, 14, 'c');
+chain(T(6.250), T(11.050), 'turn', { on: [T(6.450), T(7.450), T(11.450), T(334.650), T(334.650)] });
+look('R06', T(11.050), T(13.050), 'turn', [50, 50, 1.04, 45, 50, 1.2]);
+tell('Light into [current]', T(11.050), T(12.950), .07, .12, 9);
+chain(T(13.050), T(16.350), 'cut', { on: [T(5.850), T(5.850), T(10.850), T(14.650), T(334.650)] });
+tell('Current into [microwaves]', T(13.450), T(16.250), .5, .03, 5.6, 'c');
+SB.orbit(89.55, 400.79);
+SB.launch();
+</script></body></html>

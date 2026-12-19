@@ -1,0 +1,13 @@
+{
+ "name": "bp_l18_pipes",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World 021; reuse only when the user asks",
+  "kit": "cellprint_kit"
+ },
+ "description": "in Hyderabad every house needs a water pipe in every lane; so does every heart cell"
+}

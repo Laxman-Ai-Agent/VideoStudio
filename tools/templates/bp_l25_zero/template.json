@@ -1,0 +1,13 @@
+{
+ "name": "bp_l25_zero",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World 021; reuse only when the user asks",
+  "kit": "cellprint_kit"
+ },
+ "description": "today: not one fully working printed heart or kidney; long-term safety is still being studied"
+}

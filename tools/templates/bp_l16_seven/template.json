@@ -1,0 +1,13 @@
+{
+ "name": "bp_l16_seven",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World 021; reuse only when the user asks",
+  "kit": "cellprint_kit"
+ },
+ "description": "earlier, Boston Children's Hospital put lab-grown bladders in seven patients; healthy seven years later"
+}

@@ -1,0 +1,13 @@
+{
+ "name": "bp_v07_you",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World 021; reuse only when the user asks",
+  "kit": "cellprint_kit"
+ },
+ "description": "ten years or many more? the syringe prints Subscribe"
+}

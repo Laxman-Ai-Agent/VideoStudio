@@ -1,0 +1,13 @@
+{
+ "name": "bp_v02_ink",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World 021; reuse only when the user asks",
+  "kit": "cellprint_kit"
+ },
+ "description": "from a patient's own fat cells, chambers and fine vessels too; living cells in jelly, layer by layer: 3D bioprinting"
+}

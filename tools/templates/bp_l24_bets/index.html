@@ -1,0 +1,20 @@
+<!doctype html>
+<!-- Dark World 021, bp_l24_bets: chapter: two views; Dvir 2019: maybe in ten years common in hospitals; Feinberg: many years of research still -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="cp.js"></script><script src="cp2.js"></script><script src="cp3.js"></script>
+<script>
+const { bets, say, slide } = CP, END = CP.LAST, HOLD = 2.6, T = (x) => x;
+slide('L36', 0, .4, 'cut', [50, 45, 1.2, 50, 45, 1.2]);
+slide('L37', 0, T(5.870), 'melt', [50, 50, 1.04, 55, 50, 1.2], 'd');
+say('Two [views]', .5, T(5.770), .5, .25, 15, 'c');
+bets(T(5.870), T(9.970), 'rows', { ten: T(8.770), many: T(80.170) });
+say('[Dvir], 2019', T(6.370), T(9.870), .06, .12, 7.6);
+slide('L37', T(9.970), T(14.270), 'laser', [45, 50, 1.2, 55, 50, 1.04]);
+say('Printers in big|[hospitals], maybe', T(10.270), T(14.170), .06, .13, 8.6);
+bets(T(14.270), T(17.970), 'cut', { ten: T(-5.030), many: T(15.170) });
+say('[Feinberg]', T(14.570), T(17.870), .06, .12, 7.6);
+slide('L38', T(17.970), END, 'rain', [50, 50, 1.2, 45, 50, 1.04]);
+say('Many years|of [research]', T(19.170), END, .06, .13, 10);
+CP.column(344.43, 445.29);
+CP.press();
+</script></body></html>

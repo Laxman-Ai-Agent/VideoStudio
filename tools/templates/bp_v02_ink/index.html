@@ -1,0 +1,18 @@
+<!doctype html>
+<!-- Dark World 021, bp_v02_ink: from a patient's own fat cells, chambers and fine vessels too; living cells in jelly, layer by layer: 3D bioprinting -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="cp.js"></script><script src="cp2.js"></script><script src="cp3.js"></script>
+<script>
+const { say, sheet, slices, slide } = CP, END = CP.LAST, HOLD = 0, T = (x) => x;
+slide('S02', 0, .4, 'cut', [50, 45, 1.04, 50, 45, 1.04]);
+slide('S10', T(0.000), T(4.000), 'rain', [50, 50, 1.04, 50, 50, 1.24]);
+say("A patient's|[fat] cells", T(1.900), T(4.000), .5, .08, 11, 'c');
+slices(T(4.000), T(8.700), 'cut', { scan: T(4.000), len: 1.4, model: T(5.400) });
+say('Chambers and|fine [vessels]', T(4.300), T(8.600), .5, .06, 9.4, 'c');
+sheet(T(8.700), T(13.400), 'laser', { len: 1.8, turn: T(10.600) });
+say('Not ink.|[Living cells]', T(10.700), T(13.400), .5, .05, 9.4, 'c');
+slide('S02', T(13.400), END, 'melt', [50, 45, 1.04, 50, 55, 1.24]);
+say('3D [bioprinting]', T(14.800), END, .5, .08, 11, 'c');
+CP.column(8.6, 92.73);
+CP.press();
+</script></body></html>

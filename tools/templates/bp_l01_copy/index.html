@@ -1,0 +1,17 @@
+<!doctype html>
+<!-- Dark World 021, bp_l01_copy: hook: a photocopy shop prints paper line by line; the same trick with living cells -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="cp.js"></script><script src="cp2.js"></script><script src="cp3.js"></script>
+<script>
+const { printer, say, sheet, slide } = CP, END = CP.LAST, HOLD = 0, T = (x) => x;
+slide('L01', T(0.000), T(2.500), 'cut', [50, 55, 1.3, 45, 50, 1.04]);
+say('Just a [printer]...', T(0.200), T(2.500), .07, .13, 10);
+sheet(T(2.500), T(8.000), 'rows', { len: 4.6, x: .58 });
+say('Line|by [line]', T(3.400), T(7.900), .05, .13, 8.4);
+slide('L06', T(8.000), T(11.800), 'rain', [50, 50, 1.04, 60, 45, 1.24]);
+say('No ink.|[Living cells]', T(9.600), T(11.700), .07, .13, 11);
+printer(T(11.800), T(17.200), 'cut', { from: T(11.800), to: T(16.200), x: .68, mode: 'sync' });
+say('Layer by layer,|an [organ]', T(12.200), T(17.000), .05, .13, 8.6);
+CP.column(0, 445.29);
+CP.press();
+</script></body></html>

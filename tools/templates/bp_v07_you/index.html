@@ -1,0 +1,17 @@
+<!doctype html>
+<!-- Dark World 021, bp_v07_you: ten years or many more? the syringe prints Subscribe -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="cp.js"></script><script src="cp2.js"></script><script src="cp3.js"></script>
+<script>
+const { bets, button, say, slide } = CP, END = CP.LAST, HOLD = 0, T = (x) => x;
+slide('S08', 0, .4, 'cut', [50, 60, 1.04, 50, 60, 1.04]);
+slide('S09', T(0.000), T(4.000), 'rows', [50, 50, 1.04, 50, 50, 1.22], 'd');
+say('[10] years?', T(0.500), T(3.900), .5, .12, 15, 'c');
+bets(T(4.000), T(6.400), 'cut', { ten: T(-7.900), many: T(4.100) });
+slide('S03', T(6.400), T(8.600), 'rain', [50, 50, 1.04, 50, 50, 1.16]);
+say('Tell me [below]', T(6.600), T(8.600), .5, .08, 12, 'c');
+slide('S01', T(8.600), END, 'beat', [50, 50, 1.2, 50, 50, 1.04], 'd');
+button(T(8.900));
+CP.column(77.9, 92.73);
+CP.press();
+</script></body></html>

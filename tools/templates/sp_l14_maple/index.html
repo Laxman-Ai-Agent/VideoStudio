@@ -1,0 +1,18 @@
+<!doctype html>
+<!-- Dark World 022, sp_l14_maple: chapter: what happened in space; January 2023, Caltech sent up a small test satellite with MAPLE, a microwave transmitter -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="sb.js"></script><script src="sb2.js"></script><script src="sb3.js"></script>
+<script>
+const { count, look, tell } = SB, END = SB.FIN, HOLD = 2.8, T = (x) => x;
+look('L15', 0, .4, 'cut', [45, 50, 1.22, 45, 50, 1.22]);
+look('R09', 0, T(5.310), 'dawn', [50, 50, 1.04, 55, 50, 1.22], 'd');
+tell('And in|[space]?', .5, T(5.110), .5, .2, 15, 'c');
+look('R25', T(5.310), T(7.510), 'beam', [50, 60, 1.02, 50, 45, 1.2]);
+count(2023, T(5.510), T(7.510), .25, .26, 20, 'January', { text: '2023' });
+look('L06', T(7.510), T(9.910), 'turn', [45, 50, 1.2, 55, 50, 1.04]);
+tell('One small|[test] satellite', T(7.910), T(9.810), .07, .12, 9.4);
+look('L16', T(9.910), END, 'net', [50, 50, 1.04, 45, 55, 1.24]);
+tell('[MAPLE]', T(10.710), END, .07, .12, 15);
+SB.orbit(189.49, 400.79);
+SB.launch();
+</script></body></html>

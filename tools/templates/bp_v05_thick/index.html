@@ -1,0 +1,16 @@
+<!doctype html>
+<!-- Dark World 021, bp_v05_thick: an ear is thin; heart and kidney are thick; every lane needs a water pipe, every cell needs a vessel -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="cp.js"></script><script src="cp2.js"></script><script src="cp3.js"></script>
+<script>
+const { lanes, say, slide, thick } = CP, END = CP.LAST, HOLD = 0, T = (x) => x;
+thick(T(0.000), T(3.800), 'laser', { thin: T(0.100) });
+say('An ear is [thin]', T(0.400), T(3.700), .5, .36, 9, 'c');
+thick(T(3.800), T(7.000), 'cut', { thin: T(-0.800), block: T(3.900), starve: T(5.200) });
+lanes(T(7.000), T(11.400), 'rows', { water: T(7.400), len: 1.8, turn: T(10.000) });
+slide('S08', T(11.400), T(14.800), 'rain', [50, 50, 1.04, 50, 40, 1.22]);
+say('Food and [oxygen]|for each cell', T(12.200), T(14.700), .5, .07, 8.4, 'c');
+thick(T(14.800), END, 'cut', { thin: T(-0.800), block: T(-0.800), starve: T(-0.800), vessels: T(14.900) });
+CP.column(50.8, 92.73);
+CP.press();
+</script></body></html>

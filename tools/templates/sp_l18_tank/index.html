@@ -1,0 +1,14 @@
+<!doctype html>
+<!-- Dark World 022, sp_l18_tank: a temple tank: many stones dropped in the right order make one big wave one way; phased array -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="sb.js"></script><script src="sb2.js"></script><script src="sb3.js"></script>
+<script>
+const { look, tank, tell } = SB, END = SB.FIN, HOLD = 0, T = (x) => x;
+look('L19', T(0.000), T(2.800), 'dawn', [50, 45, 1.04, 50, 60, 1.22]);
+tell('A temple [tank]', T(1.800), T(2.800), .07, .12, 10);
+tank(T(2.800), T(8.700), 'wave', { drops: T(3.700), gap: .24 });
+look('L20', T(8.700), END, 'cut', [50, 50, 1.25, 50, 50, 1.04], 'd');
+tell('[Phased] array', T(8.800), END, .5, .25, 14, 'c');
+SB.orbit(233.2, 400.79);
+SB.launch();
+</script></body></html>

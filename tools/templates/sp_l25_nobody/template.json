@@ -1,0 +1,13 @@
+{
+ "name": "sp_l25_nobody",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World 022; reuse only when the user asks",
+  "kit": "sunbeam_kit"
+ },
+ "description": "so far nobody has sent down enough for a power grid, nor shown it can be done cheaply"
+}

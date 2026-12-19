@@ -1,0 +1,14 @@
+<!doctype html>
+<!-- Dark World 022, sp_v02_night: on Earth night and clouds stop solar power; in space there is no night and no cloud -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="sb.js"></script><script src="sb2.js"></script><script src="sb3.js"></script>
+<script>
+const { geo, roof, tell } = SB, END = SB.FIN, HOLD = 0, T = (x) => x;
+roof(T(0.000), T(2.300), 'wave', { set: T(0.200), len: 1.4 });
+roof(T(2.300), T(4.200), 'cut', { cloud: T(2.300) });
+tell('Night. [Clouds].', T(2.500), T(4.100), .5, .05, 9.4, 'c');
+geo(T(4.200), END, 'dawn', { day: T(5.000), phase: -1.2 });
+tell('Up there: [neither]', T(6.200), END, .5, .05, 9, 'c');
+SB.orbit(11.0, 93.75);
+SB.launch();
+</script></body></html>

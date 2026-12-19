@@ -1,0 +1,19 @@
+<!doctype html>
+<!-- Dark World 022, sp_l29_vote: space or ground: where should the money go? comment; a satellite powers up Subscribe and the bell -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="sb.js"></script><script src="sb2.js"></script><script src="sb3.js"></script>
+<script>
+const { look, power, tell, vote } = SB, END = SB.FIN, HOLD = 0, T = (x) => x;
+look('R13', 0, .4, 'cut', [45, 45, 1.2, 45, 45, 1.2]);
+look('L29', T(0.000), T(1.600), 'dawn', [50, 50, 1.04, 50, 40, 1.16]);
+tell('You [decide]', T(0.500), T(1.600), .07, .12, 12);
+vote(T(1.600), T(7.900), 'turn', { sky: T(1.900), ground: T(5.900) });
+look('L27', T(7.900), T(10.600), 'wave', [50, 50, 1.2, 45, 50, 1.04]);
+tell('Tell me [below]', T(8.200), T(10.500), .07, .12, 11);
+look('R32', T(10.600), T(13.800), 'dawn', [50, 50, 1.02, 50, 50, 1.2]);
+tell('Space, simply [told]', T(11.000), T(13.700), .07, .12, 9.4);
+look('R16', T(13.800), END, 'beam', [50, 50, 1.02, 50, 45, 1.22], 'd');
+power(T(14.400));
+SB.orbit(379.2, 400.79);
+SB.launch();
+</script></body></html>

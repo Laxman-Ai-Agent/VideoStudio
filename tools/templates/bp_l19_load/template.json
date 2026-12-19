@@ -1,0 +1,13 @@
+{
+ "name": "bp_l19_load",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World 021; reuse only when the user asks",
+  "kit": "cellprint_kit"
+ },
+ "description": "and a heart must bear load and pass an electric signal from end to end"
+}

@@ -1,0 +1,21 @@
+<!doctype html>
+<!-- Dark World 021, bp_l14_ear: has any printed organ gone into a person? yes, an ear; March 2022, 3DBio Therapeutics, a 20-year-old woman, her own cells; microtia -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="cp.js"></script><script src="cp2.js"></script><script src="cp3.js"></script>
+<script>
+const { printer, say, slide, tally, thud } = CP, END = CP.LAST, HOLD = 2.8, T = (x) => x;
+slide('L21', 0, .4, 'cut', [45, 50, 1.2, 45, 50, 1.2]);
+slide('L39', 0, T(9.510), 'melt', [50, 45, 1.04, 45, 55, 1.26], 'd');
+say('In a [person]|yet?', .5, T(9.310), .5, .2, 14, 'c');
+slide('L23', T(9.510), T(12.610), 'beat', [50, 50, 1.3, 50, 50, 1.06]);
+thud(T(9.610), .7);
+say('Yes. An [ear]', T(9.710), T(12.510), .06, .13, 12);
+slide('L24', T(12.610), T(16.510), 'rows', [50, 50, 1.04, 55, 50, 1.2]);
+tally(2022, T(12.810), T(16.410), .22, .26, 19, '3DBio Therapeutics', { text: '2022' });
+printer(T(16.510), T(20.510), 'cut', { kind: 'ear', tone: 'pink', from: T(16.510), to: T(19.310), x: .66 });
+say('From her|[own] cells', T(17.310), T(20.410), .05, .13, 9.4);
+slide('L24', T(20.510), END, 'laser', [40, 50, 1.3, 50, 50, 1.1]);
+say('She was born|with [microtia]', T(20.910), END, .05, .13, 8.4);
+CP.column(189.29, 445.29);
+CP.press();
+</script></body></html>

@@ -1,0 +1,20 @@
+<!doctype html>
+<!-- Dark World 021, bp_l20_fresh: chapter: Adam Feinberg's way; collagen in air collapses; print it inside a support gel: FRESH -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="cp.js"></script><script src="cp2.js"></script><script src="cp3.js"></script>
+<script>
+const { gelbath, say, slide, source } = CP, END = CP.LAST, HOLD = 2.6, T = (x) => x;
+slide('L31', 0, .4, 'cut', [50, 45, 1.2, 50, 45, 1.2]);
+slide('R13', 0, T(8.330), 'melt', [50, 50, 1.04, 55, 50, 1.2], 'd');
+say('[Feinberg] found|a way', .5, T(8.230), .5, .22, 13, 'c');
+source('Carnegie Mellon University', T(4.930));
+gelbath(T(8.330), T(13.930), 'rows', { print: T(8.530), len: 2.4, fall: T(11.930) });
+say('Soft collagen|in [air]...', T(9.330), T(11.730), .05, .12, 7.6);
+say('[falls] down', T(12.130), T(13.830), .05, .12, 8.6);
+gelbath(T(13.930), T(20.830), 'melt', { print: T(16.530), len: 2.6 });
+say('His trick?', T(14.330), T(16.530), .05, .12, 8);
+say('Print it|[inside] a gel', T(16.730), T(19.630), .05, .12, 7.6);
+say('[FRESH]', T(19.730), T(20.830), .05, .12, 12);
+CP.column(275.27, 445.29);
+CP.press();
+</script></body></html>

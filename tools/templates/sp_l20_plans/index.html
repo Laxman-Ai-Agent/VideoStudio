@@ -1,0 +1,22 @@
+<!doctype html>
+<!-- Dark World 022, sp_l20_plans: JAXA plans OHISAMA, about 1 kW; its launch has slipped to about 2026; Europe began SOLARIS in 2022 to decide whether to pay -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="sb.js"></script><script src="sb2.js"></script><script src="sb3.js"></script>
+<script>
+const { count, leaves, look, tell } = SB, END = SB.FIN, HOLD = 0, T = (x) => x;
+look('L23', 0, .4, 'cut', [50, 50, 1.04, 50, 50, 1.04]);
+look('R27', T(0.000), T(3.400), 'beam', [50, 60, 1.02, 50, 45, 1.2]);
+tell("Japan's [plan]", T(1.900), T(3.300), .07, .12, 10);
+look('L21', T(3.400), T(8.000), 'turn', [50, 50, 1.04, 55, 50, 1.22]);
+tell('[OHISAMA]', T(3.600), T(5.400), .07, .12, 13);
+count(1, T(5.500), T(7.900), .22, .26, 22, 'kilowatt, about', { run: .3 });
+look('R27', T(8.000), T(11.200), 'net', [50, 40, 1.22, 50, 55, 1.04]);
+tell('Launch: about|[2026]', T(8.600), T(11.100), .07, .12, 11);
+look('R36', T(11.200), T(15.300), 'dawn', [50, 50, 1.04, 45, 50, 1.2]);
+tell('Europe, 2022:|[SOLARIS]', T(12.400), T(15.200), .07, .12, 10.4);
+look('L22', T(15.300), END, 'wave', [50, 50, 1.04, 50, 45, 1.2]);
+tell('To pay,|or [not]?', T(16.300), END, .07, .12, 11);
+leaves(T(15.700));
+SB.orbit(265.6, 400.79);
+SB.launch();
+</script></body></html>

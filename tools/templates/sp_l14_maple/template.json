@@ -1,0 +1,13 @@
+{
+ "name": "sp_l14_maple",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World 022; reuse only when the user asks",
+  "kit": "sunbeam_kit"
+ },
+ "description": "chapter: what happened in space; January 2023, Caltech sent up a small test satellite with MAPLE, a microwave transmitter"
+}

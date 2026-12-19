@@ -1,0 +1,13 @@
+{
+ "name": "sp_l17_phase",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World 022; reuse only when the user asks",
+  "kit": "sunbeam_kit"
+ },
+ "description": "how did it steer with no turning dish? many tiny antennas, a little early or late, so the waves add up one way"
+}

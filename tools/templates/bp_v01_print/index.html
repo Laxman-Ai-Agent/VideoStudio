@@ -1,0 +1,15 @@
+<!doctype html>
+<!-- Dark World 021, bp_v01_print: hook: can a printer make a human heart? in 2019 Tel Aviv University printed one -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="cp.js"></script><script src="cp2.js"></script><script src="cp3.js"></script>
+<script>
+const { printer, say, slide, tally } = CP, END = CP.LAST, HOLD = 0, T = (x) => x;
+printer(T(0.000), T(2.600), 'cut', { from: -1.2, to: T(2.400), mode: 'sync' });
+say('Print a|human [heart]?', T(0.100), T(2.500), .5, .06, 11, 'c');
+slide('S01', T(2.600), T(5.900), 'beat', [50, 50, 1.04, 50, 45, 1.24]);
+tally(2019, T(3.900), T(5.800), .5, .14, 28, 'Tel Aviv University', { text: '2019' });
+slide('S02', T(5.900), END, 'rows', [50, 50, 1.2, 50, 45, 1.04]);
+say('They really|[did] it', T(6.800), END, .5, .08, 12, 'c');
+CP.column(0, 92.73);
+CP.press();
+</script></body></html>

@@ -1,0 +1,13 @@
+<!doctype html>
+<!-- Dark World 022, sp_l15_foot: first, in space, it sent power one foot to two receivers and lit small LEDs -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="sb.js"></script><script src="sb2.js"></script><script src="sb3.js"></script>
+<script>
+const { flash, look, pair, tell } = SB, END = SB.FIN, HOLD = 0, T = (x) => x;
+pair(T(0.000), T(4.700), 'wave', { send: T(2.100), lamps: T(4.300), two: 1, gap: 'one foot', gapAt: T(1.600) });
+tell('Two [receivers]', T(2.700), T(4.600), .5, .05, 6.6, 'c');
+look('L17', T(4.700), END, 'cut', [50, 50, 1.3, 50, 50, 1.04]);
+flash(T(4.700), .7); tell('Two tiny|[lights]', T(5.000), END, .07, .12, 11);
+SB.orbit(202.3, 400.79);
+SB.launch();
+</script></body></html>

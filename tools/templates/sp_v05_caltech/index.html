@@ -1,0 +1,16 @@
+<!doctype html>
+<!-- Dark World 022, sp_v05_caltech: 2023: Caltech's small satellite turned a beam to Earth and it was received in Pasadena -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="sb.js"></script><script src="sb2.js"></script><script src="sb3.js"></script>
+<script>
+const { count, look, phased, tell } = SB, END = SB.FIN, HOLD = 0, T = (x) => x;
+look('S05', 0, .4, 'cut', [50, 45, 1.06, 50, 45, 1.06]);
+look('S06', T(0.000), T(3.500), 'turn', [50, 50, 1.2, 50, 45, 1.04]);
+count(2023, T(0.300), T(3.400), .5, .14, 28, 'Caltech', { text: '2023' });
+phased(T(3.500), T(6.100), 'wave', { lock: T(2.900), steer: T(3.800) });
+tell('Aimed at [Earth]', T(3.900), T(6.000), .5, .04, 9.4, 'c');
+look('S07', T(6.100), END, 'beam', [50, 40, 1.04, 50, 55, 1.22]);
+tell('[Pasadena]|heard it', T(6.700), END, .5, .07, 12, 'c');
+SB.orbit(52.1, 93.75);
+SB.launch();
+</script></body></html>

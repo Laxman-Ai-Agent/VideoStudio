@@ -1,0 +1,13 @@
+{
+ "name": "bp_l02_organs",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World 021; reuse only when the user asks",
+  "kit": "cellprint_kit"
+ },
+ "description": "heart and kidney from a printer; the name is 3D bioprinting; 2019, Tel Aviv University"
+}

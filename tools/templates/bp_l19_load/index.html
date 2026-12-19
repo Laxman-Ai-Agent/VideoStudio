@@ -1,0 +1,14 @@
+<!doctype html>
+<!-- Dark World 021, bp_l19_load: and a heart must bear load and pass an electric signal from end to end -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="cp.js"></script><script src="cp2.js"></script><script src="cp3.js"></script>
+<script>
+const { say, slide } = CP, END = CP.LAST, HOLD = 0, T = (x) => x;
+slide('R21', 0, .4, 'cut', [60, 50, 1.25, 60, 50, 1.25]);
+slide('L20', T(0.000), T(2.800), 'beat', [50, 50, 1.04, 55, 50, 1.26]);
+say('It never gets|to [rest]', T(0.300), T(2.700), .06, .13, 9.6);
+slide('L31', T(2.800), END, 'laser', [50, 50, 1.04, 50, 45, 1.2]);
+say('One [signal],|end to end', T(3.200), END, .06, .13, 9.6);
+CP.column(268.8, 445.29);
+CP.press();
+</script></body></html>

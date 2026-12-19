@@ -1,0 +1,18 @@
+<!doctype html>
+<!-- Dark World 021, bp_l13_rabbit: the printed heart had chambers and fine vessels; but it was only the size of a rabbit's heart -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="cp.js"></script><script src="cp2.js"></script><script src="cp3.js"></script>
+<script>
+const { printer, say, sizes, slide, tag } = CP, END = CP.LAST, HOLD = 0, T = (x) => x;
+printer(T(0.000), T(2.000), 'rows', { from: T(-1.000), to: T(1.900), x: .66 });
+say('The ink|runs', T(0.200), T(1.900), .05, .13, 9);
+slide('L29', T(2.000), T(5.400), 'beat', [50, 50, 1.02, 55, 50, 1.2]);
+tag('chambers', .5, .55, .16, .24, T(2.100), T(5.300));
+tag('fine vessels', .62, .36, .8, .18, T(3.000), T(5.300));
+slide('L21', T(5.400), T(7.600), 'laser', [50, 50, 1.04, 45, 50, 1.2]);
+say('One small|[catch]', T(5.700), T(7.500), .06, .13, 10);
+sizes(T(7.600), END, 'cut', { human: T(7.600), rabbit: T(8.500) });
+say("A [rabbit's]|size", T(8.600), END, .05, .12, 8.6);
+CP.column(179.2, 445.29);
+CP.press();
+</script></body></html>

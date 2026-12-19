@@ -1,0 +1,14 @@
+<!doctype html>
+<!-- Dark World 022, sp_l22_against: against: a 2024 NASA report found it far more expensive than power from the ground -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="sb.js"></script><script src="sb2.js"></script><script src="sb3.js"></script>
+<script>
+const { count, look, price, tell } = SB, END = SB.FIN, HOLD = 0, T = (x) => x;
+look('L23', 0, .4, 'cut', [50, 45, 1.2, 50, 45, 1.2]);
+look('R26', T(0.000), T(3.500), 'turn', [50, 60, 1.02, 50, 40, 1.2]);
+count(2024, T(1.200), T(3.400), .24, .26, 21, 'NASA report', { text: '2024' });
+price(T(3.500), END, 'beam', { low: T(4.300), high: T(5.800) });
+tell('Far more [costly]', T(6.200), END, .05, .07, 7);
+SB.orbit(299.3, 400.79);
+SB.launch();
+</script></body></html>
