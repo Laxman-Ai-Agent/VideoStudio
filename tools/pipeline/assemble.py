@@ -14,16 +14,18 @@ LUFS, TRUE_PEAK, LRA = -14.0, -1.5, 11.0
 # twice: one pass let a single peak through (Zumba 008, 6.2 s: +1.2 dBTP)
 _LIMIT = "alimiter=limit=0.794:level=false"
 PEAK_GUARD = f"{_LIMIT},{_LIMIT}"
-MUSIC_UNDER, SFX_UNDER, POP_UNDER = 12.0, 10.0, 16.0  # LU below the narration before ducking
+MUSIC_UNDER, SFX_UNDER, POP_UNDER = 15.0, 10.0, 20.0  # LU below the narration before ducking
 IMPACT_UNDER = 12.0  # sub drop at a documentary pause: felt, under the music swell (tools/sfx_gen.py makes them)
 # user 2026-12-03: music was inaudible at 18 LU + ratio 8; now low but heard under speech
 DUCK = "sidechaincompress=threshold=0.05:ratio=3:attack=30:release=500"
 # docs/AUDIO_BGM.md: music never fights the voice - highs cut at 2.2 kHz, a -4 dB dip at 1.5 kHz (speech band)
-MUSIC_EQ = "lowpass=f=2200,equalizer=f=1500:t=q:w=1.5:g=-4"
+MUSIC_EQ = "lowpass=f=6000,equalizer=f=1500:t=q:w=1.5:g=-4"
 SWELL = 4.0  # x music level in a documentary pause (+12 dB = narration level; user 2026-12-12: text without voice -> strong music)
-POP_GAP = 1.5  # s: at most one data pop per 1.5 s, none near a cut
+POP_GAP = 8.0  # s: at most one data pop per 8 s, none near a cut (user 2026-12-20: repeated sounds disturb)
+WHOOSH_GAP = 20.0  # s: a cut gets the soft transition swell only when the last one is this far back
 AUDIO_EXT = {".mp3", ".wav", ".m4a", ".aac", ".ogg", ".flac"}
 SFX_LEAD = 0.15  # a whoosh starts slightly before the cut
+SWELL_LEAD = 0.8  # the soft swell is 1.6 s long and peaks in its middle: on the cut
 GRAPHIC = {"headline", "chart"}  # cuts into these get a whoosh unless the scene says otherwise
 
 
@@ -82,7 +84,8 @@ def code_beats(html: str) -> list[float]:
 def sfx_cues(scenes: list[tuple[int, float, str, dict]], library: Path,
              templates: Path | None = None, pauses: list[tuple[float, float]] = ()) -> list[tuple[float, Path]]:
     """(id, start, template, params) per scene -> [(time, file)]. Cuts into a graphic scene, a written
-    sequence (params.code) or with a wipe/zoom transition get a whoosh; `params.sfx` = "whoosh" |
+    sequence (params.code) or with a wipe/zoom transition get a soft swell (sfx/swell, else
+    sfx/whoosh), at most one per WHOOSH_GAP s; `params.sfx` = "whoosh" |
     "click" | "none" overrides. Inside written sequences a soft pop marks each number / callout / stamp
     (`params.pops` = false turns them off). A sub drop (sfx/impact) opens each documentary pause.
     Missing sfx folders = no sfx."""
@@ -91,12 +94,16 @@ def sfx_cues(scenes: list[tuple[int, float, str, dict]], library: Path,
         files = sorted(f for f in d.iterdir() if f.suffix.lower() in AUDIO_EXT) if d.is_dir() else []
         return files[n % len(files)] if files else None
 
-    cues, cuts = [], [start for _, start, _, _ in scenes[1:]]
+    cues, cuts, swept = [], [start for _, start, _, _ in scenes[1:]], -WHOOSH_GAP
     for sid, start, template, params in scenes[1:]:
         kind = params.get("sfx") or ("whoosh" if template in GRAPHIC or params.get("code")
                                      or params.get("transition") in ("wipe", "zoom", "whip", "leak") else "none")
-        if kind != "none" and (f := pick(kind, sid)):
-            cues.append((max(0.0, start - (SFX_LEAD if kind == "whoosh" else 0)), f))
+        if kind == "whoosh" and not params.get("sfx") and start - swept < WHOOSH_GAP:
+            continue
+        soft = pick("swell", sid) if kind == "whoosh" else None
+        if kind != "none" and (f := soft or pick(kind, sid)):
+            cues.append((max(0.0, start - (SWELL_LEAD if soft else SFX_LEAD if kind == "whoosh" else 0)), f))
+            swept = start if kind == "whoosh" else swept
     for k, (a, _) in enumerate(pauses):
         if f := pick("impact", k):
             cues.append((a + 0.05, f))
@@ -145,7 +152,7 @@ def mix_graph(narration_lufs: float | None, length: float, music: Path | None,
     first = 2 + (1 if music else 0)
     for i, (t, f) in enumerate(sfx):
         inputs += ["-i", str(f)]
-        under = {"pop": POP_UNDER, "impact": IMPACT_UNDER, "click": 4.0, "bell": 7.0}.get(f.parent.name, SFX_UNDER)
+        under = {"pop": POP_UNDER, "impact": IMPACT_UNDER, "swell": 18.0, "click": 4.0, "bell": 7.0}.get(f.parent.name, SFX_UNDER)
         parts.append(f"[{first + i}:a]aresample=48000,volume={_gain(base - under, f)}dB,"
                      f"adelay={int(t * 1000)}:all=1[s{i}]")
         mixin.append(f"[s{i}]")

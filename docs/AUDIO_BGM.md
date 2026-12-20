@@ -22,13 +22,13 @@ Applies to every future video, all channels.
 - Outro / reveal: lifting, resolving chord.
 
 ## Mix (tools/pipeline/assemble.py, automatic)
-- Music EQ: lowpass 2200 Hz + equalizer 1500 Hz w=1.5 -4 dB (`MUSIC_EQ`). Subtle reverb goes into the track itself.
-- Level: `MUSIC_UNDER` 12 LU under narration + sidechaincompress ducking.
+- Music EQ: lowpass 6000 Hz (cinematic range, 2026-12-20) + equalizer 1500 Hz w=1.5 -4 dB (`MUSIC_EQ`). Subtle reverb goes into the track itself.
+- Level: `MUSIC_UNDER` 15 LU under narration (2026-12-20) + sidechaincompress ducking.
   The guideline's -26..-28 dB is NOT used: user 2026-12-03 said music was inaudible even at 18 LU.
 - Fades: 2 s in, 3 s out.
 - Loops: compose the track to the full video length; if a loop is unavoidable, join with
   `acrossfade=d=3:c1=tri:c2=tri` in the music script (pipeline `-stream_loop` has no crossfade).
-- SFX: `_library/sfx/` at cuts, titles, reveals, kept well under the voice (`SFX_UNDER` etc.).
+- SFX: a soft `swell` at cuts (max one per 20 s, `WHOOSH_GAP`), pops max one per 8 s; no sharp whoosh (user 2026-12-20).
 
 ## Master
 - loudnorm I=-14, TP=-1.5, LRA=11; 48 kHz, AAC 192k+ (already in assemble.py, plus a peak limiter).

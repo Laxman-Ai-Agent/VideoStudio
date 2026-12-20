@@ -1,5 +1,5 @@
 """Procedural, original sound effects (no samples, no license): python tools/sfx_gen.py [LIBRARY]
-Writes the missing ones into <LIBRARY>/sfx/<kind>/ (default _library): whoosh (soft + fast), pop, impact
+Writes the missing ones into <LIBRARY>/sfx/<kind>/ (default _library): swell (soft air, the transition sound), whoosh (soft + fast), pop, impact
 (sub drop, used at documentary pauses), click (tech tick). Existing files are never overwritten; the mix
 picks a file per cue by scene id, so more files = less repetition."""
 import sys
@@ -34,6 +34,15 @@ def whoosh(dur: float, peak_at: float, f_lo: float, f_hi: float, seed: int) -> n
     return np.stack([mono * np.cos(pan * np.pi / 2), mono * np.sin(pan * np.pi / 2)], 1)
 
 
+def swell(dur: float, f_top: float, seed: int) -> np.ndarray:
+    """Smooth air swell for a transition: low-passed noise under a sin^2 envelope, no attack, no hiss."""
+    rng, n = np.random.default_rng(seed), int(dur * SR)
+    env = np.sin(np.pi * np.linspace(0, 1, n)) ** 2
+    cut = 120 + (f_top - 120) * env
+    sides = [_lowpass(_lowpass(rng.standard_normal(n), cut), cut) * env for _ in range(2)]  # two noises: wide
+    return np.stack(sides, 1)
+
+
 def tone(dur: float, f0: float, f1: float, decay: float, noise: float, seed: int) -> np.ndarray:
     """Sine with an exponential pitch glide f0 -> f1 and decay (pop, tick, sub drop)."""
     rng, n = np.random.default_rng(seed), int(dur * SR)
@@ -51,6 +60,7 @@ def sounds() -> dict[str, list[tuple[str, np.ndarray]]]:
         out["whoosh"].append((f"gen_whoosh_soft_{k + 1}.wav", whoosh(d, p, lo, hi, 10 + k)))
     for k, (d, p, lo, hi) in enumerate([(0.38, .7, 400, 3500), (0.45, .75, 350, 3000), (0.32, .7, 500, 4200)]):
         out["whoosh"].append((f"gen_whoosh_fast_{k + 1}.wav", whoosh(d, p, lo, hi, 20 + k)))
+    out["swell"] = [(f"gen_swell_{k + 1}.wav", swell(1.6, top, 80 + k)) for k, top in enumerate((700, 600, 800))]
     for k, (f0, f1) in enumerate([(700, 250), (600, 220), (900, 320), (520, 200)]):
         out["pop"].append((f"gen_pop_{k + 2}.wav", tone(0.12, f0, f1, 0.025, 0.15, 30 + k)))
     for k, (f0, f1, d) in enumerate([(95, 32, 1.4), (120, 40, 1.2), (80, 28, 1.6)]):

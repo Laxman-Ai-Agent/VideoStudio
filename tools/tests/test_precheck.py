@@ -1,4 +1,4 @@
-"""Pre-render check and the sequence SFX cues (whoosh at sequence cuts, pops at numbers)."""
+"""Pre-render check and the sequence SFX cues (soft swell at sequence cuts, pops at numbers)."""
 from pipeline import precheck
 from pipeline.assemble import code_beats, sfx_cues
 from pipeline.contracts import ScenePlan
@@ -51,18 +51,27 @@ def test_sequence_cuts_whoosh_and_numbers_pop(tmp_path):
     assert code_beats(SEQ) == [2.5, 5.0]  # T offset 1.0 removed; plate is not a beat
     scenes = [(1, 0.0, "s1", {"code": "s1"}), (2, 10.0, "s2", {"code": "s2"})]
     cues = [(round(t, 2), f.parent.name) for t, f in sfx_cues(scenes, lib, tpl)]
-    assert cues == [(9.85, "whoosh"), (12.5, "pop"), (15.0, "pop")]
+    assert cues == [(9.85, "whoosh"), (12.5, "pop")]  # the pop 2.5 s later is inside POP_GAP
     off = [(1, 0.0, "s1", {}), (2, 10.0, "s2", {"code": "s2", "pops": False, "sfx": "none"})]
     assert sfx_cues(off, lib, tpl) == []
     paused = [(round(t, 2), f.parent.name) for t, f in sfx_cues(off, lib, tpl, pauses=[(3.0, 6.0)])]
     assert paused == [(3.05, "impact")]  # a sub drop opens each documentary pause
 
 
+def test_transition_sound_is_soft_and_rare(tmp_path):
+    for k in ("whoosh", "swell"):
+        (tmp_path / "sfx" / k).mkdir(parents=True)
+        (tmp_path / "sfx" / k / f"{k}.wav").write_bytes(b"x")
+    scenes = [(i, 10.0 * i, "t", {"code": "c"}) for i in range(5)]  # a cut every 10 s
+    cues = [(round(t, 2), f.parent.name) for t, f in sfx_cues(scenes, tmp_path)]
+    assert cues == [(9.2, "swell"), (29.2, "swell")]
+
+
 def test_sfx_gen_makes_original_sounds_once(tmp_path):
     import sfx_gen
     from scipy.io import wavfile
     made = sfx_gen.write(tmp_path)
-    assert {f.parent.name for f in made} == {"whoosh", "pop", "impact", "click", "bell"} and len(made) == 19
+    assert {f.parent.name for f in made} == {"swell", "whoosh", "pop", "impact", "click", "bell"} and len(made) == 22
     sr, a = wavfile.read(made[0])
     assert sr == 48000 and a.shape[1] == 2 and 0.5 < abs(a).max() / 32767 < 0.75
     assert sfx_gen.write(tmp_path) == []  # never overwrites
