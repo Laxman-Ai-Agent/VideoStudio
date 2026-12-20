@@ -1,10 +1,20 @@
 # Status
 
-Updated 2026-12-19. Pipeline: transcript (Kaggle Whisper + align_mms) -> fact check -> scenes -> assets brief -> Kaggle stills + image QC
+Updated 2026-12-20. Pipeline: transcript (Kaggle Whisper + align_mms) -> fact check -> scenes -> assets brief -> Kaggle stills + image QC
 -> precheck / pacing / hook / layout QA -> render (HyperFrames, depth parallax) -> mix (own music, SFX, -14 LUFS) -> QA -> finals,
-metadata, sheet. Health Decode finals up to 31, Dark World up to 22. Per-project history: `docs/STATUS_ARCHIVE_2026-11.md`
+metadata, sheet. Health Decode finals up to 31, Dark World up to 24. Per-project history: `docs/STATUS_ARCHIVE_2026-11.md`
 (read only the project you need, `grep -n`), `docs/CHANGELOG.md`, git log. Commands: `docs/COMMANDS.md`.
 
+
+## Dark World 023 + 024 (2026-12-20) - DONE
+- 023 Dyatlov Pass 1959: 16x9 342.9 s + 9x16 96.3 s. Kit `snowfile_kit` (dy_), 28 + 7 sequences, look max 5% alike. Track "Nine Sets of Footprints".
+- 024 Graphene + magnet infrared solar (HZDR): 16x9 312.3 s + 9x16 100.2 s. Kit `hexheat_kit` (gr_), 21 + 8 sequences, look max 6% alike. Track "One Atom Thick".
+- One Kaggle batch of 73 stills, none redone; 4 weak ones swapped for other stills. Real photos PD / CC BY, credited.
+- Sound rule from the user: the repeated sharp whoosh at every cut is gone. `assemble.py` now has a soft swell (`sfx/swell`,
+  WHOOSH_GAP 20 s), pops at most every 8 s, music 15 LU under the voice and lowpassed at 6 kHz instead of 2.2 kHz.
+- Learned: YouTube chapters need >= 10 s each, so `publish.py` asserts it - drop the close ones from `CH` before publishing.
+  `publish_data.py` for a new video must carry PIN_L/PIN_CH/PIN_S, THUMBS, THUMB_LOOK, PRODUCTS, DISC, SOURCES, MUSIC, KIT, NOTE.
+  Shared headings (credits line, AI line, short ending) must differ per video or `desc_check.py` fails the description.
 
 ## Dark World 021 + 022 (2026-12-20) - DONE
 - 021 3D bioprinting (the printed heart that never pumped): 16x9 445.3 s + 9x16 92.7 s. Kit `cellprint_kit` (bp_), 28 + 7 sequences. Track "Quiet Pulse".

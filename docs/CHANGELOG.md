@@ -45,6 +45,12 @@
 - 2026-12-16: projects may keep the script-writing folder name (`008_<title>`): project.py TITLED, sheet order, facts lookup + test.
 - 2026-12-12: Dark World 23 Undersea_Cables (tether_kit, uc_) and 24 Burj_Khalifa (plinth_kit, bj_), both formats; viz_lib/subscribe.js (Subscribe + bell press); photos PD / CC0 / CC BY only, page + licence links and fact sources in the description.
 - 2026-12-11: Dark World 21 Pyramid_Void (void_kit, pv_) and 22 Cabin_Pressure (hull_kit, cp_) finals, both formats; publishing packages; themes moved to topic-folder theme.json overrides.
+## 2026-12-20 - Dark World 023 + 024, softer sound
+- Dark World 023 (Dyatlov Pass 1959) and 024 (graphene infrared solar): four finals, two new kits (`snowfile_kit`, `hexheat_kit`),
+  64 fresh sequences, own tracks, 73 Kaggle stills in one batch, descriptions, thumbnails, publishing package, sheet.
+- Sound: soft rare transition swell instead of the whoosh at every cut, fewer pops, music quieter (15 LU under) and wider (6 kHz).
+- `publish.py`: per-video credits heading (`CRED_HEAD`) and AI-images line (`AI_LINE`); no Wikimedia credit when no photo is used.
+
 ## 2026-12-18 - 9x16 default format fix
 - `studio run` in a 9x16 folder now defaults to `--format 9:16` (Zumba 009/010 Shorts were 1920x1080). Both re-rendered 1080x1920, QA PASS; stale renamed-folder image paths fixed in their 9x16 scene JSON.
 
