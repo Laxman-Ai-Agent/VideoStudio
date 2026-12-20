@@ -1,0 +1,22 @@
+<!doctype html>
+<!-- Dark World 024, gr_l03_sunlight: chapter: sunlight is not all one kind; the light we see and a warm invisible light called infrared -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="hx.js"></script><script src="hx2.js"></script>
+<script>
+const { look, spectrum, tell } = HX, END = HX.FIN, HOLD = 2.8, T = (x) => x;
+look('L05', 0, .4, 'cut', [45, 55, 1.22, 45, 55, 1.22]);
+look('R01', 0, T(5.470), 'heat', [50, 50, 1.02, 50, 50, 1.22], 'd');
+tell('Sunlight is not|one [thing]', .4, T(5.270), .5, .24, 10, 'c');
+look('L08', T(1.5), T(5.470), 'curve', [50, 50, 1.2, 50, 50, 1.04], 'd');
+tell('two kinds of [light]', T(2.3), T(5.370), .5, .62, 5, 'c');
+spectrum(T(5.470), T(12.070), 'hex', { vis: T(5.770), ir: T(8.070) });
+tell('This is [infrared]', T(10.270), T(11.970), .5, .09, 8, 'c');
+look('L07', T(12.070), T(16.270), 'curve', [50, 50, 1.04, 50, 45, 1.2]);
+tell('The [warmth] on|your skin', T(12.870), T(16.170), .07, .14, 9);
+look('L08', T(16.270), T(19.170), 'halves', [50, 50, 1.2, 50, 50, 1.04]);
+tell('[NREL]|numbers say...', T(16.570), T(19.070), .07, .14, 9);
+spectrum(T(19.170), END, 'cut', { vis: -9, ir: -9, half: T(19.770) });
+tell('About [half] arrives|as infrared', T(20.170), END, .5, .09, 7.6, 'c');
+HX.pair(22.93, 312.35);
+HX.launch();
+</script></body></html>

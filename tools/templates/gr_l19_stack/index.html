@@ -1,0 +1,13 @@
+<!doctype html>
+<!-- Dark World 024, gr_l19_stack: if one layer is not enough, stack graphene layers and add mirrors to catch more light -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="hx.js"></script><script src="hx2.js"></script>
+<script>
+const { stack, tell } = HX, END = HX.FIN, HOLD = 0, T = (x) => x;
+stack(T(0.000), END, 'hex', { layers: T(1.600), mirrors: T(3.600), ray: T(4.600) });
+tell('One layer not [enough]?', T(0.200), T(1.400), .5, .05, 6.4, 'c');
+tell('Stack more [layers]', T(1.800), T(4.400), .5, .05, 6.4, 'c');
+tell('Add [mirrors]', T(4.600), END, .5, .05, 6.4, 'c');
+HX.pair(275.8, 312.35);
+HX.launch();
+</script></body></html>

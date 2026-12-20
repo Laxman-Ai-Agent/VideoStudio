@@ -1,0 +1,22 @@
+<!doctype html>
+<!-- Dark World 024, gr_l10_edges: chapter: an earlier idea: cut or fold graphene edges and add a magnet so the edges push the two apart -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="hx.js"></script><script src="hx2.js"></script>
+<script>
+const { edges, look, tell } = HX, END = HX.FIN, HOLD = 2.8, T = (x) => x;
+look('L15', 0, .4, 'cut', [45, 45, 1.2, 45, 45, 1.2]);
+look('L16', 0, T(6.135), 'curve', [50, 50, 1.02, 50, 50, 1.24], 'd');
+tell('An earlier [idea]', .5, T(5.935), .5, .24, 11, 'c');
+look('L17', T(1.5), T(6.135), 'hex', [50, 50, 1.2, 50, 50, 1.04], 'd');
+tell('edges and a [magnet]', T(2.3), T(6.035), .5, .62, 5, 'c');
+edges(T(6.135), T(15.035), 'hex', { cut: T(6.635), magnet: T(9.535), push: T(11.235) });
+tell('Cut or fold the [edges]', T(6.635), T(9.235), .5, .05, 6.4, 'c');
+tell('Put a [magnet] on top', T(9.535), T(12.235), .5, .05, 6.4, 'c');
+tell('Edges push them [apart]', T(12.435), T(14.935), .5, .05, 6.4, 'c');
+look('L17', T(15.035), T(20.235), 'halves', [50, 50, 1.2, 50, 45, 1.04]);
+tell('Tested: signal|[stronger] than expected', T(15.435), T(20.035), .07, .14, 8);
+edges(T(20.235), END, 'cut', { cut: -9, magnet: -9, hard: T(20.635) });
+tell('But hard to [make]', T(20.435), END, .5, .05, 6.4, 'c');
+HX.pair(121.765, 312.35);
+HX.launch();
+</script></body></html>

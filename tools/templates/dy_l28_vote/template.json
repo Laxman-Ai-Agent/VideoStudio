@@ -1,0 +1,13 @@
+{
+ "name": "dy_l28_vote",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World 023; reuse only when the user asks",
+  "kit": "snowfile_kit"
+ },
+ "description": "is the case closed or is something still missing? comment, share, subscribe"
+}

@@ -1,0 +1,13 @@
+{
+ "name": "dy_v05_slab",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World 023; reuse only when the user asks",
+  "kit": "snowfile_kit"
+ },
+ "description": "2021: Gaume and Puzrin: the cut slope, wind loading all night, then a 5 m slab onto the tent"
+}

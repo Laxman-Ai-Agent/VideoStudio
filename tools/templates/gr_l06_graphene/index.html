@@ -1,0 +1,16 @@
+<!doctype html>
+<!-- Dark World 024, gr_l06_graphene: chapter: graphene is different; pencil carbon one atom thick in honeycomb cells -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="hx.js"></script><script src="hx2.js"></script>
+<script>
+const { lattice, look, tell } = HX, END = HX.FIN, HOLD = 2.8, T = (x) => x;
+look('L11', 0, T(4.320), 'heat', [50, 50, 1.02, 50, 50, 1.22], 'd');
+tell('[Graphene] is|different', .5, T(4.120), .5, .24, 11, 'c');
+look('R03', T(4.320), T(7.620), 'curve', [50, 50, 1.3, 50, 50, 1.06]);
+tell('The carbon in a|[pencil]', T(4.720), T(7.420), .07, .14, 9);
+lattice(T(7.620), END, 'hex', { build: T(7.720), one: T(9.220) });
+tell('[Honeycomb] cells', T(8.020), T(10.520), .5, .09, 7.6, 'c');
+tell('This is [graphene]', T(10.820), END, .5, .09, 7.6, 'c');
+HX.pair(70.38, 312.35);
+HX.launch();
+</script></body></html>

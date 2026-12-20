@@ -1,0 +1,21 @@
+<!doctype html>
+<!-- Dark World 023, dy_l04_who: chapter: who they were; Ural Polytechnic students, leader Igor Dyatlov, 23, experienced ski trekkers -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="sf.js"></script><script src="sf2.js"></script>
+<script>
+const { count, look, tell } = SF, END = SF.FIN, HOLD = 2.8, T = (x) => x;
+look('L02', 0, .4, 'cut', [50, 50, 1.12, 50, 50, 1.12]);
+look('L05', 0, T(4.840), 'develop', [50, 50, 1.02, 50, 45, 1.2], 'd');
+tell('Who were|[they]?', .4, T(4.640), .5, .24, 14, 'c');
+look('L06', T(1.5), T(4.840), 'drift', [50, 50, 1.2, 50, 50, 1.04], 'd');
+tell('nine names, one [list]', T(2.3), T(4.740), .5, .62, 5, 'c');
+look('L06', T(4.840), T(7.040), 'print', [50, 50, 1.2, 50, 50, 1.04]);
+tell('Students and|[graduates]', T(5.040), T(6.940), .07, .14, 9);
+look('L08', T(7.040), T(10.740), 'drift', [50, 50, 1.04, 55, 55, 1.2]);
+tell('Leader: Igor [Dyatlov]', T(7.640), T(8.840), .07, .14, 8);
+count(23, T(9.040), T(10.740), .24, .34, 17, 'years old', { start: 0 });
+look('L05', T(10.740), T(14.440), 'slit', [35, 50, 1.3, 65, 50, 1.08]);
+tell('Skilled|[ski trekkers]', T(11.840), T(14.340), .07, .14, 9);
+SF.walk(27.36, 342.88);
+SF.launch();
+</script></body></html>

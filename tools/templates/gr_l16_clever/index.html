@@ -1,0 +1,17 @@
+<!doctype html>
+<!-- Dark World 024, gr_l16_clever: chapter: the clever part: no step looked like a weakness, they turn it into a strength for catching infrared -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="hx.js"></script><script src="hx2.js"></script>
+<script>
+const { lattice, look, tell } = HX, END = HX.FIN, HOLD = 2.8, T = (x) => x;
+look('L14', 0, T(5.370), 'halves', [50, 50, 1.02, 50, 50, 1.22], 'd');
+tell('The clever [part]', .5, T(5.170), .5, .24, 11, 'c');
+look('L12', T(1.5), T(5.370), 'hex', [50, 50, 1.2, 50, 50, 1.04], 'd');
+tell('a weakness turned [around]', T(2.3), T(5.270), .5, .62, 5, 'c');
+lattice(T(5.370), T(9.070), 'hex', { build: T(5.470), nogap: T(6.070) });
+tell('No step looked like|a [weakness]', T(5.670), T(8.870), .07, .12, 6.4);
+look('L06', T(9.070), END, 'heat', [50, 60, 1.2, 50, 45, 1.04]);
+tell('Turned into a|[strength]', T(10.070), END, .07, .14, 10);
+HX.pair(228.33, 312.35);
+HX.launch();
+</script></body></html>

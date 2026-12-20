@@ -1,0 +1,13 @@
+<!doctype html>
+<!-- Dark World 024, gr_v06_walls: metal wires with voltage act like guard rails and send the two on separate paths -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="hx.js"></script><script src="hx2.js"></script>
+<script>
+const { bend, gates, tell } = HX, END = HX.FIN, HOLD = 0, T = (x) => x;
+gates(T(0.000), T(5.800), 'hex', { wires: T(0.300), insulator: -9, volts: T(1.500), rails: T(3.100) });
+tell('Wires + [voltage]|= guard rails', T(0.200), T(5.700), .5, .08, 8.6, 'c');
+bend(T(5.800), END, 'cut', { field: -9, wall: T(5.900), run: T(6.100), sort: T(7.300) });
+tell('Two [separate] paths', T(6.000), END, .5, .08, 9, 'c');
+HX.pair(59.5, 100.24);
+HX.launch();
+</script></body></html>

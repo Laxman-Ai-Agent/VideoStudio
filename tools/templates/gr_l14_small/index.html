@@ -1,0 +1,19 @@
+<!doctype html>
+<!-- Dark World 024, gr_l14_small: the magnet need not be huge; Physical Review Applied: about 0.1 tesla, between a fridge magnet and an MRI -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="hx.js"></script><script src="hx2.js"></script>
+<script>
+const { gauge, look, tell } = HX, END = HX.FIN, HOLD = 0, T = (x) => x;
+look('L05', T(0.000), T(2.700), 'curve', [50, 50, 1.22, 50, 50, 1.04]);
+tell('Not a [giant] magnet', T(0.200), T(2.500), .07, .14, 9);
+look('L25', T(2.700), T(6.000), 'halves', [50, 50, 1.04, 45, 45, 1.2]);
+tell('Physical Review|[Applied]', T(3.000), T(5.800), .07, .14, 9);
+gauge(T(6.000), T(15.900), 'hex', { ours: T(6.300), fridge: T(9.000), mri: T(11.900) });
+tell('About [0.1 tesla]', T(6.200), T(8.700), .5, .05, 7, 'c');
+tell('Far stronger than a|[fridge] magnet', T(9.000), T(11.600), .5, .04, 6, 'c');
+tell('Far weaker than an|[MRI] machine', T(12.000), T(15.700), .5, .04, 6, 'c');
+look('R04', T(15.900), END, 'cut', [50, 50, 1.04, 50, 50, 1.18], 'd');
+tell('[0.1 T] is practical', T(16.100), END, .5, .22, 8, 'c');
+HX.pair(198.5, 312.35);
+HX.launch();
+</script></body></html>

@@ -1,0 +1,13 @@
+{
+ "name": "dy_l22_skis",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World 023; reuse only when the user asks",
+  "kit": "snowfile_kit"
+ },
+ "description": "they slept on skis laid on the tent floor; the weight of the slab caused the injuries"
+}

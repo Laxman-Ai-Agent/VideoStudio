@@ -1,0 +1,18 @@
+<!doctype html>
+<!-- Dark World 024, gr_l11_gates: this time, voltage walls instead of edges: very thin metal wires, an insulator, voltage -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="hx.js"></script><script src="hx2.js"></script>
+<script>
+const { gates, look, tell } = HX, END = HX.FIN, HOLD = 0, T = (x) => x;
+look('L17', 0, .4, 'cut', [50, 45, 1.04, 50, 45, 1.04]);
+look('L18', T(0.000), T(4.600), 'curve', [50, 50, 1.04, 50, 50, 1.22]);
+tell('This time:|[walls], not edges', T(0.300), T(4.400), .07, .14, 9);
+gates(T(4.600), T(17.300), 'hex', { wires: T(4.900), insulator: T(8.800), volts: T(13.100) });
+tell('Very thin metal [wires]', T(4.900), T(8.500), .5, .05, 6.4, 'c');
+tell('An [insulator] between', T(8.900), T(12.700), .5, .05, 6.4, 'c');
+tell('Voltage builds [walls]', T(13.100), T(17.100), .5, .05, 6.4, 'c');
+gates(T(17.300), END, 'cut', { wires: -9, insulator: -9, volts: -9, rails: T(18.100) });
+tell('Like [guard rails]', T(17.500), END, .5, .05, 6.4, 'c');
+HX.pair(146.5, 312.35);
+HX.launch();
+</script></body></html>

@@ -1,0 +1,16 @@
+<!doctype html>
+<!-- Dark World 023, dy_l23_flee: fearing a bigger slide they cut their way out, sheltered near the forest, and could not get back in the dark -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="sf.js"></script><script src="sf2.js"></script>
+<script>
+const { look, tell, tent } = SF, END = SF.FIN, HOLD = 0, T = (x) => x;
+tent(T(0.000), T(4.400), 'drift', { cut: T(0.700), run: T(2.300) });
+tell('A [bigger] one coming?', T(0.200), T(2.100), .07, .14, 8);
+tell('Cut out. Get [out].', T(2.500), T(4.300), .07, .14, 8);
+look('L10', T(4.400), T(9.200), 'develop', [50, 40, 1.04, 50, 55, 1.22], 'n');
+tell('Shelter first,|[return] later', T(4.900), T(8.300), .07, .14, 9);
+look('L22', T(9.200), END, 'cut', [30, 50, 1.2, 70, 50, 1.04]);
+tell('The dark. The [cold].', T(9.600), END, .07, .14, 9);
+SF.walk(247.9, 342.88);
+SF.launch();
+</script></body></html>

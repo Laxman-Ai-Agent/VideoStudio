@@ -1,0 +1,13 @@
+{
+ "name": "dy_l14_angle",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World 023; reuse only when the user asks",
+  "kit": "snowfile_kit"
+ },
+ "description": "the objection: the slope was 23 degrees, slides usually need over 30, and no slide marks were seen"
+}

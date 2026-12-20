@@ -1,0 +1,13 @@
+<!doctype html>
+<!-- Dark World 024, gr_v04_hole: the problem: electrons and holes join again; a hole is the empty place left behind -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="hx.js"></script><script src="hx2.js"></script>
+<script>
+const { split, tell } = HX, END = HX.FIN, HOLD = 0, T = (x) => x;
+split(T(0.000), END, 'cut', { light: T(0.300), move: T(2.300), join: T(4.500) });
+tell('A small [problem]', T(0.200), T(2.000), .5, .08, 9, 'c');
+tell('They [rejoin]', T(2.500), T(6.100), .5, .08, 10, 'c');
+tell('[Hole] = the empty|place left behind', T(6.500), END, .5, .08, 8, 'c');
+HX.pair(31.5, 100.24);
+HX.launch();
+</script></body></html>

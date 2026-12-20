@@ -1,0 +1,16 @@
+<!doctype html>
+<!-- Dark World 024, gr_l08_hole: but no step brings another problem: light frees an electron and leaves a hole, a positive empty place -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="hx.js"></script><script src="hx2.js"></script>
+<script>
+const { look, split, tell } = HX, END = HX.FIN, HOLD = 0, T = (x) => x;
+look('L12', 0, .4, 'cut', [55, 45, 1.22, 55, 45, 1.22]);
+look('L13', T(0.000), T(3.700), 'curve', [50, 50, 1.2, 50, 50, 1.04]);
+tell('But that brings a|new [problem]', T(0.300), T(3.500), .07, .14, 9);
+split(T(3.700), END, 'hex', { light: T(4.100), move: T(5.500) });
+tell('Light moves an|[electron]', T(4.100), T(8.500), .5, .08, 7, 'c');
+tell('The empty place:|a [hole]', T(8.900), T(10.400), .5, .08, 7, 'c');
+tell('It acts like a|[positive] charge', T(10.800), END, .5, .08, 7, 'c');
+HX.pair(87.7, 312.35);
+HX.launch();
+</script></body></html>

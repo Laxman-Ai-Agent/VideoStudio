@@ -1,0 +1,12 @@
+<!doctype html>
+<!-- Dark World 023, dy_l19_wind: all night strong winds from above piled snow onto the slope over the tent -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="sf.js"></script><script src="sf2.js"></script>
+<script>
+const { slab, tell } = SF, END = SF.FIN, HOLD = 0, T = (x) => x;
+slab(T(0.000), END, 'drift', { dig: -9, wind: T(0.400), pile: T(4.400) });
+tell('2. All night,|strong [wind]', T(0.500), T(4.200), .07, .12, 7);
+tell('Snow slowly|[piles up]', T(4.600), END, .07, .12, 7);
+SF.walk(213.2, 342.88);
+SF.launch();
+</script></body></html>

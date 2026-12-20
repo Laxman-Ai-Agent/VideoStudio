@@ -1,0 +1,13 @@
+<!doctype html>
+<!-- Dark World 023, dy_l11_report: some had serious chest and head injuries; most died of the cold -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="sf.js"></script><script src="sf2.js"></script>
+<script>
+const { look, tell } = SF, END = SF.FIN, HOLD = 0, T = (x) => x;
+look('L12', T(0.000), T(3.500), 'drift', [50, 40, 1.04, 50, 60, 1.22], 'n');
+tell('Some had serious|[injuries]', T(0.400), T(3.400), .07, .14, 8.6);
+look('L16', T(3.500), END, 'cut', [40, 50, 1.24, 60, 50, 1.04]);
+tell('Most died of|the [cold]', T(4.000), END, .07, .14, 9);
+SF.walk(111.8, 342.88);
+SF.launch();
+</script></body></html>

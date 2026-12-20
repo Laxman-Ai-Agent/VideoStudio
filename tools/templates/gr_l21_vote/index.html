@@ -1,0 +1,18 @@
+<!doctype html>
+<!-- Dark World 024, gr_l21_vote: will this reach solar panels first, or camera sensors? comment, and subscribe -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="hx.js"></script><script src="hx2.js"></script>
+<script>
+const { charge, look, tell, vote } = HX, END = HX.FIN, HOLD = 0, T = (x) => x;
+vote(T(0.000), T(7.800), 'curve', { a: T(0.800), b: T(3.600) });
+tell('Which comes [first]?', T(0.200), T(3.300), .5, .08, 7.6, 'c');
+tell('Tell us [below]', T(5.700), T(7.700), .5, .08, 7.6, 'c');
+look('L29', T(7.800), T(10.800), 'halves', [50, 50, 1.04, 50, 45, 1.2]);
+tell('Science and [tech]|wonders', T(8.000), T(10.600), .07, .14, 9);
+look('L06', T(10.800), END, 'cut', [50, 50, 1.02, 50, 50, 1.22], 'd');
+charge(T(11.000), T(12.500));
+tell('[Subscribe]', T(11.0), T(14.0), .5, .66, 7, 'c');
+tell('more science [wonders]', T(14.3), END, .5, .66, 6, 'c');
+HX.pair(294.6, 312.35);
+HX.launch();
+</script></body></html>

@@ -1,0 +1,13 @@
+{
+ "name": "gr_v01_hook",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World 024; reuse only when the user asks",
+  "kit": "hexheat_kit"
+ },
+ "description": "hook: almost half of the sun's energy is not used by our panels; it is invisible infrared, the warmth on skin"
+}

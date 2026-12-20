@@ -1,0 +1,17 @@
+<!doctype html>
+<!-- Dark World 024, gr_l01_half: hook: the panel on your roof does not use almost half of the sun's energy; that light is invisible infrared -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="hx.js"></script><script src="hx2.js"></script>
+<script>
+const { count, look, spectrum, tell } = HX, END = HX.FIN, HOLD = 0, T = (x) => x;
+look('L01', T(0.000), T(3.000), 'cut', [50, 50, 1.22, 50, 55, 1.02]);
+tell('Your solar [panel]', T(0.200), T(2.900), .07, .14, 9);
+look('L06', T(3.000), T(5.400), 'heat', [50, 40, 1.04, 50, 55, 1.2]);
+count(50, T(3.200), T(5.300), .26, .34, 13, 'of sunlight unused', { after: '%', run: .9 });
+spectrum(T(5.400), T(8.600), 'curve', { vis: T(5.500), ir: T(6.100) });
+tell('Invisible [infrared]', T(6.400), T(8.500), .5, .09, 8, 'c');
+look('L10', T(8.600), END, 'halves', [50, 50, 1.04, 50, 45, 1.2]);
+tell('Can it become|[electricity]?', T(9.000), END, .07, .14, 9);
+HX.pair(0, 312.35);
+HX.launch();
+</script></body></html>

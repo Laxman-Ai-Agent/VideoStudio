@@ -1,0 +1,16 @@
+<!doctype html>
+<!-- Dark World 023, dy_l17_dig: what they say happened: the trekkers cut a flat platform into the slope, so the snow above lost its support -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="sf.js"></script><script src="sf2.js"></script>
+<script>
+const { look, slab, tell } = SF, END = SF.FIN, HOLD = 0, T = (x) => x;
+look('R06', 0, .4, 'cut', [50, 55, 1.2, 50, 55, 1.2]);
+look('L20', T(0.000), T(2.900), 'drift', [50, 50, 1.04, 60, 50, 1.2]);
+tell('What they|[worked out]', T(0.200), T(2.800), .07, .14, 9);
+slab(T(2.900), END, 'develop', { dig: T(5.700) });
+tell('To escape the [wind]', T(3.300), T(5.500), .07, .12, 7);
+tell('1. They cut a flat|spot into the [slope]', T(5.700), T(9.800), .07, .12, 7);
+tell('The snow above|lost its [support]', T(10.300), END, .07, .12, 7);
+SF.walk(190.9, 342.88);
+SF.launch();
+</script></body></html>

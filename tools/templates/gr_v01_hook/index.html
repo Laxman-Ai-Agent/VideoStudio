@@ -1,0 +1,15 @@
+<!doctype html>
+<!-- Dark World 024, gr_v01_hook: hook: almost half of the sun's energy is not used by our panels; it is invisible infrared, the warmth on skin -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="hx.js"></script><script src="hx2.js"></script>
+<script>
+const { look, spectrum, tell } = HX, END = HX.FIN, HOLD = 0, T = (x) => x;
+look('S01', T(0.000), T(4.000), 'cut', [50, 50, 1.22, 50, 45, 1.04]);
+tell('Half the sun,|[unused]?', T(0.100), T(3.900), .5, .09, 12, 'c');
+spectrum(T(4.000), T(8.400), 'curve', { vis: T(4.000), ir: T(4.800) });
+tell('Invisible [infrared]', T(6.700), T(8.300), .5, .09, 9, 'c');
+look('S02', T(8.400), END, 'heat', [50, 40, 1.04, 50, 55, 1.22]);
+tell('The [warmth]|on your skin', T(9.000), END, .5, .09, 10, 'c');
+HX.pair(0, 100.24);
+HX.launch();
+</script></body></html>

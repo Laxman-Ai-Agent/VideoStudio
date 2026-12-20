@@ -1,0 +1,16 @@
+<!doctype html>
+<!-- Dark World 023, dy_v03_ten: ten set out; Yuri Yudin fell ill, turned back, and was the only survivor -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="sf.js"></script><script src="sf2.js"></script>
+<script>
+const { look, party, tell } = SF, END = SF.FIN, HOLD = 0, T = (x) => x;
+party(T(0.000), T(7.100), 'develop', { in: T(0.100), back: T(3.900) });
+tell('[10] set out', T(0.300), T(3.300), .5, .08, 11, 'c');
+tell('One fell [ill]', T(3.700), T(7.000), .5, .08, 11, 'c');
+look('S04', T(7.100), T(9.400), 'drift', [50, 50, 1.04, 50, 50, 1.2]);
+tell('That [saved] him', T(7.300), T(9.300), .5, .09, 11, 'c');
+look('S03', T(9.400), END, 'cut', [30, 50, 1.3, 60, 50, 1.08], 'n');
+tell('The only|[survivor]', T(9.700), END, .5, .09, 12, 'c');
+SF.walk(23.7, 96.26);
+SF.launch();
+</script></body></html>

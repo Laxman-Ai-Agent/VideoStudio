@@ -1,0 +1,13 @@
+<!doctype html>
+<!-- Dark World 024, gr_l07_nogap: it has no step at all, so it can catch the infrared light silicon lets go -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="hx.js"></script><script src="hx2.js"></script>
+<script>
+const { lattice, look, tell } = HX, END = HX.FIN, HOLD = 0, T = (x) => x;
+lattice(T(0.000), T(2.600), 'cut', { build: -9, nogap: T(0.100) });
+tell('No [step] at all', T(0.200), T(2.500), .07, .12, 7.6);
+look('L12', T(2.600), END, 'halves', [50, 50, 1.04, 55, 45, 1.22]);
+tell('It catches what|silicon [misses]', T(2.800), END, .07, .14, 9);
+HX.pair(82.6, 312.35);
+HX.launch();
+</script></body></html>

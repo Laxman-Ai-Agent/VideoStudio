@@ -1,0 +1,13 @@
+{
+ "name": "gr_l19_stack",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World 024; reuse only when the user asks",
+  "kit": "hexheat_kit"
+ },
+ "description": "if one layer is not enough, stack graphene layers and add mirrors to catch more light"
+}

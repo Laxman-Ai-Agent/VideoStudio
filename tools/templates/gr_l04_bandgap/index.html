@@ -1,0 +1,17 @@
+<!doctype html>
+<!-- Dark World 024, gr_l04_bandgap: why the panel lets it go: in silicon an electron must jump a step called the band gap -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="hx.js"></script><script src="hx2.js"></script>
+<script>
+const { look, step, tell } = HX, END = HX.FIN, HOLD = 0, T = (x) => x;
+look('L08', 0, .4, 'cut', [50, 50, 1.04, 50, 50, 1.04]);
+look('L09', T(0.000), T(3.100), 'curve', [50, 50, 1.04, 55, 50, 1.22]);
+tell('Why let it [go]?', T(0.300), T(3.000), .07, .14, 9);
+step(T(3.100), T(16.300), 'hex', { gap: T(10.100), visible: T(5.600) });
+tell('Silicon: the electron|must [jump]', T(3.400), T(7.500), .5, .06, 6.6, 'c');
+tell('Only then can it [move]', T(7.800), T(9.800), .5, .08, 6.6, 'c');
+tell('This step is the|[band gap]', T(10.200), T(11.600), .5, .06, 6.6, 'c');
+tell('The [minimum] energy|light must give', T(12.000), T(16.100), .5, .06, 6.6, 'c');
+HX.pair(46.2, 312.35);
+HX.launch();
+</script></body></html>

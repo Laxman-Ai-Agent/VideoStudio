@@ -1,0 +1,16 @@
+<!doctype html>
+<!-- Dark World 023, dy_v06_angle: 23 degrees only, slides usually need over 30; they used a simulation -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="sf.js"></script><script src="sf2.js"></script>
+<script>
+const { angle, look, sim, step, tell } = SF, END = SF.FIN, HOLD = 0, T = (x) => x;
+angle(T(0.000), T(5.300), 'develop', { tent: T(0.400), need: T(2.900) });
+tell('Too [gentle]?', T(0.200), T(5.200), .5, .08, 11, 'c');
+sim(T(5.300), T(10.700), 'cut', { run: T(6.300), code: T(5.500), lines: ['slab.release()', 'step(dt)'] });
+tell('So they ran a|[simulation]', T(5.700), T(9.000), .5, .2, 9, 'c');
+tell('Based on [what]?', T(9.300), T(10.600), .5, .2, 10, 'c');
+look('S07', T(10.700), END, 'print', [50, 50, 1.04, 50, 45, 1.2]);
+tell("Snow math from|[Frozen]", T(11.000), END, .5, .09, 10, 'c');
+SF.walk(63.5, 96.26);
+SF.launch();
+</script></body></html>

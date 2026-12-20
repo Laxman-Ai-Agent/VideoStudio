@@ -1,0 +1,13 @@
+{
+ "name": "gr_l07_nogap",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World 024; reuse only when the user asks",
+  "kit": "hexheat_kit"
+ },
+ "description": "it has no step at all, so it can catch the infrared light silicon lets go"
+}

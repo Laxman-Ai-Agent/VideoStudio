@@ -1,0 +1,13 @@
+{
+ "name": "dy_l16_study",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World 023; reuse only when the user asks",
+  "kit": "snowfile_kit"
+ },
+ "description": "chapter: 2021, Johan Gaume (EPFL) and Alexander Puzrin (ETH Zurich), Communications Earth and Environment"
+}

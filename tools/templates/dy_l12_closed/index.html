@@ -1,0 +1,17 @@
+<!doctype html>
+<!-- Dark World 023, dy_l12_closed: chapter: the case closed; a compelling natural force; files stayed hidden for years -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="sf.js"></script><script src="sf2.js"></script>
+<script>
+const { file, look, tell } = SF, END = SF.FIN, HOLD = 2.8, T = (x) => x;
+look('L16', 0, .4, 'cut', [60, 50, 1.04, 60, 50, 1.04]);
+look('L13', 0, T(5.550), 'develop', [50, 50, 1.02, 55, 55, 1.22], 'd');
+tell('Case [closed]?', .4, T(5.350), .5, .24, 14, 'c');
+look('L14', T(1.5), T(5.550), 'drift', [40, 50, 1.2, 60, 50, 1.04], 'd');
+tell('1959: the [file] shuts', T(2.3), T(5.450), .5, .62, 5, 'c');
+file(T(5.550), T(10.850), 'print', { line: '"a compelling natural force"', write: T(6.150), word: 'CLOSED', stamp: T(7.850) });
+look('L14', T(10.850), T(13.850), 'slit', [50, 50, 1.3, 50, 50, 1.06]);
+tell('Files stayed [hidden]', T(11.250), T(13.750), .07, .14, 9);
+SF.walk(120.75, 342.88);
+SF.launch();
+</script></body></html>

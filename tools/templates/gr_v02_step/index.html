@@ -1,0 +1,12 @@
+<!doctype html>
+<!-- Dark World 024, gr_v02_step: in silicon the electron must climb a minimum energy step; weak infrared cannot -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="hx.js"></script><script src="hx2.js"></script>
+<script>
+const { step, tell } = HX, END = HX.FIN, HOLD = 0, T = (x) => x;
+step(T(0.000), T(9.400), 'hex', { gap: T(1.600), weak: T(4.800) });
+tell('A [step] to climb', T(0.200), T(4.400), .5, .08, 9, 'c');
+tell('Infrared is too [weak]', T(4.700), T(9.300), .5, .08, 8, 'c');
+HX.pair(12.8, 100.24);
+HX.launch();
+</script></body></html>

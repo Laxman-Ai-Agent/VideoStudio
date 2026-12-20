@@ -1,0 +1,13 @@
+<!doctype html>
+<!-- Dark World 023, dy_l15_reopen: 2019 prosecutors reopened; 2020 said snow slab; many were not satisfied -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="sf.js"></script><script src="sf2.js"></script>
+<script>
+const { file, look, tell } = SF, END = SF.FIN, HOLD = 0, T = (x) => x;
+file(T(0.000), T(4.500), 'print', { title: 'RUSSIAN PROSECUTORS', word: '2019', stamp: T(0.700), line: 'the case is opened again', write: T(2.300) });
+file(T(4.500), T(8.200), 'cut', { title: 'ANNOUNCEMENT, 2020', word: 'SNOW SLAB', stamp: T(5.200), line: 'the cause, they said', write: T(6.300) });
+look('L16', T(8.200), END, 'drift', [65, 50, 1.2, 45, 50, 1.04]);
+tell('Many were not|[convinced]', T(8.500), END, .07, .14, 9);
+SF.walk(161.1, 342.88);
+SF.launch();
+</script></body></html>

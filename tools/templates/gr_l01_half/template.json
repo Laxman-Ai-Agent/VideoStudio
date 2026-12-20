@@ -1,0 +1,13 @@
+{
+ "name": "gr_l01_half",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World 024; reuse only when the user asks",
+  "kit": "hexheat_kit"
+ },
+ "description": "hook: the panel on your roof does not use almost half of the sun's energy; that light is invisible infrared"
+}

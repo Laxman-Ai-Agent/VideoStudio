@@ -1,0 +1,19 @@
+<!doctype html>
+<!-- Dark World 023, dy_l26_view: chapter: what moves me; cutting out was the wise choice, the dark and cold closed the way back -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="sf.js"></script><script src="sf2.js"></script>
+<script>
+const { look, tell, tent } = SF, END = SF.FIN, HOLD = 2.8, T = (x) => x;
+look('L27', 0, T(5.520), 'develop', [50, 50, 1.02, 50, 50, 1.2], 'd');
+tell('What moves [me]', .4, T(5.320), .5, .24, 12, 'c');
+look('L22', T(1.5), T(5.520), 'slit', [40, 50, 1.22, 60, 50, 1.04], 'd');
+tell('one choice, two [ends]', T(2.3), T(5.420), .5, .62, 5, 'c');
+tent(T(5.520), T(11.320), 'slit', { cut: T(6.520) });
+tell('Getting out was|the [smart] choice', T(6.920), T(11.220), .07, .14, 8.6);
+look('L22', T(11.320), T(14.320), 'drift', [70, 50, 1.22, 40, 50, 1.04], 'n');
+tell('But the dark|and the [cold]', T(11.620), T(14.220), .07, .14, 9);
+look('L09', T(14.320), END, 'cut', [50, 70, 1.3, 50, 30, 1.06], 'n');
+tell('closed the|[way back]', T(14.720), END, .07, .14, 9);
+SF.walk(295.08, 342.88);
+SF.launch();
+</script></body></html>

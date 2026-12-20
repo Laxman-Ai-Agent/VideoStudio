@@ -1,0 +1,13 @@
+{
+ "name": "gr_l14_small",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World 024; reuse only when the user asks",
+  "kit": "hexheat_kit"
+ },
+ "description": "the magnet need not be huge; Physical Review Applied: about 0.1 tesla, between a fridge magnet and an MRI"
+}

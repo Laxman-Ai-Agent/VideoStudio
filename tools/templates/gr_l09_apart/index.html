@@ -1,0 +1,18 @@
+<!doctype html>
+<!-- Dark World 024, gr_l09_apart: for current they must reach separate contacts; silicon's band gap helps, graphene has no help, so they recombine -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="hx.js"></script><script src="hx2.js"></script>
+<script>
+const { cell, look, split, tell } = HX, END = HX.FIN, HOLD = 0, T = (x) => x;
+split(T(0.000), T(5.500), 'cut', { move: T(0.200), contacts: T(1.500), split: T(2.500) });
+tell('Current needs them|[apart]', T(0.400), T(5.300), .5, .08, 7, 'c');
+look('L09', T(5.500), T(8.900), 'halves', [55, 50, 1.3, 45, 50, 1.08]);
+tell('Silicon: the step|[helps]', T(5.800), T(8.700), .07, .14, 9);
+split(T(8.900), T(14.000), 'curve', { move: T(9.100), join: T(11.100), contacts: T(9.200) });
+tell('Graphene: [no help]', T(9.200), T(13.900), .5, .08, 7, 'c');
+look('L15', T(14.000), END, 'heat', [50, 50, 1.04, 45, 45, 1.2]);
+tell('[Ralf Schützhold]:|we need another way', T(14.300), END, .07, .14, 8);
+cell('L15', T(17.300), END, .76, .4, 20, 'HZDR, theory');
+HX.pair(101.7, 312.35);
+HX.launch();
+</script></body></html>

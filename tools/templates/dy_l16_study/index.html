@@ -1,0 +1,21 @@
+<!doctype html>
+<!-- Dark World 023, dy_l16_study: chapter: 2021, Johan Gaume (EPFL) and Alexander Puzrin (ETH Zurich), Communications Earth and Environment -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="sf.js"></script><script src="sf2.js"></script>
+<script>
+const { file, look, tell } = SF, END = SF.FIN, HOLD = 2.8, T = (x) => x;
+look('L16', 0, .4, 'cut', [45, 50, 1.04, 45, 50, 1.04]);
+look('L19', 0, T(6.400), 'develop', [50, 50, 1.04, 55, 45, 1.22], 'd');
+tell('Then came|[2021]', .4, T(6.200), .5, .24, 15, 'c');
+look('L20', T(1.5), T(6.400), 'slit', [50, 50, 1.22, 50, 50, 1.04], 'd');
+tell('two scientists, one [model]', T(2.3), T(6.300), .5, .62, 5, 'c');
+look('R04', T(6.400), T(9.500), 'print', [50, 50, 1.04, 50, 45, 1.2]);
+tell('Two scientists from|[Switzerland]', T(6.700), T(9.400), .07, .14, 8.6);
+look('R05', T(9.500), T(12.400), 'drift', [30, 50, 1.2, 70, 50, 1.06]);
+tell('Johan [Gaume]|EPFL', T(9.900), T(12.300), .07, .14, 9);
+look('R06', T(12.400), T(15.000), 'cut', [50, 40, 1.04, 50, 55, 1.2]);
+tell('Alexander [Puzrin]|ETH Zurich', T(12.800), T(14.900), .07, .14, 9);
+file(T(15.000), END, 'print', { title: 'Communications Earth & Environment', word: '2021', stamp: T(16.200), line: 'a snow slab model', write: T(17.000) });
+SF.walk(171.8, 342.88);
+SF.launch();
+</script></body></html>

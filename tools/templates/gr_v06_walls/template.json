@@ -1,0 +1,13 @@
+{
+ "name": "gr_v06_walls",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World 024; reuse only when the user asks",
+  "kit": "hexheat_kit"
+ },
+ "description": "metal wires with voltage act like guard rails and send the two on separate paths"
+}

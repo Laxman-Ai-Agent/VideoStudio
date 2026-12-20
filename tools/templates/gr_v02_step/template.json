@@ -1,0 +1,13 @@
+{
+ "name": "gr_v02_step",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World 024; reuse only when the user asks",
+  "kit": "hexheat_kit"
+ },
+ "description": "in silicon the electron must climb a minimum energy step; weak infrared cannot"
+}

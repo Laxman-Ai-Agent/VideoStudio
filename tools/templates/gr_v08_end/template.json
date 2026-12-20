@@ -1,0 +1,13 @@
+{
+ "name": "gr_v08_end",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World 024; reuse only when the user asks",
+  "kit": "hexheat_kit"
+ },
+ "description": "the real game is separating the charges; still theory; in ten years or longer? comment and follow"
+}

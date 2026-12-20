@@ -1,0 +1,14 @@
+<!doctype html>
+<!-- Dark World 023, dy_l20_slab: hours later a hard slab about five metres long breaks and lands on the tent: a snow slab avalanche -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="sf.js"></script><script src="sf2.js"></script>
+<script>
+const { slab, tell } = SF, END = SF.FIN, HOLD = 0, T = (x) => x;
+slab(T(0.000), END, 'cut', { dig: -9, pile: -9, crack: T(2.300), slide: T(4.500) });
+tell('[Hours] later...', T(0.100), T(1.200), .07, .12, 8);
+tell('About [5 m] of|hard snow breaks', T(1.500), T(6.300), .07, .12, 7);
+tell('[Snow slab]|avalanche', T(6.700), T(8.700), .07, .12, 8);
+tell('Not the whole|[mountain]', T(9.000), END, .07, .12, 7.6);
+SF.walk(221.3, 342.88);
+SF.launch();
+</script></body></html>

@@ -1,0 +1,15 @@
+<!doctype html>
+<!-- Dark World 024, gr_v03_graphene: graphene catches it: pencil carbon one atom thick in honeycomb cells -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="hx.js"></script><script src="hx2.js"></script>
+<script>
+const { lattice, look, tell } = HX, END = HX.FIN, HOLD = 0, T = (x) => x;
+look('S04', T(0.000), T(3.600), 'halves', [50, 50, 1.04, 50, 50, 1.22]);
+tell('[Graphene]|catches it', T(0.300), T(3.500), .5, .09, 11, 'c');
+look('S05', T(3.600), T(6.500), 'curve', [50, 50, 1.22, 50, 50, 1.04]);
+tell('[Pencil] carbon', T(3.800), T(6.400), .5, .09, 10, 'c');
+lattice(T(6.500), END, 'hex', { build: T(6.600), one: T(7.400) });
+tell('A [honeycomb]|one atom thick', T(6.700), END, .5, .09, 9, 'c');
+HX.pair(22.2, 100.24);
+HX.launch();
+</script></body></html>

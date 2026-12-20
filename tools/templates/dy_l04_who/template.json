@@ -1,0 +1,13 @@
+{
+ "name": "dy_l04_who",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World 023; reuse only when the user asks",
+  "kit": "snowfile_kit"
+ },
+ "description": "chapter: who they were; Ural Polytechnic students, leader Igor Dyatlov, 23, experienced ski trekkers"
+}

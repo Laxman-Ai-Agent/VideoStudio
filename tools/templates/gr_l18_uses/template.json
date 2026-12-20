@@ -1,0 +1,13 @@
+{
+ "name": "gr_l18_uses",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World 024; reuse only when the user asks",
+  "kit": "hexheat_kit"
+ },
+ "description": "chapter: if it works: sensors for infrared and normal light, new graphene electronics"
+}

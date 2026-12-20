@@ -1,0 +1,16 @@
+<!doctype html>
+<!-- Dark World 024, gr_l20_recap: altogether: graphene catches the infrared, the magnet bends, the voltage walls sort: a path to current -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="hx.js"></script><script src="hx2.js"></script>
+<script>
+const { cell, tell } = HX, END = HX.FIN, HOLD = 0, T = (x) => x;
+cell('L12', T(0.000), T(10.900), .2, .42, 21, '1. graphene catches');
+cell('L05', T(4.600), T(10.900), .5, .42, 21, '2. magnet bends');
+cell('L18', T(6.700), T(10.900), .8, .42, 21, '3. walls sort');
+tell('All [together]', T(0.100), T(1.100), .5, .08, 8, 'c');
+tell('Catch the [infrared]', T(1.500), T(4.300), .5, .08, 7.6, 'c');
+tell('Bend and [sort]', T(4.700), T(8.100), .5, .08, 7.6, 'c');
+tell('A path to [current]', T(8.400), T(10.800), .5, .08, 7.6, 'c');
+HX.pair(283.7, 312.35);
+HX.launch();
+</script></body></html>

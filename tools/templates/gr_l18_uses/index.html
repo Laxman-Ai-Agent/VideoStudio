@@ -1,0 +1,20 @@
+<!doctype html>
+<!-- Dark World 024, gr_l18_uses: chapter: if it works: sensors for infrared and normal light, new graphene electronics -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="hx.js"></script><script src="hx2.js"></script>
+<script>
+const { cell, look, tell } = HX, END = HX.FIN, HOLD = 2.8, T = (x) => x;
+look('L27', 0, T(5.090), 'hex', [50, 50, 1.02, 50, 50, 1.22], 'd');
+tell('If it [works]...', .5, T(4.890), .5, .24, 11, 'c');
+look('L26', T(1.5), T(5.090), 'curve', [50, 50, 1.2, 50, 50, 1.04], 'd');
+tell('where else it [helps]', T(2.3), T(4.990), .5, .62, 5, 'c');
+look('L10', T(5.090), T(7.690), 'curve', [60, 50, 1.3, 40, 50, 1.08]);
+tell('Not only solar [panels]', T(5.290), T(7.490), .07, .14, 9);
+cell('L27', T(7.690), T(12.490), .28, .42, 30, 'infrared sensors');
+cell('L28', T(8.990), T(12.490), .72, .42, 30, 'heat vision');
+tell('Light [detectors]', T(7.990), T(12.290), .5, .06, 7.6, 'c');
+look('L30', T(12.490), END, 'halves', [50, 50, 1.04, 45, 45, 1.2]);
+tell('New graphene|[electronics]', T(12.790), END, .07, .14, 9);
+HX.pair(259.61, 312.35);
+HX.launch();
+</script></body></html>

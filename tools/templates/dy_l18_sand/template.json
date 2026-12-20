@@ -1,0 +1,13 @@
+{
+ "name": "dy_l18_sand",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World 023; reuse only when the user asks",
+  "kit": "snowfile_kit"
+ },
+ "description": "like a heap of sand with its foot removed: the top is ready to slide"
+}

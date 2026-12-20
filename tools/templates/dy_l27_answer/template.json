@@ -1,0 +1,13 @@
+{
+ "name": "dy_l27_answer",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World 023; reuse only when the user asks",
+  "kit": "snowfile_kit"
+ },
+ "description": "today's answer: a small slab of snow piled by the wind on a cut slope, too small to be seen for years"
+}

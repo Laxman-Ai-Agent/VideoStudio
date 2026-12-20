@@ -1,0 +1,14 @@
+<!doctype html>
+<!-- Dark World 023, dy_v04_prints: footprints out of the tent: socks, or just one boot; why did they run -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="sf.js"></script><script src="sf2.js"></script>
+<script>
+const { look, prints, tell } = SF, END = SF.FIN, HOLD = 0, T = (x) => x;
+prints(T(0.000), T(6.600), 'print', { socks: T(3.400), boot: T(5.000) });
+tell('The [footprints]', T(0.300), T(3.000), .5, .08, 10, 'c');
+tell('Socks. One [boot].', T(3.400), T(6.500), .5, .08, 9, 'c');
+look('S05', T(6.600), END, 'slit', [50, 50, 1.2, 50, 50, 1.04]);
+tell('[Why] run out?', T(6.800), END, .5, .09, 11, 'c');
+SF.walk(35.8, 96.26);
+SF.launch();
+</script></body></html>

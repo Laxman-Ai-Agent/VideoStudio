@@ -1,0 +1,19 @@
+<!doctype html>
+<!-- Dark World 023, dy_v02_tent: 1959, Ural mountains: nine trekkers cut their tent from inside and left; none came back -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="sf.js"></script><script src="sf2.js"></script>
+<script>
+const { look, party, tell, tent } = SF, END = SF.FIN, HOLD = 0, T = (x) => x;
+look('S01', 0, .4, 'cut', [50, 50, 1.04, 50, 50, 1.04]);
+look('S02', T(0.000), T(2.900), 'drift', [50, 40, 1.04, 50, 55, 1.22]);
+tell('[1959], Ural|Mountains', T(0.300), T(2.800), .5, .09, 10, 'c');
+tent(T(2.900), T(7.300), 'cut', { cut: T(4.100), run: T(5.900) });
+tell('Cut from [inside]', T(4.300), T(7.200), .5, .09, 9, 'c');
+party(T(7.300), T(12.100), 'print', { in: T(6.500), nine: T(7.500), fade: T(8.500) });
+tell('None came [back]', T(7.500), T(9.500), .5, .09, 10, 'c');
+tell('Dyatlov [Pass]', T(9.800), T(12.000), .5, .09, 11, 'c');
+look('S03', T(12.100), END, 'slit', [50, 50, 1.04, 50, 45, 1.22]);
+tell('60 years of|[questions]', T(12.500), END, .5, .09, 10, 'c');
+SF.walk(6.5, 96.26);
+SF.launch();
+</script></body></html>

@@ -1,0 +1,13 @@
+{
+ "name": "dy_l23_flee",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World 023; reuse only when the user asks",
+  "kit": "snowfile_kit"
+ },
+ "description": "fearing a bigger slide they cut their way out, sheltered near the forest, and could not get back in the dark"
+}

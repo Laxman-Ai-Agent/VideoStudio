@@ -1,0 +1,16 @@
+<!doctype html>
+<!-- Dark World 024, gr_v05_field: how to separate them: HZDR; a magnet bends them opposite ways like two vehicles at a junction -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="hx.js"></script><script src="hx2.js"></script>
+<script>
+const { bend, look, tell } = HX, END = HX.FIN, HOLD = 0, T = (x) => x;
+look('S06', T(0.000), T(6.300), 'curve', [50, 50, 1.04, 50, 45, 1.2]);
+tell('How to [split] them?', T(0.200), T(1.900), .5, .09, 9, 'c');
+tell('[HZDR], Germany:|a new way', T(2.300), T(6.100), .5, .09, 9, 'c');
+bend(T(6.300), T(11.700), 'hex', { field: T(6.500), run: T(8.500) });
+tell('A [magnet] bends|them apart', T(6.700), T(11.500), .5, .08, 8.6, 'c');
+look('S07', T(11.700), END, 'halves', [50, 50, 1.04, 50, 45, 1.2]);
+tell('One [left],|one [right]', T(12.300), END, .5, .09, 11, 'c');
+HX.pair(42.7, 100.24);
+HX.launch();
+</script></body></html>

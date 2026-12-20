@@ -1,0 +1,13 @@
+{
+ "name": "gr_l02_hzdr",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World 024; reuse only when the user asks",
+  "kit": "hexheat_kit"
+ },
+ "description": "researchers at HZDR in Germany show a new way with graphene, a very thin sheet, and a magnet"
+}

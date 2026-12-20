@@ -1,0 +1,17 @@
+<!doctype html>
+<!-- Dark World 023, dy_v07_end: a small slab may have pushed nine into the dark; strong explanation, not proof; comment and follow -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="sf.js"></script><script src="sf2.js"></script>
+<script>
+const { flare, look, slab, tell, vote } = SF, END = SF.FIN, HOLD = 0, T = (x) => x;
+slab(T(0.000), T(4.400), 'cut', { dig: -9, pile: -9, crack: T(0.800), slide: T(1.800) });
+tell('One [small] slab?', T(0.400), T(4.300), .5, .08, 10, 'c');
+look('S08', T(4.400), T(7.600), 'drift', [50, 50, 1.2, 50, 50, 1.04]);
+tell('Strong idea.|Not [proof].', T(4.700), T(7.500), .5, .09, 10, 'c');
+vote(T(7.600), T(11.700), 'develop', { a: T(7.900), b: T(9.800) });
+look('S03', T(11.700), END, 'cut', [50, 50, 1.04, 50, 50, 1.2], 'd');
+flare(T(12.200), T(13.800));
+tell('Comment [now]', T(11.800), END, .5, .1, 10, 'c');
+SF.walk(77.8, 96.26);
+SF.launch();
+</script></body></html>

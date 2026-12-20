@@ -1,0 +1,11 @@
+<!doctype html>
+<!-- Dark World 024, gr_v07_tesla: about 0.1 tesla: stronger than a fridge magnet, weaker than an MRI -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="hx.js"></script><script src="hx2.js"></script>
+<script>
+const { gauge, tell } = HX, END = HX.FIN, HOLD = 0, T = (x) => x;
+gauge(T(0.000), END, 'curve', { ours: T(0.500), fridge: T(3.300), mri: T(5.100) });
+tell('About [0.1 tesla]', T(0.200), END, .5, .09, 9.4, 'c');
+HX.pair(68.5, 100.24);
+HX.launch();
+</script></body></html>

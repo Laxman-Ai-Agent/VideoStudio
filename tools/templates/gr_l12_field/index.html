@@ -1,0 +1,18 @@
+<!doctype html>
+<!-- Dark World 024, gr_l12_field: chapter: a magnetic field straight into the sheet; moving electrons and holes bend, in opposite directions, like a junction -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="hx.js"></script><script src="hx2.js"></script>
+<script>
+const { bend, look, tell } = HX, END = HX.FIN, HOLD = 2.8, T = (x) => x;
+look('L21', 0, T(5.980), 'heat', [50, 50, 1.02, 50, 50, 1.22], 'd');
+tell('Now the [magnet]', .5, T(5.780), .5, .24, 11, 'c');
+look('L20', T(1.5), T(5.980), 'curve', [50, 50, 1.2, 50, 50, 1.04], 'd');
+tell('bending the [charges]', T(2.3), T(5.880), .5, .62, 5, 'c');
+bend(T(5.980), T(12.180), 'curve', { field: T(6.080), run: T(7.480) });
+tell('They do not go [straight]', T(6.280), T(9.480), .5, .04, 6, 'c');
+tell('They bend [opposite] ways', T(9.880), T(12.080), .5, .04, 6, 'c');
+look('L20', T(12.180), END, 'halves', [50, 50, 1.04, 50, 45, 1.2]);
+tell('Like a junction:|one [left], one [right]', T(12.580), END, .07, .14, 8.4);
+HX.pair(167.32, 312.35);
+HX.launch();
+</script></body></html>
