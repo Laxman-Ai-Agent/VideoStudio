@@ -5,7 +5,7 @@
 <script>
 const { chip, count } = SD, END = SD.FIN, HOLD = 0, T = (x) => x;
 chip(T(0.000), END, 'spike', { wires: T(0.200), place: T(1.200) });
-count(800000, T(2.000), END, .5, .12, 10, 'brain cells on one chip', { run: 1.4 });
+count(800000, T(2.000), END, .5, .78, 9, 'brain cells on one chip', { run: 1.4 });
 SD.spikes(9.2, 72.66);
 SD.launch();
 </script></body></html>

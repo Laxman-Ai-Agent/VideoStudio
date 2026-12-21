@@ -2,12 +2,18 @@
 // tilted plates, thaw upward or come in squeezed between press plates. Words fall from above out of a frost blur and are
 // underlined by a crack that draws itself. A hairline fracture crosses the bottom edge with the story, a needle riding its tip.
 (() => {
-  const { w: W, h: H, duration: FIN, images, params } = window.SCENE, P = H > W, M = Math.min(W, H) / 100, TAU = Math.PI * 2;
+  const FRAME = window.SCENE, W = FRAME.w, H = FRAME.h, FIN = FRAME.duration, images = FRAME.images, params = FRAME.params;
+  const P = H > W, M = Math.min(W, H) / 100, TAU = Math.PI * 2;
   const HUE = { deep: "#061417", ink: "#0B2228", slate: "#17343C", cream: "#F2FBFB", frost: "#9FE8E4", brass: "#E8A94B", warm: "#FFD79A", vein: "#49C3C8", dim: "#5E7C82", bone: "#D9E9E6" };
-  const stage = document.getElementById("stage"), sheet = Object.assign(document.createElement("canvas"), { width: W, height: H }), c = sheet.getContext("2d");
-  Object.assign(stage.style, { position: "absolute", inset: 0, background: HUE.deep }); sheet.style.position = "absolute"; stage.appendChild(sheet);
-  const css = getComputedStyle(document.documentElement), face = (k) => css.getPropertyValue(k).trim() || "sans-serif", HERO = face("--font-hero"), BODY = face("--font-body");
-  const pictures = new Map(params.names.map((id, i) => { const el = new Image(); el.onload = () => paint(); el.src = images[i]; el.style.cssText = "position:absolute;opacity:0;width:1px"; stage.appendChild(el); return [id, el]; }));
+  const stage = document.getElementById("stage");
+  const sheet = document.createElement("canvas"); sheet.width = W; sheet.height = H; sheet.style.position = "absolute";
+  const c = sheet.getContext("2d");
+  stage.style.position = "absolute"; stage.style.inset = "0"; stage.style.background = HUE.deep; stage.appendChild(sheet);
+  const vars = getComputedStyle(document.documentElement);
+  const HERO = vars.getPropertyValue("--font-hero").trim() || "sans-serif";
+  const BODY = vars.getPropertyValue("--font-body").trim() || "sans-serif";
+  const pictures = new Map();
+  params.names.forEach((id, i) => { const el = new Image(); el.onload = () => paint(); el.src = images[i]; el.style.cssText = "position:absolute;opacity:0;width:1px"; stage.appendChild(el); pictures.set(id, el); });
 
   const clamp = (v, lo = 0, hi = 1) => (v < lo ? lo : v > hi ? hi : v), seg = (s, from, len) => clamp((s - from) / len), lerp = (p, q, k) => p + (q - p) * k;
   const soft = (k) => (k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2), out = (k) => 1 - Math.pow(1 - k, 4);
@@ -64,18 +70,32 @@
       hold(1 - k, () => { box(0, -M * 2, W, H * squeeze / 2 + M * 2, 0, HUE.slate); box(0, H - H * squeeze / 2, W, H * squeeze / 2 + M * 2, 0, HUE.slate); });
     }],
   };
-  const reel = [], flashes = [], lay = (depth, from, to, job) => reel.push({ depth, from, to: to > FIN - .07 ? FIN + 5 : to, job });
-  const art = (from, to, way, job) => lay(from / 1e4, from, to > FIN - .07 ? to : to + 1.15, (s) => { const [len, go] = ARRIVE[way] ?? ARRIVE.cut, k = seg(s, from, len); if (k < 1) go(k, () => job(s), s); else job(s); });
-  const gone = (s, to, len = .22) => (to > FIN - .07 ? 0 : seg(s, to - len, len));
-  const cover = (el, x, y, w, h, ax, ay, z) => { const fit = Math.max(w / el.naturalWidth, h / el.naturalHeight) * z, iw = el.naturalWidth * fit, ih = el.naturalHeight * fit; c.drawImage(el, x + (w - iw) * ax / 100, y + (h - ih) * ay / 100, iw, ih); };
-  // ---- a photograph; path = from x, y, zoom to x, y, zoom (percent). mood "d" = dimmed for chapter words
+  const reel = [], flashes = [];
+  const ends = (to) => (to > FIN - .07 ? FIN + 5 : to);
+  function lay(depth, from, to, job) { reel.push({ depth, from, to: ends(to), job }); }
+  function art(from, to, way, job) {
+    const tail = to > FIN - .07 ? to : to + 1.15, step = ARRIVE[way] ?? ARRIVE.cut;
+    lay(from / 1e4, from, tail, (s) => { const k = seg(s, from, step[0]); if (k < 1) step[1](k, () => job(s), s); else job(s); });
+  }
+  function gone(s, to, len = .22) { if (to > FIN - .07) return 0; return seg(s, to - len, len); }
+  function cover(el, x, y, w, h, ax, ay, z) {
+    const fit = Math.max(w / el.naturalWidth, h / el.naturalHeight) * z;
+    const iw = el.naturalWidth * fit, ih = el.naturalHeight * fit;
+    c.drawImage(el, x + (w - iw) * ax / 100, y + (h - ih) * ay / 100, iw, ih);
+  }
+  // ---- a photograph. Ice creeps: the crop runs on and settles back, never a steady glide.
+  // path = from x, y, zoom to x, y, zoom (percent). mood "d" = dimmed for chapter words
   function look(id, from, to, way = "cut", path = [50, 50, 1.06], mood = "") {
-    const el = pictures.get(id), [ax, ay, az, bx = ax, by = ay, bz = az + .12] = path;
+    const el = pictures.get(id), [ax, ay, az] = path, [bx = ax, by = ay, bz = az + .12] = path.slice(3);
     art(from, to, way, (s) => {
-      if (!el?.naturalWidth) return space(s);
-      const k = seg(s, from, to - from + 1.15), e = k * (1.28 - .28 * k); cover(el, 0, 0, W, H, lerp(ax, bx, e), lerp(ay, by, e), lerp(az, bz, e));
-      const f = c.createLinearGradient(0, 0, 0, H * .46); f.addColorStop(0, "rgba(6,20,23,.62)"); f.addColorStop(1, "rgba(6,20,23,0)"); c.fillStyle = f; c.fillRect(0, 0, W, H * .46);
-      if (mood === "d") { c.fillStyle = "rgba(6,20,23,.56)"; c.fillRect(0, 0, W, H); }
+      if (!(el && el.naturalWidth)) { space(s); return; }
+      const run = clamp((s - from) / Math.max(.5, to - from + 1.15));
+      const creep = run + Math.sin(run * Math.PI) * .12;
+      cover(el, 0, 0, W, H, lerp(ax, bx, creep), lerp(ay, by, creep), lerp(az, bz, creep));
+      const cap = c.createLinearGradient(0, 0, 0, H * .46);
+      cap.addColorStop(0, "rgba(6,20,23,.62)"); cap.addColorStop(1, "rgba(6,20,23,0)");
+      c.fillStyle = cap; c.fillRect(0, -1, W, H * .46);
+      if (mood === "d") box(-1, -1, W + 2, H + 2, 0, "rgba(6,20,23,.56)");
     });
   }
   // a picture inside an upright ice-core window; x, y = centre, r in M (half height)
@@ -92,9 +112,12 @@
   // ---- words: letters fall from above out of a frost blur; [key] = frost tone with a crack drawn under the row; "|" = new line
   function tell(text, from, to, x = .07, y = .12, size = 8, side = "l") {
     lay(8, from, to, (s) => {
-      const rows = text.split("|").map((t) => t.trim().split(/(\[[^\]]+\])/).filter(Boolean).map((b) => (b[0] === "[" ? [b.slice(1, -1), 1] : [b, 0])));
-      let px = size * M * (P ? .82 : .84); const wide = () => Math.max(...rows.map((r) => r.reduce((m, [t]) => (c.font = `800 ${px}px ${HERO}`, m + c.measureText(t).width), 0))), lim = W * (P ? .9 : .84); if (wide() > lim) px *= lim / wide();
-      c.save(); c.globalAlpha = 1 - gone(s, to); c.textBaseline = "alphabetic"; c.textAlign = "left"; c.lineJoin = "round";
+      const bits = (row) => row.trim().split(/(\[[^\]]+\])/).filter(Boolean).map((b) => (b.charAt(0) === "[" ? [b.slice(1, -1), 1] : [b, 0]));
+      const rows = text.split("|").map(bits);
+      let px = M * size * (P ? .82 : .84);
+      const widest = () => { c.font = `800 ${px}px ${HERO}`; return Math.max(...rows.map((r) => r.reduce((m, [t]) => m + c.measureText(t).width, 0))); };
+      const room = W * (P ? .9 : .84), full = widest(); if (full > room) px *= room / full;
+      c.save(); c.globalAlpha = 1 - gone(s, to); c.lineJoin = "round"; c.textAlign = "left"; c.textBaseline = "alphabetic";
       let n = 0; rows.forEach((r, i) => {
         c.font = `800 ${px}px ${HERO}`; const w = r.reduce((m, [t]) => m + c.measureText(t).width, 0), left = W * x - (side === "c" ? w / 2 : side === "r" ? w : 0), Y = H * y + i * px * 1.32 + px * .4;
         let at2 = left;
