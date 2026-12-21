@@ -1,10 +1,19 @@
 # Status
 
-Updated 2026-12-20. Pipeline: transcript (Kaggle Whisper + align_mms) -> fact check -> scenes -> assets brief -> Kaggle stills + image QC
+Updated 2026-12-21. Pipeline: transcript (Kaggle Whisper + align_mms) -> fact check -> scenes -> assets brief -> Kaggle stills + image QC
 -> precheck / pacing / hook / layout QA -> render (HyperFrames, depth parallax) -> mix (own music, SFX, -14 LUFS) -> QA -> finals,
-metadata, sheet. Health Decode finals up to 31, Dark World up to 24. Per-project history: `docs/STATUS_ARCHIVE_2026-11.md`
+metadata, sheet. Health Decode finals up to 31, Dark World up to 26. Per-project history: `docs/STATUS_ARCHIVE_2026-11.md`
 (read only the project you need, `grep -n`), `docs/CHANGELOG.md`, git log. Commands: `docs/COMMANDS.md`.
 
+
+## Dark World 025 + 026 (2026-12-21) - DONE
+- 025 Super Ice / BioPykrete: 16x9 368.0 s + 9x16 73.0 s. Kit `frostvein_kit` (ic_), 23 + 9 sequences. Track "Ten Times Harder".
+- 026 Brain cell biocomputer (Cortical Labs): 16x9 324.2 s + 9x16 72.7 s. Kit `spikedish_kit` (bc_), 23 + 9 sequences. Track "Six Months Alive".
+- One Kaggle batch for both (34 redone stills + 1 reworded prompt for `L20`); all four finals PASS, nothing pending.
+- Learned: `code_check` is a hard FAIL at the final and has no override file. Two videos built in one session share scaffolding,
+  so the second kit needs its own text / number / picture-window code, not renamed helpers: 026 got slide-in rows on lime plates,
+  odometer digits and hexagonal electrode wells (025 vs 024 7.3%, 026 vs 025 9.1%). Pinned per-format `theme.json` for both,
+  because the auto theme reused 022's fonts and background.
 
 ## Dark World 023 + 024 (2026-12-20) - DONE
 - 023 Dyatlov Pass 1959: 16x9 342.9 s + 9x16 96.3 s. Kit `snowfile_kit` (dy_), 28 + 7 sequences, look max 5% alike. Track "Nine Sets of Footprints".

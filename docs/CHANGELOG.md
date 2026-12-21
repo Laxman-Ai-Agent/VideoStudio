@@ -1,5 +1,6 @@
 # Changelog
 
+- 2026-12-21: Dark World 025 super ice (BioPykrete) and 026 brain cell biocomputer: four finals, two new kits (`frostvein_kit` + 32 `ic_`, `spikedish_kit` + 32 `bc_` sequences), pinned themes, own music, thumbnails, publishing packages, sheet rows.
 - 2026-12-20: Dark World 021 3D bioprinting and 022 space based solar power: four finals, two new kits (`cellprint_kit` + 35 `bp_`, `sunbeam_kit` + 37 `sp_` sequences), own music, thumbnails, publishing packages, sheet rows.
 - 2026-12-19: Dark World 019 Easter Island moai and 020 nuclear fusion: four finals, two new kits (`walkrope_kit` + 31 `wr_`, `plasmaring_kit` + 31 `pl_` sequences), own music, thumbnails, publishing packages, sheet rows.
 - 2026-12-19: Dark World 017 Mohenjo-daro and 018 Roman concrete: four finals, two new kits (`brickwell_kit` + 24 `ib_`, `limecrack_kit` + 27 `ql_` sequences), own music, thumbnails, publishing packages, sheet rows.
