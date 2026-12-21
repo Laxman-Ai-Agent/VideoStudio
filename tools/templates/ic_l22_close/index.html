@@ -3,9 +3,10 @@
 <html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
 <body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="fv.js"></script><script src="fv2.js"></script>
 <script>
-const { look, tell } = FV, END = FV.FIN, HOLD = 3.0, T = (x) => x;
+const { look, note, tell } = FV, END = FV.FIN, HOLD = 3.0, T = (x) => x;
 look('L25', 0, T(8.770), 'melt', [50, 50, 1.02, 50, 50, 1.22], 'd');
 tell('The gola cart block|was never weak|because of [water]', .4, T(8.570), .5, .2, 8.6, 'c');
+note('a fish protein, not luck', .74, .64, .5, .86, T(5.070), T(8.470));
 look('L14', T(9.170), T(14.870), 'vein', [50, 50, 1.04, 50, 50, 1.2]);
 tell('A trick nature made|for a [fish]...', T(9.470), T(14.770), .07, .12, 8.4);
 look('R02', T(15.070), END, 'shear', [50, 50, 1.2, 50, 50, 1.04]);

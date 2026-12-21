@@ -3,12 +3,13 @@
 <html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
 <body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="fv.js"></script><script src="fv2.js"></script>
 <script>
-const { look, polar, tell } = FV, END = FV.FIN, HOLD = 3.0, T = (x) => x;
+const { look, note, polar, tell } = FV, END = FV.FIN, HOLD = 3.0, T = (x) => x;
 look('L21', 0, T(5.830), 'melt', [50, 50, 1.02, 50, 50, 1.22], 'd');
 tell('Why make ice|[strong] at all?', .4, T(5.630), .5, .24, 10, 'c');
 look('L23', T(1.9), T(5.830), 'shear', [50, 50, 1.2, 50, 50, 1.04], 'd');
 tell('buildings and [runways]', T(2.5), T(5.730), .5, .62, 5.4, 'c');
 polar(T(6.130), T(16.130), 'vein', { ship: T(6.530), local: T(15.930) });
+note('concrete and steel by ship', .78, .32, .52, .18, T(10.130), T(15.830));
 polar(T(16.330), END, 'cut', { ship: -9, local: T(16.530) });
 tell('Build from the ice|already [there]', T(16.730), END, .5, .74, 6.6, 'c');
 FV.seam(287.07, 368.0);
