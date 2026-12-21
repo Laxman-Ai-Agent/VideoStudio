@@ -1,0 +1,93 @@
+<!doctype html><html><head><meta charset="utf-8">
+<script src="gsap.min.js"></script>
+<style>
+  html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #05080d; }
+  #root { position: absolute; inset: 0; overflow: hidden;
+    background: radial-gradient(ellipse 70% 80% at 55% 45%, #1b2d3f 0%, #0b1420 55%, #04070b 100%); }
+  #glow { position: absolute; width: 1400px; height: 1400px; left: 300px; top: -500px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 196, 80, .10), rgba(255, 196, 80, 0) 60%); }
+  #cam { position: absolute; left: 960px; top: 540px; width: 0; height: 0; transform-style: preserve-3d; }
+  #plane { position: absolute; left: 0; top: 0; transform-style: preserve-3d; }
+  #card { position: absolute; left: 0; top: 0; width: 1000px; height: 1240px; border-radius: 6px; overflow: hidden;
+    background: #fff; box-shadow: 0 70px 140px rgba(0, 0, 0, .65), 0 0 0 1px rgba(255, 255, 255, .06); }
+  #card img { position: absolute; left: 0; top: 0; width: 1000px; height: 1240px; }
+  #blur { filter: blur(3px) brightness(.42) saturate(.7); }
+  .mk { position: absolute; background: #ffd23a; mix-blend-mode: multiply; transform-origin: 0 50%;
+    border-radius: 38% 14% 32% 10% / 60% 30% 70% 40%; filter: url(#rough); }
+  .co { position: absolute; transform-origin: 0 50%; padding: 14px 26px 16px 22px; border-radius: 14px;
+    background: rgba(10, 16, 26, .92); border-left: 6px solid #ffd23a; box-shadow: 0 24px 50px rgba(0, 0, 0, .55);
+    white-space: nowrap; }
+  .co small { display: block; font: 600 17px "Segoe UI", sans-serif; letter-spacing: .14em; color: #ffd23a; }
+  .co b { display: block; font: 700 40px "Nirmala UI", sans-serif; color: #fff; margin-top: 2px; }
+  .ln { position: absolute; height: 3px; background: #ffd23a; transform-origin: 0 50%; border-radius: 2px; }
+  #chip { position: absolute; left: 90px; bottom: 80px; padding: 12px 22px; border-radius: 40px;
+    background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .18);
+    font: 600 24px "Segoe UI", sans-serif; color: #e9eef5; letter-spacing: .04em; }
+  #chip i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: #ff5a4e;
+    margin-right: 12px; vertical-align: middle; }
+  #fade { position: absolute; inset: 0; background: #000; }
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="2" seed="7"/>
+  <feDisplacementMap in="SourceGraphic" scale="7"/></filter></svg>
+<div id="root" data-composition-id="root" data-width="1920" data-height="1080" data-start="0" data-duration="10">
+  <div id="glow"></div>
+  <div id="cam"><div id="plane">
+    <div id="card"><img id="blur" src="page.png"><img id="sharp" src="page.png">
+      <div class="mk" id="m1" style="left:406px;top:78px;width:286px;height:40px"></div>
+      <div class="mk" id="m2" style="left:386px;top:803px;width:160px;height:20px"></div>
+      <div class="mk" id="m3" style="left:456px;top:829px;width:162px;height:20px"></div>
+    </div>
+    <div class="ln" id="l1" style="left:560px;top:122px;width:40px;transform:rotate(90deg)"></div>
+    <div class="co" id="c1" style="left:420px;top:166px"><small>AI CHIP EXPORTS</small><b>AI చిప్‌ల ఎగుమతులు</b></div>
+    <div class="ln" id="l2" style="left:470px;top:800px;width:70px;transform:rotate(-60deg)"></div>
+    <div class="co" id="c2" style="left:500px;top:640px"><small>RESOLUTE MEASURES</small><b>గట్టి చర్యలు</b></div>
+    <div class="ln" id="l3" style="left:530px;top:850px;width:62px;transform:rotate(105deg)"></div>
+    <div class="co" id="c3" style="left:420px;top:912px"><small>ADVANCED AI CHIPS</small><b>అత్యాధునిక AI చిప్స్</b></div>
+  </div></div>
+  <div id="chip"><i></i>BBC News · 21 Dec 2026</div>
+  <div id="fade"></div>
+</div>
+<script>
+  const $ = (s) => document.querySelector(s);
+  const C = { fx: 500, fy: 640, s: .55, rx: 28, ry: -22, rz: 4, ty: 260 };      // camera
+  const SP = { x: 0, y: 0, w: 1000, h: 1240, on: 0 };                             // spotlight rect (card px)
+  const draw = () => {
+    $("#cam").style.transform = `translateY(${C.ty}px) perspective(1900px) scale(${C.s}) rotateX(${C.rx}deg) rotateY(${C.ry}deg) rotateZ(${C.rz}deg)`;
+    $("#plane").style.transform = `translate(${-C.fx}px, ${-C.fy}px)`;
+    const l = (a, b) => a + (b - a) * SP.on;
+    const x = l(0, SP.x), y = l(0, SP.y), r = l(1000, SP.x + SP.w), b = l(1240, SP.y + SP.h);
+    $("#sharp").style.clipPath = `inset(${y}px ${1000 - r}px ${1240 - b}px ${x}px round ${l(0, 10)}px)`;
+  };
+  const tl = gsap.timeline({ paused: true, onUpdate: draw });
+  const io = "power3.inOut";
+  tl.to("#fade", { opacity: 0, duration: .5, ease: "none" }, 0)
+    .to(C, { s: .68, rx: 14, ry: -14, rz: 2, ty: 0, fy: 620, duration: 1.2, ease: "power3.out" }, 0)
+    .fromTo("#chip", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: .5, ease: "power2.out" }, 1.3)
+    // headline
+    .to(C, { fx: 560, fy: 120, s: 1.85, rx: 6, ry: -7, rz: 0, duration: 1.3, ease: io }, 1.1)
+    .set(SP, { x: 128, y: 24, w: 744, h: 104 }, 2.2)
+    .to(SP, { on: 1, duration: .5, ease: "power2.out" }, 2.2)
+    .fromTo("#m1", { scaleX: 0 }, { scaleX: 1, duration: .55, ease: "power2.inOut" }, 2.7)
+    .fromTo("#l1", { scaleX: 0 }, { scaleX: 1, duration: .25, ease: "power2.out" }, 3.15)
+    .fromTo("#c1", { opacity: 0, scale: .6, z: 0 }, { opacity: 1, scale: 1, z: 90, duration: .5, ease: "back.out(1.8)" }, 3.25)
+    .to(C, { ry: -3, s: 1.92, duration: 1.8, ease: "sine.inOut" }, 2.4)
+    // paragraph
+    .to(C, { fx: 520, fy: 830, s: 1.7, rx: 4, ry: 6, duration: 1.3, ease: io }, 4.3)
+    .to(SP, { x: 122, y: 790, w: 760, h: 92, duration: 1.3, ease: io }, 4.3)
+    .to(["#c1", "#l1"], { opacity: 0, duration: .4 }, 4.3)
+    .fromTo("#m2", { scaleX: 0 }, { scaleX: 1, duration: .45, ease: "power2.inOut" }, 5.8)
+    .fromTo("#l2", { scaleX: 0 }, { scaleX: 1, duration: .25, ease: "power2.out" }, 6.15)
+    .fromTo("#c2", { opacity: 0, scale: .6, z: 0 }, { opacity: 1, scale: 1, z: 90, duration: .5, ease: "back.out(1.8)" }, 6.25)
+    .fromTo("#m3", { scaleX: 0 }, { scaleX: 1, duration: .45, ease: "power2.inOut" }, 6.8)
+    .fromTo("#l3", { scaleX: 0 }, { scaleX: 1, duration: .25, ease: "power2.out" }, 7.15)
+    .fromTo("#c3", { opacity: 0, scale: .6, z: 0 }, { opacity: 1, scale: 1, z: 90, duration: .5, ease: "back.out(1.8)" }, 7.25)
+    .to(C, { s: 1.8, ry: 2, duration: 2.0, ease: "sine.inOut" }, 5.6)
+    // end
+    .to(C, { s: 1.25, fy: 720, rx: 10, ry: -6, duration: 1.4, ease: io }, 8.4)
+    .to("#fade", { opacity: 1, duration: .4, ease: "none" }, 9.6);
+  gsap.set(["#m1", "#m2", "#m3", "#l1", "#l2", "#l3"], { scaleX: 0 });
+  gsap.set([".co"], { opacity: 0 });
+  draw();
+  window.__timelines = { root: tl };
+</script>
+</body></html>
