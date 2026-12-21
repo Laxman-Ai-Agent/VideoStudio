@@ -3,10 +3,13 @@
 <html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
 <body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="sd.js"></script><script src="sd2.js"></script>
 <script>
-const { look, rent, tell } = SD, END = SD.FIN, HOLD = 3.0, T = (x) => x;
+const { flash, look, rent, tell } = SD, END = SD.FIN, HOLD = 3.0, T = (x) => x;
 look('L23', 0, .4, 'cut', [50, 50, 1.2, 50, 50, 1.2]);
 look('L19', 0, T(7.800), 'spike', [50, 50, 1.02, 50, 50, 1.22], 'd');
 tell('[CL1], on sale|since 2025', .4, T(7.600), .5, .24, 10, 'c');
+look('L02', T(3.6), T(7.800), 'grid', [50, 50, 1.2, 50, 50, 1.04], 'd');
+tell('the first [biocomputer] for sale', T(4.4), T(7.700), .5, .62, 5.2, 'c');
+flash(T(3.6), .4);
 look('L19', T(8.400), T(11.200), 'raster', [45, 50, 1.2, 55, 50, 1.04]);
 tell('Life support|[inside] the box', T(8.600), T(11.100), .07, .14, 9);
 rent(T(11.500), END, 'dish', { sixteen: -9, price: T(11.700) });

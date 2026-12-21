@@ -3,16 +3,20 @@
 <html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
 <body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="sd.js"></script><script src="sd2.js"></script>
 <script>
-const { cell, look, tell } = SD, END = SD.FIN, HOLD = 3.0, T = (x) => x;
+const { cell, look, note, tell } = SD, END = SD.FIN, HOLD = 3.0, T = (x) => x;
 look('L25', 0, .4, 'cut', [50, 50, 1.04, 50, 50, 1.04]);
 look('L02', 0, T(8.960), 'grid', [50, 50, 1.02, 50, 50, 1.22], 'd');
 tell('Once: make a computer|think like a [brain]', .4, T(8.760), .5, .22, 9, 'c');
+look('L16', T(3.8), T(8.960), 'raster', [50, 50, 1.2, 50, 50, 1.04], 'd');
+tell('look back at the [road]', T(4.6), T(8.860), .5, .62, 5.4, 'c');
 cell('L09', T(9.360), T(15.560), .2, .4, 20, 'played Pong');
 cell('L21', T(11.560), T(15.560), .5, .4, 20, 'names voices');
 cell('L23', T(13.360), T(15.560), .8, .4, 20, 'rented online');
 tell('Now: the cells go|[into] the computer', T(9.560), T(11.360), .5, .74, 6.6, 'c');
 look('L25', T(15.760), END, 'raster', [50, 50, 1.2, 50, 50, 1.04]);
-tell('Not a race.|A road they [share]', T(15.960), END, .07, .14, 8.6);
+tell('Not a race.|A road they [share]', T(15.960), T(19.360), .07, .14, 8.6);
+note('silicon speed, living thrift', .74, .3, .4, .24, T(19.560), END);
+tell('The road has just [begun]', T(19.760), END, .07, .14, 8.6);
 SD.spikes(282.04, 324.18);
 SD.launch();
 </script></body></html>
