@@ -5,7 +5,7 @@
 <script>
 const { look, tell, vonn } = SD, END = SD.FIN, HOLD = 3.0, T = (x) => x;
 look('L02', 0, .4, 'cut', [50, 50, 1.04, 50, 50, 1.04]);
-look('L16', 0, T(9.290), 'dish', [50, 50, 1.02, 50, 50, 1.22], 'd');
+look('R04', 0, T(9.290), 'dish', [50, 50, 1.02, 50, 50, 1.22], 'd');
 tell('The brain has|no separate [parts]', .4, T(9.090), .5, .22, 9.6, 'c');
 vonn(T(9.790), END, 'raster', { split: -9, traffic: -9, same: T(9.990) });
 SD.spikes(91.71, 324.18);

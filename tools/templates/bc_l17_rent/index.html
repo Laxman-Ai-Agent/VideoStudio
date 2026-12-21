@@ -4,7 +4,7 @@
 <body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="sd.js"></script><script src="sd2.js"></script>
 <script>
 const { look, rent, tell } = SD, END = SD.FIN, HOLD = 0, T = (x) => x;
-look('L05', 0, .4, 'cut', [50, 50, 1.2, 50, 50, 1.2]);
+look('R01', 0, .4, 'cut', [50, 50, 1.2, 50, 50, 1.2]);
 look('L23', T(0.000), T(5.000), 'dish', [50, 50, 1.04, 50, 50, 1.2]);
 tell('It has left the|[lab] walls', T(0.200), T(4.900), .07, .14, 9);
 rent(T(5.300), END, 'grid', { sixteen: T(5.500), dope: T(10.700) });

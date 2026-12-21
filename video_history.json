@@ -1,25 +1,5 @@
 [
  {
-  "project": "018_Roman Concrete Self-Healing in Telugu",
-  "date": "2026-12-19",
-  "hook": "problem_first",
-  "palette": "pale lime plaster + charcoal + sea cobalt",
-  "texture": "cast_concrete",
-  "layout": "plaster_slab_labels",
-  "transition": "crack_parts_open",
-  "bgm": "E flat lydian 78 BPM 6/8 marimba clarinet cello"
- },
- {
-  "project": "019_Easter Island Moai Walking in Telugu",
-  "date": "2026-12-19",
-  "hook": "impossible_question",
-  "palette": "olive night + scoria red + bone",
-  "texture": "tuff_grain",
-  "layout": "rope_hung_signs",
-  "transition": "statue_step_haul",
-  "bgm": "D dorian 74 BPM 4/4 taiko kalimba shakuhachi choir"
- },
- {
   "project": "020_Nuclear Fusion Artificial Sun in Telugu",
   "date": "2026-12-19",
   "hook": "tiny_vs_huge",
@@ -48,5 +28,25 @@
   "layout": "orbit_and_beam",
   "transition": "solar_tiles_wavefront",
   "bgm": "E mixolydian 92 BPM 7/8 pizzicato horn glockenspiel"
+ },
+ {
+  "project": "025 Super Ice BioPykrete",
+  "date": "2026-12-21",
+  "hook": "hammer_blow",
+  "palette": "ink teal + frost green + warm brass",
+  "texture": "crack_vein",
+  "layout": "ice_core_cards",
+  "transition": "fracture_spread",
+  "bgm": "F sharp minor 72 BPM 4/4 harp cello glockenspiel celesta"
+ },
+ {
+  "project": "026 Brain Cell Biocomputer",
+  "date": "2026-12-21",
+  "hook": "game_first",
+  "palette": "carbon black + petri violet + signal lime",
+  "texture": "electrode_dots",
+  "layout": "dish_rings",
+  "transition": "spike_wipe",
+  "bgm": "C dorian 96 BPM 5/4 kalimba pizzicato clarinet upright bass"
  }
 ]

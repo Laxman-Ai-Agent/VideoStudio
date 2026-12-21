@@ -4,7 +4,7 @@
 <body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="sd.js"></script><script src="sd2.js"></script>
 <script>
 const { look, path, tell } = SD, END = SD.FIN, HOLD = 0, T = (x) => x;
-look('L16', 0, .4, 'cut', [50, 50, 1.22, 50, 50, 1.22], 'd');
+look('R04', 0, .4, 'cut', [50, 50, 1.22, 50, 50, 1.22], 'd');
 look('L11', T(0.000), T(4.200), 'spike', [50, 50, 1.04, 45, 50, 1.2]);
 tell('A town you|have never [seen]', T(0.200), T(4.100), .07, .14, 9);
 path(T(4.400), T(15.000), 'grid', { streets: T(4.600), repeat: T(6.400), strong: T(11.100) });

@@ -4,8 +4,8 @@
 <body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="fv.js"></script><script src="fv2.js"></script>
 <script>
 const { count, look, tell } = FV, END = FV.FIN, HOLD = 3.0, T = (x) => x;
-look('L05', 0, .4, 'cut', [50, 50, 1.04, 50, 50, 1.04]);
-look('L05', 0, T(6.630), 'vein', [50, 50, 1.02, 50, 50, 1.22], 'd');
+look('R01', 0, .4, 'cut', [50, 50, 1.04, 50, 50, 1.04]);
+look('R01', 0, T(6.630), 'vein', [50, 50, 1.02, 50, 50, 1.22], 'd');
 tell('Four kilos in|a [hundred]', .4, T(6.430), .5, .24, 10, 'c');
 count(4, T(3.530), T(6.630), .5, .62, 11, 'wood pulp', { after: '%', run: .9 });
 look('L04', T(6.830), T(11.330), 'shear', [50, 50, 1.04, 50, 50, 1.2]);

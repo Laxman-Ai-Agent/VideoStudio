@@ -5,7 +5,7 @@
 <script>
 const { look, neuron, tell } = SD, END = SD.FIN, HOLD = 0, T = (x) => x;
 look('L14', 0, .4, 'cut', [50, 50, 1.04, 50, 50, 1.04]);
-look('L04', T(0.000), T(2.000), 'dish', [50, 50, 1.04, 50, 50, 1.2]);
+look('R02', T(0.000), T(2.000), 'dish', [50, 50, 1.04, 50, 50, 1.2]);
 tell('First, the [cells]', T(0.100), T(1.900), .07, .14, 9);
 neuron(T(2.100), END, 'raster', { grow: T(2.400), fire: T(4.800) });
 SD.spikes(36.8, 324.18);

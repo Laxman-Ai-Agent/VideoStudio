@@ -4,8 +4,8 @@
 <body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="sd.js"></script><script src="sd2.js"></script>
 <script>
 const { look, organoid, tell } = SD, END = SD.FIN, HOLD = 3.0, T = (x) => x;
-look('L04', 0, .4, 'cut', [50, 50, 1.2, 50, 50, 1.2]);
-look('L04', 0, T(4.400), 'spike', [50, 50, 1.02, 50, 50, 1.22], 'd');
+look('R02', 0, .4, 'cut', [50, 50, 1.2, 50, 50, 1.2]);
+look('R02', 0, T(4.400), 'spike', [50, 50, 1.02, 50, 50, 1.22], 'd');
 tell('These are|[neurons]', .4, T(4.200), .5, .24, 10, 'c');
 look('L07', T(5.000), T(8.300), 'dish', [50, 50, 1.04, 50, 50, 1.2]);
 tell('Grown from|[stem cells]', T(5.200), T(8.200), .07, .14, 9);
