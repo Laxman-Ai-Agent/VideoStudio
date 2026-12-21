@@ -1,0 +1,13 @@
+{
+ "name": "bc_l07_vonn",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World 026; reuse only when the user asks",
+  "kit": "spikedish_kit"
+ },
+ "description": "in a laptop the memory sits in one place and the processor in another, so data runs between them"
+}

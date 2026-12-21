@@ -1,0 +1,13 @@
+{
+ "name": "bc_l04_neurons",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World 026; reuse only when the user asks",
+  "kit": "spikedish_kit"
+ },
+ "description": "our brain holds billions of cells that pass information as tiny electrical signals"
+}

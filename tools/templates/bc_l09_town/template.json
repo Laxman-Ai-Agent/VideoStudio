@@ -1,0 +1,13 @@
+{
+ "name": "bc_l09_town",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World 026; reuse only when the user asks",
+  "kit": "spikedish_kit"
+ },
+ "description": "a new town: every street is strange, but the road you walk daily stays with you; so do neurons"
+}

@@ -1,0 +1,13 @@
+{
+ "name": "ic_s08_polar",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World 025; reuse only when the user asks",
+  "kit": "frostvein_kit"
+ },
+ "description": "one day polar buildings could be made from the ice already there, but this is still a lab result"
+}

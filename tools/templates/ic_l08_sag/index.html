@@ -1,0 +1,16 @@
+<!doctype html>
+<!-- Dark World 025, ic_l08_sag: above minus fifteen it sagged under its own weight, so the ice ship stayed on paper -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="fv.js"></script><script src="fv2.js"></script>
+<script>
+const { look, note, pyke, tell } = FV, END = FV.FIN, HOLD = 0, T = (x) => x;
+look('L06', 0, .4, 'cut', [60, 50, 1.04, 60, 50, 1.04]);
+look('L07', T(0.000), T(2.300), 'press', [50, 50, 1.04, 50, 50, 1.2]);
+tell('But one big [problem]', T(0.200), T(2.200), .07, .14, 9);
+pyke(T(2.500), T(11.700), 'vein', { pulp: T(2.600), sag: T(3.100), temp: T(4.900) });
+look('L08', T(11.900), T(15.500), 'shear', [50, 50, 1.2, 50, 50, 1.04]);
+tell('It needed a whole|[cooling plant]', T(12.200), T(15.400), .07, .14, 8.6);
+note('the ice ship stayed on paper', .3, .72, .62, .62, T(12.900), T(15.400));
+FV.seam(115.7, 368.0);
+FV.launch();
+</script></body></html>

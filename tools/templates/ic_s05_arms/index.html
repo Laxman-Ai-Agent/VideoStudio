@@ -1,0 +1,11 @@
+<!doctype html>
+<!-- Dark World 025, ic_s05_arms: it holds the ice on one side and the cellulose on the other -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="fv.js"></script><script src="fv2.js"></script>
+<script>
+const { arms, tell } = FV, END = FV.FIN, HOLD = 0, T = (x) => x;
+arms(T(0.000), END, 'vein', { protein: T(0.200), grip: T(1.000) });
+tell('Ice on one side,|[cellulose] on|the other', T(0.400), T(4.000), .5, .12, 7, 'c');
+FV.seam(32.4, 73.03);
+FV.launch();
+</script></body></html>

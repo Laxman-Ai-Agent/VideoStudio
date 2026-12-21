@@ -1,0 +1,13 @@
+<!doctype html>
+<!-- Dark World 026, bc_l20_ethics: do the cells feel anything? the companies work with bioethicists; silicon is not going away -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="sd.js"></script><script src="sd2.js"></script>
+<script>
+const { ethics, look, tell } = SD, END = SD.FIN, HOLD = 0, T = (x) => x;
+look('L24', 0, .4, 'cut', [50, 50, 1.2, 50, 50, 1.2]);
+look('L25', T(0.000), T(4.000), 'dish', [50, 50, 1.2, 50, 50, 1.04]);
+tell('Do these cells|[feel] anything?', T(0.200), T(3.900), .07, .14, 8.6);
+ethics(T(4.200), END, 'spike', { rows: [T(4.400), T(6.200), T(10.600), T(12.800)] });
+SD.spikes(264.4, 324.18);
+SD.launch();
+</script></body></html>

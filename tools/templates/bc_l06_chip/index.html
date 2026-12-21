@@ -1,0 +1,11 @@
+<!doctype html>
+<!-- Dark World 026, bc_l06_chip: they are set on a chip of fine metal wires: signals go in and the answer is read back out -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="sd.js"></script><script src="sd2.js"></script>
+<script>
+const { chip, tell } = SD, END = SD.FIN, HOLD = 0, T = (x) => x;
+chip(T(0.000), END, 'raster', { wires: T(3.000), place: T(0.200), send: T(6.700), read: T(10.700) });
+tell('Thin metal [wires]', T(3.200), T(6.400), .5, .1, 7, 'c');
+SD.spikes(68.2, 324.18);
+SD.launch();
+</script></body></html>

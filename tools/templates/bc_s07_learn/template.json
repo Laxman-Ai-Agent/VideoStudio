@@ -1,0 +1,13 @@
+{
+ "name": "bc_s07_learn",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World 026; reuse only when the user asks",
+  "kit": "spikedish_kit"
+ },
+ "description": "to get away from the noise they learned to move the paddle; these are biocomputers, and the CL1 is for sale"
+}

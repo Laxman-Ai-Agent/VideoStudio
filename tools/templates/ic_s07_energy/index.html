@@ -1,0 +1,11 @@
+<!doctype html>
+<!-- Dark World 025, ic_s07_energy: before it fails it takes seventy times the energy of plain ice -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="fv.js"></script><script src="fv2.js"></script>
+<script>
+const { bars, count } = FV, END = FV.FIN, HOLD = 0, T = (x) => x;
+bars(T(0.000), END, 'vein', { rows: [T(0.200), T(0.700), T(1.300)], energy: T(1.300) });
+count(70, T(1.500), END, .5, .72, 14, 'times the energy', { after: 'x', run: 1.1 });
+FV.seam(47.3, 73.03);
+FV.launch();
+</script></body></html>

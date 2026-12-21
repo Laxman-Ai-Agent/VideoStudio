@@ -1,0 +1,14 @@
+<!doctype html>
+<!-- Dark World 026, bc_l10_doubt: the doubt: chips work fine, so why all this trouble? the answer is the power bill -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="sd.js"></script><script src="sd2.js"></script>
+<script>
+const { look, tell } = SD, END = SD.FIN, HOLD = 0, T = (x) => x;
+look('L12', 0, .4, 'cut', [50, 50, 1.04, 50, 50, 1.04]);
+look('L14', T(0.000), T(5.300), 'dish', [50, 50, 1.04, 50, 50, 1.2]);
+tell('Chips work fine.|So why the [trouble]?', T(0.300), T(5.200), .07, .13, 8.4);
+look('L13', T(5.500), END, 'spike', [50, 50, 1.2, 50, 50, 1.04]);
+tell('Here comes the|[power] bill', T(5.700), END, .07, .14, 9);
+SD.spikes(124.7, 324.18);
+SD.launch();
+</script></body></html>

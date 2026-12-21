@@ -1,0 +1,16 @@
+<!doctype html>
+<!-- Dark World 026, bc_l13_pong: a game proved it first: in 2022 Cortical Labs grew about eight hundred thousand neurons on a chip -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="sd.js"></script><script src="sd2.js"></script>
+<script>
+const { chip, count, look, pong, tell } = SD, END = SD.FIN, HOLD = 0, T = (x) => x;
+look('L14', 0, .4, 'cut', [50, 50, 1.22, 50, 50, 1.22], 'd');
+look('L09', T(0.000), T(3.200), 'dish', [50, 50, 1.2, 50, 50, 1.04]);
+tell('A game showed|it [first]', T(0.200), T(3.100), .07, .14, 9);
+chip(T(3.400), T(9.300), 'raster', { wires: T(3.600), place: T(4.600) });
+count(800000, T(5.000), T(9.200), .5, .12, 11, 'human and mouse neurons', { run: 1.4 });
+pong(T(9.500), END, 'grid', { screen: T(9.700), ball: T(10.600) });
+tell('[Pong]', T(9.800), T(10.400), .07, .12, 9);
+SD.spikes(154.8, 324.18);
+SD.launch();
+</script></body></html>

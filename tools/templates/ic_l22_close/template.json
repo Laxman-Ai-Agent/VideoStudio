@@ -1,0 +1,13 @@
+{
+ "name": "ic_l22_close",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World 025; reuse only when the user asks",
+  "kit": "frostvein_kit"
+ },
+ "description": "chapter: the gola cart block again; a trick nature built for a fish is about to hold up our walls"
+}

@@ -1,0 +1,13 @@
+{
+ "name": "bc_l22_take",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World 026; reuse only when the user asks",
+  "kit": "spikedish_kit"
+ },
+ "description": "my own guess: these chips will help brain research first, not our laptops"
+}

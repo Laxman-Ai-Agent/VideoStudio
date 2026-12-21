@@ -1,0 +1,14 @@
+<!doctype html>
+<!-- Dark World 026, bc_s07_learn: to get away from the noise they learned to move the paddle; these are biocomputers, and the CL1 is for sale -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="sd.js"></script><script src="sd2.js"></script>
+<script>
+const { look, pong, tell } = SD, END = SD.FIN, HOLD = 0, T = (x) => x;
+pong(T(0.000), T(4.900), 'cut', { screen: T(0.000), ball: T(0.100), learn: T(0.200) });
+look('S05', T(5.100), T(9.200), 'grid', [50, 50, 1.2, 50, 50, 1.04]);
+tell('Devices that count|with living cells:|[biocomputers]', T(5.300), T(9.100), .5, .1, 7, 'c');
+look('S07', T(9.400), END, 'raster', [50, 50, 1.04, 50, 50, 1.2]);
+tell('[CL1], now on sale', T(9.600), END, .5, .12, 8, 'c');
+SD.spikes(37.6, 72.66);
+SD.launch();
+</script></body></html>

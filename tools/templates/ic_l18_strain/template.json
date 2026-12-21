@@ -1,0 +1,13 @@
+{
+ "name": "ic_l18_strain",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World 025; reuse only when the user asks",
+  "kit": "frostvein_kit"
+ },
+ "description": "normal ice stretches three tenths of a percent, these threads almost eleven, and they carry light"
+}

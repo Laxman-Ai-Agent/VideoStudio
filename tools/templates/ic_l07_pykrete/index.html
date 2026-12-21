@@ -1,0 +1,19 @@
+<!doctype html>
+<!-- Dark World 025, ic_l07_pykrete: chapter: four kilos in a hundred; they called it pykrete and planned an ice aircraft carrier -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="fv.js"></script><script src="fv2.js"></script>
+<script>
+const { count, look, tell } = FV, END = FV.FIN, HOLD = 3.0, T = (x) => x;
+look('L05', 0, .4, 'cut', [50, 50, 1.04, 50, 50, 1.04]);
+look('L05', 0, T(6.630), 'vein', [50, 50, 1.02, 50, 50, 1.22], 'd');
+tell('Four kilos in|a [hundred]', .4, T(6.430), .5, .24, 10, 'c');
+count(4, T(3.530), T(6.630), .5, .62, 11, 'wood pulp', { after: '%', run: .9 });
+look('L04', T(6.830), T(11.330), 'shear', [50, 50, 1.04, 50, 50, 1.2]);
+tell('Pyke + concrete|= [Pykrete]', T(7.230), T(11.230), .07, .14, 9);
+look('L06', T(11.530), T(17.630), 'melt', [50, 50, 1.22, 50, 50, 1.04]);
+tell('[Project Habakkuk]:|an aircraft carrier|of ice', T(11.930), T(17.530), .07, .11, 8.4);
+look('L06', T(17.830), END, 'cut', [40, 50, 1.2, 60, 50, 1.04]);
+tell('Planes landing on|a floating [iceberg]', T(18.130), END, .07, .14, 8.6);
+FV.seam(93.37, 368.0);
+FV.launch();
+</script></body></html>

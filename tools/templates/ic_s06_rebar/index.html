@@ -1,0 +1,12 @@
+<!doctype html>
+<!-- Dark World 025, ic_s06_rebar: the pieces work like rebar and block the crack; the mix is called BioPykrete -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="fv.js"></script><script src="fv2.js"></script>
+<script>
+const { look, stopper, tell } = FV, END = FV.FIN, HOLD = 0, T = (x) => x;
+stopper(T(0.000), T(3.800), 'press', { crack: T(0.200), fibres: T(1.400) });
+look('S06', T(4.000), END, 'shear', [50, 50, 1.2, 50, 50, 1.04]);
+tell('They named it|[BioPykrete]', T(4.200), END, .5, .14, 8.6, 'c');
+FV.seam(40.2, 73.03);
+FV.launch();
+</script></body></html>

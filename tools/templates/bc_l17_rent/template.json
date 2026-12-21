@@ -1,0 +1,13 @@
+{
+ "name": "bc_l17_rent",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World 026; reuse only when the user asks",
+  "kit": "spikedish_kit"
+ },
+ "description": "the idea left the lab: FinalSpark rents out sixteen organoids and rewards them with dopamine"
+}

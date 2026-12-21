@@ -1,0 +1,15 @@
+<!doctype html>
+<!-- Dark World 026, bc_s08_watts: our brain runs on about as much power as one small bulb, which is why this road is being tried -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="sd.js"></script><script src="sd2.js"></script>
+<script>
+const { look, tell, watts } = SD, END = SD.FIN, HOLD = 0, T = (x) => x;
+look('S07', 0, .4, 'cut', [50, 50, 1.2, 50, 50, 1.2]);
+look('S06', T(0.000), T(3.700), 'dish', [50, 50, 1.2, 50, 50, 1.04]);
+tell('A brain runs on|one small [bulb]', T(0.200), T(3.600), .5, .12, 7.6, 'c');
+watts(T(3.900), T(8.100), 'spike', { brain: T(4.100), centre: T(5.400) });
+look('S08', T(8.300), END, 'grid', [50, 50, 1.04, 50, 50, 1.2]);
+tell('Still only an|[experiment]', T(8.500), END, .5, .12, 8, 'c');
+SD.spikes(51.0, 72.66);
+SD.launch();
+</script></body></html>

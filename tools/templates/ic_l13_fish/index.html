@@ -1,0 +1,14 @@
+<!doctype html>
+<!-- Dark World 025, ic_l13_fish: chapter: the arm that grips ice was taken from a fish that keeps itself from freezing -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="fv.js"></script><script src="fv2.js"></script>
+<script>
+const { fish, look, tell } = FV, END = FV.FIN, HOLD = 3.0, T = (x) => x;
+look('L13', 0, .4, 'cut', [50, 45, 1.2, 50, 45, 1.2]);
+look('L14', 0, T(7.990), 'melt', [50, 50, 1.02, 50, 50, 1.22], 'd');
+tell('That arm came|from a [fish]', .4, T(7.790), .5, .24, 10, 'c');
+fish(T(8.290), T(20.690), 'vein', { sea: T(8.490), swap: T(14.090) });
+tell('[Antifreeze] protein', T(14.290), T(16.090), .07, .12, 8);
+FV.seam(189.91, 368.0);
+FV.launch();
+</script></body></html>

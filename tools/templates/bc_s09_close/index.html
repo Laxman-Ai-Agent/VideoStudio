@@ -1,0 +1,15 @@
+<!doctype html>
+<!-- Dark World 026, bc_s09_close: cells on a chip are learning while they play; did they really understand the game? follow -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="sd.js"></script><script src="sd2.js"></script>
+<script>
+const { charge, look, neuron, tell, vote } = SD, END = SD.FIN, HOLD = 0, T = (x) => x;
+neuron(T(0.000), T(3.600), 'raster', { grow: T(0.200), fire: T(1.000), web: T(1.400) });
+tell('Learning while|they [play]', T(0.900), T(3.400), .5, .12, 7.6, 'c');
+vote(T(3.800), T(7.600), 'dish', { a: T(4.200), b: T(5.800) });
+look('S01', T(7.800), END, 'cut', [50, 50, 1.02, 50, 50, 1.2], 'd');
+charge(T(8.000), T(9.400));
+tell('more tech [truths]', T(2.7), END, .5, .6, 6.6, 'c');
+SD.spikes(61.6, 72.66);
+SD.launch();
+</script></body></html>

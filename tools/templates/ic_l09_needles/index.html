@@ -1,0 +1,14 @@
+<!doctype html>
+<!-- Dark World 025, ic_l09_needles: eighty years later the same idea came back with a trick borrowed from nature -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="fv.js"></script><script src="fv2.js"></script>
+<script>
+const { look, tell } = FV, END = FV.FIN, HOLD = 0, T = (x) => x;
+look('L08', 0, .4, 'cut', [50, 50, 1.04, 50, 50, 1.04]);
+look('L10', T(0.000), T(6.600), 'melt', [50, 50, 1.04, 45, 50, 1.22]);
+tell('Eighty years later,|a trick from|[nature]', T(0.400), T(6.500), .07, .11, 8.4);
+look('L09', T(6.800), END, 'vein', [50, 50, 1.22, 50, 50, 1.04]);
+tell('Not wood pulp:|needles from a|[plant wall]', T(7.100), END, .07, .11, 8.4);
+FV.seam(131.4, 368.0);
+FV.launch();
+</script></body></html>

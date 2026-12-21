@@ -1,0 +1,13 @@
+{
+ "name": "ic_l01_blow",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World 025; reuse only when the user asks",
+  "kit": "frostvein_kit"
+ },
+ "description": "hook: one hammer blow shatters a block of ice, yet this new ice is almost as strong as concrete"
+}

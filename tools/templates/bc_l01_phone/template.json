@@ -1,0 +1,13 @@
+{
+ "name": "bc_l01_phone",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World 026; reuse only when the user asks",
+  "kit": "spikedish_kit"
+ },
+ "description": "hook: the chip in your phone does the sums; in some labs living human brain cells do them instead"
+}

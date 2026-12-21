@@ -1,0 +1,14 @@
+<!doctype html>
+<!-- Dark World 025, ic_l11_why: the doubt: why a protein at all? because it doubled the strength -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="fv.js"></script><script src="fv2.js"></script>
+<script>
+const { arms, look, tell } = FV, END = FV.FIN, HOLD = 0, T = (x) => x;
+look('L10', 0, .4, 'cut', [55, 50, 1.2, 55, 50, 1.2]);
+look('L12', T(0.000), T(5.200), 'cut', [50, 50, 1.2, 50, 50, 1.04]);
+tell('Needles are enough,|so why a [protein]?', T(0.400), T(5.100), .07, .12, 8.4);
+arms(T(5.300), T(14.500), 'vein', { protein: T(5.600), double: T(9.000) });
+tell('With the protein:|[twice] as strong', T(9.200), T(14.300), .5, .1, 7.6, 'c');
+FV.seam(159.6, 368.0);
+FV.launch();
+</script></body></html>

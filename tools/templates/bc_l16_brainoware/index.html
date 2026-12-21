@@ -1,0 +1,17 @@
+<!doctype html>
+<!-- Dark World 026, bc_l16_brainoware: Nature Electronics called it Brainoware; the cells only answer electrical pulses and score below ordinary AI -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="sd.js"></script><script src="sd2.js"></script>
+<script>
+const { credit, ethics, look, tell } = SD, END = SD.FIN, HOLD = 0, T = (x) => x;
+look('L22', 0, .4, 'cut', [50, 50, 1.22, 50, 50, 1.22], 'd');
+look('L21', T(0.000), T(3.700), 'spike', [50, 50, 1.2, 50, 50, 1.04]);
+tell('[Brainoware],|Nature Electronics', T(0.300), T(3.600), .07, .14, 9);
+credit('Nature Electronics, 2023', T(1.000));
+look('L05', T(3.900), T(8.900), 'grid', [50, 50, 1.04, 50, 50, 1.2]);
+tell('They do not [hear].|Only electrical pulses', T(4.200), T(8.800), .07, .13, 8.2);
+ethics(T(9.100), END, 'raster', { rows: [-9, -9, -9, -9] });
+tell('Still [below] AI today', T(9.400), END, .5, .3, 7.6, 'c');
+SD.spikes(210.6, 324.18);
+SD.launch();
+</script></body></html>

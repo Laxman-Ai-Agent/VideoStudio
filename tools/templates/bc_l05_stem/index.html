@@ -1,0 +1,16 @@
+<!doctype html>
+<!-- Dark World 026, bc_l05_stem: chapter: they are neurons, grown from stem cells into a ball smaller than a millimetre -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="sd.js"></script><script src="sd2.js"></script>
+<script>
+const { look, organoid, tell } = SD, END = SD.FIN, HOLD = 3.0, T = (x) => x;
+look('L04', 0, .4, 'cut', [50, 50, 1.2, 50, 50, 1.2]);
+look('L04', 0, T(4.400), 'spike', [50, 50, 1.02, 50, 50, 1.22], 'd');
+tell('These are|[neurons]', .4, T(4.200), .5, .24, 10, 'c');
+look('L07', T(5.000), T(8.300), 'dish', [50, 50, 1.04, 50, 50, 1.2]);
+tell('Grown from|[stem cells]', T(5.200), T(8.200), .07, .14, 9);
+tell('cells that can|become [anything]', T(8.700), T(12.100), .07, .14, 8.6);
+organoid(T(12.700), END, 'grid', { stem: T(12.900), divide: T(13.600), ball: T(17.600), size: T(20.000) });
+SD.spikes(44.8, 324.18);
+SD.launch();
+</script></body></html>

@@ -1,0 +1,13 @@
+<!doctype html>
+<!-- Dark World 025, ic_l03_grains: ice freezes as small crystal grains packed together -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="fv.js"></script><script src="fv2.js"></script>
+<script>
+const { grain, look, tell } = FV, END = FV.FIN, HOLD = 0, T = (x) => x;
+look('L09', 0, .4, 'cut', [55, 50, 1.2, 55, 50, 1.2]);
+look('L02', T(0.000), T(3.100), 'cut', [50, 50, 1.2, 50, 50, 1.04]);
+tell('First: why ice [breaks]', T(0.200), T(3.000), .07, .14, 9);
+grain(T(3.200), END, 'vein', { build: T(3.500) });
+FV.seam(36.7, 368.0);
+FV.launch();
+</script></body></html>

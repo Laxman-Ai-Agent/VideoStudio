@@ -1,0 +1,10 @@
+<!doctype html>
+<!-- Dark World 025, ic_l20_status: be clear: it is still a laboratory result, with years of load untested -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="fv.js"></script><script src="fv2.js"></script>
+<script>
+const { status } = FV, END = FV.FIN, HOLD = 0, T = (x) => x;
+status(T(0.000), END, 'shear', { rows: [T(0.300), T(1.500), T(2.800), T(4.900)] });
+FV.seam(308.1, 368.0);
+FV.launch();
+</script></body></html>

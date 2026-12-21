@@ -1,0 +1,13 @@
+{
+ "name": "ic_l15_energy",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World 025; reuse only when the user asks",
+  "kit": "frostvein_kit"
+ },
+ "description": "seventy times the energy before it fails; the fibres stop the crack and it bends instead"
+}

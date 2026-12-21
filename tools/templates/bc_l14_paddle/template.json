@@ -1,0 +1,13 @@
+{
+ "name": "bc_l14_paddle",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World 026; reuse only when the user asks",
+  "kit": "spikedish_kit"
+ },
+ "description": "the ball's place went in as signals; a hit sent tidy signals, a miss sent noise, and they learned the paddle"
+}

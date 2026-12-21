@@ -1,0 +1,13 @@
+{
+ "name": "ic_l17_grow",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World 025; reuse only when the user asks",
+  "kit": "frostvein_kit"
+ },
+ "description": "minus fifty, two thousand volts on a needle tip, and a single flawless crystal bends almost full circle"
+}

@@ -1,0 +1,16 @@
+<!doctype html>
+<!-- Dark World 025, ic_l23_vote: will this ice hold buildings, or will the old warm-weather sagging come back? comment and subscribe -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="fv.js"></script><script src="fv2.js"></script>
+<script>
+const { charge, look, tell, vote } = FV, END = FV.FIN, HOLD = 0, T = (x) => x;
+vote(T(0.000), T(8.200), 'press', { a: T(1.400), b: T(4.200) });
+tell('Which do you [believe]?', T(0.200), T(1.200), .5, .1, 7.6, 'c');
+look('L21', T(8.300), T(9.800), 'shear', [50, 50, 1.04, 50, 50, 1.2]);
+tell('Tell us [below]', T(8.400), T(9.700), .07, .14, 9);
+look('L24', T(9.900), END, 'cut', [50, 50, 1.02, 50, 50, 1.2], 'd');
+charge(T(10.100), T(11.800));
+tell('more science [wonders]', T(3.4), END, .5, .64, 6, 'c');
+FV.seam(353.2, 368.0);
+FV.launch();
+</script></body></html>

@@ -1,0 +1,13 @@
+<!doctype html>
+<!-- Dark World 025, ic_s03_cellulose: so they stirred very fine cellulose pieces from plants into the water, plus a special protein -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="fv.js"></script><script src="fv2.js"></script>
+<script>
+const { look, needles, tell } = FV, END = FV.FIN, HOLD = 0, T = (x) => x;
+look('S03', T(0.000), T(1.500), 'vein', [50, 50, 1.2, 50, 50, 1.04]);
+tell('So they added...', T(0.100), T(1.400), .5, .14, 8, 'c');
+needles(T(1.600), END, 'press', { ice: T(1.800), add: T(2.300), lock: T(4.700) });
+tell('[Cellulose] from plants', T(1.900), T(4.500), .5, .14, 7, 'c');
+FV.seam(21.1, 73.03);
+FV.launch();
+</script></body></html>

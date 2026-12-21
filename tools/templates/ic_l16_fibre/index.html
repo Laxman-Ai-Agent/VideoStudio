@@ -1,0 +1,16 @@
+<!doctype html>
+<!-- Dark World 025, ic_l16_fibre: chapter: glass-like ice now stands like a reinforced wall; in 2021 Zhejiang grew hair-thin ice threads -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="fv.js"></script><script src="fv2.js"></script>
+<script>
+const { look, tell } = FV, END = FV.FIN, HOLD = 3.0, T = (x) => x;
+look('L16', 0, T(7.290), 'press', [50, 50, 1.02, 50, 50, 1.22], 'd');
+tell('Ice that shattered|like [glass]...', .4, T(7.090), .5, .22, 9.6, 'c');
+tell('now stands like a [wall]', T(2.0), T(7.190), .5, .62, 5.4, 'c');
+look('L18', T(8.090), T(11.290), 'shear', [50, 50, 1.04, 45, 50, 1.2]);
+tell('Another way to change|the [order]', T(8.290), T(11.190), .07, .12, 8.4);
+look('L20', T(11.290), END, 'vein', [50, 50, 1.2, 50, 50, 1.04]);
+tell('2021, [Zhejiang]:|threads thinner|than a hair', T(11.690), END, .07, .11, 8.4);
+FV.seam(236.71, 368.0);
+FV.launch();
+</script></body></html>

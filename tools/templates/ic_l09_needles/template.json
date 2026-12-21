@@ -1,0 +1,13 @@
+{
+ "name": "ic_l09_needles",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World 025; reuse only when the user asks",
+  "kit": "frostvein_kit"
+ },
+ "description": "eighty years later the same idea came back with a trick borrowed from nature"
+}

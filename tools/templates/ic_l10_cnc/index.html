@@ -1,0 +1,16 @@
+<!doctype html>
+<!-- Dark World 025, ic_l10_cnc: chapter: too small to see, they are called cellulose nanocrystals, and a made-to-order protein went in too -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="fv.js"></script><script src="fv2.js"></script>
+<script>
+const { look, needles, tell } = FV, END = FV.FIN, HOLD = 3.0, T = (x) => x;
+look('L09', 0, .4, 'cut', [50, 50, 1.04, 50, 50, 1.04]);
+look('L09', 0, T(4.960), 'shear', [50, 50, 1.02, 50, 50, 1.22], 'd');
+tell('Too small|to [see]', .4, T(4.760), .5, .24, 10, 'c');
+needles(T(5.660), T(16.160), 'vein', { ice: T(5.860), add: T(8.160) });
+tell('[Cellulose]|nanocrystals', T(5.960), T(7.860), .07, .12, 8, 'l');
+look('L10', T(16.160), END, 'press', [50, 50, 1.04, 55, 50, 1.2]);
+tell('...and one protein|made in the [lab]', T(16.360), END, .07, .14, 8.6);
+FV.seam(143.24, 368.0);
+FV.launch();
+</script></body></html>

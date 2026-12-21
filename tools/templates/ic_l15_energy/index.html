@@ -1,0 +1,12 @@
+<!doctype html>
+<!-- Dark World 025, ic_l15_energy: seventy times the energy before it fails; the fibres stop the crack and it bends instead -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="fv.js"></script><script src="fv2.js"></script>
+<script>
+const { bars, count, stopper } = FV, END = FV.FIN, HOLD = 0, T = (x) => x;
+bars(T(0.000), T(4.400), 'cut', { rows: [T(0.100), T(0.200), T(0.300)], energy: T(0.300) });
+count(70, T(0.600), T(4.200), .5, .74, 12, 'times the energy', { after: 'x', run: 1.1 });
+stopper(T(4.600), END, 'vein', { crack: T(4.900), fibres: T(8.000), bend: T(10.200) });
+FV.seam(223.6, 368.0);
+FV.launch();
+</script></body></html>

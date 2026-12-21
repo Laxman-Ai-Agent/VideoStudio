@@ -1,0 +1,13 @@
+<!doctype html>
+<!-- Dark World 026, bc_l19_life: but there are limits: about a hundred days for rented organoids, six months inside the CL1 -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="sd.js"></script><script src="sd2.js"></script>
+<script>
+const { life, look, tell } = SD, END = SD.FIN, HOLD = 0, T = (x) => x;
+look('L19', 0, .4, 'cut', [55, 50, 1.04, 55, 50, 1.04]);
+look('L24', T(0.000), T(2.100), 'grid', [50, 50, 1.04, 50, 50, 1.2]);
+tell('There are [limits]', T(0.100), T(2.000), .07, .14, 9);
+life(T(2.300), END, 'raster', { days: T(2.500), months: T(6.400) });
+SD.spikes(252.9, 324.18);
+SD.launch();
+</script></body></html>

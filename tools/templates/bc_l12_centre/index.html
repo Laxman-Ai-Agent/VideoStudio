@@ -1,0 +1,13 @@
+<!doctype html>
+<!-- Dark World 026, bc_l12_centre: chapter: training large AI models costs data centres a mountain of power, so researchers look at living cells -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="sd.js"></script><script src="sd2.js"></script>
+<script>
+const { look, tell, watts } = SD, END = SD.FIN, HOLD = 3.0, T = (x) => x;
+look('L14', 0, T(7.530), 'grid', [50, 50, 1.02, 50, 50, 1.22], 'd');
+tell('A mountain|of [power]', .4, T(7.330), .5, .24, 10, 'c');
+watts(T(7.830), END, 'spike', { brain: T(7.930), centre: T(8.130) });
+tell('Low power, and it|still [learns]', T(9.530), END, .5, .76, 6.6, 'c');
+SD.spikes(142.07, 324.18);
+SD.launch();
+</script></body></html>
