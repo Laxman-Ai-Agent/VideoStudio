@@ -48,6 +48,7 @@ Where a rule below clashes with an older user rule, the "Our stack" note says wh
 ## 6. Data and trust
 - Any number, size, percent or comparison -> animated bar, counter, scale comparison or timeline.
 - Source pill: lower third, 3 s, plain name only ("Source: NASA"), never a URL.
+- Cited news / report / study: web evidence scene (page screenshot + word highlight), rules in `docs/WEB_EVIDENCE.md`.
 
 ## 7. QC before a final
 1. No static frame > 4 s; no default slideshow transitions.

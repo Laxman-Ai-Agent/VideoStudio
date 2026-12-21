@@ -6,6 +6,10 @@ metadata, sheet. Health Decode finals up to 31, Dark World up to 26. Per-project
 (read only the project you need, `grep -n`), `docs/CHANGELOG.md`, git log. Commands: `docs/COMMANDS.md`.
 
 
+## Web evidence scenes (2026-12-21) - PLAN SAVED
+- `docs/WEB_EVIDENCE.md`: use in every video that cites news / a report / a study. Prototype `tools/web_evidence/`.
+- Next: build it into the kits (3D card, spotlight, Telugu pop-out, word sync); first real use in the next news video.
+
 ## Dark World 025 + 026 (2026-12-21) - DONE
 - 025 Super Ice / BioPykrete: 16x9 368.0 s + 9x16 73.0 s. Kit `frostvein_kit` (ic_), 23 + 9 sequences. Track "Ten Times Harder".
 - 026 Brain cell biocomputer (Cortical Labs): 16x9 324.2 s + 9x16 72.7 s. Kit `spikedish_kit` (bc_), 23 + 9 sequences. Track "Six Months Alive".
