@@ -8,7 +8,8 @@ metadata, sheet. Health Decode finals up to 31, Dark World up to 26. Per-project
 
 ## Web evidence scenes (2026-12-21) - PLAN SAVED
 - `docs/WEB_EVIDENCE.md`: use in every video that cites news / a report / a study. Prototype `tools/web_evidence/`.
-- Next: build it into the kits (3D card, spotlight, Telugu pop-out, word sync); first real use in the next news video.
+- v2 approved (3D card, spotlight, Telugu pop-out, SFX): `tools/web_evidence/scene_v2.html`, `captures/news_highlight_test_v2.mp4`.
+- Next: first real use in the next video that cites news / a study, built in that video's kit with word sync.
 
 ## Dark World 025 + 026 (2026-12-21) - DONE
 - 025 Super Ice / BioPykrete: 16x9 368.0 s + 9x16 73.0 s. Kit `frostvein_kit` (ic_), 23 + 9 sequences. Track "Ten Times Harder".

@@ -4,6 +4,12 @@ All channels (Dark World, Health Decode, Zumba, others). Use wherever the script
 study, official page or announcement. It shows "this is really written there" and is our own transformative motion,
 not a reused clip. Prototype + first test: `tools/web_evidence/` (`captures/news_highlight_test.mp4`).
 
+**Approved reference (user, 2026-12-21): v2** = `tools/web_evidence/scene_v2.html`, clip `captures/news_highlight_test_v2.mp4`.
+Every web evidence scene has at least this level: 3D tilted card + shadow, camera push headline -> quoted line,
+moving spotlight (dim + blur outside, sharp rect inside), rough-edged marker, Telugu pop-out callouts floating in 3D
+with a connector line, own source chip, SFX (whoosh entry, swish per marker, pop per callout). Build it new in each
+video's kit with that video's colours, fonts and highlight style; v2 is the quality bar, not a template to copy.
+
 ## When to use
 - Latest news, a company / government announcement, a study (journal abstract, PubMed, WHO, NASA, ISRO), a record.
 - 1-3 per long video, 0-1 per Short. Never as a filler; only where the narration quotes or names that source.
