@@ -32,6 +32,17 @@ def test_transcript_from_align_json(tmp_path):
     assert batch.transcript(f) == 2
     t = json.loads((f / "work" / "transcript.json").read_text("utf-8"))
     assert t["source"] == "script_aligned" and t["words"][0]["text"] == "ఒకటి"
+    assert t["language"] == "te"
+
+
+def test_transcript_english_only_is_en(tmp_path):
+    f = tmp_path / "16x9"
+    (f / "input").mkdir(parents=True)
+    _wav(f / "audio.mp3", 1)
+    g = {"scenes": [{"words": [{"word": "one", "start": 0.1, "end": 0.4}, {"word": "two", "start": 0.5, "end": 0.9}]}]}
+    (f / "input" / "gemini_corrected.json").write_text(json.dumps(g), "utf-8")
+    batch.transcript(f)
+    assert json.loads((f / "work" / "transcript.json").read_text("utf-8"))["language"] == "en"
 
 
 def test_finish_renames_and_writes_readme(tmp_path):

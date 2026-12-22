@@ -108,7 +108,8 @@ def transcript(fmt_dir: Path) -> int:
     g = json.loads((fmt_dir / "input" / "gemini_corrected.json").read_text("utf-8"))
     words = [{"text": w["word"], "start": w["start"], "end": w["end"], "probability": None, "matched": None}
              for s in g["scenes"] for w in s["words"]]
-    tr = {"schema_version": 1, "language": "te", "duration": round(duration(audio), 3), "source": "script_aligned",
+    lang = "te" if any("\u0c00" <= c <= "\u0c7f" for w in words for c in w["text"]) else "en"  # Deep Think is English
+    tr = {"schema_version": 1, "language": lang, "duration": round(duration(audio), 3), "source": "script_aligned",
           "model": "align_mms on input/gemini_corrected.json (no Whisper)", "words": words}
     w = fmt_dir / "work"
     w.mkdir(exist_ok=True)
