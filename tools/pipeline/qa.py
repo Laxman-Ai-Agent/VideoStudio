@@ -5,7 +5,7 @@ import re
 import subprocess
 from pathlib import Path
 
-from .assemble import LUFS, measure
+from .assemble import measure, target
 from .contracts import QACheck, QAFile
 
 LUFS_TOL, PEAK_MAX, SYNC_TOL = 1.0, -1.0, 0.1
@@ -34,9 +34,9 @@ def check(video: Path, narration: Path, clips: list[Path], placeholders: list[in
     """extra: video-level checks computed once by studio (identity, variety, see identity.py)."""
     c = []
     m = measure(video)
-    i, tp = float(m["input_i"]), float(m["input_tp"])
-    c.append(QACheck(name="loudness", status="ok" if abs(i - LUFS) <= LUFS_TOL else "fail",
-                     detail=f"{i:.1f} LUFS (target {LUFS:.0f} ±{LUFS_TOL:.0f})"))
+    i, tp, want = float(m["input_i"]), float(m["input_tp"]), target(video)
+    c.append(QACheck(name="loudness", status="ok" if abs(i - want) <= LUFS_TOL else "fail",
+                     detail=f"{i:.1f} LUFS (target {want:.0f} ±{LUFS_TOL:.0f})"))
     c.append(QACheck(name="true_peak", status="ok" if tp <= PEAK_MAX else "fail", detail=f"{tp:.1f} dBTP (max {PEAK_MAX})"))
     black, freeze = video_events(video)
     c.append(QACheck(name="black", status="fail" if black else "ok", detail=", ".join(black) or "none >= 1 s"))

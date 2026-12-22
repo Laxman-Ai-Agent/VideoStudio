@@ -9,6 +9,7 @@ from pathlib import Path
 from .project import atomic_write
 
 LUFS, TRUE_PEAK, LRA = -14.0, -1.5, 11.0
+CHANNEL_LUFS = {"Deep Think": -16.0}  # user, 2026-12-22: this channel's voice stays soft
 # linear loudnorm cannot limit and AAC adds overshoot (05 final measured -0.9 dBTP vs QA max -1.0):
 # a brick-wall limiter at -2 dBFS after loudnorm keeps the encoded true peak under the QA limit
 # twice: one pass let a single peak through (Zumba 008, 6.2 s: +1.2 dBTP)
@@ -38,8 +39,13 @@ def _loudnorm_json(args: list[str]) -> dict:
     return json.loads(m.group(0))
 
 
-def _probe_json() -> str:
-    return f"loudnorm=I={LUFS}:TP={TRUE_PEAK}:LRA={LRA}:print_format=json"
+def target(path: Path) -> float:
+    """Final-mix loudness for the channel folder a file sits in."""
+    return next((v for k, v in CHANNEL_LUFS.items() if k in Path(path).resolve().parts), LUFS)
+
+
+def _probe_json(lufs: float = LUFS) -> str:
+    return f"loudnorm=I={lufs}:TP={TRUE_PEAK}:LRA={LRA}:print_format=json"
 
 
 def measure(audio: Path) -> dict:
@@ -53,8 +59,8 @@ def loudness(audio: Path) -> float | None:
     return v if math.isfinite(v) and v > -70 else None
 
 
-def loudnorm_filter(m: dict) -> str:
-    return (f"loudnorm=I={LUFS}:TP={TRUE_PEAK}:LRA={LRA}:measured_I={m['input_i']}:measured_TP={m['input_tp']}"
+def loudnorm_filter(m: dict, lufs: float = LUFS) -> str:
+    return (f"loudnorm=I={lufs}:TP={TRUE_PEAK}:LRA={LRA}:measured_I={m['input_i']}:measured_TP={m['input_tp']}"
             f":measured_LRA={m['input_lra']}:measured_thresh={m['input_thresh']}:offset={m['target_offset']}"
             ":linear=true")
 
@@ -169,16 +175,16 @@ def assemble(clips: list[Path], audio: Path, out: Path, fps: int, frames: int,
              swell: list[tuple[float, float]] = ()) -> None:
     """Video = clips back to back (re-encoded once, so mixed sources can't break concat), length
     fixed to `frames`; audio = narration (+ music ducked under it + sfx), loudnorm on the mix."""
-    length = frames / fps
+    length, lufs = frames / fps, target(out)
     lst = out.with_suffix(".concat.txt")
     atomic_write(lst, "".join(f"file '{c.resolve().as_posix()}'\n" for c in clips))
     tmp = out.with_name(out.stem + ".tmp.mp4")
     extra, graph = mix_graph(loudness(audio) if (music or sfx) else None, length, music, list(sfx), list(swell))
     srcs = ["-f", "concat", "-safe", "0", "-i", str(lst), "-i", str(audio), *extra]
     try:
-        m = _loudnorm_json(srcs + ["-filter_complex", graph + f";[mix]{_probe_json()}[o]", "-map", "[o]"])
+        m = _loudnorm_json(srcs + ["-filter_complex", graph + f";[mix]{_probe_json(lufs)}[o]", "-map", "[o]"])
         p = subprocess.run(["ffmpeg", "-y", "-v", "error", *srcs, "-filter_complex",
-                            graph + f";[mix]{loudnorm_filter(m)},{PEAK_GUARD},aresample=48000[a]",
+                            graph + f";[mix]{loudnorm_filter(m, lufs)},{PEAK_GUARD},aresample=48000[a]",
                             "-map", "0:v:0", "-map", "[a]", "-frames:v", str(frames), "-r", str(fps),
                             "-t", f"{length:.4f}", "-c:v", "libx264", "-preset", "veryfast", "-crf", "18",
                             "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart",

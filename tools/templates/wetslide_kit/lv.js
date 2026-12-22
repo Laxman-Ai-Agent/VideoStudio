@@ -186,7 +186,9 @@
   function chapter(no, title, a, b) {
     enlist(10 + a / 1e4, a, b, (t) => alpha(fade(t, a, b, .35, .4), () => {
       const k = easeOut(prog(t, a, .9)), y = py(TALL ? 30 : 38), h = u * (TALL ? 10 : 9), w = W * (TALL ? .8 : .5);
-      const x = blend(-w, px(TALL ? 6 : 7), k); pathRound(x, y, w, h, u * .8); cx.fillStyle = COL.glass; cx.fill(); cx.strokeStyle = "rgba(214,240,232,.45)"; cx.lineWidth = u * .2; cx.stroke();
+      const x = blend(-w, px(TALL ? 6 : 7), k); // a hairline runs out from the number and a bright cell travels along it
+      cx.fillStyle = "rgba(214,240,232,.5)"; cx.fillRect(x + h * 1.2, y + h - u * .25, (w - h * 1.2) * k, u * .25);
+      { const q = x + h * 1.2 + (w - h * 1.2) * ((t - a) * .3 % 1), f = cx.createRadialGradient(q, y + h, 0, q, y + h, u * 3); f.addColorStop(0, "rgba(159,232,214,.9)"); f.addColorStop(1, "rgba(159,232,214,0)"); if (k > .95) { cx.fillStyle = f; cx.fillRect(q - u * 3, y + h - u * 3, u * 6, u * 6); } }
       cx.fillStyle = COL.coral; cx.fillRect(x, y, h * 1.2, h); face(h * .55, SANS, 700); cx.fillStyle = COL.field; cx.textAlign = "center"; cx.textBaseline = "middle"; cx.fillText(no, x + h * .6, y + h / 2);
     }));
     say(title, a + .5, b, TALL ? 8 : 7, TALL ? 48 : 60, TALL ? 7.4 : 6.6, "l");
