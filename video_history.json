@@ -1,25 +1,5 @@
 [
  {
-  "project": "020_Nuclear Fusion Artificial Sun in Telugu",
-  "date": "2026-12-19",
-  "hook": "tiny_vs_huge",
-  "palette": "plasma magenta + copper + wine black",
-  "texture": "plasma_glow",
-  "layout": "ring_gauges",
-  "transition": "plasma_ring_beams",
-  "bgm": "B minor 84 BPM 5/4 e-piano vibraphone pad"
- },
- {
-  "project": "021 3D Bioprinting Printed Heart",
-  "date": "2026-12-20",
-  "hook": "everyday_machine",
-  "palette": "blush agar + ink navy + arterial red",
-  "texture": "cell_grain",
-  "layout": "printed_layers",
-  "transition": "nozzle_rows",
-  "bgm": "A flat major 66 BPM 3/4 piano celesta oboe strings"
- },
- {
   "project": "022 Space Solar Power",
   "date": "2026-12-20",
   "hook": "daily_problem",
@@ -48,5 +28,25 @@
   "layout": "dish_rings",
   "transition": "spike_wipe",
   "bgm": "C dorian 96 BPM 5/4 kalimba pizzicato clarinet upright bass"
+ },
+ {
+  "project": "Deep Think 001 How AI Actually Thinks",
+  "date": "2026-12-22",
+  "hook": "kinetic_question",
+  "palette": "near-black + ember orange + ice blue",
+  "texture": "blurred photo bed + dust",
+  "layout": "photo + token tiles, serif type",
+  "transition": "cut + slide",
+  "bgm": "F# minor harp, 70 BPM"
+ },
+ {
+  "project": "Deep Think 002 Biocomputing",
+  "date": "2026-12-22",
+  "hook": "other",
+  "palette": "deep green + coral + mint",
+  "texture": "microscope murk",
+  "layout": "specimen diagrams + photo",
+  "transition": "focus pull",
+  "bgm": "E-flat lydian oboe, 6/8 92 BPM"
  }
 ]

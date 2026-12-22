@@ -6,12 +6,14 @@ metadata, sheet. Health Decode finals up to 31, Dark World up to 26. Per-project
 (read only the project you need, `grep -n`), `docs/CHANGELOG.md`, git log. Commands: `docs/COMMANDS.md`.
 
 
-## Deep Think 001 + 002 (2026-12-22) - new English channel, finals rendering
+## Deep Think 001 + 002 (2026-12-22) - new English channel, DONE
 - 001 How AI thinks: 16x9 348.9 s + 9x16 73.3 s. Kit `tokenloom_kit` (tk_), 23 + 5 sequences. 002 Biocomputing: 16x9 351.6 s + 9x16 82.0 s. Kit `wetslide_kit` (lv_), 15 + 5 sequences.
 - Voice preset `english` (1.0x, -18 LUFS); the final mix for this channel is -16 LUFS (`assemble.CHANNEL_LUFS`), the user wants it soft.
-- One Kaggle batch of 72 stills + 6 redone. 002 uses 2 real photos (Melbourne PD, ZEISS fibroblast CC BY 2.0), credited in the description.
+- All four finals PASS (-16 LUFS). One Kaggle batch of 72 stills + 6 redone. 002 uses 2 real photos (Melbourne PD, ZEISS fibroblast CC BY 2.0), credited in the description.
 - The script sheet has a `Deep-Think` tab without upload-text columns: texts are only in `<project>/upload_texts/`.
 - Learned: join-job names carry the project tag (`dt01_L01.png`), rename to `L01.png` before QC. Hand-written `pauses.json` needs `"windows": []`.
+  4 parallel 1080p renders of heavy canvas scenes hit the 1200 s timeout (8 of 15 in 002 long; the automatic one-by-one retry
+  fixed them in 5-11 min each): use `--workers 2`. Start long finals as a detached process, a session restart kills background shells.
   Vignettes go UNDER the type; a diagram on an empty ground looks flat, put the same photo blurred behind it.
 
 ## Web evidence scenes (2026-12-21) - PLAN SAVED
