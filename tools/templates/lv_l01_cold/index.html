@@ -1,15 +1,16 @@
 <!doctype html>
 <!-- Dark World DT002, lv_l01_cold: cold open: October 2022, Melbourne; living brain cells on a chip are playing Pong, missing, then hitting more -->
 <html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
-<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="lv.js"></script><script src="lv2.js"></script>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="lv.js"></script><script src="lv2.js"></script><script src="lv3.js"></script>
 <script>
-const { dateline, pong, say, view } = LV, END = LV.D, HOLD = 0, T = (x) => x;
+const { dateline, murk, pong, say, view } = LV, END = LV.D, HOLD = 0, T = (x) => x;
 view('L01', T(0.000), T(4.400), 'slide', [50, 55, 1.04, 50, 45, 1.16]);
 dateline('October 2022 · Melbourne', T(0.200), T(4.300), 8, 22);
 view('L02', T(4.500), T(12.100), 'pull', [50, 50, 1.2, 50, 50, 1.04]);
 say('living brain cells|on a [chip]', T(4.700), T(8.500), 8, 30, 6.6);
 say('playing [Pong]', T(8.700), T(12.000), 8, 30, 7.4);
+murk('L03', T(12.200), END, .6);
 pong(T(12.300), END, {});
-say('they miss... then they [hit]', T(12.500), END, 50, 64, 4.6, 'c');
+say('they miss... then they [hit]', T(12.500), END, 50, 74, 5, 'c');
 LV.launch();
 </script></body></html>

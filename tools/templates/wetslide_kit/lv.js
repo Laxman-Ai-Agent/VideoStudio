@@ -10,7 +10,7 @@
   const can = document.createElement("canvas"); can.width = W; can.height = H; can.style.cssText = "position:absolute;inset:0"; stage.appendChild(can);
   const cx = can.getContext("2d");
   const cssv = getComputedStyle(document.documentElement);
-  const DISPLAY = cssv.getPropertyValue("--font-hero").trim() || "serif", SANS = cssv.getPropertyValue("--font-body").trim() || "sans-serif";
+  const DISPLAY = cssv.getPropertyValue("--font-hero").trim() || "serif", SANS = cssv.getPropertyValue("--font").trim() || "sans-serif";
   const photo = {};
   ids.forEach((n, i) => { const im = new Image(); im.onload = () => render(); im.src = srcs[i]; photo[n] = im; });
 
@@ -82,6 +82,31 @@
       });
     });
   }
+  // the bed under a diagram: the same photo far out of focus, tinted green, lit by a roaming condenser spot
+  const soft = {};
+  function murk(id, a, b, dark = .55) {
+    const im = photo[id];
+    enlist(4 + a / 1e4, a, b, (t) => alpha(fade(t, a, b, .5, .4), () => {
+      cx.fillStyle = field; cx.fillRect(0, 0, W, H);
+      if (im && im.naturalWidth) {
+        if (!soft[id]) { const c = document.createElement("canvas"); c.width = W / 8; c.height = H / 8; const q = c.getContext("2d"), s = Math.max(c.width / im.naturalWidth, c.height / im.naturalHeight) * 1.15; q.filter = "blur(4px) saturate(1.3)"; q.drawImage(im, (c.width - im.naturalWidth * s) / 2, (c.height - im.naturalHeight * s) / 2, im.naturalWidth * s, im.naturalHeight * s); soft[id] = c; }
+        const z = 1.12 + .1 * prog(t, a, b - a); cx.drawImage(soft[id], (W - W * z) / 2 + Math.sin(t * .3) * u * 2, (H - H * z) / 2, W * z, H * z);
+        cx.fillStyle = `rgba(6,19,15,${dark})`; cx.fillRect(0, 0, W, H);
+      }
+      const x = W * (.5 + .3 * Math.sin(t * .23)), y = H * (.4 + .2 * Math.cos(t * .31)), f = cx.createRadialGradient(x, y, 0, x, y, W * .5);
+      f.addColorStop(0, "rgba(79,150,126,.24)"); f.addColorStop(1, "rgba(6,19,15,0)"); cx.fillStyle = f; cx.fillRect(0, 0, W, H);
+    }));
+  }
+  // over everything: fine emulsion grain, bright motes near the lens, darker corners
+  const speck = document.createElement("canvas"); speck.width = speck.height = 220;
+  { const q = speck.getContext("2d"), d = q.createImageData(220, 220); for (let i = 0; i < d.data.length; i += 4) { const v = rnd(i, 5) * 255; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 20; } q.putImageData(d, 0, 0); }
+  function emulsion(t) {
+    cx.save(); cx.globalCompositeOperation = "lighter";
+    for (let i = 0; i < 18; i++) { const q = (rnd(i, 31) + t * (.012 + .02 * rnd(i, 32))) % 1, x = W * ((rnd(i, 33) + .03 * Math.sin(t * .4 + i)) % 1), y = H * (1.05 - q * 1.1), r = u * (.3 + 1.3 * rnd(i, 34) ** 3), f = cx.createRadialGradient(x, y, 0, x, y, r); f.addColorStop(0, `rgba(214,240,232,${.4 * Math.sin(q * Math.PI)})`); f.addColorStop(1, "rgba(214,240,232,0)"); cx.fillStyle = f; cx.fillRect(x - r, y - r, r * 2, r * 2); }
+    cx.globalCompositeOperation = "overlay"; const s = Math.floor(t * 12), ox = rnd(s, 1) * 220, oy = rnd(s, 2) * 220;
+    for (let x = -ox; x < W; x += 220) for (let y = -oy; y < H; y += 220) cx.drawImage(speck, x, y);
+    cx.restore();
+  }
   // a picture on a glass slide card (whole picture, never cropped), side l / r / c, label strip on its end
   function slip(id, a, b, side = "r", label = "") {
     const im = photo[id];
@@ -103,8 +128,10 @@
   // ---- headings: words blur in one by one and rise; "|" new line, [word] coral with a wavy membrane underline
   const words = (text) => text.split("|").map((ln) => ln.match(/\[[^\]]+\]|[^\s\[]+/g).map((w) => (w[0] === "[" ? w.slice(1, -1).split(" ").map((p) => [p, 1]) : [[w, 0]])).flat());
   function say(text, a, b, x = 8, y = 30, size = 7, align = "l") {
-    const lines = words(text), count = lines.flat().length, size0 = size * u * 1.1, gapT = Math.min(.16, Math.max(.06, (b - a) * .3 / count));
+    const lines = words(text), count = lines.flat().length, gapT = Math.min(.16, Math.max(.06, (b - a) * .3 / count));
+    let size0 = 0; // set once the fonts are in: big, but never wider than the frame
     enlist(8 + a / 1e4, a, b, (t) => {
+      if (!size0) { size0 = size * u * 1.5; face(size0, DISPLAY, 700, "italic"); const most = Math.max(...lines.map((l) => cx.measureText(l.map((w) => w[0]).join(" ")).width)), room = align === "c" ? W * .9 : W * (TALL ? .92 : .95) - px(x); size0 *= Math.min(1, room / most); }
       alpha(fade(t, a, b, .1, .3), () => {
         let n = 0, ly = py(y); cx.textBaseline = "alphabetic"; cx.shadowColor = "rgba(0,0,0,.7)"; cx.shadowBlur = u * 2.4; cx.shadowOffsetY = u * .4;
         lines.forEach((ln) => {
@@ -134,21 +161,21 @@
       const txt = (o.pre || "") + v.toLocaleString("en-US", { maximumFractionDigits: o.dec || 0, minimumFractionDigits: o.dec || 0 }) + (o.post || "");
       cx.filter = k < 1 ? `blur(${(1 - k) * u * .6}px)` : "none"; face(s, SANS, 700); cx.textAlign = o.align === "l" ? "left" : "center"; cx.textBaseline = "alphabetic";
       cx.shadowColor = "rgba(0,0,0,.6)"; cx.shadowBlur = u * 2; cx.fillStyle = o.tone === "aqua" ? COL.aqua : COL.coral; cx.fillText(txt, px(x), py(y));
-      if (label) { cx.filter = "none"; cx.shadowBlur = 0; face(u * 2.5, SANS, 500); cx.fillStyle = COL.sage; cx.fillText(label, px(x), py(y) + s * .5); }
+      if (label) { cx.filter = "none"; cx.shadowBlur = 0; face(u * 4.6, SANS, 500); cx.fillStyle = COL.cream; cx.fillText(label, px(x), py(y) + u * 8); }
     }));
   }
   // ---- a dateline: tracked capitals with a coral rule that grows, the way a field report opens
   function dateline(text, a, b, x = 8, y = 20) {
     enlist(9 + a / 1e4, a, b, (t) => alpha(fade(t, a, b, .3, .3), () => {
-      const k = easeOut(prog(t, a, .9)); face(u * 2.8, SANS, 600); cx.textAlign = "left"; cx.textBaseline = "middle";
+      const k = easeOut(prog(t, a, .9)); face(u * 4, SANS, 600); cx.textAlign = "left"; cx.textBaseline = "middle";
       const shown = text.slice(0, Math.ceil(k * text.length)).toUpperCase(); cx.fillStyle = COL.cream;
       let xx = px(x); for (const ch of shown) { cx.fillText(ch, xx, py(y)); xx += cx.measureText(ch).width + u * .55; }
-      cx.fillStyle = COL.coral; cx.fillRect(px(x), py(y) + u * 2.6, (xx - px(x)) * easeOut(prog(t, a + .3, .8)), u * .35);
+      cx.fillStyle = COL.coral; cx.fillRect(px(x), py(y) + u * 3.6, (xx - px(x)) * easeOut(prog(t, a + .3, .8)), u * .35);
     }));
   }
   function pill(text, a, b) {
     enlist(12 + a / 1e4, a, b, (t) => alpha(fade(t, a, b, .3, .3), () => {
-      const s = u * 2.1, k = easeOut(prog(t, a, .5)); face(s, SANS, 500); const w = cx.measureText(text).width + s * 2.6;
+      const s = u * 2.6, k = easeOut(prog(t, a, .5)); face(s, SANS, 500); const w = cx.measureText(text).width + s * 2.6;
       const x = px(TALL ? 8 : 5), y = py(TALL ? 61 : 85) + (1 - k) * u * 2;
       pathRound(x, y, w, s * 2, s); cx.fillStyle = "rgba(6,19,15,.88)"; cx.fill(); cx.strokeStyle = "rgba(159,232,214,.35)"; cx.lineWidth = u * .15; cx.stroke();
       cx.beginPath(); cx.arc(x + s, y + s, s * .32, 0, FULL); cx.fillStyle = COL.aqua; cx.fill();
@@ -170,10 +197,11 @@
     const t = clock.t; cx.setTransform(1, 0, 0, 1, 0, 0); cx.globalAlpha = 1; cx.filter = "none"; cx.shadowBlur = 0; cx.shadowOffsetY = 0;
     ground(t);
     for (const q of queue) if (t >= q[1] - 1e-3 && t < q[2]) { cx.save(); q[3](t); cx.restore(); }
+    emulsion(t);
   }
   Promise.all([document.fonts.load(`500 40px ${DISPLAY}`), document.fonts.load(`italic 700 40px ${DISPLAY}`), document.fonts.load(`700 40px ${SANS}`), document.fonts.load(`500 40px ${SANS}`)]).then(render, render);
   function launch() { queue.sort((p, q) => p[0] - q[0]); tl.fromTo(clock, { t: 0 }, { t: D, duration: D, ease: "none", onUpdate: render }, 0); render(); finish(tl); }
   window.WK = { tl, D, W, H };
-  window.LV = { view, slip, say, num, dateline, pill, chapter, launch, D };
+  window.LV = { view, murk, slip, say, num, dateline, pill, chapter, launch, D };
   window.LVX = { cx, W, H, D, TALL, u, FULL, COL, DISPLAY, SANS, photo, lim, prog, blend, easeOut, easeBoth, settle, rnd, px, py, fade, alpha, face, pathRound, blob, enlist, fill, fit, say };
 })();

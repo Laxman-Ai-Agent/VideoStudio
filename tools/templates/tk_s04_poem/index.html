@@ -1,12 +1,13 @@
 <!doctype html>
 <!-- Dark World DT001, tk_s04_poem: the same study: the rhyme word was picked first, then the line was built to reach it: planning ahead -->
 <html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
-<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="tl.js"></script><script src="tl2.js"></script>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="texas.js"></script><script src="tl.js"></script><script src="tl2.js"></script><script src="tl3.js"></script>
 <script>
-const { poem, shot, write } = TL, END = TL.D, HOLD = 0, T = (x) => x;
+const { poem, shot, veil, write } = TL, END = TL.D, HOLD = 0, T = (x) => x;
 shot('S06', 0, .4, 'cut', [50, 50, 1.2, 50, 50, 1.2]);
 shot('S05', T(0.000), T(2.000), 'scan', [50, 50, 1.2, 50, 50, 1.04]);
 write('one more [thing]', T(0.200), T(1.900), 10, 30, 8.4);
+veil('S05', T(2.100), T(8.600), .62);
 poem(T(2.200), T(8.500), { target: T(3.600), fill: T(5.600), link: T(7.000) });
 shot('S01', T(8.700), END, 'focus', [50, 50, 1.04, 50, 50, 1.2]);
 write('planning|[ahead]', T(10.000), END, 10, 30, 9);

@@ -1,12 +1,12 @@
 <!doctype html>
 <!-- Dark World DT001, tk_s03_school: asked how, it described the school method, carry the one, which was not what happened inside -->
 <html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
-<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="tl.js"></script><script src="tl2.js"></script>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="texas.js"></script><script src="tl.js"></script><script src="tl2.js"></script><script src="tl3.js"></script>
 <script>
-const { paths, shot, write } = TL, END = TL.D, HOLD = 0, T = (x) => x;
-shot('S03', 0, .4, 'cut', [50, 50, 1.04, 50, 50, 1.04]);
+const { paths, shot, veil, write } = TL, END = TL.D, HOLD = 0, T = (x) => x;
 shot('S04', T(0.000), T(2.100), 'focus', [50, 50, 1.04, 50, 50, 1.18]);
 write('how did it [say]|it solved it?', T(0.200), T(2.000), 10, 30, 7.6);
+veil('S04', T(2.100), T(11.200), .66);
 paths(T(2.200), T(11.100), { rough: -9, exact: -9, merge: -9, school: T(2.400), wrong: T(9.000) });
 shot('S06', T(11.300), END, 'tiles', [50, 50, 1.04, 50, 50, 1.2]);
 write('the answer that|[sounds] normal', T(11.500), END, 10, 28, 7.6);

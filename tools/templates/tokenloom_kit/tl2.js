@@ -1,259 +1,176 @@
-// tokenloom_kit part two: the machine's insides drawn on the graphite: attention arcs, a wall of knobs, next-token odds,
-// the rhyme planned backwards, two hops, two paths for a sum, a feature dial, sure-vs-correct, the loop, and the
-// subscribe beat (a prompt box that sends itself and rings).
+// tokenloom_kit part two: the machine's insides, drawn big over a blurred photo. Attention as a bridge of light, a wall of
+// metal knobs, next-token bars, a feature dial, sure-vs-correct meters, the loop. Part three (tl3.js): poem, map, sum, bell.
 (() => {
-  const { g, W, H, D, TALL, U: U0, PI2, INK, SERIF, MONO, pics, pin, span, mix, glide, swing, spring, noise, X, Y, alphaOf, inked, font, rounded, put, cover } = window.TLX;
-  const U = U0 * (TALL ? 1.15 : 1.5); // diagrams read from a phone and a sofa: bigger than the base unit
-  const tag = (text, x, y, px, tone = INK.bone, fam = MONO, weight = 700, align = "center") => {
-    font(px, fam, weight); g.textAlign = align; g.textBaseline = "middle"; g.fillStyle = tone; g.fillText(text, x, y);
+  const { g, W, H, U, PI2, INK, SERIF, MONO, pics, pin, span, mix, glide, swing, spring, noise, X, Y, alphaOf, inked, font, rounded, put, cover } = window.TLX;
+  const EMBER = "255,107,44", ICE = "143,227,255", BONE = "237,232,223";
+  const words = (text, x, y, px, tone = INK.bone, fam = MONO, weight = 700, align = "center", style = "") => {
+    font(px, fam, weight, style); g.textAlign = align; g.textBaseline = "middle"; g.fillStyle = tone; g.fillText(text, x, y);
   };
-  const chip = (text, x, y, px, tone, k = 1) => {
-    font(px, MONO, 700); const w = g.measureText(text).width + px * 1.1, h = px * 1.7;
-    g.save(); g.translate(x, y); g.scale(k, k); rounded(-w / 2, -h / 2, w, h, px * .3);
-    g.fillStyle = "rgba(13,14,17,.9)"; g.fill(); g.strokeStyle = tone; g.lineWidth = U * .25; g.stroke();
-    g.fillStyle = tone; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(text, 0, 0); g.restore(); return w;
+  const light = (x, y, r, rgb, k) => {
+    if (k <= 0) return;
+    g.save(); g.globalCompositeOperation = "lighter";
+    const f = g.createRadialGradient(x, y, 0, x, y, r); f.addColorStop(0, `rgba(${rgb},${k})`); f.addColorStop(1, `rgba(${rgb},0)`);
+    g.fillStyle = f; g.fillRect(x - r, y - r, r * 2, r * 2); g.restore();
   };
-  const arrow = (x0, y0, x1, y1, k, tone, width = U * .35) => {
-    if (k <= 0) return; const x = mix(x0, x1, k), y = mix(y0, y1, k), a = Math.atan2(y1 - y0, x1 - x0);
-    g.strokeStyle = tone; g.lineWidth = width; g.lineCap = "round"; g.beginPath(); g.moveTo(x0, y0); g.lineTo(x, y); g.stroke();
-    g.fillStyle = tone; g.beginPath(); g.moveTo(x, y); g.lineTo(x - Math.cos(a - .5) * U * 1.6, y - Math.sin(a - .5) * U * 1.6); g.lineTo(x - Math.cos(a + .5) * U * 1.6, y - Math.sin(a + .5) * U * 1.6); g.fill();
+  // a line with a halo: wide and faint, then thin and bright
+  const beam = (pts, rgb, w, k = 1) => {
+    if (pts.length < 2) return;
+    g.lineCap = g.lineJoin = "round";
+    for (const [m, al] of [[5, .1], [2.4, .22], [1, .95]]) {
+      g.beginPath(); pts.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y)));
+      g.strokeStyle = `rgba(${rgb},${al * k})`; g.lineWidth = w * m; g.stroke();
+    }
   };
-  const plate = (al) => inked(al * .5, () => { g.fillStyle = INK.coal; g.fillRect(0, 0, W, H); });
+  const slab = (x, y, w, h, r, rim = `rgba(${BONE},.16)`) => {
+    g.save(); g.shadowColor = "rgba(0,0,0,.6)"; g.shadowBlur = U * 4; g.shadowOffsetY = U * 1.4; rounded(x, y, w, h, r);
+    const f = g.createLinearGradient(0, y, 0, y + h); f.addColorStop(0, "rgba(42,45,54,.94)"); f.addColorStop(1, "rgba(20,22,27,.94)");
+    g.fillStyle = f; g.fill(); g.restore(); rounded(x, y, w, h, r); g.strokeStyle = rim; g.lineWidth = U * .18; g.stroke();
+  };
+  // every diagram sits on a slow push, so nothing on screen is ever still
+  const scene = (a, b, job, order = 9) => put(order + a / 1e4, a, b, (t) => inked(alphaOf(t, a, b, .35, .3), () => {
+    const z = 1 + .045 * span(t, a, b - a); g.translate(W / 2, H * .45); g.scale(z, z); g.translate(-W / 2, -H * .45); job(t);
+  }));
+  const bow = (x0, y0, x1, y1, lift, k = 1, n = 48) => Array.from({ length: Math.max(2, Math.ceil(n * k) + 1) }, (_, s) => {
+    const u = Math.min(k, s / n), v = 1 - u, top = Math.min(y0, y1) - lift;
+    return [v * v * x0 + v * u * (x0 + x1) + u * u * x1, v * v * y0 + 2 * v * u * top + u * u * y1];
+  });
 
-  // ---- attention: every word reaches for every other; at o.focus one link (o.from -> o.to) lights in ember
-  function arcs(words, a, b, o = {}) {
-    put(9 + a / 1e4, a, b, (t) => {
-      const al = alphaOf(t, a, b, .3, .3); plate(al);
-      inked(al, () => {
-        const px = (TALL ? 3.4 : 2.9) * U, y = Y(o.y || (TALL ? 46 : 52)); font(px, SERIF, 400);
-        const ws = words.map((w) => g.measureText(w).width), gap = px * .5;
-        const rowsOf = TALL ? 2 : 1, per = Math.ceil(words.length / rowsOf), pos = [];
-        for (let r = 0; r < rowsOf; r++) {
-          const ids = words.map((_, i) => i).slice(r * per, (r + 1) * per), rw = ids.reduce((n, i) => n + ws[i] + gap, -gap);
-          let x = (W - rw) / 2; ids.forEach((i) => { pos[i] = [x + ws[i] / 2, y + r * px * 6]; x += ws[i] + gap; });
-        }
-        const net = span(t, o.all ?? a + .6, 1.2), focus = o.focus != null ? glide(span(t, o.focus, .8)) : 0;
-        for (let i = 0; i < words.length; i++) for (let j = i + 1; j < words.length; j++) {
-          const k = pin(net * 2 - noise(i, j)); if (k <= 0) continue;
-          const [x0, y0] = pos[i], [x1, y1] = pos[j], lift = Math.min(H * .3, Math.abs(x1 - x0) * .45 + U * 3);
-          g.strokeStyle = `rgba(143,227,255,${(.08 + .14 * noise(j, i)) * (1 - focus * .7)})`; g.lineWidth = U * .16;
-          g.beginPath(); g.moveTo(x0, y0 - px * .7); g.quadraticCurveTo((x0 + x1) / 2, y0 - px * .7 - lift * k, x1, y1 - px * .7); g.stroke();
-        }
-        if (focus > 0) {
-          const [x0, y0] = pos[o.from], [x1, y1] = pos[o.to], lift = Math.abs(x1 - x0) * .5 + U * 5, n = 40;
-          g.strokeStyle = INK.ember; g.lineWidth = U * .5; g.beginPath();
-          for (let s = 0; s <= n * focus; s++) { const u = s / n, cx = (x0 + x1) / 2, cy = Math.min(y0, y1) - px * .7 - lift; const qx = (1 - u) ** 2 * x0 + 2 * (1 - u) * u * cx + u * u * x1, qy = (1 - u) ** 2 * (y0 - px * .7) + 2 * (1 - u) * u * cy + u * u * (y1 - px * .7); s ? g.lineTo(qx, qy) : g.moveTo(qx, qy); }
-          g.stroke();
-        }
-        words.forEach((w, i) => {
-          const k = spring(span(t, a + i * .05, .45)), hot = (i === o.from || i === o.to) && focus > .5;
-          font(px, SERIF, 400, hot ? "italic" : ""); g.textAlign = "center"; g.textBaseline = "alphabetic";
-          g.fillStyle = hot ? INK.ember : INK.bone; g.globalAlpha = al * k; g.fillText(w, pos[i][0], pos[i][1] + (1 - k) * U * 2);
-        });
+  // ---- attention: one sentence across the frame, every word reaching for the others, then the one link that matters
+  function arcs(list, a, b, o = {}) {
+    scene(a, b, (t) => {
+      font(100, SERIF);
+      const gap = 34, raw = list.map((w) => g.measureText(w).width), sum = raw.reduce((n, w) => n + w + gap, -gap);
+      const px = Math.min(U * 11, W * .88 / sum * 100), y = Y(68), top = y - px * .75; let x = (W - sum * px / 100) / 2;
+      const at = raw.map((w) => { const c = x + w * px / 200; x += (w + gap) * px / 100; return c; });
+      const net = span(t, o.all ?? a + .5, 1.5), hot = o.focus != null ? glide(span(t, o.focus, .9)) : 0;
+      for (let i = 0; i < list.length; i++) for (let j = i + 1; j < list.length; j++) {
+        const k = glide(pin(net * 2.2 - noise(i, j) * 1.1)), lift = (at[j] - at[i]) * .62 + U * 4; if (k <= 0) continue;
+        g.beginPath(); bow(at[i], top, at[j], top, lift, k).forEach(([p, q], s) => (s ? g.lineTo(p, q) : g.moveTo(p, q)));
+        g.strokeStyle = `rgba(${ICE},${(.1 + .26 * noise(j, i)) * (1 - hot * .72)})`; g.lineWidth = U * (.12 + .22 * noise(j, i)); g.stroke();
+        if (k === 1 && noise(j, i) > .55) { const [p, q] = bow(at[i], top, at[j], top, lift, (t * .45 + noise(i, j) * 3) % 1).pop(); light(p, q, U * 1.6, ICE, .5 * (1 - hot * .7)); }
+      }
+      if (hot > 0) {
+        const lift = Math.abs(at[o.to] - at[o.from]) * .62 + U * 6;
+        beam(bow(at[o.from], top, at[o.to], top, lift, hot), EMBER, U * .55);
+        for (let i = 0; i < 5; i++) { const u = (t * .55 + i / 5) % 1; if (u < hot) { const [p, q] = bow(at[o.from], top, at[o.to], top, lift, u).pop(); light(p, q, U * 3, EMBER, .8); } }
+      }
+      list.forEach((w, i) => {
+        const k = spring(span(t, a + i * .05, .5)), lit = hot > .4 && (i === o.from || i === o.to);
+        if (lit) light(at[i], y, px * 1.5, EMBER, .4 * hot);
+        inked(pin(k) * (hot > .4 && !lit ? .5 : 1), () => words(w, at[i], y + (1 - k) * U * 5, px, lit ? INK.ember : INK.bone, SERIF, 400, "center", lit ? "italic" : ""));
       });
     });
   }
-  // ---- the wall of knobs: one adjustable number each; at o.nudge they all turn a little, a wave across the wall
+  // ---- a wall of machined knobs that runs off every edge; at o.nudge a wave of small corrections crosses it
+  let metal = null;
+  function forge() {
+    if (metal) return metal;
+    metal = document.createElement("canvas"); metal.width = metal.height = 200;
+    const q = metal.getContext("2d");
+    const disc = (r, x, y, stops) => { const f = q.createRadialGradient(100 + x, 100 + y, 4, 100, 100, r); stops.forEach(([p, s]) => f.addColorStop(p, s)); q.beginPath(); q.arc(100, 100, r, 0, PI2); q.fillStyle = f; q.fill(); };
+    q.shadowColor = "rgba(0,0,0,.8)"; q.shadowBlur = 16; q.shadowOffsetY = 9;
+    disc(66, -20, -26, [[0, "#6d707a"], [1, "#24262d"]]); q.shadowColor = "transparent";
+    q.strokeStyle = "rgba(0,0,0,.45)"; q.lineWidth = 3;
+    for (let i = 0; i < 40; i++) { const c = Math.cos(i / 40 * PI2), s = Math.sin(i / 40 * PI2); q.beginPath(); q.moveTo(100 + c * 59, 100 + s * 59); q.lineTo(100 + c * 66, 100 + s * 66); q.stroke(); }
+    disc(54, 18, 24, [[0, "#3a3d46"], [1, "#7c808b"]]); disc(48, -16, -22, [[0, "#8d919c"], [.55, "#4a4d57"], [1, "#2d3038"]]);
+    return metal;
+  }
   function knobs(a, b, o = {}) {
-    put(4 + a / 1e4, a, b, (t) => {
-      const al = alphaOf(t, a, b, .4, .3); plate(al * 1.3);
-      inked(al, () => {
-        const cols = TALL ? 9 : 18, rws = TALL ? 15 : 8, s = Math.min(W * .9 / cols, H * (TALL ? .62 : .7) / rws), x0 = (W - cols * s) / 2, y0 = Y(TALL ? 22 : 16);
-        for (let j = 0; j < rws; j++) for (let i = 0; i < cols; i++) {
-          const cx = x0 + (i + .5) * s, cy = y0 + (j + .5) * s, k = spring(span(t, a + (i + j) * .015, .4)), r = s * .34 * k;
-          if (r <= 0) continue;
-          const base = noise(i, j + 7) * PI2, wave = o.nudge != null ? glide(span(t, o.nudge + i * .03 + j * .02, .5)) * (noise(j, i) - .5) * 1.2 : 0;
-          const hot = o.nudge != null && t > o.nudge + i * .03 + j * .02 && t < o.nudge + i * .03 + j * .02 + .6;
-          g.beginPath(); g.arc(cx, cy, r, 0, PI2); g.fillStyle = INK.well; g.fill(); g.strokeStyle = hot ? INK.ember : "rgba(237,232,223,.25)"; g.lineWidth = U * .14; g.stroke();
-          const an = base + wave; g.strokeStyle = hot ? INK.ember : INK.ash; g.lineWidth = U * .2;
-          g.beginPath(); g.moveTo(cx, cy); g.lineTo(cx + Math.cos(an) * r * .8, cy + Math.sin(an) * r * .8); g.stroke();
-        }
-      });
-    });
+    scene(a, b, (t) => {
+      const face = forge(), s = W / 11, cols = 14, lines = 9, M = Math.PI;
+      g.fillStyle = "#111216"; g.fillRect(-W, -H, W * 3, H * 3);
+      g.save(); g.translate(W / 2 - (t - a) * U * .9, H / 2); g.rotate(-.1);
+      for (let j = 0; j < lines; j++) for (let i = 0; i < cols; i++) {
+        const x = (i - cols / 2 + .5) * s, y = (j - lines / 2 + .5) * s, k = spring(span(t, a + (i + j) * .018 - .15, .45)); if (k <= 0) continue;
+        const when = o.nudge != null ? o.nudge + i * .05 + j * .03 : 1e9, turn = glide(span(t, when, .5)), hot = t > when ? Math.exp((when - t) * .9) : 0;
+        const ang = M * (.75 + 1.5 * pin(.15 + .7 * noise(i, j + 7) + turn * (noise(j, i) - .5) * .5));
+        g.lineWidth = s * .035; g.beginPath(); g.arc(x, y, s * .41, M * .75, M * 2.25); g.strokeStyle = "rgba(0,0,0,.7)"; g.stroke();
+        g.beginPath(); g.arc(x, y, s * .41, M * .75, ang); g.strokeStyle = `rgba(${EMBER},${.4 + .6 * hot})`; g.stroke();
+        if (hot > .1) light(x, y, s * .8, EMBER, .35 * hot);
+        const d = s * 1.15 * k; g.drawImage(face, x - d / 2, y - d / 2, d, d);
+        g.beginPath(); g.moveTo(x + Math.cos(ang) * s * .1, y + Math.sin(ang) * s * .1); g.lineTo(x + Math.cos(ang) * s * .25, y + Math.sin(ang) * s * .25);
+        g.strokeStyle = hot > .15 ? INK.ember : INK.bone; g.lineWidth = s * .045; g.lineCap = "round"; g.stroke();
+      }
+      g.restore();
+      const f = g.createLinearGradient(0, 0, W * .75, H * .5); f.addColorStop(0, "rgba(13,14,17,.93)"); f.addColorStop(.5, "rgba(13,14,17,.62)"); f.addColorStop(1, "rgba(13,14,17,0)");
+      g.fillStyle = f; g.fillRect(-W * .1, -H * .1, W * 1.2, H * 1.2);
+      const low = g.createLinearGradient(0, H * .7, 0, H); low.addColorStop(0, "rgba(13,14,17,0)"); low.addColorStop(1, "rgba(13,14,17,.88)");
+      g.fillStyle = low; g.fillRect(-W * .1, H * .7, W * 1.2, H * .4);
+    }, 4);
   }
-  // ---- next-token odds: a prompt, then candidate words with dot bars; at o.pick the winner flies into the prompt
+  // ---- next-token bars: candidates race in, the winner slides up into the sentence at o.pick (invented odds, labelled so)
   function odds(prompt, options, a, b, o = {}) {
-    put(9 + a / 1e4, a, b, (t) => {
-      const al = alphaOf(t, a, b, .3, .3); plate(al);
-      inked(al, () => {
-        const px = (TALL ? 3.3 : 2.8) * U, x0 = X(TALL ? 8 : 12), y0 = Y(TALL ? 24 : 26);
-        font(px, MONO, 400); g.textAlign = "left"; g.textBaseline = "middle";
-        const typed = prompt.slice(0, Math.floor(span(t, a, .8) * prompt.length)); g.fillStyle = INK.bone; g.fillText(typed, x0, y0);
-        const end = x0 + g.measureText(prompt).width + px * .5, pk = o.pick != null ? glide(span(t, o.pick, .6)) : 0;
-        options.forEach(([w, p], i) => {
-          const k = glide(span(t, a + .7 + i * .15, .5)), y = y0 + px * (2.6 + i * 1.9), win = i === 0;
-          const fx = win ? mix(x0, end, pk) : x0, fy = win ? mix(y, y0, pk) : y;
-          g.globalAlpha = al * k * (win || pk < 1 ? 1 - (win ? 0 : pk * .6) : .4);
-          font(px, MONO, 700); g.fillStyle = win ? INK.ember : INK.ash; g.fillText(w, fx, fy);
-          const n = Math.round(p * 30); g.globalAlpha = al * k * (1 - pk * (win ? 1 : .5));
-          for (let d = 0; d < n * k; d++) { g.beginPath(); g.arc(x0 + px * 7 + d * px * .7, y, px * .22, 0, PI2); g.fillStyle = win ? INK.ember : INK.iron; g.fill(); }
-          font(px * .8, MONO, 400); g.fillStyle = INK.ash; g.fillText(Math.round(p * 100) + "%", x0 + px * 7 + 30 * px * .7 + px, y);
+    scene(a, b, (t) => {
+      const px = U * 5.2, x0 = X(10), y0 = Y(31), full = W * .8, pk = o.pick != null ? swing(span(t, o.pick, .7)) : 0;
+      font(px, MONO, 700); const pw = g.measureText(prompt + " ").width;
+      slab(x0 - U * 3, y0 - U * 5.4, full + U * 6, U * 10.8, U * 1.6, pk > .9 ? INK.ember : undefined);
+      words(prompt.slice(0, Math.ceil(span(t, a, .8) * prompt.length)), x0, y0, px, INK.bone, MONO, 700, "left");
+      if (pk < .2 && Math.floor(t * 2.4) % 2 === 0) { g.fillStyle = INK.ember; g.fillRect(x0 + pw, y0 - px * .55, px * .5, px * 1.1); }
+      options.forEach(([w, p], i) => {
+        const k = glide(span(t, a + .7 + i * .16, .8)), h = U * 9, y = Y(45) + i * U * 11, win = i === 0; if (k <= 0) return;
+        inked(pin(k * 2) * (win ? 1 : 1 - pk * .6), () => {
+          rounded(x0, y, full, h, U); g.fillStyle = `rgba(${BONE},.07)`; g.fill();
+          const f = g.createLinearGradient(x0, 0, x0 + full * p, 0); f.addColorStop(0, win ? "rgba(255,107,44,.35)" : "rgba(143,227,255,.12)"); f.addColorStop(1, win ? INK.ember : "rgba(143,227,255,.42)");
+          rounded(x0, y, Math.max(U * 2, full * p * k), h, U); g.fillStyle = f; g.fill();
+          words(Math.round(p * 100 * k) + "%", x0 + full - U * 2, y + h / 2, px * .8, win ? INK.ember : INK.ash, MONO, 700, "right");
+          if (!win || pk === 0) words(w, x0 + U * 2.4, y + h / 2, px, INK.bone, MONO, 700, "left");
         });
-        if (pk <= 0 && Math.floor(t * 2.4) % 2 === 0) { g.globalAlpha = al; g.fillStyle = INK.ember; g.fillRect(end - px * .3, y0 - px * .55, px * .5, px * 1.1); }
+        if (win && pk > 0) { const wx = mix(x0 + U * 2.4, x0 + pw, pk), wy = mix(y + h / 2, y0, pk); light(wx + px * 1.5, wy, U * 14, EMBER, .4 * Math.sin(pk * Math.PI)); words(w, wx, wy, px, INK.ember, MONO, 700, "left"); }
       });
+      words("ILLUSTRATION", x0 + full, y0 - U * 8.4, U * 2.4, INK.ash, MONO, 400, "right");
     });
   }
-  // ---- the rhyme planned first: line one typed, the rhyme word lands at the end of line two (o.target), then the line fills (o.fill)
-  function poem(a, b, o = {}) {
-    const one = "He saw a carrot and had to grab it,", two = "His hunger was like a starving", end = "rabbit";
-    put(9 + a / 1e4, a, b, (t) => {
-      const al = alphaOf(t, a, b, .3, .3); plate(al);
-      inked(al, () => {
-        const px = (TALL ? 5 : 4) * U, x0 = X(TALL ? 7 : 12), y1 = Y(TALL ? 30 : 34), y2 = y1 + px * (TALL ? 3.4 : 1.9);
-        font(px, SERIF, 400, "italic"); g.textAlign = "left"; g.textBaseline = "alphabetic";
-        const l1 = one.slice(0, Math.floor(span(t, a, 1.4) * one.length)); g.fillStyle = INK.bone;
-        if (TALL) { const cut = one.indexOf(" and"); g.fillText(l1.slice(0, cut), x0, y1); if (l1.length > cut) g.fillText(l1.slice(cut + 1), x0, y1 + px * 1.15); }
-        else g.fillText(l1, x0, y1);
-        const w2 = g.measureText(two + " ").width, ex = TALL ? x0 : x0 + w2, ey = TALL ? y2 + px * 1.15 : y2;
-        const tk = o.target != null ? spring(span(t, o.target, .6)) : 0;
-        if (tk > 0) { g.save(); g.translate(ex, ey); g.scale(tk, tk); g.fillStyle = INK.ember; g.shadowColor = INK.ember; g.shadowBlur = U * 3 * (1 - span(t, o.target + .6, 1)); g.fillText(end, 0, 0); g.restore(); }
-        if (tk > .5) { font(px * .42, MONO, 700); g.fillStyle = INK.ember; g.fillText("PICKED FIRST", ex, ey + px * .7); font(px, SERIF, 400, "italic"); }
-        if (o.fill != null) {
-          const k = span(t, o.fill, 1.4), part = two.slice(0, Math.floor(k * two.length)); g.fillStyle = INK.bone; g.fillText(part, x0, y2);
-          if (k > 0 && k < 1) { const cw = g.measureText(part).width; g.fillStyle = INK.ice; g.fillRect(x0 + cw + px * .05, y2 - px * .75, px * .35, px * .85); }
-        }
-        if (o.link != null) { // the rhyme line: a cyan bracket from "grab it" down to "rabbit"
-          const k = glide(span(t, o.link, .7)), gx = TALL ? x0 + g.measureText("had to grab it,").width : x0 + g.measureText(one).width;
-          g.strokeStyle = INK.ice; g.lineWidth = U * .3; g.setLineDash([U, U * .8]); g.beginPath(); g.moveTo(gx + px * .3, (TALL ? y1 + px * 1.15 : y1) - px * .3);
-          g.lineTo(gx + px * .3 + px * 1.2 * k, mix((TALL ? y1 + px * 1.15 : y1) - px * .3, ey - px * .3, k)); g.stroke(); g.setLineDash([]);
-        }
-      });
-    });
-  }
-  // ---- two hops: Dallas -> Texas -> Austin as stations on one line
-  function hops(a, b, o = {}) {
-    put(9 + a / 1e4, a, b, (t) => {
-      const al = alphaOf(t, a, b, .3, .3); plate(al);
-      inked(al, () => {
-        const pts = TALL ? [[50, 26], [50, 46], [50, 66]] : [[18, 44], [50, 44], [82, 44]], names = ["DALLAS", "TEXAS", "AUSTIN"], when = [a, o.texas ?? a + 1, o.austin ?? a + 2];
-        for (let i = 0; i < 2; i++) { const k = glide(span(t, when[i + 1] - .5, .6)); const [x0, y0] = pts[i], [x1, y1] = pts[i + 1]; const r = U * 4.5;
-          const dx = X(x1) - X(x0), dy = Y(y1) - Y(y0), L = Math.hypot(dx, dy); arrow(X(x0) + dx / L * r, Y(y0) + dy / L * r, X(x1) - dx / L * r, Y(y1) - dy / L * r, k, INK.ice, U * .4);
-          if (k > .6) tag(`HOP ${i + 1}`, (X(x0) + X(x1)) / 2 + (TALL ? U * 8 : 0), (Y(y0) + Y(y1)) / 2 - (TALL ? 0 : U * 4), U * 1.9, INK.ice); }
-        pts.forEach(([x, y], i) => {
-          const k = spring(span(t, when[i], .55)); if (k <= 0) return; const last = i === 2;
-          g.beginPath(); g.arc(X(x), Y(y), U * 4.2 * k, 0, PI2); g.fillStyle = last ? INK.ember : INK.well; g.fill(); g.strokeStyle = last ? INK.ember : INK.bone; g.lineWidth = U * .3; g.stroke();
-          tag(names[i], X(x) + (TALL ? U * 12 : 0), Y(y) + (TALL ? 0 : U * 8), U * (TALL ? 3.6 : 3), last ? INK.ember : INK.bone, MONO, 700, TALL ? "left" : "center");
-        });
-      });
-    });
-  }
-  // ---- a sum done two ways at once: a rough lane and an exact-last-digit lane that meet; o.school shows what it CLAIMED
-  function paths(a, b, o = {}) {
-    put(9 + a / 1e4, a, b, (t) => {
-      const al = alphaOf(t, a, b, .3, .3); plate(al);
-      inked(al, () => {
-        const top = Y(TALL ? 13 : 20), px = U * (TALL ? 5.2 : 4.6), cx = TALL ? W / 2 : X(o.school != null ? 34 : 50);
-        tag("36 + 59", cx, top, px, INK.bone);
-        const lanes = [[-1, "ROUGH", "≈ 92", o.rough ?? a + .8, INK.ice], [1, "EXACT", "…5", o.exact ?? a + 1.4, INK.ember]], mk = o.merge != null ? glide(span(t, o.merge, .8)) : 0;
-        const meetY = Y(TALL ? 42 : 72), spread = TALL ? W * .26 : W * .14;
-        lanes.forEach(([side, name, val, at, tone]) => {
-          const k = glide(span(t, at, .9)), lx = cx + side * spread, ly = Y(TALL ? 28 : 46);
-          g.strokeStyle = tone; g.lineWidth = U * .35; g.beginPath(); g.moveTo(cx, top + px * .8);
-          for (let s = 0; s <= 30 * k; s++) { const u = s / 30, x = mix(cx, lx, glide(pin(u * 1.6))), y = mix(top + px * .8, ly, u) + (side < 0 ? Math.sin(u * 18) * U * .6 : 0); g.lineTo(x, y); }
-          g.stroke();
-          if (k > .9) { tag(name, lx, ly - U * 4.5, U * 1.9, tone, MONO, 400); tag(val, lx, ly, px * .8, tone); }
-          if (mk > 0) { g.setLineDash([U * .8, U * .6]); g.beginPath(); g.moveTo(lx, ly + px * .6); g.lineTo(mix(lx, cx, mk), mix(ly + px * .6, meetY - px * .6, mk)); g.stroke(); g.setLineDash([]); }
-        });
-        if (mk > .95) { const k = spring(span(t, o.merge + .7, .5)); g.save(); g.translate(cx, meetY); g.scale(k, k); tag("95", 0, 0, px * 1.3, INK.ember); g.restore(); }
-        if (o.school != null) {
-          const k = glide(span(t, o.school, .7)), bx = TALL ? X(10) : X(60), by = TALL ? Y(49) : Y(26), bw = TALL ? W * .8 : W * .32, bh = TALL ? H * .15 : H * .5;
-          g.globalAlpha = al * k; rounded(bx, by, bw, bh, U); g.fillStyle = "#1F2A24"; g.fill(); g.strokeStyle = "rgba(237,232,223,.3)"; g.lineWidth = U * .2; g.stroke();
-          tag("WHAT IT SAID", bx + bw / 2, by + U * 3, U * 1.8, INK.ash, MONO, 400);
-          tag("carry the 1", bx + bw / 2, by + bh * .5, U * (TALL ? 4.4 : 4.2), INK.bone, SERIF, 400);
-          if (o.wrong != null) { const w = glide(span(t, o.wrong, .5)); g.strokeStyle = INK.ember; g.lineWidth = U * .6; g.beginPath(); g.moveTo(bx + bw * .12, by + bh * .5); g.lineTo(bx + bw * (.12 + .76 * w), by + bh * .5); g.stroke();
-            if (w > .9) tag("NOT WHAT IT DID", bx + bw / 2, by + bh * .8, U * 1.9, INK.ember); }
-        }
-      });
-    });
-  }
-  // ---- a feature dial: turned up at o.up, the bridge picture multiplies into the answers around it
+  // ---- a feature dial: turned up at o.up, its picture floods one answer after another
   function dial(id, a, b, o = {}) {
     const im = pics[id];
-    put(9 + a / 1e4, a, b, (t) => {
-      const al = alphaOf(t, a, b, .3, .3); plate(al * 1.2);
-      inked(al, () => {
-        const cx = TALL ? W / 2 : X(30), cy = TALL ? Y(32) : Y(46), r = U * (TALL ? 16 : 14), up = o.up != null ? swing(span(t, o.up, 1.1)) : 0;
-        g.beginPath(); g.arc(cx, cy, r, Math.PI * .75, Math.PI * 2.25); g.strokeStyle = INK.iron; g.lineWidth = U * 1.2; g.stroke();
-        g.beginPath(); g.arc(cx, cy, r, Math.PI * .75, Math.PI * (.75 + 1.5 * (.12 + .88 * up))); g.strokeStyle = INK.ember; g.stroke();
-        const an = Math.PI * (.75 + 1.5 * (.12 + .88 * up)); g.strokeStyle = INK.bone; g.lineWidth = U * .5;
-        g.beginPath(); g.moveTo(cx, cy); g.lineTo(cx + Math.cos(an) * r * .78, cy + Math.sin(an) * r * .78); g.stroke();
-        g.beginPath(); g.arc(cx, cy, U * 1.4, 0, PI2); g.fillStyle = INK.bone; g.fill();
-        tag("FEATURE", cx, cy + r * .55, U * 2, INK.ash, MONO, 400); tag(up > .9 ? "MAX" : "LOW", cx, cy + r * .82, U * 2.6, up > .9 ? INK.ember : INK.ash);
-        if (im && im.naturalWidth && up > 0) {
-          const n = TALL ? 6 : 8;
-          for (let i = 0; i < n; i++) {
-            const k = spring(span(t, o.up + .3 + i * .16, .5)); if (k <= 0) continue;
-            const w = TALL ? W * .27 : W * .13, h = w * (TALL ? 1.2 : .56);
-            const x = TALL ? X(6) + (i % 3) * (w + U * 2) : X(52) + (i % 4) * (w + U * 1.4), y = TALL ? Y(56) + Math.floor(i / 3) * (h + U * 2) : Y(26) + Math.floor(i / 4) * (h + U * 6);
-            g.save(); g.translate(x + w / 2, y + h / 2); g.scale(k, k); g.beginPath(); g.rect(-w / 2, -h / 2, w, h); g.clip(); cover(im, -w / 2, -h / 2, w, h, 30 + i * 6, 50, 1.1 + i * .04); g.restore();
-            g.strokeStyle = INK.ember; g.lineWidth = U * .2; g.strokeRect(x, y, w, h);
-            if (!TALL) tag(`ANSWER ${i + 1}`, x + w / 2, y + h + U * 2, U * 1.5, INK.ash, MONO, 400);
-          }
-        }
-      });
+    scene(a, b, (t) => {
+      const cx = X(25), cy = Y(46), r = U * 19, up = o.up != null ? swing(span(t, o.up, 1.5)) : 0, v = .1 + .9 * up, M = Math.PI;
+      light(cx, cy, r * 2.4, EMBER, .1 + .35 * up);
+      for (let i = 0; i <= 30; i++) {
+        const q = M * (.75 + 1.5 * i / 30), far = r * (i % 5 ? 1.18 : 1.25);
+        g.beginPath(); g.moveTo(cx + Math.cos(q) * r * 1.08, cy + Math.sin(q) * r * 1.08); g.lineTo(cx + Math.cos(q) * far, cy + Math.sin(q) * far);
+        g.strokeStyle = i / 30 <= v ? INK.ember : `rgba(${BONE},.25)`; g.lineWidth = U * .5; g.stroke();
+      }
+      const d = r * 2.9; g.drawImage(forge(), cx - d / 2, cy - d / 2, d, d);
+      g.save(); g.translate(cx, cy); g.rotate(M * (.75 + 1.5 * v)); beam([[r * .3, 0], [r * .66, 0]], EMBER, U * .8); g.restore();
+      words("GOLDEN GATE FEATURE", cx, cy + r * 1.42, U * 2.5, INK.bone);
+      if (im && im.naturalWidth) for (let i = 0; i < 9; i++) {
+        const k = spring(span(t, (o.up ?? a) + .2 + i * .22, .6)); if (k <= 0) continue;
+        const w = W * .148, h = w * .5625, x = X(49) + (i % 3) * (w + U * 1.6), y = Y(23) + Math.floor(i / 3) * (h + U * 1.6);
+        g.save(); g.translate(x + w / 2, y + h / 2); g.scale(k, k); g.shadowColor = "rgba(0,0,0,.6)"; g.shadowBlur = U * 2; g.fillStyle = INK.well; g.fillRect(-w / 2, -h / 2, w, h);
+        g.shadowBlur = 0; g.beginPath(); g.rect(-w / 2, -h / 2, w, h); g.clip(); cover(im, -w / 2, -h / 2, w, h, 20 + i * 8, 40 + (i % 2) * 20, 1.05 + (i % 4) * .16); g.restore();
+      }
     });
   }
-  // ---- sure vs correct: two meters, one runs high, the other stays unsure
+  // ---- sure vs correct: two long meters; one fills without hesitation, the other never settles
   function versus(left, right, a, b, o = {}) {
-    put(9 + a / 1e4, a, b, (t) => {
-      const al = alphaOf(t, a, b, .3, .3); plate(al);
-      inked(al, () => {
-        const cols = [[left, o.l ?? a + .4, .92, INK.ember], [right, o.r ?? a + 1, .38, INK.ice]];
-        cols.forEach(([name, at, val, tone], i) => {
-          const k = glide(span(t, at, 1)), cx = TALL ? X(30 + i * 40) : X(36 + i * 28), base = Y(TALL ? 70 : 76), h = H * (TALL ? .4 : .5);
-          g.fillStyle = INK.well; rounded(cx - U * 5, base - h, U * 10, h, U); g.fill();
-          const fill = h * val * k + (i ? Math.sin(t * 5) * U * .8 * k : 0); g.fillStyle = tone; rounded(cx - U * 5, base - fill, U * 10, fill, U); g.fill();
-          tag(name.toUpperCase(), cx, base + U * 4, U * (TALL ? 2.6 : 2.3), tone);
-          if (i && k > .8) tag("?", cx, base - fill - U * 4, U * 5, INK.ice, SERIF, 400);
-        });
-      });
-    });
+    const lanes = [[left, o.l ?? a + .3, INK.ember, EMBER, "HIGH"], [right, o.r ?? a + 1.4, INK.ice, ICE, "?"]];
+    scene(a, b, (t) => lanes.forEach(([name, at, tone, rgb, tail], i) => {
+      const k = glide(span(t, at, 1.1)); if (k <= 0) return;
+      const x = X(9), w = W * .82, h = U * 11, y = Y(29) + i * U * 29, v = i ? .42 + .2 * Math.sin(t * 2.1) * Math.sin(t * .83 + 1) : .95, len = Math.max(h, w * v * k);
+      words(name, x, y - U * 6, U * 8.4, INK.bone, SERIF, 400, "left", i ? "italic" : ""); words(tail, x + w, y - U * 6, U * 5, tone, MONO, 700, "right");
+      rounded(x, y, w, h, h / 2); g.fillStyle = "rgba(8,9,11,.8)"; g.fill(); g.strokeStyle = `rgba(${BONE},.2)`; g.lineWidth = U * .2; g.stroke();
+      const f = g.createLinearGradient(x, 0, x + w * v, 0); f.addColorStop(0, `rgba(${rgb},.25)`); f.addColorStop(1, `rgba(${rgb},1)`);
+      rounded(x + U * .7, y + U * .7, len - U * 1.4, h - U * 1.4, h / 2); g.fillStyle = f; g.fill(); light(x + len - h / 2, y + h / 2, U * 14, rgb, .5);
+    }));
   }
-  // ---- the loop: question -> tokens -> attention -> numbers -> next token, around a ring; o.steps = arrival times
+  // ---- the loop: five stations on an orbit; light runs round it, and at o.mid the centre names what grew inside
   function loop(a, b, o = {}) {
-    const names = ["YOUR QUESTION", "TOKENS", "ATTENTION", "BILLIONS OF NUMBERS", "NEXT TOKEN"];
-    put(9 + a / 1e4, a, b, (t) => {
-      const al = alphaOf(t, a, b, .3, .3); plate(al);
-      inked(al, () => {
-        const cx = W / 2, cy = Y(TALL ? 40 : 47), R = Math.min(W, H) * (TALL ? .32 : .3), steps = o.steps || names.map((_, i) => a + i * .8);
-        const shown = steps.filter((s) => t >= s).length;
-        g.beginPath(); g.arc(cx, cy, R, -Math.PI / 2, -Math.PI / 2 + PI2 * glide(span(t, a, 2.2))); g.strokeStyle = INK.iron; g.lineWidth = U * .3; g.stroke();
-        if (shown === names.length) { const u = ((t - steps[4]) * .35) % 1, an = -Math.PI / 2 + u * PI2; g.beginPath(); g.arc(cx + Math.cos(an) * R, cy + Math.sin(an) * R, U * 1.3, 0, PI2); g.fillStyle = INK.ember; g.fill(); }
-        names.forEach((n, i) => {
-          const k = spring(span(t, steps[i], .5)); if (k <= 0) return; const an = -Math.PI / 2 + i * PI2 / names.length, x = cx + Math.cos(an) * R, y = cy + Math.sin(an) * R;
-          chip(n, x, y, U * (TALL ? 2.3 : 2), i === names.length - 1 ? INK.ember : INK.ice, k);
-        });
-        if (o.mid != null) { const k = glide(span(t, o.mid, .8)); g.globalAlpha = al * k; tag("planning · steps", cx, cy, U * (TALL ? 3.4 : 3), INK.ember, SERIF, 400); }
+    const names = ["Your question", "Tokens", "Attention", "Billions of numbers", "Next token"], steps = o.steps || names.map((_, i) => a + i * .8);
+    scene(a, b, (t) => {
+      const cx = W / 2, cy = Y(45), at = (u) => { const q = -Math.PI / 2 + u * PI2; return [cx + Math.cos(q) * W * .34, cy + Math.sin(q) * H * .3]; };
+      const track = (k) => Array.from({ length: Math.ceil(100 * k) + 1 }, (_, i) => at(i / 100));
+      beam(track(1), BONE, U * .12, .35); beam(track(swing(span(t, a, steps[4] - a + .4))), EMBER, U * .4);
+      if (t > steps[4]) for (let i = 0; i < 9; i++) { const [x, y] = at((t * .16 + i / 9) % 1); light(x, y, U * 5, i % 3 ? EMBER : ICE, .75); }
+      names.forEach((n, i) => {
+        const k = spring(span(t, steps[i], .6)); if (k <= 0) return;
+        const [x, y] = at(i / 5), end = i === 4, px = U * 5.6, h = U * 9; font(px, SERIF); const w = g.measureText(n).width + U * 5;
+        light(x, y, w * .8, end ? EMBER : ICE, .22 * k); g.save(); g.translate(x, y); g.scale(k, k);
+        slab(-w / 2, -h / 2, w, h, h / 2, end ? INK.ember : `rgba(${ICE},.7)`); words(n, 0, U * .2, px, end ? INK.ember : INK.bone, SERIF, 400); g.restore();
       });
+      if (o.mid != null) { const k = glide(span(t, o.mid, .9)), dy = (1 - k) * U * 4; light(cx, cy, U * 34, EMBER, .3 * k); inked(k, () => { words("planning", cx, cy - U * 4.4 + dy, U * 10, INK.ember, SERIF, 400, "center", "italic"); words("reasoning in steps", cx, cy + U * 5 + dy, U * 6, INK.bone, SERIF, 400); }); }
     });
   }
-  // ---- subscribe: a prompt box types the ask, the send key is pressed, the box folds into a ringing bell
-  function bell(a, b, o = {}) {
-    const ask = "subscribe to Deep Think", press = o.press ?? a + 1.6;
-    put(11 + a / 1e4, a, b, (t) => {
-      const al = alphaOf(t, a, b, .3, .3);
-      inked(al, () => {
-        const w = TALL ? W * .82 : W * .44, h = U * 7, x = (W - w) / 2, y = Y(TALL ? 30 : 34), fold = glide(span(t, press + .35, .5));
-        const bw = mix(w, h, fold), bx = mix(x, W / 2 - h / 2, fold);
-        g.shadowColor = "rgba(0,0,0,.6)"; g.shadowBlur = U * 3; rounded(bx, y, bw, h, h / 2); g.fillStyle = INK.well; g.fill(); g.shadowBlur = 0;
-        g.strokeStyle = fold > .9 ? INK.ember : "rgba(237,232,223,.35)"; g.lineWidth = U * .25; g.stroke();
-        if (fold < .4) {
-          g.globalAlpha = al * (1 - fold * 2.5); font(U * 2.6, MONO, 400); g.textAlign = "left"; g.textBaseline = "middle"; g.fillStyle = INK.bone;
-          g.fillText(ask.slice(0, Math.floor(span(t, a + .2, 1.1) * ask.length)), x + h * .55, y + h / 2);
-          const sk = t > press && t < press + .25 ? .82 : 1, sx = x + w - h / 2;
-          g.save(); g.translate(sx, y + h / 2); g.scale(sk, sk); g.beginPath(); g.arc(0, 0, h * .36, 0, PI2); g.fillStyle = INK.ember; g.fill();
-          arrow(-h * .14, h * .12, h * .14, -h * .14, 1, INK.coal, U * .35); g.restore(); g.globalAlpha = al;
-        }
-        if (fold > .6) { // the bell: a drawn dome that swings, with two ring marks
-          const k = spring(span(t, press + .6, .5)), sw = Math.sin((t - press - .8) * 13) * Math.exp(-Math.max(0, t - press - .8) * 2.2) * .5;
-          g.save(); g.translate(W / 2, y + h * .2); g.rotate(sw); g.scale(k, k); g.fillStyle = INK.ember;
-          g.beginPath(); g.moveTo(-h * .32, h * .5); g.quadraticCurveTo(-h * .32, -h * .05, 0, -h * .08); g.quadraticCurveTo(h * .32, -h * .05, h * .32, h * .5); g.lineTo(h * .4, h * .58); g.lineTo(-h * .4, h * .58); g.closePath(); g.fill();
-          g.beginPath(); g.arc(0, h * .66, h * .08, 0, PI2); g.fill(); g.restore();
-          if (Math.abs(sw) > .05) { g.strokeStyle = INK.ember; g.lineWidth = U * .3; for (const s of [-1, 1]) { g.beginPath(); g.arc(W / 2, y + h * .45, h * (.7 + .1 * Math.abs(sw)), s > 0 ? -.5 : Math.PI - .5, s > 0 ? .3 : Math.PI + .3); g.stroke(); } }
-          tag("MORE FROM INSIDE THE MACHINE", W / 2, y + h * 1.8, U * 2, INK.ash, MONO, 400);
-        }
-      });
-    });
-  }
-  Object.assign(window.TL, { arcs, knobs, odds, poem, hops, paths, dial, versus, loop, bell });
+  Object.assign(window.TL, { arcs, knobs, odds, dial, versus, loop });
+  Object.assign(window.TLX, { EMBER, ICE, BONE, words, light, beam, slab, scene });
 })();

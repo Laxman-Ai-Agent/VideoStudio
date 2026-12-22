@@ -1,9 +1,10 @@
 <!doctype html>
 <!-- Dark World DT001, tk_l21_loop: put together: question to tokens, attention, numbers, next token, again; planning grows inside the loop -->
 <html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
-<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="tl.js"></script><script src="tl2.js"></script>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="texas.js"></script><script src="tl.js"></script><script src="tl2.js"></script><script src="tl3.js"></script>
 <script>
-const { loop, write } = TL, END = TL.D, HOLD = 2.5, T = (x) => x;
+const { loop, veil, write } = TL, END = TL.D, HOLD = 2.5, T = (x) => x;
+veil('L27', 0, END, .6);
 write('put it all [together]', .2, T(4.290), 50, 46, 7, 'c');
 loop(T(4.390), END, { steps: [T(4.490), T(5.090), T(6.290), T(7.790), T(9.490)], mid: T(12.390) });
 TL.launch();

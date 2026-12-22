@@ -1,17 +1,19 @@
 <!doctype html>
 <!-- Dark World DT001, tk_l06_tokens: it reads tokens, chunks of text; one token is about three quarters of a word; your question turns into numbers -->
 <html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
-<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="tl.js"></script><script src="tl2.js"></script>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="texas.js"></script><script src="tl.js"></script><script src="tl2.js"></script><script src="tl3.js"></script>
 <script>
-const { chips, pill, shot, write } = TL, END = TL.D, HOLD = 0, T = (x) => x;
+const { chips, pill, shot, veil, write } = TL, END = TL.D, HOLD = 0, T = (x) => x;
 shot('L07', T(0.000), T(3.500), 'cut', [50, 50, 1.2, 50, 50, 1.04]);
 write('it does not read|[words]', T(0.300), T(3.400), 8, 30, 7);
-chips('Why· is· the· sky· blue·?', T(3.700), T(10.300), { y: 48 });
+veil('L07', T(3.600), T(10.400));
+chips('Why· is· the· sky· blue·?', T(3.700), T(10.300), { y: 54, size: 7.4 });
 write('it reads [tokens]', T(3.800), T(10.300), 50, 22, 5, 'c');
 shot('L05', T(10.500), T(14.700), 'focus', [50, 50, 1.04, 50, 50, 1.18], 'd');
 write('1 token ≈ [¾] of a word', T(10.700), T(14.600), 50, 46, 6.6, 'c');
 pill('Source: OpenAI', T(11.200), T(14.600));
-chips('Why· is· the· sky· blue·?', T(14.900), END, { y: 50, ids: [10445, 374, 279, 13180, 6437, 30], at: T(17.200) });
+veil('L08', T(14.800), END);
+chips('Why· is· the· sky· blue·?', T(14.900), END, { y: 54, size: 7.4, ids: [10445, 374, 279, 13180, 6437, 30], at: T(17.200) });
 write('a row of [numbers]', T(17.400), END, 50, 24, 5, 'c');
 TL.launch();
 </script></body></html>

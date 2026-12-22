@@ -1,174 +1,96 @@
-// wetslide_kit part two: the biology and the hardware, drawn as living shapes: skin cell -> stem cell -> neuron,
-// an organoid growing, brain vs supercomputer power as two discs, a side view of cells on electrodes, the Pong
-// reward (noise vs calm), the vowel test, the rental shelf, three hurdles, and a cell that divides into Subscribe.
+// wetslide_kit part two, the biology: shaded living cells, branching neurons that fire, an organoid as a turning ball of
+// cells, skin -> stem -> neuron, and the electrode chamber seen from the side. Part three (lv3.js) holds the stage pieces.
 (() => {
-  const { cx, W, H, D, TALL, u: u0, FULL, COL, DISPLAY, SANS, photo, lim, prog, blend, easeOut, easeBoth, settle, rnd, px, py, fade, alpha, face, pathRound, blob, enlist, fill } = window.LVX;
-  const u = u0 * (TALL ? 1.15 : 1.45); // diagrams sit bigger than the base unit
-  const write = (text, x, y, s, tone = COL.cream, fam = SANS, wt = 600, align = "center") => { face(s, fam, wt); cx.textAlign = align; cx.textBaseline = "middle"; cx.fillStyle = tone; cx.fillText(text, x, y); };
-  const shade = (k) => alpha(k * .55, () => { cx.fillStyle = COL.field; cx.fillRect(0, 0, W, H); });
-  // a cell: membrane blob, soft fill, nucleus; kind neuron adds branching arms
-  function cell(x, y, r, t, seed, tone, kind = "round", grow = 1) {
-    if (r <= 0) return;
-    blob(x, y, r, t, seed); cx.fillStyle = tone === COL.coral ? "rgba(255,138,112,.22)" : "rgba(159,232,214,.18)"; cx.fill(); cx.strokeStyle = tone; cx.lineWidth = u * .3; cx.stroke();
-    cx.beginPath(); cx.arc(x + r * .15, y - r * .1, r * .32, 0, FULL); cx.fillStyle = tone; cx.globalAlpha *= .8; cx.fill(); cx.globalAlpha /= .8;
-    if (kind === "neuron") for (let i = 0; i < 6; i++) {
-      const a = i / 6 * FULL + seed, L = r * (1.4 + rnd(i, seed) * 1.3) * grow; cx.beginPath(); cx.moveTo(x + Math.cos(a) * r, y + Math.sin(a) * r);
-      const mx = x + Math.cos(a + .3) * (r + L * .5), my = y + Math.sin(a + .3) * (r + L * .5); cx.quadraticCurveTo(mx, my, x + Math.cos(a) * (r + L), y + Math.sin(a) * (r + L));
-      cx.strokeStyle = tone; cx.lineWidth = u * .22; cx.stroke();
-    }
-  }
-  const tendril = (x0, y0, x1, y1, k, tone) => { if (k <= 0) return; cx.beginPath(); for (let s = 0; s <= 30 * k; s++) { const q = s / 30, x = blend(x0, x1, q), y = blend(y0, y1, q) + Math.sin(q * 9) * u * .5; s ? cx.lineTo(x, y) : cx.moveTo(x, y); } cx.strokeStyle = tone; cx.lineWidth = u * .3; cx.stroke(); };
+  const { cx, W, H, D, TALL, u, FULL, COL, DISPLAY, SANS, lim, prog, blend, easeOut, easeBoth, settle, rnd, px, py, fade, alpha, face, pathRound, blob, enlist } = window.LVX;
+  const CORAL = "255,138,112", AQUA = "159,232,214", CREAM = "244,241,234", GOLD = "226,184,104";
+  const tag = (text, x, y, s, tone = COL.cream, fam = SANS, wt = 600, align = "center") => { face(s, fam, wt); cx.textAlign = align; cx.textBaseline = "middle"; cx.fillStyle = tone; cx.fillText(text, x, y); };
+  const glow = (x, y, r, rgb, k) => {
+    if (k <= 0 || r <= 0) return; cx.save(); cx.globalCompositeOperation = "lighter";
+    const f = cx.createRadialGradient(x, y, 0, x, y, r); f.addColorStop(0, `rgba(${rgb},${k})`); f.addColorStop(.35, `rgba(${rgb},${k * .32})`); f.addColorStop(1, `rgba(${rgb},0)`); cx.fillStyle = f; cx.fillRect(x - r, y - r, r * 2, r * 2); cx.restore();
+  };
+  const glass = (x, y, w, h, r, rim = "rgba(214,240,232,.35)") => {
+    cx.save(); cx.shadowColor = "rgba(0,0,0,.55)"; cx.shadowBlur = u * 4; cx.shadowOffsetY = u * 1.4; pathRound(x, y, w, h, r); cx.fillStyle = "rgba(10,30,24,.86)"; cx.fill(); cx.restore();
+    const f = cx.createLinearGradient(x, y, x + w * .4, y + h); f.addColorStop(0, "rgba(214,240,232,.2)"); f.addColorStop(.5, "rgba(214,240,232,.03)"); pathRound(x, y, w, h, r); cx.fillStyle = f; cx.fill(); cx.strokeStyle = rim; cx.lineWidth = u * .25; cx.stroke();
+  };
+  // every diagram floats very slightly, like a slide on a warm stage
+  const act = (a, b, job, rank = 9) => enlist(rank + a / 1e4, a, b, (t) => alpha(fade(t, a, b, .35, .3), () => { const z = 1 + .035 * prog(t, a, b - a); cx.translate(W / 2 + Math.sin(t * .5) * u * .5, H * .44); cx.scale(z, z); cx.translate(-W / 2, -H * .44); job(t); }));
 
-  // ---- skin cell -> stem cell -> neuron; o.stem, o.neuron = arrival times; o.names false hides the labels
+  // a cell: light through a membrane, drifting organelles, a solid nucleus with its own highlight
+  function cell(x, y, r, t, seed, rgb) {
+    if (r < .5) return; glow(x, y, r * 2, rgb, .3);
+    const f = cx.createRadialGradient(x - r * .2, y - r * .25, r * .1, x, y, r * 1.08); f.addColorStop(0, `rgba(${rgb},.2)`); f.addColorStop(.7, `rgba(${rgb},.3)`); f.addColorStop(.94, `rgba(${rgb},.72)`); f.addColorStop(1, `rgba(${rgb},.95)`);
+    blob(x, y, r, t, seed); cx.fillStyle = "rgba(6,19,15,.6)"; cx.fill(); cx.fillStyle = f; cx.fill();
+    for (let i = 0; i < 12; i++) { const an = i * 2.4 + seed + t * .12, d = r * (.5 + .32 * rnd(i, seed)); cx.beginPath(); cx.ellipse(x + Math.cos(an) * d, y + Math.sin(an) * d, r * (.05 + .05 * rnd(i, 3)), r * .035, an, 0, FULL); cx.fillStyle = `rgba(${CREAM},${.25 + .3 * rnd(i, 4)})`; cx.fill(); }
+    const nx = x + r * .1, ny = y + r * .04, n = cx.createRadialGradient(nx - r * .12, ny - r * .14, 0, nx, ny, r * .38); n.addColorStop(0, `rgba(${CREAM},.95)`); n.addColorStop(.4, `rgba(${rgb},.95)`); n.addColorStop(1, `rgba(${rgb},.4)`);
+    cx.beginPath(); cx.arc(nx, ny, r * .36, 0, FULL); cx.fillStyle = n; cx.fill(); cx.beginPath(); cx.arc(x, y, r * .82, Math.PI * 1.12, Math.PI * 1.5); cx.strokeStyle = "rgba(255,255,255,.55)"; cx.lineWidth = r * .05; cx.lineCap = "round"; cx.stroke();
+  }
+  // branches are grown once per seed in unit space: [x0, y0, x1, y1, width, distance along the arm]
+  const trees = {};
+  function tree(seed) {
+    if (trees[seed]) return trees[seed]; const out = []; let n = 0;
+    const grow = (x, y, an, w, d, left) => { for (let i = 0; i < 9 && d < 1; i++) { an += (rnd(++n, seed) - .5) * .5; const l = .042, X = x + Math.cos(an) * l, Y = y + Math.sin(an) * l; out.push([x, y, X, Y, w, d]); x = X; y = Y; d += l; w *= .93; } if (left && d < 1) { grow(x, y, an - .3 - rnd(++n, seed) * .4, w * .8, d, left - 1); grow(x, y, an + .3 + rnd(++n, seed) * .4, w * .7, d, left - 1); } };
+    for (let i = 0; i < 7; i++) grow(0, 0, i / 7 * FULL + rnd(i, seed) * .5, 1, 0, 3);
+    return (trees[seed] = out);
+  }
+  function neuron(x, y, r, reach, t, seed, rgb, k = 1) {
+    if (r < .5) return; const wave = (t * .55 + rnd(seed, 1)) % 1.5; cx.save(); cx.translate(x, y); cx.lineCap = "round";
+    for (const [x0, y0, x1, y1, w, d] of tree(seed)) { if (d > k) continue; const hot = Math.max(0, 1 - Math.abs(d - wave) * 9); cx.beginPath(); cx.moveTo(x0 * reach, y0 * reach); cx.lineTo(x1 * reach, y1 * reach); cx.strokeStyle = hot > .1 ? `rgba(${CREAM},${.6 + .4 * hot})` : `rgba(${rgb},${.85 - d * .35})`; cx.lineWidth = Math.max(u * .16, r * .34 * w * (1 - d * .6)) * (1 + hot * .5); cx.stroke(); if (hot > .75) glow(x1 * reach, y1 * reach, r * .8, rgb, .5); }
+    cx.restore(); cell(x, y, r, t, seed, rgb);
+  }
+  // an organoid: cells on a shell, turning, far ones dark; sprites keep it fast. fire = sparks between them
+  const beads = {};
+  const bead = (rgb) => { if (beads[rgb]) return beads[rgb]; const c = document.createElement("canvas"); c.width = c.height = 64; const q = c.getContext("2d"), f = q.createRadialGradient(25, 23, 1, 32, 32, 31); f.addColorStop(0, "rgba(255,250,242,1)"); f.addColorStop(.3, `rgba(${rgb},1)`); f.addColorStop(.8, `rgba(${rgb.split(",").map((v) => Math.round(v * .42)).join(",")},1)`); f.addColorStop(1, `rgba(${rgb},0)`); q.fillStyle = f; q.fillRect(0, 0, 64, 64); return (beads[rgb] = c); };
+  function sphere(x, y, R, t, k = 1, fire = 0, n = 240, cool = 0) {
+    if (R < 1) return; const s = Math.sin(t * .35), c = Math.cos(t * .35), core = cx.createRadialGradient(x - R * .3, y - R * .3, 0, x, y, R); core.addColorStop(0, "rgba(150,80,66,1)"); core.addColorStop(1, "rgba(34,20,18,1)"); cx.beginPath(); cx.arc(x, y, R * .93 * Math.cbrt(k), 0, FULL); cx.fillStyle = core; cx.fill();
+    const list = []; for (let i = 0; i < n * k; i++) { const v = 1 - 2 * (i + .5) / n, q = Math.sqrt(1 - v * v), an = i * 2.39996, X = Math.cos(an) * q, Z = Math.sin(an) * q; list.push([X * c + Z * s, v, Z * c - X * s, i]); }
+    const grown = Math.cbrt(k); for (const [X, Y, Z, i] of list.sort((p, q) => p[2] - q[2])) { if (Z < -.25) continue; const d = R * (4.4 / Math.sqrt(n)) * (.8 + .35 * Z), lit = fire * (rnd(i, Math.floor(t * 3)) > .93 ? 1 : 0); cx.save(); cx.globalAlpha *= .45 + .55 * lim((Z + .3) / 1.1); cx.drawImage(bead(lit ? CREAM : (i % 5 === 0) !== !!cool ? AQUA : CORAL), x + X * R * grown - d / 2, y + Y * R * grown - d / 2, d, d); cx.restore(); if (lit) glow(x + X * R, y + Y * R, d * 1.6, CREAM, .6); }
+  }
+  // a stream of small lights that carries one cell into the next
+  const stream = (x0, y0, x1, y1, t, k, rgb) => { for (let i = 0; i < 26 * k; i++) { const q = (i / 26 + t * .12) % 1; if (q > k) continue; const s = Math.sin(q * 9 + t * 2 + i) * u * 1.2; glow(blend(x0, x1, q) + (TALL ? s : 0), blend(y0, y1, q) + (TALL ? 0 : s), u * 2, rgb, .75 * Math.sin(q * Math.PI)); } };
+
+  // ---- skin -> stem -> neuron; o.fates = the blank cell opening into many kinds instead of one
   function lineage(a, b, o = {}) {
-    enlist(9 + a / 1e4, a, b, (t) => {
-      const al = fade(t, a, b, .35, .3); shade(al);
-      alpha(al, () => {
-        const pts = TALL ? [[50, 20], [50, 40], [50, 60]] : [[20, 46], [50, 46], [80, 46]], when = [a, o.stem ?? a + 1.2, o.neuron ?? a + 2.4];
-        const names = ["SKIN CELL", "STEM CELL", "NEURON"], tones = [COL.sage, COL.aqua, COL.coral];
-        for (let i = 0; i < 2; i++) { const k = easeOut(prog(t, when[i + 1] - .6, .7)), r = u * 7; const [p0, q0] = pts[i], [p1, q1] = pts[i + 1];
-          tendril(px(p0) + (TALL ? 0 : r), py(q0) + (TALL ? r : 0), px(p1) - (TALL ? 0 : r), py(q1) - (TALL ? r : 0), k, "rgba(244,241,234,.5)"); }
-        pts.forEach(([p, q], i) => { const k = settle(prog(t, when[i], .7)); if (k <= 0) return;
-          cell(px(p), py(q), u * 5.5 * k, t, i * 2.1, tones[i], i === 2 ? "neuron" : "round", easeOut(prog(t, when[i] + .3, 1)));
-          if (o.names !== false) write(names[i], px(p) + (TALL ? u * 14 : 0), py(q) + (TALL ? 0 : u * 11), u * 2.2, tones[i], SANS, 700, TALL ? "left" : "center"); });
+    const fan = o.fates != null, when = [a, o.stem ?? a + 1.2, o.neuron ?? a + 2.4], xs = fan ? [15, 40] : [17, 49, 81], bare = o.names === false;
+    act(a, b, (t) => {
+      const at = (i) => (TALL ? [px(bare ? 50 : 33), py((bare ? 24 : 19) + i * (bare ? 18.5 : 20))] : [px(xs[i]), py(45)]), R = u * (TALL ? 9 : 12), rgbs = ["226,196,170", AQUA, CORAL];
+      for (let i = 0; i < (fan ? 1 : 2); i++) { const k = easeOut(prog(t, when[i + 1] - .5, .7)), [x0, y0] = at(i), [x1, y1] = at(i + 1); if (k > 0) TALL ? stream(x0, y0 + R, x1, y1 - R * .8, t, k, rgbs[i + 1]) : stream(x0 + R, y0, x1 - R * .8, y1, t, k, rgbs[i + 1]); }
+      ["Skin cell", "Stem cell", "Neuron"].slice(0, fan ? 2 : 3).forEach((name, i) => {
+        const k = settle(prog(t, when[i], .7)), [x, y] = at(i); if (k <= 0) return; glow(x, y, R * 2.6, rgbs[i], .16);
+        i === 2 ? neuron(x, y, R * .55 * k, R * 2.1, t, 5, CORAL, easeOut(prog(t, when[2] + .2, 1.1))) : cell(x, y, R * k, t, i * 2.1, rgbs[i]);
+        if (!bare) alpha(lim(k), () => (TALL ? tag(name, px(61), y, u * 6.4, `rgb(${rgbs[i]})`, SANS, 700, "left") : tag(name, x, py(75), u * 5.6, `rgb(${rgbs[i]})`, SANS, 700)));
+      });
+      if (fan) [["heart", "236,96,88"], ["blood", "214,60,60"], ["nerve", CORAL], ["liver", "190,120,84"]].forEach(([name, rgb], i) => {
+        const k = settle(prog(t, o.fates + i * .3, .6)), x = px(74), y = py(20 + i * 17.5); if (k <= 0) return; stream(px(40) + R, py(45), x - u * 7, y, t, lim(k), rgb);
+        i === 2 ? neuron(x, y, u * 3 * k, u * 9, t, 8, rgb, lim(k)) : cell(x, y, u * 5.4 * k, t, i * 3 + 1, rgb); alpha(lim(k), () => tag(name, x + u * 10, y, u * 5, COL.cream, SANS, 600, "left"));
       });
     });
   }
-  // ---- an organoid growing: cells pack outward into a ball; o.ball = when it closes into a sphere
+  // ---- cells pack together into a turning ball; o.ball = when it is full
   function organoid(a, b, o = {}) {
-    enlist(9 + a / 1e4, a, b, (t) => {
-      const al = fade(t, a, b, .35, .3); shade(al);
-      alpha(al, () => {
-        const X0 = TALL ? W / 2 : px(o.x || 50), Y0 = py(TALL ? 38 : 46), n = 34, k = prog(t, a, (o.ball ?? a + 3) - a);
-        for (let i = 0; i < n; i++) { const g = lim(k * n - i); if (g <= 0) continue; const ring = Math.floor(Math.sqrt(i)), an = i * 2.399, R = ring * u * 2.6;
-          cell(X0 + Math.cos(an) * R, Y0 + Math.sin(an) * R, u * 2.2 * settle(g), t, i, i % 4 ? COL.aqua : COL.coral); }
-        if (o.ball != null) { const m = easeOut(prog(t, o.ball, 1)); blob(X0, Y0, u * 16 * (.9 + .1 * m), t, 4, 40); cx.strokeStyle = `rgba(255,138,112,${.7 * m})`; cx.lineWidth = u * .4; cx.stroke(); }
-        if (o.tag) write(o.tag, X0, Y0 + u * 22, u * 2.4, COL.sage, SANS, 600);
-      });
-    });
+    act(a, b, (t) => { const x = px(o.x || 66), y = py(43), R = u * 29, k = easeBoth(prog(t, a - .3, (o.ball ?? a + 3) - a)), m = easeOut(prog(t, o.ball ?? a + 3, 1)); glow(x, y, R * 2, CORAL, .16 + .2 * m); sphere(x, y, R, t, Math.max(.02, k), m, 420);
+      for (let i = 0; i < 14; i++) { const q = (t * .2 + rnd(i, 21)) % 1, an = i * 2.4; if (k < 1) cell(x + Math.cos(an) * blend(R * 2.1, R * .7, q), y + Math.sin(an) * blend(R * 1.5, R * .6, q), u * 2 * Math.sin(q * Math.PI), t, i, i % 3 ? CORAL : AQUA); } });
   }
-  // ---- power: the brain as a small coral disc (20 W) beside a disc a million times larger that runs off the frame
-  function watts(a, b, o = {}) {
-    enlist(9 + a / 1e4, a, b, (t) => {
-      const al = fade(t, a, b, .35, .3); shade(al * 1.2);
-      alpha(al, () => {
-        const bx = TALL ? W * .5 : px(22), by = py(TALL ? 26 : 50), kb = settle(prog(t, o.brain ?? a, .7));
-        cx.beginPath(); cx.arc(bx, by, u * 3 * kb, 0, FULL); cx.fillStyle = COL.coral; cx.fill();
-        if (kb > .5) { write("YOUR BRAIN", bx, by - u * 6, u * 2.1, COL.sage); write("20 W", bx, by + u * 7, u * 4, COL.coral, SANS, 800); }
-        if (o.frontier != null) { const k = easeBoth(prog(t, o.frontier, 1.6)), R = blend(u * 3, Math.hypot(W, H) * 1.1, k), fx = TALL ? W * .5 : px(78), fy = TALL ? py(86) + R * .6 : by;
-          cx.beginPath(); cx.arc(fx + (TALL ? 0 : R * .85), fy, R, 0, FULL); cx.fillStyle = "rgba(159,232,214,.16)"; cx.fill(); cx.strokeStyle = COL.aqua; cx.lineWidth = u * .35; cx.stroke();
-          if (k > .6) { const lx = TALL ? W * .5 : px(68), ly = TALL ? py(52) : by; write("FRONTIER SUPERCOMPUTER", lx, ly - u * 6, u * 2.1, COL.sage); write("21,000,000 W", lx, ly + u, u * 4.6, COL.aqua, SANS, 800); } }
-        if (o.times != null) { const k = settle(prog(t, o.times, .6)); cx.save(); cx.translate(TALL ? W * .5 : px(46), TALL ? py(64) : py(24)); cx.scale(k, k); write("× 1,000,000", 0, 0, u * 4, COL.cream, DISPLAY, 700); cx.restore(); }
-      });
-    });
-  }
-  // ---- side view of the rig: a cell layer over electrode pins; pulses go up (o.send), signals come down (o.listen),
-  //      and a computer wraps around it (o.wrap)
+  // ---- the chamber from the side: gold pins under a living network; o.send lifts pulses, o.listen brings answers down
   function rig(a, b, o = {}) {
-    enlist(9 + a / 1e4, a, b, (t) => {
-      const al = fade(t, a, b, .35, .3); shade(al * 1.2);
-      alpha(al, () => {
-        const left = px(TALL ? 8 : 18), right = px(TALL ? 92 : 82), base = py(TALL ? 50 : 62), n = TALL ? 9 : 14, gap = (right - left) / (n - 1);
-        const kc = easeOut(prog(t, o.cells ?? a, .9));
-        cx.fillStyle = "rgba(214,240,232,.12)"; cx.fillRect(left - u * 3, base, right - left + u * 6, u * 3);
-        for (let i = 0; i < n; i++) { const x = left + i * gap, k = easeOut(prog(t, a + i * .05, .5));
-          cx.fillStyle = "#D9B26A"; cx.fillRect(x - u * .5, base - u * 4 * k, u, u * 4 * k);
-          if (o.send != null && t > o.send) { const ph = ((t - o.send) * .9 + i * .13) % 1; cx.beginPath(); cx.arc(x, base - u * 4 - ph * u * 8, u * .7, 0, FULL); cx.fillStyle = `rgba(255,138,112,${1 - ph})`; cx.fill(); }
-          if (o.listen != null && t > o.listen) { const ph = ((t - o.listen) * .8 + i * .21) % 1; cx.beginPath(); cx.arc(x + gap * .4, base - u * 12 + ph * u * 8, u * .6, 0, FULL); cx.fillStyle = `rgba(159,232,214,${1 - ph})`; cx.fill(); }
-          if (kc > 0 && i < n - 1) cell(x + gap / 2, base - u * 13, u * 3.2 * kc, t, i * 1.7, i % 3 ? COL.aqua : COL.coral, "round"); }
-        write("ELECTRODES", (left + right) / 2, base + u * 6, u * 2.2, "#D9B26A");
-        if (kc > .6) write("LIVING NEURONS", (left + right) / 2, base - u * 21, u * 2.2, COL.aqua);
-        if (o.wrap != null) { const k = easeOut(prog(t, o.wrap, .9)); cx.strokeStyle = COL.sage; cx.lineWidth = u * .3; cx.setLineDash([u * 1.2, u * .8]);
-          pathRound(left - u * 6, base - u * 27, (right - left + u * 12) * k, u * 39, u * 2); cx.stroke(); cx.setLineDash([]);
-          if (k > .9) write("A NORMAL COMPUTER PROGRAM TRANSLATES", (left + right) / 2, base - u * 30, u * 1.9, COL.sage, SANS, 500); }
+    act(a, b, (t) => {
+      const L = px(TALL ? 7 : 12), R = px(TALL ? 93 : 88), base = py(TALL ? 52 : 68), n = TALL ? 7 : 11, gap = (R - L) / n, top = base - u * 34, sending = o.send != null && t > o.send, hearing = o.listen != null && t > o.listen, kc = settle(prog(t, o.cells ?? a, .9));
+      const wet = cx.createLinearGradient(0, top, 0, base); wet.addColorStop(0, "rgba(255,150,130,.1)"); wet.addColorStop(1, "rgba(255,120,100,.3)"); cx.beginPath(); cx.moveTo(L, base); for (let i = 0; i <= 40; i++) cx.lineTo(blend(L, R, i / 40), top + Math.sin(i * .5 + t * 1.4) * u * .5); cx.lineTo(R, base); cx.closePath(); cx.fillStyle = "rgba(8,26,21,.75)"; cx.fill(); cx.fillStyle = wet; cx.fill();
+      cx.strokeStyle = "rgba(214,240,232,.6)"; cx.lineWidth = u * .5; cx.beginPath(); cx.moveTo(L, top - u * 4); cx.lineTo(L, base); cx.moveTo(R, top - u * 4); cx.lineTo(R, base); cx.stroke();
+      const body = cx.createLinearGradient(0, base, 0, base + u * 9); body.addColorStop(0, "#2D4B41"); body.addColorStop(1, "#0C1C17"); pathRound(L - u * 3, base, R - L + u * 6, u * 9, u * 1.4); cx.fillStyle = body; cx.fill(); cx.strokeStyle = "rgba(214,240,232,.3)"; cx.lineWidth = u * .2; cx.stroke();
+      const spots = Array.from({ length: n }, (_, i) => [L + (i + .5) * gap, base - u * (17 + 5 * rnd(i, 17))]);
+      if (kc > 0) for (let i = 0; i < n; i++) neuron(spots[i][0], spots[i][1], u * 3 * kc, gap * 1.15, t, 11 + i, i % 3 === 1 ? AQUA : CORAL, lim(kc));
+      spots.forEach(([x, y], i) => {
+        const k = easeOut(prog(t, a + i * .04, .5)), h = u * 6.4 * k, m = cx.createLinearGradient(x - u * 2.4, 0, x + u * 2.4, 0); m.addColorStop(0, "#7A5622"); m.addColorStop(.35, "#FFE7AC"); m.addColorStop(1, "#8A6428"); cx.fillStyle = m; cx.fillRect(x - u * .9, base - h, u * 1.8, h); cx.beginPath(); cx.ellipse(x, base - h, u * 2.6, u * 1.1, 0, 0, FULL); cx.fill();
+        if (sending) for (let j = 0; j < 2; j++) { const q = ((t - o.send) * .8 + i * .17 + j / 2) % 1; glow(x, blend(base - h, y, q), u * 4, CORAL, .95 * (1 - q)); }
+        if (hearing) { const q = ((t - o.listen) * .7 + i * .23) % 1; glow(x + u * 2.4, blend(y, base - h * .5, q), u * 3.6, AQUA, .95 * Math.sin(q * Math.PI)); glow(x, base + u * 2, u * 5, AQUA, .4 * q); }
       });
+      tag("electrodes", (L + R) / 2, base + u * 4.6, u * 4, `rgb(${GOLD})`, SANS, 700);
+      const chip = (text, x, rgb, at) => { const k = settle(prog(t, at, .5)); if (k <= 0) return; cx.save(); cx.translate(x, top - u * 1); cx.scale(k, k); glow(0, 0, u * 14, rgb, .35); pathRound(-u * 11, -u * 3.4, u * 22, u * 6.8, u * 3.4); cx.fillStyle = `rgb(${rgb})`; cx.fill(); tag(text, 0, u * .2, u * 4, COL.field, SANS, 700); cx.restore(); };
+      if (o.send != null) chip("send", blend(L, R, .25), CORAL, o.send); if (o.listen != null) chip("listen", blend(L, R, .75), AQUA, o.listen);
+      if (o.wrap != null && t > o.wrap) { const k = easeOut(prog(t, o.wrap, 1.1)), x = L - u * 9, y = top - u * 12, w = R - L + u * 18, h = u * 58, dash = (w + h) * 2; cx.setLineDash([dash * k, dash]); for (const [m, al] of [[6, .12], [1, .95]]) { pathRound(x, y, w, h, u * 3); cx.strokeStyle = `rgba(${AQUA},${al})`; cx.lineWidth = u * .4 * m; cx.stroke(); } cx.setLineDash([]);
+        alpha(lim(k * 2 - 1), () => { face(u * 4.2, SANS, 600); const text = "an ordinary computer program translates", tw = cx.measureText(text).width + u * 6; pathRound(W / 2 - tw / 2, y - u * 3.6, tw, u * 7.2, u * 3.6); cx.fillStyle = COL.field; cx.fill(); cx.strokeStyle = COL.aqua; cx.lineWidth = u * .25; cx.stroke(); tag(text, W / 2, y + u * .2, u * 4.2, COL.aqua); }); }
     });
   }
-  // ---- Pong and its reward: paddle + ball above two traces; o.miss shows the messy noise, o.hit the calm pulse
-  function pong(a, b, o = {}) {
-    enlist(9 + a / 1e4, a, b, (t) => {
-      const al = fade(t, a, b, .35, .3); shade(al * 1.3);
-      alpha(al, () => {
-        const L = px(TALL ? 10 : 24), R = px(TALL ? 90 : 76), T0 = py(TALL ? 14 : 14), B0 = py(TALL ? 42 : 48);
-        cx.strokeStyle = "rgba(244,241,234,.35)"; cx.lineWidth = u * .2; cx.strokeRect(L, T0, R - L, B0 - T0);
-        const ph = (t - a) * .55, bx = L + (R - L) * (.08 + .84 * Math.abs(((ph % 2) + 2) % 2 - 1)), byy = T0 + (B0 - T0) * (.1 + .8 * Math.abs((((ph * 1.37) % 2) + 2) % 2 - 1));
-        const py0 = blend(T0, B0, .5 + .35 * Math.sin((t - a) * 1.7)); cx.fillStyle = COL.cream; cx.fillRect(L + u * 1.5, py0 - u * 4, u, u * 8);
-        cx.beginPath(); cx.arc(bx, byy, u * 1, 0, FULL); cx.fill();
-        const tr = (y, kind, k, tone, name) => { if (k <= 0) return; cx.beginPath(); for (let s = 0; s <= 120 * k; s++) { const x = blend(L, R, s / 120), v = kind === "noise" ? (rnd(s, Math.floor(t * 8)) - .5) * u * 6 : Math.sin(s / 120 * FULL * 3 + t * 2) * u * 2; s ? cx.lineTo(x, y + v) : cx.moveTo(x, y + v); }
-          cx.strokeStyle = tone; cx.lineWidth = u * .3; cx.stroke(); write(name, L, y - u * 5, u * 2, tone, SANS, 700, "left"); };
-        tr(py(TALL ? 54 : 62), "noise", o.miss != null ? easeOut(prog(t, o.miss, .8)) : 0, COL.coral, "MISS: RANDOM, MESSY");
-        tr(py(TALL ? 68 : 78), "calm", o.hit != null ? easeOut(prog(t, o.hit, .8)) : 0, COL.aqua, "HIT: CALM, PREDICTABLE");
-      });
-    });
-  }
-  // ---- the vowel test: eight speakers, 240 clips flowing into the organoid, a 78% ring
-  function voices(a, b, o = {}) {
-    enlist(9 + a / 1e4, a, b, (t) => {
-      const al = fade(t, a, b, .35, .3); shade(al * 1.2);
-      alpha(al, () => {
-        const ox = TALL ? W * .5 : px(58), oy = py(TALL ? 36 : 46);
-        for (let i = 0; i < 8; i++) { const k = settle(prog(t, a + i * .1, .5)), sx = TALL ? px(12 + i * 10.8) : px(14), sy = TALL ? py(14) : py(16 + i * 8.6);
-          cx.beginPath(); cx.arc(sx, sy, u * 1.6 * k, 0, FULL); cx.fillStyle = i % 2 ? COL.aqua : COL.cream; cx.fill();
-          if (o.clips != null && t > o.clips) { const ph = ((t - o.clips) * .7 + i * .12) % 1; cx.beginPath(); cx.arc(blend(sx, ox, ph), blend(sy, oy, ph), u * .6, 0, FULL); cx.fillStyle = `rgba(159,232,214,${1 - ph * .6})`; cx.fill(); } }
-        write("8 SPEAKERS", TALL ? W * .5 : px(14), TALL ? py(9) : py(9), u * 2, COL.sage);
-        blob(ox, oy, u * 9, t, 2, 40); cx.fillStyle = "rgba(255,138,112,.16)"; cx.fill(); cx.strokeStyle = COL.coral; cx.lineWidth = u * .35; cx.stroke();
-        for (let i = 0; i < 7; i++) { cx.beginPath(); cx.arc(ox + Math.cos(i * 2.4) * u * 4.5, oy + Math.sin(i * 2.4) * u * 4.5, u * 1.3, 0, FULL); cx.fillStyle = "rgba(255,138,112,.5)"; cx.fill(); }
-        if (o.clips != null) { const n = Math.round(240 * easeOut(prog(t, o.clips, 2))); write(`${n} CLIPS`, ox, oy + u * 13, u * 2.6, COL.aqua, SANS, 700); }
-        if (o.score != null) { const k = easeOut(prog(t, o.score, 1.4)), rx = TALL ? W * .5 : px(84), ry = py(TALL ? 62 : 46), R = u * 8;
-          cx.beginPath(); cx.arc(rx, ry, R, 0, FULL); cx.strokeStyle = "rgba(244,241,234,.15)"; cx.lineWidth = u * 1.4; cx.stroke();
-          cx.beginPath(); cx.arc(rx, ry, R, -Math.PI / 2, -Math.PI / 2 + FULL * .78 * k); cx.strokeStyle = COL.coral; cx.stroke();
-          write(`${Math.round(78 * k)}%`, rx, ry, u * 4, COL.cream, SANS, 800); write("RIGHT SPEAKER", rx, ry + R + u * 3.5, u * 1.9, COL.sage); }
-      });
-    });
-  }
-  // ---- for rent: sixteen organoids on a shelf that light up one by one (o.online), then a price tag (o.price)
-  function rent(a, b, o = {}) {
-    enlist(9 + a / 1e4, a, b, (t) => {
-      const al = fade(t, a, b, .35, .3); shade(al * 1.2);
-      alpha(al, () => {
-        const s = TALL ? W * .17 : H * .13, x0 = TALL ? (W - s * 4) / 2 : px(16), y0 = py(TALL ? 16 : 22);
-        for (let i = 0; i < 16; i++) { const c = i % 4, r = Math.floor(i / 4), k = settle(prog(t, a + i * .07, .5)), on = o.online != null && t > o.online + i * .08;
-          cell(x0 + (c + .5) * s, y0 + (r + .5) * s, s * .3 * k, t, i, on ? COL.coral : COL.fern); }
-        if (o.online != null && t > o.online) write("ONLINE · LOG IN FROM ANYWHERE", x0 + s * 2, y0 + s * 4 + u * 3, u * 2, COL.aqua);
-        if (o.price != null) { const k = settle(prog(t, o.price, .6)); cx.save(); cx.translate(TALL ? W * .5 : px(72), TALL ? py(62) : py(44)); cx.scale(k, k);
-          write("$500", 0, 0, u * 7, COL.coral, DISPLAY, 700); write("A MONTH, FOR UNIVERSITIES", 0, u * 6, u * 2, COL.sage); cx.restore(); }
-      });
-    });
-  }
-  // ---- three hurdles: glass slides that stack in one under another; o.at = [t1, t2, t3]
-  function hurdles(items, a, b, o = {}) {
-    enlist(9 + a / 1e4, a, b, (t) => {
-      const al = fade(t, a, b, .35, .3); shade(al * 1.2);
-      alpha(al, () => {
-        const w = TALL ? W * .84 : W * .5, h = u * (TALL ? 9 : 8.5), x = TALL ? (W - w) / 2 : px(42), y0 = py(TALL ? 18 : 18);
-        items.forEach(([head, sub], i) => { const at = (o.at || [])[i] ?? a + i * .8, k = easeOut(prog(t, at, .7)); if (k <= 0) return;
-          const y = y0 + i * (h + u * 2.6), xx = blend(W + u * 5, x, k), now = i === items.filter((_, j) => t >= ((o.at || [])[j] ?? a + j * .8)).length - 1;
-          pathRound(xx, y, w, h, u * .8); cx.fillStyle = now ? "rgba(255,138,112,.18)" : COL.glass; cx.fill(); cx.strokeStyle = now ? COL.coral : "rgba(214,240,232,.35)"; cx.lineWidth = u * .22; cx.stroke();
-          write(String(i + 1), xx + h * .55, y + h / 2, h * .5, now ? COL.coral : COL.sage, DISPLAY, 700);
-          write(head, xx + h * 1.2, y + h * .38, u * 3, COL.cream, SANS, 700, "left"); write(sub, xx + h * 1.2, y + h * .72, u * 1.9, COL.sage, SANS, 500, "left"); });
-      });
-    });
-  }
-  // ---- subscribe: a coral cell pinches in two; one half becomes the Subscribe pill, the other a bell that rings
-  function divide(a, b, o = {}) {
-    const press = o.press ?? a + 1.8;
-    enlist(11 + a / 1e4, a, b, (t) => {
-      const al = fade(t, a, b, .3, .3); shade(al);
-      alpha(al, () => {
-        const X0 = W / 2, Y0 = py(TALL ? 34 : 40), k = easeBoth(prog(t, a + .4, 1)), sep = k * u * (TALL ? 16 : 20);
-        if (k < .98) { blob(X0 - sep, Y0, u * 7 * (1 - k * .2), t, 1, 36); cx.fillStyle = "rgba(255,138,112,.3)"; cx.fill(); cx.strokeStyle = COL.coral; cx.lineWidth = u * .35; cx.stroke();
-          blob(X0 + sep, Y0, u * 7 * (1 - k * .2), t, 3, 36); cx.fill(); cx.stroke(); }
-        if (k > .9) {
-          const m = settle(prog(t, a + 1.3, .6)), pw = u * 22, ph = u * 7, lx = X0 - sep - pw / 2 + u * 4, hit = t > press && t < press + .3 ? .9 : 1;
-          cx.save(); cx.translate(lx + pw / 2, Y0); cx.scale(m * hit, m * hit); pathRound(-pw / 2, -ph / 2, pw, ph, ph / 2); cx.fillStyle = t > press ? COL.fern : COL.coral; cx.fill();
-          write(t > press ? "SUBSCRIBED" : "SUBSCRIBE", 0, 0, u * 2.6, COL.field, SANS, 800); cx.restore();
-          if (t > press) { const r = easeOut(prog(t, press, .8)); cx.beginPath(); cx.arc(lx + pw * .7, Y0 + ph * .3, u * 6 * r, 0, FULL); cx.strokeStyle = `rgba(244,241,234,${1 - r})`; cx.lineWidth = u * .3; cx.stroke(); }
-          const bx = X0 + sep, sw = t > press + .4 ? Math.sin((t - press) * 12) * Math.exp(-(t - press - .4) * 2) * .45 : 0, bs = u * 6 * m;
-          cx.save(); cx.translate(bx, Y0 - bs * .3); cx.rotate(sw); cx.fillStyle = COL.aqua; cx.beginPath(); cx.moveTo(-bs * .55, bs * .6); cx.bezierCurveTo(-bs * .55, -bs * .5, bs * .55, -bs * .5, bs * .55, bs * .6); cx.lineTo(bs * .7, bs * .72); cx.lineTo(-bs * .7, bs * .72); cx.closePath(); cx.fill();
-          cx.beginPath(); cx.arc(0, bs * .86, bs * .14, 0, FULL); cx.fill(); cx.restore();
-        }
-      });
-    });
-  }
-  Object.assign(window.LV, { lineage, organoid, watts, rig, pong, voices, rent, hurdles, divide });
+  Object.assign(window.LV, { lineage, organoid, rig });
+  Object.assign(window.LVX, { glow, tag, cell, neuron, sphere, act, glass, CORAL, AQUA, CREAM });
 })();

@@ -1,17 +1,19 @@
 <!doctype html>
 <!-- Dark World DT002, lv_l04_grow: Nobel Prize 2012; labs grow neurons, flat on a chip or clumped into organoids smaller than a grain of rice; not a brain, but the neurons fire -->
 <html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
-<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="lv.js"></script><script src="lv2.js"></script>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="lv.js"></script><script src="lv2.js"></script><script src="lv3.js"></script>
 <script>
-const { lineage, organoid, say, view } = LV, END = LV.D, HOLD = 0, T = (x) => x;
-view('L06', 0, .4, 'cut', [50, 50, 1.2, 50, 50, 1.2]);
+const { lineage, murk, organoid, say, view } = LV, END = LV.D, HOLD = 0, T = (x) => x;
 view('L07', T(0.000), T(3.000), 'pull', [50, 50, 1.04, 50, 50, 1.18]);
 say('a [Nobel Prize], 2012', T(0.100), T(2.900), 8, 30, 6.4);
+murk('L08', T(3.100), T(6.000), .72);
 lineage(T(3.200), T(5.900), { stem: -9, neuron: T(3.700) });
 view('L08', T(6.100), T(9.300), 'slide', [50, 50, 1.04, 50, 50, 1.16]);
 say('spread [flat]|on a chip', T(6.200), T(9.200), 8, 30, 6.6);
-organoid(T(9.500), T(17.600), { ball: T(12.400), tag: 'ORGANOID' });
-say('or a tiny [ball]|of cells', T(9.700), T(17.500), 6, 14, 4.6);
+murk('L09', T(9.400), T(17.700), .62);
+organoid(T(9.500), T(17.600), { ball: T(12.400), x: 70 });
+say('or a tiny|[ball] of cells', T(9.700), T(12.300), 7, 34, 6);
+say('an [organoid]', T(12.400), T(17.500), 7, 40, 6.4);
 view('L10', T(17.800), T(20.600), 'pull', [50, 50, 1.2, 50, 50, 1.04]);
 say('smaller than a|grain of [rice]', T(17.900), T(20.500), 8, 30, 6.4);
 view('L09', T(20.700), T(22.900), 'bloom', [50, 50, 1.04, 50, 50, 1.16]);

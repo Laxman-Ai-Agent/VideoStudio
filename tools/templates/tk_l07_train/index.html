@@ -1,13 +1,13 @@
 <!doctype html>
 <!-- Dark World DT001, tk_l07_train: training: hide the next token, guess, nudge billions of knobs when wrong, repeat billions of times -->
 <html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
-<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="tl.js"></script><script src="tl2.js"></script>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="texas.js"></script><script src="tl.js"></script><script src="tl2.js"></script><script src="tl3.js"></script>
 <script>
 const { knobs, shot, write } = TL, END = TL.D, HOLD = 0, T = (x) => x;
 shot('L09', T(0.000), T(5.700), 'scan', [55, 50, 1.04, 45, 50, 1.2]);
 write('hide the next token,|take a [guess]', T(0.300), T(5.600), 8, 30, 6.6);
 knobs(T(5.900), T(11.100), { nudge: T(7.300) });
-write('wrong? [nudge] every knob', T(6.100), T(11.000), 6, 12, 4.4);
+write('wrong guess?|[nudge] every knob', T(6.100), T(11.000), 8, 34, 7.2);
 shot('L10', T(11.200), END, 'tiles', [50, 50, 1.2, 50, 50, 1.04]);
 write('billions and billions|of [times]', T(12.500), END, 8, 30, 6.6);
 TL.launch();

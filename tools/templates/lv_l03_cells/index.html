@@ -1,9 +1,9 @@
 <!doctype html>
 <!-- Dark World DT002, lv_l03_cells: chapter: not taken from a brain; skin cells turned back into stem cells (Yamanaka, 2006), blank cells that can become almost anything -->
 <html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
-<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="lv.js"></script><script src="lv2.js"></script>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="lv.js"></script><script src="lv2.js"></script><script src="lv3.js"></script>
 <script>
-const { chapter, lineage, say, slip, view } = LV, END = LV.D, HOLD = 3.0, T = (x) => x;
+const { chapter, lineage, murk, say, slip, view } = LV, END = LV.D, HOLD = 3.0, T = (x) => x;
 view('L27', 0, .4, 'cut', [50, 50, 1.18, 50, 50, 1.18]);
 view('L05', 0, T(6.330), 'pull', [50, 50, 1.02, 50, 50, 1.16], 'd');
 chapter('01', 'Where the [cells]|come from', .3, T(6.230));
@@ -13,7 +13,8 @@ slip('L05', T(10.130), T(13.830), 'r', 'skin cells');
 say('it starts with|[skin] cells', T(10.230), T(13.730), 6, 30, 6);
 view('L06', T(14.030), T(20.930), 'pull', [50, 50, 1.04, 50, 50, 1.2]);
 say('[2006]: Shinya Yamanaka|turns them back', T(14.230), T(20.830), 8, 30, 5.8);
-lineage(T(21.130), END, { stem: T(21.430), neuron: 1e3 });
-say('a blank cell that can|become [almost anything]', T(21.330), END, 50, 14, 4.4, 'c');
+murk('L06', T(21.030), END, .72);
+lineage(T(21.130), END, { stem: T(21.430), neuron: 1e3, fates: T(23.030) });
+say('a blank cell that can become [almost anything]', T(21.330), END, 50, 10, 4.2, 'c');
 LV.launch();
 </script></body></html>

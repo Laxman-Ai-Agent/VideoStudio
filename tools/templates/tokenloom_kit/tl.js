@@ -11,7 +11,7 @@
   host.appendChild(cv);
   const g = cv.getContext("2d");
   const vars = getComputedStyle(document.documentElement);
-  const SERIF = vars.getPropertyValue("--font-hero").trim() || "serif", MONO = vars.getPropertyValue("--font-body").trim() || "monospace";
+  const SERIF = vars.getPropertyValue("--font-hero").trim() || "serif", MONO = vars.getPropertyValue("--font").trim() || "monospace";
   const pics = {};
   NAMES.forEach((n, i) => { const im = new Image(); im.onload = () => paint(); im.src = PIC[i]; pics[n] = im; });
 
@@ -94,6 +94,20 @@
       (ARRIVE[way] || ARRIVE.cut)(arrive, body);
     });
   }
+  // a photo as weather: tiny, blurred, dimmed and slowly drifting, so a diagram never stands on an empty ground
+  const haze = {};
+  function veil(id, a, b, dim = .58) {
+    const im = pics[id];
+    put(a / 1e4, a, b + .5, (t) => {
+      if (!im || !im.naturalWidth) return;
+      if (!haze[id]) { const m = document.createElement("canvas"); m.width = Math.round(W / 8); m.height = Math.round(H / 8); const q = m.getContext("2d"); q.filter = "blur(5px) saturate(1.15)"; q.drawImage(im, -12, -12, m.width + 24, m.height + 24); haze[id] = m; }
+      const z = 1.05 + .1 * span(t, a, b - a + 1), w = W * z, h = H * z;
+      inked(span(t, a, .5), () => {
+        g.fillStyle = INK.coal; g.fillRect(0, 0, W, H); g.imageSmoothingQuality = "high"; g.drawImage(haze[id], (W - w) * .5, (H - h) * .4, w, h);
+        g.fillStyle = `rgba(13,14,17,${dim})`; g.fillRect(0, 0, W, H);
+      });
+    });
+  }
   // a picture held whole inside a bracketed frame; side l / r / c; the rest of the frame darkens behind it
   function frame(id, a, b, side = "r", cap = "") {
     const im = pics[id];
@@ -123,10 +137,11 @@
   // ---- typed headings. "|" breaks a line, [word] is the accent (italic, ember, underlined once typed)
   function parse(text) { return text.split("|").map((ln) => ln.split(/(\[[^\]]+\])/).filter(Boolean).map((p) => (p[0] === "[" ? [p.slice(1, -1), 1] : [p, 0]))); }
   function write(text, a, b, x = 8, y = 30, size = 7, align = "l") {
-    const lines = parse(text), total = lines.reduce((n, l) => n + l.reduce((m, [s]) => m + s.length, 0), 0);
-    const px = size * U * 1.12, rate = Math.min(1.1, Math.max(.35, (b - a) * .32)) / Math.max(1, total);
+    const lines = parse(text), wide = lines.map((l) => l.map(([s]) => s).join("")), total = lines.reduce((n, l) => n + l.reduce((m, [s]) => m + s.length, 0), 0);
+    const rate = Math.min(1.1, Math.max(.35, (b - a) * .32)) / Math.max(1, total);
     put(8 + a / 1e4, a, b, (t) => {
-      const al = alphaOf(t, a, b, .12, .3);
+      const al = alphaOf(t, a, b, .12, .3), room = align === "c" ? W * .9 : W * .95 - X(x);
+      font(100, SERIF); const px = Math.min(size * U * 1.5, room / Math.max(...wide.map((l) => g.measureText(l).width)) * 100);
       inked(al, () => {
         let shown = Math.floor((t - a) / rate), lineY = Y(y);
         g.textBaseline = "alphabetic"; g.shadowColor = "rgba(0,0,0,.65)"; g.shadowBlur = U * 2.2;
@@ -161,7 +176,7 @@
         const px = size * U, txt = (o.pre || "") + v.toLocaleString("en-US", { maximumFractionDigits: o.dec || 0, minimumFractionDigits: o.dec || 0 }) + (o.post || "");
         font(px, MONO, 700); g.textAlign = o.align === "l" ? "left" : "center"; g.textBaseline = "alphabetic";
         g.shadowColor = "rgba(0,0,0,.6)"; g.shadowBlur = U * 2; g.fillStyle = k < 1 ? INK.ice : INK.ember; g.fillText(txt, X(x), Y(y));
-        if (label) { g.shadowBlur = 0; font(U * 2.3, MONO, 400); g.fillStyle = INK.ash; g.fillText(label.toUpperCase(), X(x), Y(y) + px * .55); }
+        if (label) { g.shadowBlur = 0; font(U * 3.8, MONO, 400); g.fillStyle = INK.bone; g.fillText(label.toUpperCase(), X(x), Y(y) + U * 7); }
       });
     });
   }
@@ -172,8 +187,8 @@
       const al = alphaOf(t, a, b, .2, .3);
       inked(al, () => {
         font(px, MONO, 700);
-        const pad = px * .5, gap = px * .35, widths = parts.map((p) => g.measureText(p).width + pad * 2);
-        const maxRow = W * (TALL ? .84 : .8), lines = [[]]; let run = 0;
+        const pad = px * .5, gap = px * .35, widths = parts.map((p, i) => Math.max(g.measureText(p).width, o.ids ? g.measureText(String(o.ids[i % o.ids.length])).width : 0) + pad * 2);
+        const maxRow = W * (TALL ? .84 : .9), lines = [[]]; let run = 0;
         widths.forEach((w, i) => { if (run + w > maxRow && lines[lines.length - 1].length) { lines.push([]); run = 0; } lines[lines.length - 1].push(i); run += w + gap; });
         let yy = Y(o.y || 50) - (lines.length - 1) * px * 1.5;
         const turn = o.ids ? span(t, o.at, .6) : 0;
@@ -217,6 +232,21 @@
     write(title, a + .6, b, TALL ? 10 : 9, TALL ? 46 : 58, TALL ? 7.2 : 6.4, "l");
   }
 
+  // ---- lens: warm dust close to the glass, a vignette, moving film grain
+  const film = document.createElement("canvas"); film.width = film.height = 256;
+  { const q = film.getContext("2d"), d = q.createImageData(256, 256); for (let i = 0; i < 65536; i++) { const v = noise(i, 77) * 255; d.data.set([v, v, v, 20], i * 4); } q.putImageData(d, 0, 0); }
+  const edge = g.createRadialGradient(W / 2, H * .46, Math.min(W, H) * .42, W / 2, H * .5, Math.hypot(W, H) * .6); edge.addColorStop(0, "rgba(5,6,8,0)"); edge.addColorStop(1, "rgba(5,6,8,.62)");
+  function lens(t) {
+    g.fillStyle = edge; g.fillRect(0, 0, W, H);
+    for (let i = 0; i < 22; i++) {
+      const life = (noise(i, 1) + t * (.02 + .03 * noise(i, 2))) % 1, r = U * (.12 + .5 * noise(i, 3) ** 3), x = (noise(i, 4) + .04 * Math.sin(t * .4 + i)) * W;
+      g.fillStyle = `rgba(255,190,150,${.34 * Math.sin(life * Math.PI)})`; g.beginPath(); g.arc(x, H * (1.05 - life * 1.1), r, 0, PI2); g.fill();
+    }
+    g.globalCompositeOperation = "overlay"; const f = Math.floor(t * 12), ox = -noise(f, 5) * 256, oy = -noise(f, 6) * 256;
+    for (let y = oy; y < H; y += 256) for (let x = ox; x < W; x += 256) g.drawImage(film, x, y);
+    g.globalCompositeOperation = "source-over";
+  }
+
   // ---- drawing loop
   const clock = { now: 0 }, tl = gsap.timeline({ paused: true });
   function paint() {
@@ -224,6 +254,7 @@
     g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.filter = "none"; g.shadowBlur = 0;
     ground(t);
     for (const r of rows) if (t >= r[1] - 1e-3 && t < r[2]) { g.save(); r[3](t); g.restore(); }
+    lens(t);
   }
   Promise.all([document.fonts.load(`400 40px ${SERIF}`), document.fonts.load(`italic 400 40px ${SERIF}`), document.fonts.load(`700 40px ${MONO}`), document.fonts.load(`400 40px ${MONO}`)]).then(paint, paint);
   function launch() {
@@ -232,6 +263,6 @@
     paint(); finish(tl);
   }
   window.WK = { tl, D, W, H };
-  window.TL = { shot, frame, write, tally, chips, pill, chapter, launch, D };
+  window.TL = { shot, veil, frame, write, tally, chips, pill, chapter, launch, D };
   window.TLX = { g, W, H, D, TALL, U, PI2, INK, SERIF, MONO, pics, pin, span, mix, glide, swing, spring, noise, X, Y, alphaOf, inked, font, rounded, put, cover, contain, write };
 })();

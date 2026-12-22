@@ -1,9 +1,10 @@
 <!doctype html>
 <!-- Dark World DT002, lv_s05_end: a few skin cells, a chip and pulses make a machine that learns; would you trust a partly alive computer? -->
 <html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
-<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="lv.js"></script><script src="lv2.js"></script>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="lv.js"></script><script src="lv2.js"></script><script src="lv3.js"></script>
 <script>
-const { lineage, say, view } = LV, END = LV.D, HOLD = 0, T = (x) => x;
+const { lineage, murk, say, view } = LV, END = LV.D, HOLD = 0, T = (x) => x;
+murk('S05', 0, T(6.100), .7);
 lineage(T(0.000), T(6.000), { stem: -9, neuron: -9, names: false });
 say('skin cells, a chip,|[pulses]', T(0.100), T(3.800), 50, 7, 5, 'c');
 say('a machine that [learns]', T(4.000), T(5.900), 50, 9, 5, 'c');

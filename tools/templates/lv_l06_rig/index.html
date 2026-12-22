@@ -1,16 +1,17 @@
 <!doctype html>
 <!-- Dark World DT002, lv_l06_rig: chapter: the hardware: cells on electrodes that send pulses and listen; a program translates; 800,000 neurons, their reply moved the paddle -->
 <html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
-<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="lv.js"></script><script src="lv2.js"></script>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="lv.js"></script><script src="lv2.js"></script><script src="lv3.js"></script>
 <script>
-const { chapter, num, rig, say, view } = LV, END = LV.D, HOLD = 3.0, T = (x) => x;
+const { chapter, murk, num, rig, say, view } = LV, END = LV.D, HOLD = 3.0, T = (x) => x;
 view('L11', 0, .4, 'cut', [50, 50, 1.2, 50, 50, 1.2]);
 view('L15', 0, T(4.980), 'pull', [50, 50, 1.02, 50, 50, 1.16], 'd');
 chapter('03', 'The [hardware]', .3, T(4.880));
 view('L15', T(5.180), T(9.580), 'pull', [40, 50, 1.16, 60, 50, 1.26]);
 say('tiny metal points:|[electrodes]', T(5.280), T(9.480), 8, 30, 6.4);
+murk('L15', T(9.680), T(21.980), .7);
 rig(T(9.780), T(21.880), { cells: T(9.880), send: T(11.980), listen: T(14.780), wrap: T(17.680) });
-say('two jobs: [send] and [listen]', T(9.980), T(17.480), 50, 12, 4.4, 'c');
+say('two jobs: [send] and [listen]', T(9.980), T(17.480), 50, 17, 5, 'c');
 view('L16', T(22.080), END, 'pull', [50, 50, 1.04, 50, 50, 1.2], 'd');
 num(800000, T(22.080), T(27.180), 50, 44, 11, 'neurons in DishBrain');
 say('their reply moved|the [paddle]', T(27.380), END, 8, 30, 6.4);

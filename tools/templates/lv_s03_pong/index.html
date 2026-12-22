@@ -1,14 +1,15 @@
 <!doctype html>
 <!-- Dark World DT002, lv_s03_pong: how do cells learn? 800,000 neurons played Pong: messy signals on a miss, calm on a hit; they got better -->
 <html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
-<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="lv.js"></script><script src="lv2.js"></script>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="lv.js"></script><script src="lv2.js"></script><script src="lv3.js"></script>
 <script>
-const { num, pong, say, view } = LV, END = LV.D, HOLD = 0, T = (x) => x;
+const { murk, num, pong, say, view } = LV, END = LV.D, HOLD = 0, T = (x) => x;
 view('S03', 0, .4, 'cut', [50, 50, 1.16, 50, 50, 1.16]);
 view('S04', T(0.000), T(3.900), 'slide', [50, 50, 1.04, 50, 50, 1.16]);
 say('how do cells|[learn]?', T(0.100), T(3.800), 8, 26, 8);
 view('S02', T(4.000), T(10.400), 'pull', [50, 50, 1.04, 50, 50, 1.2], 'd');
 num(800000, T(4.000), T(10.300), 50, 32, 11, 'neurons playing Pong');
+murk('S05', T(10.400), T(20.600), .66);
 pong(T(10.500), T(20.500), { miss: T(10.700), hit: T(14.600) });
 view('S05', T(20.600), END, 'pull', [50, 50, 1.04, 50, 50, 1.2]);
 say('they got [better]', T(20.700), END, 8, 28, 8);
