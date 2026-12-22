@@ -20,12 +20,12 @@ CHAIN = ("highpass=f=55,afftdn=nr=10:nf=-30:tn=1,bass=g=7:f=120:w=0.8,equalizer=
 PRESETS = {"studio": CHAIN,
            "pro_bass": CHAIN.replace("afftdn=nr=10:nf=-30:tn=1,", "").replace("bass=g=7:f=120:w=0.8", "bass=g=7:f=200:w=0.6")
                        .replace("f=4000", "f=3500"),
-           # "english" (deep-think English channel, 2026-12-22): lighter bass so words stay crisp, small mud cut,
-           # presence at 3 kHz, stronger de-esser for English sibilants; no denoise (ElevenLabs)
-           "english": "highpass=f=70,bass=g=4:f=150:w=0.7,equalizer=f=300:t=q:w=1:g=-1.5,"
-                      "equalizer=f=3000:t=q:w=1:g=2.5,deesser=i=0.5:m=0.5:f=0.5,"
-                      "acompressor=threshold=-20dB:ratio=3:attack=10:release=150:makeup=2,alimiter=limit=0.6:level=false"}
+           # "english" (Deep Think, user 2026-12-22): 1.05x + brighter chain sounded harsh/loud -> original speed,
+           # smooth: light warmth, small mud cut, soft de-esser, gentle 2:1 compressor, no presence boost, -18 LUFS (user: quieter)
+           "english": "highpass=f=60,bass=g=2:f=150:w=0.7,equalizer=f=300:t=q:w=1:g=-1,"
+                      "deesser=i=0.3:m=0.5:f=0.5,acompressor=threshold=-22dB:ratio=2:attack=20:release=250:makeup=1"}
 LOUD = "loudnorm=I=-14:TP=-1.5:LRA=11"
+LOUD_BY_PRESET = {"english": "loudnorm=I=-18:TP=-3:LRA=11"}
 
 
 def chain(speed: float, preset: str = "studio") -> str:
@@ -40,14 +40,15 @@ def convert(src: Path, speed: float, preset: str = "studio") -> Path:
     if not 0.5 <= speed <= 2.0:
         raise ValueError(f"speed {speed} outside atempo's single-stage range 0.5-2.0")
     af = chain(speed, preset)
-    p = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", str(src), "-af", f"{af},{LOUD}:print_format=json",
+    loud = LOUD_BY_PRESET.get(preset, LOUD)
+    p = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", str(src), "-af", f"{af},{loud}:print_format=json",
                         "-f", "null", "-"], capture_output=True, text=True, encoding="utf-8", errors="replace")
     t = p.stderr
     m = json.JSONDecoder().raw_decode(t[t.rindex("{\n"):])[0]
     meas = (f"measured_I={m['input_i']}:measured_TP={m['input_tp']}:measured_LRA={m['input_lra']}:"
             f"measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true")
     out = out_name(src, speed)
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(src), "-af", f"{af},{LOUD}:{meas},aresample=44100",
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(src), "-af", f"{af},{loud}:{meas},aresample=44100",
                     "-c:a", "libmp3lame", "-b:a", "192k", str(out)], check=True)
     return out
 
