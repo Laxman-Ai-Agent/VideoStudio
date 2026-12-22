@@ -144,6 +144,10 @@
       font(100, SERIF); const px = Math.min(size * U * 1.5, room / Math.max(...wide.map((l) => g.measureText(l).width)) * 100);
       inked(al, () => {
         let shown = Math.floor((t - a) / rate), lineY = Y(y);
+        { // a soft pool of shade behind the words, so ember type holds on a sunset too
+          const tw = Math.max(...wide.map((l) => g.measureText(l).width)) * px / 100, th = lines.length * px * 1.08, mx = align === "c" ? X(x) : align === "r" ? X(x) - tw / 2 : X(x) + tw / 2;
+          g.save(); g.translate(mx, lineY - px * .35 + (lines.length - 1) * px * .54); g.scale(tw * .72 + px, th * .9 + px * .5); const s = g.createRadialGradient(0, 0, 0, 0, 0, 1); s.addColorStop(0, "rgba(10,11,14,.62)"); s.addColorStop(.55, "rgba(10,11,14,.4)"); s.addColorStop(1, "rgba(10,11,14,0)"); g.fillStyle = s; g.fillRect(-1, -1, 2, 2); g.restore();
+        }
         g.textBaseline = "alphabetic"; g.shadowColor = "rgba(0,0,0,.65)"; g.shadowBlur = U * 2.2;
         let cursor = null;
         lines.forEach((ln) => {
@@ -200,7 +204,7 @@
             rounded(-w / 2, -h / 2, w, h, px * .25); g.fillStyle = i % 2 ? "rgba(143,227,255,.16)" : "rgba(255,107,44,.17)"; g.fill();
             g.strokeStyle = i % 2 ? INK.ice : INK.ember; g.lineWidth = U * .22; g.stroke();
             g.textAlign = "center"; g.textBaseline = "middle";
-            const word = parts[i], id = o.ids ? String(o.ids[i % o.ids.length]) : "";
+            const word = parts[i].trim(), id = o.ids ? String(o.ids[i % o.ids.length]) : "";
             const flip = pin(turn * 1.4 - i * .05);
             g.globalAlpha *= 1 - flip; g.fillStyle = INK.bone; g.fillText(word, 0, 0);
             g.globalAlpha = flip * al; g.fillStyle = INK.ice; g.fillText(id, 0, 0);
@@ -236,8 +240,8 @@
   const film = document.createElement("canvas"); film.width = film.height = 256;
   { const q = film.getContext("2d"), d = q.createImageData(256, 256); for (let i = 0; i < 65536; i++) { const v = noise(i, 77) * 255; d.data.set([v, v, v, 20], i * 4); } q.putImageData(d, 0, 0); }
   const edge = g.createRadialGradient(W / 2, H * .46, Math.min(W, H) * .42, W / 2, H * .5, Math.hypot(W, H) * .6); edge.addColorStop(0, "rgba(5,6,8,0)"); edge.addColorStop(1, "rgba(5,6,8,.62)");
+  put(7, 0, 1e6, () => { g.globalAlpha = .75; g.fillStyle = edge; g.fillRect(0, 0, W, H); }); // corners darken under the words, never over them
   function lens(t) {
-    g.fillStyle = edge; g.fillRect(0, 0, W, H);
     for (let i = 0; i < 22; i++) {
       const life = (noise(i, 1) + t * (.02 + .03 * noise(i, 2))) % 1, r = U * (.12 + .5 * noise(i, 3) ** 3), x = (noise(i, 4) + .04 * Math.sin(t * .4 + i)) * W;
       g.fillStyle = `rgba(255,190,150,${.34 * Math.sin(life * Math.PI)})`; g.beginPath(); g.arc(x, H * (1.05 - life * 1.1), r, 0, PI2); g.fill();

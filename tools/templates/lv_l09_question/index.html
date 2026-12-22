@@ -7,7 +7,11 @@ const { say, view } = LV, END = LV.D, HOLD = 0, T = (x) => x;
 view('L22', 0, .4, 'cut', [50, 50, 1.2, 50, 50, 1.2]);
 view('L09', T(0.000), END, 'pull', [50, 50, 1.04, 50, 50, 1.22], 'd');
 say('let me [ask] you', T(0.100), T(1.500), 50, 40, 6, 'c');
-say('a [computer]...|or a living thing?', T(1.700), T(8.300), 50, 36, 7, 'c');
+say('if cells can|learn a [game]...', T(1.700), T(4.200), 50, 38, 6.6, 'c');
+view('L13', T(4.300), T(5.900), 'cut', [50, 50, 1.1, 50, 50, 1.18], 'd');
+say('is it a [computer]?', T(4.400), T(5.900), 50, 46, 7, 'c');
+view('L11', T(6.000), END, 'pull', [50, 50, 1.06, 50, 50, 1.2], 'd');
+say('or a [living] thing?', T(6.100), T(8.300), 50, 46, 7, 'c');
 say('the scientists|[ask] it too', T(8.500), END, 50, 40, 6.4, 'c');
 LV.launch();
 </script></body></html>

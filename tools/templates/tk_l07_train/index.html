@@ -5,7 +5,9 @@
 <script>
 const { knobs, shot, write } = TL, END = TL.D, HOLD = 0, T = (x) => x;
 shot('L09', T(0.000), T(5.700), 'scan', [55, 50, 1.04, 45, 50, 1.2]);
-write('hide the next token,|take a [guess]', T(0.300), T(5.600), 8, 30, 6.6);
+write('hide the|next [token]', T(0.300), T(3.900), 8, 30, 7);
+shot('L09', T(4.000), T(5.700), 'cut', [40, 50, 1.34, 46, 50, 1.4]);
+write('then take|a [guess]', T(4.100), T(5.600), 8, 30, 7);
 knobs(T(5.900), T(11.100), { nudge: T(7.300) });
 write('wrong guess?|[nudge] every knob', T(6.100), T(11.000), 8, 34, 7.2);
 shot('L10', T(11.200), END, 'tiles', [50, 50, 1.2, 50, 50, 1.04]);

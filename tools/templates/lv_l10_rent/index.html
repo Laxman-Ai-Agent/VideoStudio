@@ -4,9 +4,11 @@
 <body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="lv.js"></script><script src="lv2.js"></script><script src="lv3.js"></script>
 <script>
 const { chapter, murk, num, rent, say, view } = LV, END = LV.D, HOLD = 3.0, T = (x) => x;
-view('L09', 0, .4, 'cut', [50, 50, 1.22, 50, 50, 1.22], 'd');
-view('L23', 0, T(9.090), 'pull', [50, 50, 1.02, 50, 50, 1.16], 'd');
-chapter('05', 'For [rent]', .3, T(8.990));
+view('L11', 0, .4, 'cut', [50, 50, 1.2, 50, 50, 1.2], 'd');
+view('L23', 0, T(6.190), 'pull', [50, 50, 1.02, 50, 50, 1.16], 'd');
+chapter('05', 'For [rent]', .3, T(6.090));
+view('L26', T(6.290), T(9.090), 'pull', [50, 50, 1.16, 50, 50, 1.04]);
+say('out of the lab,|onto the [market]', T(6.390), T(8.990), 8, 30, 6.4);
 view('L23', T(9.290), T(11.190), 'cut', [40, 50, 1.14, 55, 50, 1.2]);
 say('FinalSpark,|[Switzerland]', T(9.390), T(11.090), 8, 30, 6.6);
 murk('L26', T(11.290), T(20.090), .68);
@@ -15,7 +17,7 @@ view('L25', T(20.190), T(27.790), 'slide', [50, 50, 1.04, 50, 50, 1.16]);
 say('Cortical Labs [CL1]', T(20.390), T(23.790), 8, 30, 6.6);
 say('a biological computer|you can [buy]', T(23.990), T(27.690), 8, 30, 6.2);
 view('L25', T(27.990), T(31.090), 'cut', [55, 50, 1.16, 50, 50, 1.24], 'd');
-num(35000, T(27.990), T(30.990), 50, 46, 13, 'for one CL1', { pre: '$' });
+num(35000, T(27.990), T(30.990), 50, 46, 22, 'for one CL1', { pre: '$' });
 view('L26', T(31.190), END, 'pull', [50, 50, 1.04, 50, 50, 1.2]);
 say('cells alive up to|[six months]', T(31.290), END, 8, 30, 6.4);
 LV.launch();

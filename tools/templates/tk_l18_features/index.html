@@ -6,7 +6,9 @@
 const { dial, pill, shot, veil, write } = TL, END = TL.D, HOLD = 0, T = (x) => x;
 shot('L23', 0, .4, 'cut', [50, 50, 1.04, 50, 50, 1.04]);
 shot('L27', T(0.000), T(6.100), 'scan', [50, 50, 1.04, 50, 50, 1.2]);
-write('millions of|[features]', T(0.300), T(6.000), 8, 30, 7);
+write('[2024]: another|look inside', T(0.300), T(3.300), 8, 30, 6.6);
+shot('L11', T(3.400), T(6.200), 'focus', [50, 50, 1.2, 50, 50, 1.06]);
+write('millions of|[features]', T(3.600), T(6.000), 8, 30, 7);
 pill('Source: Anthropic, 2024', T(1.000), T(6.000));
 shot('L08', T(6.300), T(10.100), 'focus', [50, 50, 1.2, 50, 50, 1.04]);
 write('one pattern,|one [idea]', T(6.500), T(10.000), 8, 30, 7);

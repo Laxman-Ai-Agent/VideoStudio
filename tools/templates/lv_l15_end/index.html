@@ -6,7 +6,10 @@
 const { divide, murk, say, view } = LV, END = LV.D, HOLD = 0, T = (x) => x;
 view('L15', 0, .4, 'cut', [50, 50, 1.2, 50, 50, 1.2]);
 view('L11', T(0.000), END, 'pull', [50, 50, 1.04, 50, 50, 1.2]);
-say('a smart [step],|or a line to [stop] at?', T(0.100), T(6.800), 8, 28, 6);
+say('a computer made|of [brain cells]', T(0.100), T(3.100), 8, 30, 6.4);
+say('a smart step|[forward]?', T(3.200), T(4.700), 8, 30, 6.8);
+view('L27', T(4.800), END, 'cut', [50, 50, 1.1, 50, 50, 1.2]);
+say('or a [line]|not to cross?', T(4.900), T(6.800), 8, 30, 6.8);
 murk('L11', T(6.900), END, .6);
 divide(T(7.000), END, { press: T(8.500) });
 LV.launch();

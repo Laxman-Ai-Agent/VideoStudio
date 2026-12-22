@@ -8,12 +8,13 @@ shot('L07', T(0.000), T(3.500), 'cut', [50, 50, 1.2, 50, 50, 1.04]);
 write('it does not read|[words]', T(0.300), T(3.400), 8, 30, 7);
 veil('L07', T(3.600), T(10.400));
 chips('Why· is· the· sky· blue·?', T(3.700), T(10.300), { y: 54, size: 7.4 });
-write('it reads [tokens]', T(3.800), T(10.300), 50, 22, 5, 'c');
+write('it reads [tokens]', T(3.800), T(6.300), 50, 22, 5, 'c');
+write('small [chunks] of text', T(6.500), T(10.300), 50, 22, 5, 'c');
 shot('L05', T(10.500), T(14.700), 'focus', [50, 50, 1.04, 50, 50, 1.18], 'd');
 write('1 token ≈ [¾] of a word', T(10.700), T(14.600), 50, 46, 6.6, 'c');
 pill('Source: OpenAI', T(11.200), T(14.600));
 veil('L08', T(14.800), END);
-chips('Why· is· the· sky· blue·?', T(14.900), END, { y: 54, size: 7.4, ids: [10445, 374, 279, 13180, 6437, 30], at: T(17.200) });
+chips('Why· is· the· sky· blue·?', T(14.900), END, { y: 54, size: 6.4, ids: [10445, 374, 279, 13180, 6437, 30], at: T(17.200) });
 write('a row of [numbers]', T(17.400), END, 50, 24, 5, 'c');
 TL.launch();
 </script></body></html>

@@ -5,12 +5,17 @@
 <script>
 const { shot, write } = TL, END = TL.D, HOLD = 0, T = (x) => x;
 shot('L06', T(0.000), T(5.800), 'scan', [50, 50, 1.04, 50, 50, 1.22]);
-write('a simple rule,|massive [scale]', T(0.200), T(5.700), 8, 30, 6.8);
+write('a simple [rule]', T(0.200), T(1.400), 8, 30, 7.2);
+write('at massive [scale]', T(1.600), T(3.600), 8, 30, 7.2);
+shot('L11', T(3.700), T(5.900), 'cut', [50, 50, 1.1, 50, 50, 1.2]);
+write('nobody [designed]|the result', T(3.800), T(5.800), 8, 30, 6.8);
 shot('L18', T(6.000), T(13.600), 'focus', [50, 50, 1.2, 50, 50, 1.04]);
 write('not just [number tricks]', T(6.200), T(10.600), 8, 30, 6.4);
 write('not thinking [like ours]', T(10.800), T(13.500), 8, 30, 6.4);
 write('something [new]', T(13.800), T(14.800), 50, 46, 9, 'c');
 shot('L26', T(14.900), END, 'tiles', [50, 50, 1.04, 50, 50, 1.18]);
-write('it cannot describe|its own [maths]', T(15.100), END, 8, 30, 6.4);
+write('it cannot describe|its own [maths]', T(15.100), T(18.100), 8, 30, 6.6);
+shot('L18', T(18.200), END, 'focus', [55, 50, 1.2, 45, 50, 1.06]);
+write('and we do not fully|[understand] it', T(18.400), END, 8, 30, 6.6);
 TL.launch();
 </script></body></html>

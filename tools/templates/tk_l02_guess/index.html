@@ -4,7 +4,7 @@
 <body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="texas.js"></script><script src="tl.js"></script><script src="tl2.js"></script><script src="tl3.js"></script>
 <script>
 const { odds, pill, shot, veil, write } = TL, END = TL.D, HOLD = 0, T = (x) => x;
-veil('L02', T(0.000), T(6.100));
+veil('L02', T(0.000), T(6.100), .74);
 odds('the sky is blue because of', [['light', .62], ['air', .21], ['water', .09]], T(0.000), T(6.000), { pick: T(4.300) });
 write('one job: [guess] the next piece', T(1.800), T(6.000), 10, 15, 4.6);
 shot('L03', T(6.200), END, 'tiles', [50, 50, 1.2, 50, 50, 1.04]);

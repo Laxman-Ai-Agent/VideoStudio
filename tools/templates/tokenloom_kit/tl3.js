@@ -20,7 +20,7 @@
       reveal(0, half, span(t, a, 1.3)); if (o.fill != null) reveal(half, lines.length, span(t, o.fill, 1.5));
       const rx = x0 + len[last], ry = rowY(last), pop = o.target != null ? spring(span(t, o.target, .7)) : 0;
       if (pop > 0) {
-        light(rx + rw / 2, ry, px * 2.6, EMBER, .5 * pop);
+        light(rx + rw / 2, ry, px * 2.6, EMBER, .26 * pop);
         if (o.fill == null || t < o.fill + 1.4) { g.setLineDash([U * 1.2, U]); g.beginPath(); g.moveTo(x0, ry + px * .5); g.lineTo(rx - U, ry + px * .5); g.strokeStyle = `rgba(${BONE},.3)`; g.lineWidth = U * .2; g.stroke(); g.setLineDash([]); }
         g.save(); g.translate(rx + rw / 2, ry); g.scale(pop, pop); words(end, 0, 0, px, INK.ember, SERIF, 400, "center", "italic"); g.restore();
         inked(glide(span(t, o.target + .35, .4)), () => {
