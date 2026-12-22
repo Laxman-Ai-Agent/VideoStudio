@@ -19,7 +19,12 @@ CHAIN = ("highpass=f=55,afftdn=nr=10:nf=-30:tn=1,bass=g=7:f=120:w=0.8,equalizer=
 # "pro_bass" (ElevenLabs voices, user 2026-11-2x): no denoise, bass +7 dB at 200 Hz, clarity at 3.5 kHz
 PRESETS = {"studio": CHAIN,
            "pro_bass": CHAIN.replace("afftdn=nr=10:nf=-30:tn=1,", "").replace("bass=g=7:f=120:w=0.8", "bass=g=7:f=200:w=0.6")
-                       .replace("f=4000", "f=3500")}
+                       .replace("f=4000", "f=3500"),
+           # "english" (deep-think English channel, 2026-12-22): lighter bass so words stay crisp, small mud cut,
+           # presence at 3 kHz, stronger de-esser for English sibilants; no denoise (ElevenLabs)
+           "english": "highpass=f=70,bass=g=4:f=150:w=0.7,equalizer=f=300:t=q:w=1:g=-1.5,"
+                      "equalizer=f=3000:t=q:w=1:g=2.5,deesser=i=0.5:m=0.5:f=0.5,"
+                      "acompressor=threshold=-20dB:ratio=3:attack=10:release=150:makeup=2,alimiter=limit=0.6:level=false"}
 LOUD = "loudnorm=I=-14:TP=-1.5:LRA=11"
 
 
