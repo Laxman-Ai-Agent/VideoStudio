@@ -1,10 +1,18 @@
 # Status
 
-Updated 2026-12-21. Pipeline: transcript (Kaggle Whisper + align_mms) -> fact check -> scenes -> assets brief -> Kaggle stills + image QC
+Updated 2026-12-22. Pipeline: transcript (Kaggle Whisper + align_mms) -> fact check -> scenes -> assets brief -> Kaggle stills + image QC
 -> precheck / pacing / hook / layout QA -> render (HyperFrames, depth parallax) -> mix (own music, SFX, -14 LUFS) -> QA -> finals,
 metadata, sheet. Health Decode finals up to 31, Dark World up to 26. Per-project history: `docs/STATUS_ARCHIVE_2026-11.md`
 (read only the project you need, `grep -n`), `docs/CHANGELOG.md`, git log. Commands: `docs/COMMANDS.md`.
 
+
+## Deep Think 001 + 002 (2026-12-22) - new English channel, finals rendering
+- 001 How AI thinks: 16x9 348.9 s + 9x16 73.3 s. Kit `tokenloom_kit` (tk_), 23 + 5 sequences. 002 Biocomputing: 16x9 351.6 s + 9x16 82.0 s. Kit `wetslide_kit` (lv_), 15 + 5 sequences.
+- Voice preset `english` (1.0x, -18 LUFS); the final mix for this channel is -16 LUFS (`assemble.CHANNEL_LUFS`), the user wants it soft.
+- One Kaggle batch of 72 stills + 6 redone. 002 uses 2 real photos (Melbourne PD, ZEISS fibroblast CC BY 2.0), credited in the description.
+- The script sheet has a `Deep-Think` tab without upload-text columns: texts are only in `<project>/upload_texts/`.
+- Learned: join-job names carry the project tag (`dt01_L01.png`), rename to `L01.png` before QC. Hand-written `pauses.json` needs `"windows": []`.
+  Vignettes go UNDER the type; a diagram on an empty ground looks flat, put the same photo blurred behind it.
 
 ## Web evidence scenes (2026-12-21) - PLAN SAVED
 - `docs/WEB_EVIDENCE.md`: use in every video that cites news / a report / a study. Prototype `tools/web_evidence/`.

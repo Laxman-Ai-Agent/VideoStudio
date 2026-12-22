@@ -1,5 +1,6 @@
 # Changelog
 
+- 2026-12-22: Deep Think channel started: 001 How AI thinks and 002 Biocomputing (`tokenloom_kit` + 28 `tk_`, `wetslide_kit` + 20 `lv_` sequences), voice preset `english`, channel loudness target -16 LUFS in `assemble.py` / `qa.py` (test).
 - 2026-12-21: Web evidence v2 approved as the quality bar (`tools/web_evidence/scene_v2.html`, `captures/news_highlight_test_v2.mp4`): 3D card, spotlight, Telugu pop-out, SFX; `docs/WEB_EVIDENCE.md` updated.
 - 2026-12-21: Web evidence scenes for all channels: `docs/WEB_EVIDENCE.md` (news page screenshot, exact word boxes, marker highlight, 3D card, spotlight, Telugu pop-out, monetization rules); prototype in `tools/web_evidence/`, test clip `captures/news_highlight_test.mp4`.
 - 2026-12-21: Dark World 025 super ice (BioPykrete) and 026 brain cell biocomputer: four finals, two new kits (`frostvein_kit` + 32 `ic_`, `spikedish_kit` + 32 `bc_` sequences), pinned themes, own music, thumbnails, publishing packages, sheet rows.
