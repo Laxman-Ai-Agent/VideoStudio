@@ -1,0 +1,21 @@
+<!doctype html>
+<!-- Dark World DT002, lv_l08_brainoware: chapter: Brainoware, Indiana University 2023: 240 vowel clips from 8 speakers, 78% after two days; still low, it heard nothing -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="lv.js"></script><script src="lv2.js"></script>
+<script>
+const { chapter, pill, say, view, voices } = LV, END = LV.D, HOLD = 3.0, T = (x) => x;
+view('L18', 0, .4, 'cut', [50, 50, 1.18, 50, 50, 1.18]);
+view('L20', 0, T(6.300), 'pull', [50, 50, 1.02, 50, 50, 1.16], 'd');
+chapter('04', '[Brainoware]', .3, T(6.200));
+view('L20', T(6.500), T(12.900), 'pull', [40, 50, 1.14, 60, 50, 1.24]);
+say('Indiana University,|December [2023]', T(6.600), T(12.800), 8, 30, 6.2);
+pill('Source: Nature Electronics, 2023', T(7.300), T(12.800));
+voices(T(13.100), T(26.700), { clips: T(14.100), score: T(20.300) });
+view('L21', T(26.900), T(31.900), 'pull', [50, 50, 1.04, 50, 50, 1.18]);
+say('accuracy still [low]', T(27.000), T(29.700), 8, 30, 6.8);
+say('normal AI does [better]', T(29.900), T(31.800), 8, 30, 6.4);
+view('L22', T(32.100), END, 'bloom', [50, 50, 1.04, 50, 50, 1.2]);
+say('it did not [hear]|anything', T(32.200), T(34.300), 8, 30, 6.6);
+say('just [electrical]|patterns', T(34.500), END, 8, 30, 6.6);
+LV.launch();
+</script></body></html>

@@ -1,0 +1,23 @@
+<!doctype html>
+<!-- Dark World DT002, lv_l05_power: chapter: why bother? power: 86 billion neurons on 20 watts, a dim bulb; Frontier draws 21 megawatts, a million times more -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="lv.js"></script><script src="lv2.js"></script>
+<script>
+const { chapter, num, pill, say, view, watts } = LV, END = LV.D, HOLD = 3.0, T = (x) => x;
+view('L11', 0, .4, 'cut', [50, 50, 1.18, 50, 50, 1.18]);
+view('L12', 0, T(4.520), 'pull', [50, 50, 1.02, 50, 50, 1.14], 'd');
+chapter('02', 'Why [bother]?', .3, T(4.420));
+say('[power]', T(4.720), T(6.320), 50, 46, 11, 'c');
+num(86, T(6.520), T(9.220), 50, 46, 14, 'billion neurons in your brain');
+view('L12', T(9.320), T(13.620), 'cut', [50, 40, 1.1, 50, 50, 1.2]);
+say('about [20 watts]:|a dim light bulb', T(9.520), T(13.520), 8, 30, 6.4);
+view('L13', T(13.820), T(17.720), 'slide', [50, 50, 1.04, 50, 50, 1.16]);
+say('[Frontier]', T(14.020), T(17.620), 8, 30, 7.4);
+watts(T(17.820), T(24.220), { brain: T(17.820), frontier: T(18.120), times: T(22.020) });
+pill('Source: TOP500', T(18.620), T(21.820));
+view('L14', T(24.420), T(27.620), 'pull', [50, 50, 1.2, 50, 50, 1.04]);
+say('AI energy bills|keep [climbing]', T(24.520), T(27.520), 8, 30, 6.4);
+view('L11', T(27.820), END, 'bloom', [50, 50, 1.04, 50, 50, 1.2]);
+say('they learn on|[very little] energy', T(27.920), END, 8, 30, 6.4);
+LV.launch();
+</script></body></html>

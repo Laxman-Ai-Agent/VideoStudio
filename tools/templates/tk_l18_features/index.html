@@ -1,0 +1,18 @@
+<!doctype html>
+<!-- Dark World DT001, tk_l18_features: 2024: millions of features, patterns tied to one idea; the Golden Gate Bridge feature turned up, the model became the bridge -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="tl.js"></script><script src="tl2.js"></script>
+<script>
+const { dial, pill, shot, write } = TL, END = TL.D, HOLD = 0, T = (x) => x;
+shot('L23', 0, .4, 'cut', [50, 50, 1.04, 50, 50, 1.04]);
+shot('L27', T(0.000), T(6.100), 'scan', [50, 50, 1.04, 50, 50, 1.2]);
+write('millions of|[features]', T(0.300), T(6.000), 8, 30, 7);
+pill('Source: Anthropic, 2024', T(1.000), T(6.000));
+shot('L08', T(6.300), T(10.100), 'focus', [50, 50, 1.2, 50, 50, 1.04]);
+write('one pattern,|one [idea]', T(6.500), T(10.000), 8, 30, 7);
+shot('L24', T(10.300), T(12.600), 'tiles', [50, 50, 1.04, 50, 50, 1.16]);
+write('the Golden Gate [Bridge]', T(10.400), T(12.500), 8, 30, 6.4);
+dial('L24', T(12.700), END, { up: T(13.800) });
+write('"I am the [bridge]"', T(18.200), END, 50, 12, 4.6, 'c');
+TL.launch();
+</script></body></html>

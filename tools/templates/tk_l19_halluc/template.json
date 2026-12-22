@@ -1,0 +1,13 @@
+{
+ "name": "tk_l19_halluc",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World DT001; reuse only when the user asks",
+  "kit": "tokenloom_kit"
+ },
+ "description": "the biggest weakness: likely text can sound right and be wrong, a hallucination; sounding sure is not being correct"
+}

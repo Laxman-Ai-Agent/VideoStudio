@@ -1,0 +1,13 @@
+{
+ "name": "lv_s04_power",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World DT002; reuse only when the user asks",
+  "kit": "wetslide_kit"
+ },
+ "description": "why? power: a brain runs on about 20 watts, supercomputers on millions; the CL1 is $35,000, cells live up to six months"
+}

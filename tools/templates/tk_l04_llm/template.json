@@ -1,0 +1,13 @@
+{
+ "name": "tk_l04_llm",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World DT001; reuse only when the user asks",
+  "kit": "tokenloom_kit"
+ },
+ "description": "chapter: a large language model, a program trained on a pile of text; large means size, GPT-3 had 175 billion parameters"
+}

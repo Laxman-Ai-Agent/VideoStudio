@@ -1,0 +1,13 @@
+{
+ "name": "tk_s03_school",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World DT001; reuse only when the user asks",
+  "kit": "tokenloom_kit"
+ },
+ "description": "asked how, it described the school method, carry the one, which was not what happened inside"
+}

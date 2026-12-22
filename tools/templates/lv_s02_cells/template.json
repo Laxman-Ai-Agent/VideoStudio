@@ -1,0 +1,13 @@
+{
+ "name": "lv_s02_cells",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World DT002; reuse only when the user asks",
+  "kit": "wetslide_kit"
+ },
+ "description": "skin cells become stem cells, then neurons, on a chip of electrodes that send pulses and read signals"
+}

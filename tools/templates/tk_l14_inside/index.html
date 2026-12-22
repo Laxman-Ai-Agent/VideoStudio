@@ -1,0 +1,17 @@
+<!doctype html>
+<!-- Dark World DT001, tk_l14_inside: chapter: nobody could see inside; in 2025 Anthropic traced what Claude does step by step and found three surprises -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="tl.js"></script><script src="tl2.js"></script>
+<script>
+const { chapter, pill, shot, write } = TL, END = TL.D, HOLD = 4.0, T = (x) => x;
+shot('L17', 0, .4, 'cut', [50, 60, 1.18, 50, 60, 1.18]);
+shot('L18', 0, T(7.650), 'focus', [50, 50, 1.02, 50, 50, 1.18], 'd');
+chapter('03', 'Looking [inside]', .3, T(7.550));
+shot('L27', T(7.850), T(11.850), 'tiles', [50, 50, 1.2, 50, 50, 1.04]);
+write('all there, but|[unreadable]', T(8.050), T(11.750), 8, 30, 6.8);
+shot('L18', T(12.050), T(19.650), 'scan', [40, 50, 1.06, 60, 50, 1.2]);
+write('[2025]: tracing|a model step by step', T(12.350), T(19.550), 8, 30, 6.2);
+pill('Source: Anthropic, 2025', T(13.550), T(19.550));
+write('[three] surprises', T(19.850), END, 50, 46, 9, 'c');
+TL.launch();
+</script></body></html>

@@ -1,0 +1,13 @@
+{
+ "name": "tk_l18_features",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World DT001; reuse only when the user asks",
+  "kit": "tokenloom_kit"
+ },
+ "description": "2024: millions of features, patterns tied to one idea; the Golden Gate Bridge feature turned up, the model became the bridge"
+}

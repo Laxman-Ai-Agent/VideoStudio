@@ -1,0 +1,13 @@
+{
+ "name": "lv_l08_brainoware",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World DT002; reuse only when the user asks",
+  "kit": "wetslide_kit"
+ },
+ "description": "chapter: Brainoware, Indiana University 2023: 240 vowel clips from 8 speakers, 78% after two days; still low, it heard nothing"
+}

@@ -1,0 +1,13 @@
+{
+ "name": "tk_l13_autocomplete",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World DT001; reuse only when the user asks",
+  "kit": "tokenloom_kit"
+ },
+ "description": "is it just phone autocomplete? same goal, but the scale changes what grows inside; guessing physics teaches physics"
+}

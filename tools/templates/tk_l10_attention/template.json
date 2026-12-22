@@ -1,0 +1,13 @@
+{
+ "name": "tk_l10_attention",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World DT001; reuse only when the user asks",
+  "kit": "tokenloom_kit"
+ },
+ "description": "its main trick is attention: every word looks at every other word to see which matter right now"
+}

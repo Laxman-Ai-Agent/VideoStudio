@@ -1,0 +1,13 @@
+<!doctype html>
+<!-- Dark World DT002, lv_l09_question: a question for the viewer: if cells learn a game, is it a computer or something closer to a living thing? -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="lv.js"></script><script src="lv2.js"></script>
+<script>
+const { say, view } = LV, END = LV.D, HOLD = 0, T = (x) => x;
+view('L22', 0, .4, 'cut', [50, 50, 1.2, 50, 50, 1.2]);
+view('L09', T(0.000), END, 'pull', [50, 50, 1.04, 50, 50, 1.22], 'd');
+say('let me [ask] you', T(0.100), T(1.500), 50, 40, 6, 'c');
+say('a [computer]...|or a living thing?', T(1.700), T(8.300), 50, 36, 7, 'c');
+say('the scientists|[ask] it too', T(8.500), END, 50, 40, 6.4, 'c');
+LV.launch();
+</script></body></html>

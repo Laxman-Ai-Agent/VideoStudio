@@ -1,0 +1,13 @@
+{
+ "name": "tk_l14_inside",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World DT001; reuse only when the user asks",
+  "kit": "tokenloom_kit"
+ },
+ "description": "chapter: nobody could see inside; in 2025 Anthropic traced what Claude does step by step and found three surprises"
+}

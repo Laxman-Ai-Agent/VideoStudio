@@ -1,0 +1,15 @@
+<!doctype html>
+<!-- Dark World DT001, tk_l19_halluc: the biggest weakness: likely text can sound right and be wrong, a hallucination; sounding sure is not being correct -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="tl.js"></script><script src="tl2.js"></script>
+<script>
+const { shot, versus, write } = TL, END = TL.D, HOLD = 0, T = (x) => x;
+shot('L24', 0, .4, 'cut', [50, 50, 1.16, 50, 50, 1.16]);
+shot('L25', T(0.000), T(9.800), 'scan', [50, 60, 1.04, 50, 50, 1.22]);
+write('its biggest [weakness]', T(0.200), T(2.800), 8, 30, 6.8);
+write('sounds right,|is [wrong]', T(3.100), T(9.700), 8, 30, 7);
+shot('L26', T(9.900), T(14.100), 'focus', [50, 50, 1.04, 50, 50, 1.18]);
+write('a [hallucination]', T(10.100), T(14.000), 8, 30, 7);
+versus('sounds sure', 'is correct', T(14.200), END, { l: T(14.400), r: T(16.400) });
+TL.launch();
+</script></body></html>

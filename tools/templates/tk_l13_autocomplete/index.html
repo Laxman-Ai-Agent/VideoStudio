@@ -1,0 +1,14 @@
+<!doctype html>
+<!-- Dark World DT001, tk_l13_autocomplete: is it just phone autocomplete? same goal, but the scale changes what grows inside; guessing physics teaches physics -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="tl.js"></script><script src="tl2.js"></script>
+<script>
+const { odds, shot, write } = TL, END = TL.D, HOLD = 0, T = (x) => x;
+odds('see you', [['soon', .55], ['later', .3], ['tomorrow', .1]], T(0.000), T(7.500), { pick: T(4.400) });
+write('just [autocomplete]?', T(1.500), T(7.400), 50, 13, 4.6, 'c');
+shot('L06', T(7.700), T(12.300), 'scan', [50, 50, 1.2, 50, 50, 1.04]);
+write('same goal,|different [scale]', T(7.900), T(12.200), 8, 30, 6.8);
+shot('L17', T(12.400), END, 'focus', [50, 50, 1.04, 50, 60, 1.18]);
+write('to guess physics,|pick up some [physics]', T(12.700), END, 8, 30, 6.2);
+TL.launch();
+</script></body></html>

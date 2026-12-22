@@ -1,0 +1,13 @@
+{
+ "name": "tk_l03_questions",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World DT001; reuse only when the user asks",
+  "kit": "tokenloom_kit"
+ },
+ "description": "if it only guesses, how does it code, do maths, explain jokes; real thinking or number tricks"
+}

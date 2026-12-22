@@ -1,0 +1,13 @@
+<!doctype html>
+<!-- Dark World DT001, tk_l11_trophy: the trophy did not fit in the suitcase because it was too big: attention links it back to the trophy -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="tl.js"></script><script src="tl2.js"></script>
+<script>
+const { arcs, shot, write } = TL, END = TL.D, HOLD = 0, T = (x) => x;
+shot('L14', 0, .4, 'cut', [50, 50, 1.04, 50, 50, 1.04]);
+shot('L15', T(0.000), T(4.700), 'focus', [45, 50, 1.04, 55, 50, 1.18]);
+write('it was too [big]', T(2.700), T(4.600), 8, 30, 7);
+arcs(['The', 'trophy', 'did', 'not', 'fit', 'in', 'the', 'suitcase', 'because', 'it', 'was', 'too', 'big'], T(4.800), END, { all: T(5.100), focus: T(7.300), from: 9, to: 1 });
+write('[it] = the trophy', T(9.400), END, 50, 22, 5, 'c');
+TL.launch();
+</script></body></html>

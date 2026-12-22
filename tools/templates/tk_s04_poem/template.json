@@ -1,0 +1,13 @@
+{
+ "name": "tk_s04_poem",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World DT001; reuse only when the user asks",
+  "kit": "tokenloom_kit"
+ },
+ "description": "the same study: the rhyme word was picked first, then the line was built to reach it: planning ahead"
+}

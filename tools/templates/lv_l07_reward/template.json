@@ -1,0 +1,13 @@
+{
+ "name": "lv_l07_reward",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World DT002; reuse only when the user asks",
+  "kit": "wetslide_kit"
+ },
+ "description": "how do you reward cells? missing gave messy random pulses, hitting a calm predictable signal; neurons prefer what they can predict"
+}

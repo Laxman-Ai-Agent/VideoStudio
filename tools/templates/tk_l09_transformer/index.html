@@ -1,0 +1,16 @@
+<!doctype html>
+<!-- Dark World DT001, tk_l09_transformer: chapter: 2017, Google's paper Attention Is All You Need introduced the transformer, the engine in every chatbot -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="tl.js"></script><script src="tl2.js"></script>
+<script>
+const { chapter, pill, shot, write } = TL, END = TL.D, HOLD = 3.0, T = (x) => x;
+shot('L11', 0, .4, 'cut', [50, 50, 1.24, 50, 50, 1.24]);
+shot('L12', 0, T(6.760), 'focus', [50, 60, 1.02, 50, 40, 1.16], 'd');
+chapter('02', 'The [transformer]', .3, T(6.660));
+shot('L12', T(6.860), T(10.860), 'cut', [50, 40, 1.16, 50, 30, 1.24]);
+write('Attention Is|All You [Need]', T(7.060), T(10.760), 8, 30, 7);
+pill('Source: Google, 2017', T(7.460), T(10.760));
+shot('L13', T(11.060), END, 'tiles', [50, 50, 1.04, 50, 50, 1.22]);
+write('the [engine] inside|almost every chatbot', T(11.360), END, 8, 30, 6.4);
+TL.launch();
+</script></body></html>

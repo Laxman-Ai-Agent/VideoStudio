@@ -1,0 +1,15 @@
+<!doctype html>
+<!-- Dark World DT001, tk_l20_think: chapter: does it think? some say a pattern machine with no goals; others point to planning and two hops -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="tl.js"></script><script src="tl2.js"></script>
+<script>
+const { chapter, shot, write } = TL, END = TL.D, HOLD = 3.0, T = (x) => x;
+shot('L26', 0, .4, 'cut', [50, 50, 1.18, 50, 50, 1.18]);
+shot('L28', 0, T(6.115), 'focus', [50, 50, 1.02, 50, 50, 1.16], 'd');
+chapter('04', 'Does it [think]?', .3, T(6.015));
+shot('L03', T(6.315), T(13.115), 'tiles', [40, 50, 1.2, 60, 50, 1.04]);
+write('some say: a|pattern [machine]', T(6.515), T(13.015), 8, 30, 6.8);
+shot('L19', T(13.315), END, 'focus', [50, 50, 1.04, 50, 50, 1.2]);
+write('others: that looks like|a kind of [thinking]', T(13.515), END, 8, 30, 6.2);
+TL.launch();
+</script></body></html>

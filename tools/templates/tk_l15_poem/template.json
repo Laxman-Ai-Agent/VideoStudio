@@ -1,0 +1,13 @@
+{
+ "name": "tk_l15_poem",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World DT001; reuse only when the user asks",
+  "kit": "tokenloom_kit"
+ },
+ "description": "surprise one, planning: in a rhyming poem the model picked the rhyme word before writing the line"
+}

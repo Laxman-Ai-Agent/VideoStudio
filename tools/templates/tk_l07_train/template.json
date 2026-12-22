@@ -1,0 +1,13 @@
+{
+ "name": "tk_l07_train",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World DT001; reuse only when the user asks",
+  "kit": "tokenloom_kit"
+ },
+ "description": "training: hide the next token, guess, nudge billions of knobs when wrong, repeat billions of times"
+}

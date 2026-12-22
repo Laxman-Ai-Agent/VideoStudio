@@ -1,0 +1,13 @@
+{
+ "name": "lv_s03_pong",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World DT002; reuse only when the user asks",
+  "kit": "wetslide_kit"
+ },
+ "description": "how do cells learn? 800,000 neurons played Pong: messy signals on a miss, calm on a hit; they got better"
+}

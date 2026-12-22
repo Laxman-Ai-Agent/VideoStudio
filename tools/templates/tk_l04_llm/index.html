@@ -1,0 +1,16 @@
+<!doctype html>
+<!-- Dark World DT001, tk_l04_llm: chapter: a large language model, a program trained on a pile of text; large means size, GPT-3 had 175 billion parameters -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="tl.js"></script><script src="tl2.js"></script>
+<script>
+const { chapter, shot, tally, write } = TL, END = TL.D, HOLD = 3.0, T = (x) => x;
+shot('L18', 0, .4, 'cut', [50, 50, 1.22, 50, 50, 1.22]);
+shot('L04', 0, T(6.370), 'focus', [50, 50, 1.02, 50, 50, 1.16], 'd');
+chapter('01', 'What a [large] language|model is', .3, T(6.270));
+shot('L10', T(6.570), T(11.670), 'scan', [40, 50, 1.2, 60, 50, 1.04]);
+write('trained on a massive|pile of [text]', T(6.870), T(11.570), 8, 30, 6.6);
+write('large = [size]', T(11.870), T(14.370), 8, 30, 7.4);
+shot('L06', T(11.870), END, 'tiles', [50, 50, 1.04, 50, 50, 1.2], 'd');
+tally(175, T(14.570), END, 50, 46, 15, 'billion parameters in GPT-3', { len: 1.6 });
+TL.launch();
+</script></body></html>

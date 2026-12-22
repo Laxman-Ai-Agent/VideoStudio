@@ -1,0 +1,13 @@
+{
+ "name": "tk_s02_paths",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World DT001; reuse only when the user asks",
+  "kit": "tokenloom_kit"
+ },
+ "description": "2025 study: two paths at once, a rough total and the exact last digit, together the right answer"
+}

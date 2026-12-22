@@ -1,0 +1,14 @@
+<!doctype html>
+<!-- Dark World DT002, lv_s05_end: a few skin cells, a chip and pulses make a machine that learns; would you trust a partly alive computer? -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="lv.js"></script><script src="lv2.js"></script>
+<script>
+const { lineage, say, view } = LV, END = LV.D, HOLD = 0, T = (x) => x;
+lineage(T(0.000), T(6.000), { stem: -9, neuron: -9, names: false });
+say('skin cells, a chip,|[pulses]', T(0.100), T(3.800), 50, 7, 5, 'c');
+say('a machine that [learns]', T(4.000), T(5.900), 50, 9, 5, 'c');
+view('S08', T(6.200), END, 'pull', [50, 50, 1.04, 50, 50, 1.2]);
+say('partly [alive]?', T(6.300), T(9.600), 8, 26, 8.4);
+say('tell me in the|[comments]', T(9.800), END, 8, 26, 7.6);
+LV.launch();
+</script></body></html>

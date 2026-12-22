@@ -1,0 +1,12 @@
+<!doctype html>
+<!-- Dark World DT002, lv_l11_hurdles: chapter: what holds it back: lifespan, no two organoids alike, and scale -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="lv.js"></script><script src="lv2.js"></script>
+<script>
+const { chapter, hurdles, view } = LV, END = LV.D, HOLD = 2.5, T = (x) => x;
+view('L26', 0, .4, 'cut', [50, 50, 1.2, 50, 50, 1.2]);
+view('L27', 0, T(23.365), 'pull', [50, 50, 1.02, 50, 50, 1.2], 'd');
+chapter('06', 'What [holds] it back', .3, T(5.465));
+hurdles([['Lifespan', 'cells age and die out'], ['No two alike', 'results are hard to repeat'], ['Scale', 'a few hundred thousand, not billions']], T(5.665), END, { at: [T(5.765), T(12.265), T(18.165)] });
+LV.launch();
+</script></body></html>

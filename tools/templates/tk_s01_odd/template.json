@@ -1,0 +1,13 @@
+{
+ "name": "tk_s01_odd",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World DT001; reuse only when the user asks",
+  "kit": "tokenloom_kit"
+ },
+ "description": "hook: Anthropic looked inside Claude and found it cannot explain how it does simple maths"
+}

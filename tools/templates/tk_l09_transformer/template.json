@@ -1,0 +1,13 @@
+{
+ "name": "tk_l09_transformer",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World DT001; reuse only when the user asks",
+  "kit": "tokenloom_kit"
+ },
+ "description": "chapter: 2017, Google's paper Attention Is All You Need introduced the transformer, the engine in every chatbot"
+}

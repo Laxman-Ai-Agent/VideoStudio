@@ -1,0 +1,12 @@
+<!doctype html>
+<!-- Dark World DT002, lv_l15_end: your take: smart step or a line not to cross? then the subscribe beat: a cell divides into Subscribe and a bell -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="lv.js"></script><script src="lv2.js"></script>
+<script>
+const { divide, say, view } = LV, END = LV.D, HOLD = 0, T = (x) => x;
+view('L15', 0, .4, 'cut', [50, 50, 1.2, 50, 50, 1.2]);
+view('L11', T(0.000), END, 'pull', [50, 50, 1.04, 50, 50, 1.2]);
+say('a smart [step],|or a line to [stop] at?', T(0.100), T(6.800), 8, 28, 6);
+divide(T(7.000), END, { press: T(8.500) });
+LV.launch();
+</script></body></html>
