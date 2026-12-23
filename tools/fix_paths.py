@@ -41,7 +41,10 @@ def fix_value(v, idx, root: Path, left: set):
 def fix(project: Path, root: Path = ROOT) -> tuple[int, set]:
     idx, left, changed = index(project), set(), 0
     for f in sorted(project.glob("*/work/*.json")) + sorted(project.glob("work/*.json")):
-        old = json.loads(f.read_text("utf-8"))
+        try:
+            old = json.loads(f.read_text("utf-8"))
+        except json.JSONDecodeError:  # final_done.json holds a bare time stamp
+            continue
         new = fix_value(old, idx, root, left)
         if new != old:
             shutil.copy2(f, f.with_suffix(".json.bak"))

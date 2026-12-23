@@ -48,7 +48,7 @@
 - [Upload files, all channels](upload-files-all-channels.md) — DW + HD + Zumba: youtube-long/short-description.txt with FB/IG, no URLs, no description.txt
 - [Script-writing folder check](script-writing-folder-check.md) — in doubt about facts/script: look in scriprt writing/script-system first, do not ask
 - [Dark World monetization status](darkworld-monetization-status.md) — YPP suspended + appeal rejected ("unsatisfying / off-putting": no shock, no interchangeable videos; reapply from 2027-02-16), ~18 public watch hours, auto-reply OFF everywhere, no comment-for-link, 6 videos deleted
-- [Zumba + Dark World sheet texts](zumba-sheet-texts.md) — write to the Script-wring sheet J:R + 4 text files in <project>/upload_texts, after the video is generated; user updates the live channels
+- [Zumba + Dark World + Deep Think sheet texts](zumba-sheet-texts.md) — write to the Script-wring sheet J:R + 4 text files in <project>/upload_texts, after the video is generated; user updates the live channels
 - [Same name everywhere](same-name-everywhere.md) — sheet topic = script folder = VideoStudio project, numbered from 001; DW renumbered 2026-12-16
 - [Logs in the video's folder](logs-in-video-folder.md) — logs only in <project>/<fmt>/work, never loose in the channel folder; keep getreal.log (licences)
 - [Natural human voice](natural-human-voice.md) — titles/descriptions/captions must read like a person wrote them; docs/NATURAL_VOICE.md, checked before the sheet

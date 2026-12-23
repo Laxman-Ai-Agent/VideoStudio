@@ -1,5 +1,6 @@
 # Changelog
 
+- 2026-12-23: Deep Think in the script sheet: tab `Deep-Think` J..R filled from metadata.json (`script_sheet.CHANNELS`, test), topic + project folder = LV Title; 001 + 002 done, their plans repointed and scene cache keys kept. `fix_paths.py` skips work files that are not JSON (test).
 - 2026-12-23: Blender hero shots on Kaggle (`kaggle/blender.py`, `kernels/blender`, tests): free CPU preview, then a GPU final; ~36 min per 5 s 1080p shot. `depth.ensure` skips video clips among a scene's images (it would have crashed; test).
 - 2026-12-23: Precheck stops a preview that would look flat (`precheck.visuals`: a picture in > 3 scenes, a 16:9 video with < 4 depth-shot sequences; `work/visual.ok` overrides; test). Final encodes (assemble, watermark, end card, HD intro) are `veryfast` CRF 16, measured. EDITING_RULES: camera moving at the cut, heading placement, shade, transitions, hook scene first.
 - 2026-12-23: `tools/thumb.py` removes the Gemini sparkle of a full-size download scaled to 2000x1125 exactly (`sparkle_169s`), also where it sits on a badge edge (Health Decode 018).

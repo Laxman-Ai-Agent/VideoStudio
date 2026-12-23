@@ -2,7 +2,7 @@
 same texts in the project as separate files, `<project>/upload_texts/`:
 youtube-long.txt, youtube-short.txt, facebook-long.txt, facebook-instagram-short.txt.
 
-Nine text cells per video, J..R (I = DATE is the user's): Zumba from output/metadata.json; The Dark World and Health Decode from
+Nine text cells per video, J..R (I = DATE is the user's): Zumba and Deep Think from output/metadata.json; The Dark World and Health Decode from
 output/youtube-long-description.txt and youtube-short-description.txt. Only EMPTY cells are filled, and a format's cells only
 once its final mp4 is there and its title + description do not read like a template of the channel's other rows
 (`template_check`: rewrite them, then sync again); the files are written from the row, so the user's own edits in the sheet reach them too.
@@ -89,6 +89,7 @@ CHANNELS = {
     # folders 11-26 took their topic names on 2026-12-16; 03-10 are not in the sheet
     "The Dark World": Channel("Dark-World", darkworld_cells, {f"{n:02d}": "" for n in range(3, 11)}),
     "Healthdecode": Channel("Health-Decode", darkworld_cells, {}),  # same two output files, same headings
+    "Deep Think": Channel("Deep-Think", zumba_cells, {}),  # English; texts in metadata.json like Zumba (user, 2026-12-23)
 }
 
 

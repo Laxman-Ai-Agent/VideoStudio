@@ -16,6 +16,8 @@ FB + Insta short); `studio.cmd sheet` fills the sheet and writes them (tools/pip
 
 Same day the user asked for the same on The Dark World: tab `Dark-World`, same J to R columns, same 4 files, after the finals.
 
+Deep Think too (user, 2026-12-23): tab `Deep-Think`, same J to R columns, English texts from metadata.json; topic + folder = LV Title.
+
 **Why:** user, 2026-12-16: Zumba is a separate YouTube / FB / Insta account; "write only in the sheet, I will update later"
 and "this should be written after the video is generated".
 **How to apply:** do not pre-fill rows whose video is not made yet (009 onward at that date). The project's sheet

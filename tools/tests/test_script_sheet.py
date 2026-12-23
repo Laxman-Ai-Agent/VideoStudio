@@ -30,6 +30,13 @@ def project(root, name, finals=("16x9", "9x16")):
 HEAD = [""] * 9 + z.HEADERS
 
 
+def test_deep_think_fills_its_own_tab_from_metadata(tmp_path):
+    project(tmp_path, "001_x").parent.rename(tmp_path / "Deep Think")
+    s = Sheet([HEAD, ["001_x"]])
+    z.sync(s, tmp_path)
+    assert [d["range"] for d in s.posts] == [f"Deep-Think!{c}2" for c in "JKLMNOPQR"]
+
+
 def test_fills_empty_cells_only_and_files_match_the_row(tmp_path):
     p = project(tmp_path, "009_x")
     s = Sheet([HEAD, ["008_y"], ["009_x"] + [""] * 8 + ["my own title"]])

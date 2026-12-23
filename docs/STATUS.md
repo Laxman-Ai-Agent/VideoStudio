@@ -13,6 +13,8 @@ metadata, sheet. Health Decode finals up to 31, Dark World up to 26. Per-project
 - New precheck stop + rules in `docs/EDITING_RULES.md` 1, 3, 4, 5, 7. Old videos re-run as a preview may stop: create `work/visual.ok`.
 
 ## Deep Think 001 + 002 (2026-12-22) - new English channel, DONE
+- Sheet tab `Deep-Think` J..R + topic / folder names = LV Title since 2026-12-23 (automatic after each final). A title rename leaves
+  the old folder name in `work/scenes.json` (every channel): run `tools/fix_paths.py <project>` before editing a finished video.
 - 001 How AI thinks: 16x9 348.9 s + 9x16 73.3 s. Kit `tokenloom_kit` (tk_), 23 + 5 sequences. 002 Biocomputing: 16x9 351.6 s + 9x16 82.0 s. Kit `wetslide_kit` (lv_), 15 + 5 sequences.
 - Voice preset `english` (1.0x, -18 LUFS); the final mix for this channel is -16 LUFS (`assemble.CHANNEL_LUFS`), the user wants it soft.
 - All four finals PASS (-16 LUFS). One Kaggle batch of 72 stills + 6 redone. 002 uses 2 real photos (Melbourne PD, ZEISS fibroblast CC BY 2.0), credited in the description.
