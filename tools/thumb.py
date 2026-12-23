@@ -25,6 +25,8 @@ BOXES = {(1493, 2000): ("sparkle_34", 1354, 1858, 96), (1500, 2000): ("sparkle_3
 # other sparkle sizes / spots seen on the same source size (the best fit wins)
 EXTRA = {(1500, 2000): [("sparkle_34m", 1373, 1872, 51), ("sparkle_34b", 1355, 1855, 96)],
          (2000, 1125): [("sparkle_169b", 1873, 998, 86)]}
+# the full-size sparkle after a resize to 2000 wide: known spot and strength, rim left to smooth
+SCALED = {(2000, 1125): ("sparkle_169s", 1880, 1005, 73)}
 PAD, MIN_GAIN = 24, 2.0
 DEBUG = bool(os.environ.get("THUMB_DEBUG"))
 
@@ -113,6 +115,21 @@ def make_alpha(src: Path, box: tuple | None = None) -> None:
     Image.fromarray(np.round(alpha * 255).astype(np.uint8)).save(ASSETS / f"{name}.png")
 
 
+def unblend_exact(img: np.ndarray, spot: tuple, rim: bool = False) -> bool:
+    """Reverse a sparkle whose template, place and strength are known, if it is there."""
+    name, x, y, n = spot
+    alpha = np.asarray(Image.open(ASSETS / f"{name}.png"), float) / 255
+    box = slice(y, y + n), slice(x, x + n)
+    plain, weight = unblend(img[box], alpha), np.hypot(*np.gradient(alpha))
+    if edge_score(img[box], weight) - edge_score(plain, weight) < MIN_GAIN:
+        return False
+    if rim:  # a resized sparkle leaves a hairline outline
+        ring = ndimage.binary_dilation(weight > 0.02)
+        plain = np.where(ring[..., None], ndimage.median_filter(plain, size=(5, 5, 1)), plain)
+    img[box] = plain
+    return True
+
+
 def clean(src: Path) -> Image.Image:
     img = np.array(Image.open(src).convert("RGB"), float)
     size = img.shape[1::-1]
@@ -120,12 +137,9 @@ def clean(src: Path) -> Image.Image:
     if size[0] * 16 == size[1] * 9 and img[:band].max() < 40:  # 3:4 art already on black 9:16
         img[:band], img[size[1] - band:] = 0, 0  # the sparkle sits in the black band
     elif BOXES.get(size, ("",))[0] == "sparkle_full":  # never resized: exact spot and strength, no search
-        name, x, y, n = BOXES[size]
-        alpha = np.asarray(Image.open(ASSETS / f"{name}.png"), float) / 255
-        box = slice(y, y + n), slice(x, x + n)
-        plain, weight = unblend(img[box], alpha), np.hypot(*np.gradient(alpha))
-        if edge_score(img[box], weight) - edge_score(plain, weight) >= MIN_GAIN:
-            img[box] = plain
+        unblend_exact(img, BOXES[size])
+    elif size in SCALED and unblend_exact(img, SCALED[size], rim=True):
+        pass
     else:
         if size not in BOXES:
             sys.exit(f"unknown thumbnail size {size}: add its watermark box to BOXES")

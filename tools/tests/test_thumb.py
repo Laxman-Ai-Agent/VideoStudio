@@ -1,4 +1,5 @@
 import numpy as np
+from PIL import Image
 
 import thumb
 
@@ -86,3 +87,15 @@ def test_full_size_gemini_sparkle_is_reversed_and_clean_art_untouched(tmp_path):
         Image.fromarray(art.round().astype(np.uint8)).save(tmp_path / "a.png")
         assert np.abs(np.asarray(thumb.clean(tmp_path / "a.png"), float) - 40).max() <= 2
         art[y:y + n, x:x + n] = 40 * (1 - a) + 255 * a
+
+
+def test_scaled_gemini_sparkle_over_an_edge_is_removed(tmp_path):
+    alpha = np.asarray(Image.open(thumb.ASSETS / "sparkle_169s.png"), float) / 255
+    art = np.full((1125, 2000, 3), 30.0)
+    art[1040:] = 180  # the sparkle straddles a badge edge
+    marked = art.copy()
+    box = slice(1005, 1078), slice(1880, 1953)
+    marked[box] = art[box] * (1 - alpha[..., None]) + 255 * alpha[..., None]
+    Image.fromarray(np.round(marked).astype(np.uint8)).save(tmp_path / "a.png")
+    out = np.asarray(thumb.clean(tmp_path / "a.png"), float)
+    assert np.abs(out[box] - art[box]).mean() < 2
