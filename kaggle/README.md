@@ -71,6 +71,12 @@ Kernel `kernels/lipsync`: Sonic (SVD-XT, fp16, min_resolution 576, 25 steps, RIF
 Output `<fmt>/work/lipsync/out/` sonic_raw.mp4 + sonic_gfpgan.mp4 + report.json. Sonic is NON-COMMERCIAL (CC BY-NC-SA 4.0).
 Single photo needs Sonic-type models; MuseTalk / LatentSync only re-mouth an existing video (a still stays frozen).
 
+## English narration (VibeVoice, 2026-12-23)
+`kaggle\tts.cmd <script folder> [...] [--voice Frank]`: 16x9/script.txt + 9x16/short.txt -> script.mp3 / short.mp3 + `<voice>/01.wav` + report.json.
+Pieces of ~900 characters, up to 4 seeds each, Whisper turbo picks the take with the fewest wrong words. An existing mp3 is skipped (delete it to redo).
+003 + 004 (15 min of audio): ~10-15 min on T4 x2. Pauses over 0.8 s are shortened; documentary pauses come later in the pipeline.
+Voices: Frank, Carter, Davis, Mike, Emma, Grace (US), Samuel (Indian English). English only.
+
 ## Blender hero shots (2026-12-23)
 `kaggle\blender.cmd <project folder> B01 [B02] [--final] [--fmt 9:16]`. Kernel `kernels/blender` downloads the official Blender 4.5 LTS (checksum pinned,
 setup ~40 s). Preview = CPU kernel, 3 frames at half size (~105 s a frame, no GPU quota). Final = both T4s with OptiX, 128 samples + OIDN: ~28 s a frame

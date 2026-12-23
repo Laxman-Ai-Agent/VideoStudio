@@ -5,6 +5,10 @@ Updated 2026-12-23. Pipeline: transcript (Kaggle Whisper + align_mms) -> fact ch
 metadata, sheet. Health Decode finals up to 31, Dark World up to 26. Per-project history: `docs/STATUS_ARCHIVE_2026-11.md`
 (read only the project you need, `grep -n`), `docs/CHANGELOG.md`, git log. Commands: `docs/COMMANDS.md`.
 
+## Deep Think 003 + 004 narration (2026-12-23) - AUDIO READY, videos not started
+- Frank voice (VibeVoice, `kaggle\tts.cmd <script folder>`): `script.mp3` / `short.mp3` + lossless `frank/01.wav` in both script folders (393 / 72 s, 339 / 78 s).
+- For the project audio use `frank/01.wav` through `voice.convert(wav, 1.0, "english")`; the mp3 is raw (-24 LUFS).
+
 ## Blender hero shots (2026-12-23) - READY, first use = the next video
 - `kaggle\blender.cmd <project> B01 [B02]` (preview), then `--final`; how and when: `motion.md` "Blender hero shots". Test clip `captures/blender_test_5s.mp4`.
 
