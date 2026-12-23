@@ -94,8 +94,8 @@ def apply(video: Path) -> None:
         overlay(size, channel).save(png)
         out = video.with_name(video.stem + ".wm_tmp.mp4")
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(video), "-i", str(png), "-filter_complex",
-                        "[0:v][1:v]overlay=0:0:format=auto,format=yuv420p", "-c:v", "libx264", "-crf", "18",
-                        "-preset", "medium", "-c:a", "copy", "-movflags", "+faststart", str(out)], check=True)
+                        "[0:v][1:v]overlay=0:0:format=auto,format=yuv420p", "-c:v", "libx264", "-crf", "16",
+                        "-preset", "veryfast", "-c:a", "copy", "-movflags", "+faststart", str(out)], check=True)
     out.replace(video)
 
 

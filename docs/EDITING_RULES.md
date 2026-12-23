@@ -10,7 +10,8 @@ Where a rule below clashes with an older user rule, the "Our stack" note says wh
 - rembg (installed, prepare stage): hero cut-outs for 2.5D parallax and text-behind-subject.
 - Motion: Remotion (React, spring(), CSS 3D, SVG/Canvas) or HyperFrames (GSAP), chosen per video.
   `@remotion/motion-blur` is not installed yet: add + register in LIBRARIES.md on first use.
-- ffmpeg: grade, 3-5% grain, soft vignette, audio master (docs/AUDIO_BGM.md), H.264 CRF 18, 30 fps.
+- ffmpeg: grade, 3-5% grain, soft vignette, audio master (docs/AUDIO_BGM.md), H.264 `veryfast` CRF 16, 30 fps
+  (measured 2026-12-23 on 3 clips: better than CRF 18 in the same time; `medium` CRF 16 takes 2-4x longer for no clear gain).
 
 ## 2. Pacing
 - No static image ever: continuous subtle motion on every frame. No frame static > 4 s.
@@ -24,6 +25,10 @@ Where a rule below clashes with an older user rule, the "Our stack" note says wh
 - 3 layers per scene: background (gradient, animated grid or blurred ambient image), midground (subject
   with soft shadow or rim glow), foreground (kinetic text, pointers, faint dust).
 - 2.5D: slight rotateX/rotateY tilt, different fg/bg zoom speeds, 1-2 px organic camera breathing.
+- The camera still moves at the cut: ease a move over a longer span than the shot (or use a gentle ease), never a strong
+  in-out ease that stops at both ends. That stop is what made Deep Think 002 feel like a slideshow.
+- 16:9: at least 4 sequences with a real 2.5D depth shot (`WKDepth`, `.claude/skills/my-editor/motion.md`). Precheck stops without them.
+- One transition type is never more than half of the video's cuts.
 - Transitions 80/20: 80% hard cuts inside a topic; 20% cinematic (zoom-through, whip-pan, 0.4 s dissolve)
   at chapter changes, motion blur on fast moves, match exit/enter directions.
 
@@ -31,6 +36,7 @@ Where a rule below clashes with an older user rule, the "Our stack" note says wh
 - Hero shots: rembg subject, big title behind it, fg/bg zoom at different speeds.
 - Real photos: full screen only if sharp at output size (memory: light documentary = image-led);
   low-res photos go in glass cards / archival frames over a blurred background, never stretched.
+- One picture in at most 3 scenes, better 2 (precheck stops above 3): plan enough stills in the one Kaggle batch.
 - Spotlight: dim the rest 50-60%, glowing circle or zoom box on the part being explained.
 - Vox document highlighter: dark document / newspaper card, lime or amber stroke across the words as read.
 - Cohesion: one grade for all stills, 3-5% grain, vignette, 10-15% dust / light-leak overlay.
@@ -42,6 +48,9 @@ Where a rule below clashes with an older user rule, the "Our stack" note says wh
   health / science = navy + glass cards + lime/white; fitness / motivation = high contrast, bold kinetic text, progress bars.
   Palettes stay new per video (CLAUDE.md zero template reuse, look limit 10%).
 - One idea per scene, 10-15% outer padding; 9:16 keeps clear of the bottom and right UI buttons.
+- Headings go where that picture is empty, never over the subject; no more than a third of them in the same spot, 3-4 sizes.
+- Shade only behind the words, never the whole frame on top of an already graded dark picture. Light changes with the
+  chapter's mood inside the one palette, so the video is not one flat tone.
 - Max 2 fonts. Keywords, numbers and short headings only, never paragraphs; dark shadows.
   Telugu: Noto Sans Telugu Bold/SemiBold or Ramabhadra, generous line-height.
 
@@ -51,10 +60,13 @@ Where a rule below clashes with an older user rule, the "Our stack" note says wh
 - Cited news / report / study: web evidence scene (page screenshot + word highlight), rules in `docs/WEB_EVIDENCE.md`.
 
 ## 7. QC before a final
+0. Render the hook scene alone first; look at motion, light, type and render time before the other scenes.
 1. No static frame > 4 s; no default slideshow transitions.
 2. All stills share one grade and grain.
 3. All text (Telugu too) crisp, inside safe zones, synced to word times.
 4. SFX hits, cuts and music ducking locked together.
+5. On the preview sheet: headings over the subject, murky frames, lines through labels, a visible grain-tile grid,
+   headings always in one spot, one transition on repeat. Precheck cannot see these (every kit's code differs).
 
 ## 8. Anti-repetition (user, 2026-12-18)
 - Never the same template, layout, intro or BGM in consecutive videos. Before designing: `tools\.venv\Scripts\python.exe tools\history.py show`
@@ -110,7 +122,7 @@ C. Word-level semantic sync
    9:16 is a seamless loop: last frame and audio fade match back into the first frame.
 4. `output/chapters.txt` after every final: `00:00` chapter times (same as metadata.json) + plain source names, no URLs.
 5. Speed: shared overlays (grain, dust, light leaks) and SFX from `_library/` (sfx, broll, lottie, ...), not re-made per video.
-   GPU encode (`h264_nvenc`) only if a supported GPU appears; this machine has none, so libx264 CRF 18 stays.
+   GPU encode (`h264_nvenc`) only if a supported GPU appears; this machine has none, so libx264 stays.
 
 ## 11. Remotion advanced packages (user, 2026-12-18)
 Applies to Remotion videos (`tools/engines/remotion`); HyperFrames/GSAP kits use their own canvas/GSAP equivalents.

@@ -1,10 +1,13 @@
 # Status
 
-Updated 2026-12-22. Pipeline: transcript (Kaggle Whisper + align_mms) -> fact check -> scenes -> assets brief -> Kaggle stills + image QC
+Updated 2026-12-23. Pipeline: transcript (Kaggle Whisper + align_mms) -> fact check -> scenes -> assets brief -> Kaggle stills + image QC
 -> precheck / pacing / hook / layout QA -> render (HyperFrames, depth parallax) -> mix (own music, SFX, -14 LUFS) -> QA -> finals,
 metadata, sheet. Health Decode finals up to 31, Dark World up to 26. Per-project history: `docs/STATUS_ARCHIVE_2026-11.md`
 (read only the project you need, `grep -n`), `docs/CHANGELOG.md`, git log. Commands: `docs/COMMANDS.md`.
 
+## Visual quality rules for the next videos (2026-12-23) - DONE
+- From a review of Deep Think 002 (left as it is, user): none of the last 34 plans had a depth shot, one picture was in up to 6 scenes.
+- New precheck stop + rules in `docs/EDITING_RULES.md` 1, 3, 4, 5, 7. Old videos re-run as a preview may stop: create `work/visual.ok`.
 
 ## Deep Think 001 + 002 (2026-12-22) - new English channel, DONE
 - 001 How AI thinks: 16x9 348.9 s + 9x16 73.3 s. Kit `tokenloom_kit` (tk_), 23 + 5 sequences. 002 Biocomputing: 16x9 351.6 s + 9x16 82.0 s. Kit `wetslide_kit` (lv_), 15 + 5 sequences.

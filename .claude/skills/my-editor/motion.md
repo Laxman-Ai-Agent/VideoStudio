@@ -113,6 +113,9 @@ In a kit's shot(): `const dp = WKDepth.attach(im, src(k), depthOf(k), tl, t, d, 
 null keep the plain background image (fallback). Near things slide past far ones: use it on pictures with a clear foreground
 (person, object, doorway), sparingly (hero / hook shots), never on flat pictures (documents, charts, maps).
 `studio run` makes the missing depth maps itself (tools/depth.py, CPU). amt above .04 starts to stretch edges.
+A 16:9 video needs 4+ sequences with one, or precheck stops the preview (`work/visual.ok` overrides). It counts sequences whose own
+index.html has a `deep:` / `depth:` option or a `'deep'` / `'depth'` way, so name the kit's option that way.
+Canvas kits: attach to a stage-sized element in the page (a detached one gives a 2 px picture), then draw `dp.canvas` with drawImage.
 
 ## Craft (how it moves; Claude as motion designer, 2026-11-11)
 - Storyboard first: before writing code, one line per sequence: words -> pictures -> motion -> transition. Claude decides;

@@ -11,6 +11,7 @@ import re
 import shutil
 import subprocess
 import tempfile
+from collections import Counter
 from pathlib import Path
 
 SLACK = 0.5  # s between the last scene end and the narration length
@@ -133,10 +134,41 @@ def hook(plan, templates: Path, words: list | None = None, first: float = 5.0) -
     return warn
 
 
+MAX_REPEAT = 3  # scenes one picture may appear in (user 2026-12-23: 002 Deep Think showed one photo in 6 scenes); over 2 warns
+MIN_DEPTH = 4   # sequences of a 16:9 video with a 2.5D depth shot (WKDepth); the rule existed but the last 34 plans had none
+_DEEP = re.compile(r"\b(?:deep|depth)\s*:|[\"'](?:deep|depth)[\"']|WKDepth")  # an option or a way, not a word on screen
+
+
+def repeats(plan, limit: int = MAX_REPEAT) -> list[str]:
+    """Pictures shown in more than `limit` scenes: the video starts to look like a slideshow of the same stills."""
+    seen = Counter(f for s in plan.scenes for f in set((s.params or {}).get("images", [])) if f)
+    return [f"{Path(f).name} is in {n} scenes (max {limit}): use another still" for f, n in seen.most_common() if n > limit]
+
+
+def depth_scenes(plan, templates: Path) -> int | None:
+    """Written sequences whose own code asks for a depth shot (`deep` / `depth` / WKDepth in index.html; comments
+    are ignored). None = the video has no written sequences."""
+    pages = [templates / str(c) / "index.html" for s in plan.scenes if (c := (s.params or {}).get("code"))]
+    if not pages:
+        return None
+    code = (re.sub(r"<!--.*?-->|/\*.*?\*/|(?<!:)//[^\n]*", "", h.read_text("utf-8"), flags=re.S) for h in pages if h.exists())
+    return sum(bool(_DEEP.search(c)) for c in code)
+
+
+def visuals(plan, templates: Path, wide: bool) -> list[str]:
+    """What makes a video look flat: repeated pictures, and (16:9) too few depth shots."""
+    out = repeats(plan)
+    n = depth_scenes(plan, templates) if wide else None
+    if n is not None and n < (want := min(MIN_DEPTH, len(plan.scenes))):
+        out.append(f"{n} sequence(s) with a 2.5D depth shot (want >= {want}): WKDepth on hero photos, see motion.md")
+    return out
+
+
 def gate(plan, root: Path, templates: Path, audio: Path, transcript_len: float, project: Path | None = None,
          words: list | None = None) -> bool:
     """Check + print for `studio run` before any render; False = stop. Pacing warns over MAX_STILL and, when
-    `project` is given (preview runs), stops over HARD_STILL unless work/pacing.ok exists."""
+    `project` is given (preview runs), stops over HARD_STILL unless work/pacing.ok exists, and on flat visuals
+    (repeated pictures, no depth shots) unless work/visual.ok exists."""
     from .qa import duration
     problems, slow = check(plan, root, templates, duration(audio), transcript_len), pacing(plan, templates)
     for w in hook(plan, templates, words):
@@ -144,6 +176,8 @@ def gate(plan, root: Path, templates: Path, audio: Path, transcript_len: float, 
     print(f"  precheck: {len(problems)} problem(s), {len(slow)} slow stretch(es) > {MAX_STILL:.0f} s")
     for w in slow:  # add a beat (callout, number, plate, camera move) in that sequence
         print(f"    pacing: {w}")
+    for w in repeats(plan, MAX_REPEAT - 1):
+        print(f"    repeat: {w}")
     for e in problems:
         print(f"    {e}")
     if problems:
@@ -152,4 +186,9 @@ def gate(plan, root: Path, templates: Path, audio: Path, transcript_len: float, 
     if frozen and not problems:
         print(f"  STOP: {len(frozen)} stretch(es) over {HARD_STILL:.0f} s with nothing new: add a beat (callout, number,"
               " plate, cam move) in those sequences, or create work/pacing.ok, then run again.")
-    return not problems and not frozen
+    flat = visuals(plan, templates, project.name == "16x9") if project and not (project / "work" / "visual.ok").exists() else []
+    if flat and not problems:
+        print("  STOP: the video would look flat; fix this, or create work/visual.ok, then run again.")
+        for w in flat:
+            print(f"    visual: {w}")
+    return not problems and not frozen and not flat

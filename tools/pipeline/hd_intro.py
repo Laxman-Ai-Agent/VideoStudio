@@ -122,7 +122,7 @@ def _join(intro: Path, video: Path, out: Path, seconds: float, size: tuple[int, 
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(intro), *cut, "-i", str(video), "-filter_complex",
                     f"[0:v]{v}[a0];[1:v]{v},tpad=start_duration={XFADE}:start_mode=clone[b0];[a0][b0]xfade=transition=fade:duration={XFADE}:offset={seconds - XFADE}[v];"
                     f"[1:a]adelay={round(seconds * 1000)}:all=1[a]",
-                    "-map", "[v]", "-map", "[a]", "-c:v", "libx264", "-crf", "18", "-preset", "medium",
+                    "-map", "[v]", "-map", "[a]", "-c:v", "libx264", "-crf", "16", "-preset", "veryfast",
                     "-c:a", "aac", "-b:a", "192k", "-metadata", f"comment={TAG}", "-movflags", "+faststart", str(out)],
                    check=True)
 

@@ -109,3 +109,25 @@ def test_hook_wants_an_early_picture_beats_and_a_question_number_or_twist(tmp_pa
     assert precheck.hook(plan, tmp_path, [W(text="పొర", start=0.2), W(text="కాదు", start=0.6)]) == []
     late = _plan([_scene(1, 0, 14)])  # a plain scene: on screen at 0 but no beats inside
     assert precheck.hook(late, tmp_path, []) == ["hook: only 1 visual change(s) in the first 5 s (want >= 3)"]
+
+
+def test_gate_stops_flat_videos_with_repeated_pictures_or_no_depth_shots(tmp_path, monkeypatch):
+    monkeypatch.setattr("pipeline.qa.duration", lambda f: 20.0)
+    (tmp_path / "a.png").write_bytes(b"x")
+    for name, js in (("flat", 'shot("L01", { t: 0 }); say("the deep sea"); // deep: later'), ("deep", 'shot("L01", { t: 0, deep: 1 });')):
+        (tmp_path / name).mkdir()
+        (tmp_path / name / "index.html").write_text(f"<script>{js}</script>", "utf-8")
+    plan = lambda code, n: _plan([_scene(i + 1, i * 5, i * 5 + 5, code=code, names=["L01"], images=["a.png"] if i < n else []) for i in range(4)])
+    assert precheck.repeats(plan("deep", 3)) == []
+    assert "a.png is in 4 scenes" in precheck.repeats(plan("deep", 4))[0]
+    assert precheck.depth_scenes(plan("flat", 1), tmp_path) == 0  # neither a comment nor words on screen
+    assert precheck.depth_scenes(_plan([_scene(1, 0, 5)]), tmp_path) is None  # stock scenes: rule does not apply
+    long, short = tmp_path / "16x9", tmp_path / "9x16"
+    for p in (long, short):
+        (p / "work").mkdir(parents=True)
+    run = lambda pl, p: precheck.gate(pl, tmp_path, tmp_path, tmp_path / "a.mp3", 20.0, p)
+    assert run(plan("deep", 3), long) is True
+    assert run(plan("flat", 3), long) is False and run(plan("flat", 3), short) is True  # depth: long videos only
+    assert run(plan("deep", 4), short) is False and run(plan("deep", 4), None) is True  # finals are not stopped
+    (long / "work" / "visual.ok").write_text("fine", "utf-8")
+    assert run(plan("flat", 4), long) is True

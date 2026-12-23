@@ -44,7 +44,7 @@ def append(video: Path, fmt: str) -> Path:
         subprocess.run(["ffmpeg", "-y", "-i", str(video), "-i", str(end), "-filter_complex",
                         f"[0:v]scale={a['w']}:{a['h']},fps=30,format=yuv420p[v0];[1:v]scale={a['w']}:{a['h']},fps=30,format=yuv420p[v1];"
                         "[0:a]aresample=48000[a0];[1:a]aresample=48000[a1];[v0][a0][v1][a1]concat=n=2:v=1:a=1[v][a]",
-                        "-map", "[v]", "-map", "[a]", "-c:v", "libx264", "-preset", "medium", "-crf", "18",
+                        "-map", "[v]", "-map", "[a]", "-c:v", "libx264", "-preset", "veryfast", "-crf", "16",
                         "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", str(out)], check=True, capture_output=True)
     got, want = probe(out)["dur"], a["dur"] + b["dur"]
     if abs(got - want) > 1.0:
