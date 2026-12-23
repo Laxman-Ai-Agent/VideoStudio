@@ -25,4 +25,11 @@ without being asked.
 - **Overall feel:** text overlays as cinematic kinetic typography, never plain cards; shot-to-shot flow
   via smart masking or match-cut transitions.
 
+2026-12-18: user gave the full editing spec -> `docs/EDITING_RULES.md` (read before planning scenes):
+hook cut every 2-3 s, body 4-6 s, pattern interrupt every 45-60 s, J/L-cuts 0.3-0.5 s, spring motion,
+3 depth layers, 80% hard cuts / 20% cinematic, rembg text-behind-subject, spotlight + Vox highlighter,
+60-30-10 colour, max 2 fonts, animated data, source pills, grain 3-5%, CRF 18. Our word-timing way
+(Kaggle Whisper + align_mms) and channel light modes stay.
+Sections 9-10 (2026-12-18): GSAP spring/ease-out, masked reveals, stagger + follow-through, rack focus, word-meaning -> motion, impact shake, qa_preview.jpg sheet, 16:9 clean end-screen tail, 9:16 seamless loop, output/chapters.txt.
+
 Related: [[video-flow-all-channels]], [[subscribe-fresh-per-video]], [[cta-mid-video-popups]].

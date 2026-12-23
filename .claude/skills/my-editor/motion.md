@@ -102,7 +102,7 @@ Drawn 2D graphics and 3D are not the point: use them only a little, where no pic
 - On the PC (render): HyperFrames + GSAP (free plugins SplitText, DrawSVG, MorphSVG, MotionPath, Flip after registering in
   docs/LIBRARIES.md) + CSS / SVG + canvas 2D (sparks, particles, arcs, glow). Depth feel only by 2D: CSS perspective tilt,
   parallax layers, shadows.
-- NO 3D: no Three.js, no WebGL scenes (PixiJS included): the PC (Iris Xe, no GPU) cannot handle it.
+- NO 3D: no Three.js, no WebGL scenes (PixiJS included): the PC (Iris Xe, no GPU) cannot handle it. Exception: a real 3D hero shot comes from Blender on Kaggle as a finished clip (below).
 - On Kaggle GPU, in the ONE images run per video: Z-Image images, Depth-Anything (2.5D parallax), BiRefNet cut-outs,
   Real-ESRGAN upscale. Image-to-video (LTX-Video) only when the drop clips do not cover a scene (slow: minutes per clip).
 - Measure the render time on the sample scenes before planning the whole video around a heavy effect.
@@ -116,6 +116,19 @@ null keep the plain background image (fallback). Near things slide past far ones
 A 16:9 video needs 4+ sequences with one, or precheck stops the preview (`work/visual.ok` overrides). It counts sequences whose own
 index.html has a `deep:` / `depth:` option or a `'deep'` / `'depth'` way, so name the kit's option that way.
 Canvas kits: attach to a stage-sized element in the page (a detached one gives a 2 px picture), then draw `dp.canvas` with drawImage.
+
+## Blender hero shots (user, 2026-12-23: from the next video on)
+- 1-2 per long video, 5-8 s each, only where real 3D carries the idea: machines, chips, glass, metal, planets, buildings, going inside
+  an object. Never organs, tissue, faces or people (the test organoid looked like a rock): those stay AI stills.
+- Plan them with the assets, push early (one run for both shots). Measured: ~36 min per 5 s shot at 1080p on two T4s, plus the queue.
+- Write `<project>/scripts/blender/B01.py` fresh for the video (bpy only; set `scene.camera` and `scene.frame_end`, 30 fps), colours from
+  this video's palette. Then `kaggle\blender.cmd <project> B01 B02`: 3 frames on the free CPU -> `work/blender/B01.jpg`. LOOK, fix, repeat.
+  Then the same with `--final` -> `assets/ai/B01.mp4`. It refuses code that had no preview.
+- Craft: focus on the subject's near surface (own empty as `dof.focus_object`), f-stop near .8 at this scale; camera keys LINEAR so it
+  still moves at the cut; dark world + 2-3 area lights; bevel every edge; emission strength under ~12 or the glow turns white.
+- In a scene: put the .mp4 in `params.images` (graded like the stills), show it with `<video class="clip" muted data-start data-duration
+  data-media-start data-track-index>` under the type; a canvas kit keeps its canvas transparent there. Never draw a video into the canvas.
+- No final in time: finish the video with a still in that place, never wait for hours.
 
 ## Craft (how it moves; Claude as motion designer, 2026-11-11)
 - Storyboard first: before writing code, one line per sequence: words -> pictures -> motion -> transition. Claude decides;

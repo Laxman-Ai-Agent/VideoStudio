@@ -70,3 +70,8 @@ Look: Qwen follows the prompt better (details such as the tear drop, Ravana's ar
 Kernel `kernels/lipsync`: Sonic (SVD-XT, fp16, min_resolution 576, 25 steps, RIFE to 25 fps) then GFPGAN v1.4 2x (weight 0.5).
 Output `<fmt>/work/lipsync/out/` sonic_raw.mp4 + sonic_gfpgan.mp4 + report.json. Sonic is NON-COMMERCIAL (CC BY-NC-SA 4.0).
 Single photo needs Sonic-type models; MuseTalk / LatentSync only re-mouth an existing video (a still stays frozen).
+
+## Blender hero shots (2026-12-23)
+`kaggle\blender.cmd <project folder> B01 [B02] [--final] [--fmt 9:16]`. Kernel `kernels/blender` downloads the official Blender 4.5 LTS (checksum pinned,
+setup ~40 s). Preview = CPU kernel, 3 frames at half size (~105 s a frame, no GPU quota). Final = both T4s with OptiX, 128 samples + OIDN: ~28 s a frame
+per GPU, 150 frames in 2120 s. One shot failing does not stop the other. A rerun joins the pushed job. Test: `kaggle/test_blender.py`.

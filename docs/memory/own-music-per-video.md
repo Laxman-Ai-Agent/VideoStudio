@@ -1,15 +1,21 @@
 ---
 name: own-music-per-video
-description: Background music must be the user's own, copyright-free, newly composed per video (not library tracks)
+description: Background music = new copyright-free track per video, MIDI + FluidSynth (tools/midi_bgm.py), rules in docs/AUDIO_BGM.md
 metadata:
   type: feedback
 ---
 
-From 2026-11-29 (16 Rogue_Planets): "background music vundali without copyright music own ga kottagaaa". Compose a fresh original track per video in code (numpy synth, no samples), mood fitted to the topic, saved as `music.mp3` in the topic folder (or `<fmt>/music.mp3`); the pipeline prefers it over `_library/music/<mood>` (assemble.pick_music own=).
+Every video, all channels: compose a NEW instrumental track for that video, saved as `music.mp3` in the topic
+folder (or `<fmt>/music.mp3`); the pipeline prefers it (assemble.pick_music own=). Library tracks are not reused.
 
-**Why:** YouTube monetization safety and a unique sound per video; library tracks (clinical_calm) were reused everywhere.
-**How to apply:** copy and re-compose `projects/The Dark World/16__29-NOV-2026__Rogue_Planets/scripts/make_music.py` with new chords / instruments / tempo each video; keep it quiet under the voice (-20 LUFS source, the mix ducks it). Mention "original music made for this video" in descriptions. See [[upload-metadata-after-final]].
+Method (user, 2026-12-18, "future videos ki use cheyu, pata instruction remove"): the video's own
+`scripts/make_music.py` composes notes (chords, BPM, instruments fitted to the script's mood) and calls
+`tools/midi_bgm.py` render() = FluidSynth 2.6.4 + GeneralUser GS SoundFont (`_library/`). Never bare numpy
+sine/square/saw tones. Read `docs/AUDIO_BGM.md` first: mood presets + BPM, brighter hook / calm body /
+resolving outro, no vocals.
 
-2026-12-17: sound EFFECTS are different - `_library/sfx/` (built by `tools/sfx_gen.py`: whoosh, impact,
-bell, click, pop, paper, typing, ambience, stinger) is a shared library and may be reused in any video on
-any channel. Only the background music has to be new each time, and it has to suit that video's content.
+Sound EFFECTS are separate: `_library/sfx/` (tools/sfx_gen.py) is shared and reusable on any channel.
+
+**Why:** YouTube monetization safety, a unique sound per video, and the user rejected robotic synth tones.
+**How to apply:** new chords / instruments / tempo every video; the mix (assemble.py) EQs, ducks, fades and
+masters it. Mention "original music made for this video" in descriptions. See [[upload-metadata-after-final]].

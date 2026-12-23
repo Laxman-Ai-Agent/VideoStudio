@@ -80,6 +80,7 @@ def key(imgs: list[Path]) -> str:
 def ensure(plan, root: Path, templates: Path, maker=None) -> int:
     """Before a render: make the missing depth maps of every picture shown by a written scene whose code calls
     WKDepth (CPU, ~1-2 s a picture). Returns how many were made."""
+    from . import grade
     maker = maker or make
     n = 0
     for s in plan.scenes:
@@ -92,7 +93,7 @@ def ensure(plan, root: Path, templates: Path, maker=None) -> int:
             continue
         for f in p.get("images", []):
             img = root / f
-            if f and img.exists() and not path_of(img).exists():
+            if f and img.suffix.lower() not in grade.VIDEO and img.exists() and not path_of(img).exists():  # clips have their own depth
                 maker(img)
                 n += 1
     return n

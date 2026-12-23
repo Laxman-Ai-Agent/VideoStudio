@@ -37,6 +37,7 @@ Where a rule below clashes with an older user rule, the "Our stack" note says wh
 - Real photos: full screen only if sharp at output size (memory: light documentary = image-led);
   low-res photos go in glass cards / archival frames over a blurred background, never stretched.
 - One picture in at most 3 scenes, better 2 (precheck stops above 3): plan enough stills in the one Kaggle batch.
+- 1-2 Blender 3D hero shots per long video (machines, chips, glass, planets; never organs or people): `motion.md` "Blender hero shots".
 - Spotlight: dim the rest 50-60%, glowing circle or zoom box on the part being explained.
 - Vox document highlighter: dark document / newspaper card, lime or amber stroke across the words as read.
 - Cohesion: one grade for all stills, 3-5% grain, vignette, 10-15% dust / light-leak overlay.

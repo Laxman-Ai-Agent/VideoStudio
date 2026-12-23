@@ -30,8 +30,8 @@
 - [Dark World publishing package](darkworld-publishing-package.md) — every DW final: publishing/LONG|SHORT files + audits (docs/DARKWORLD_PUBLISHING.md)
 - [No template descriptions](no-template-descriptions.md) — DW descriptions/captions fresh per video, own voice; tools/desc_check.py must PASS
 - [Kaggle: join the queued run](kaggle-join-queued-run.md) — job already queued: merge new prompts into it, one push, images split per project; never a second queue
-- [Own music per video](own-music-per-video.md) — compose a new copyright-free track in code per video -> music.mp3 (pipeline prefers it)
-- [Look limit 10%](identity-limit-10.md) — new video max 10% alike earlier ones (identity.py MAX_SIMILAR 0.10)
+- [Own music per video](own-music-per-video.md) — compose a new copyright-free track per video -> music.mp3; rules in docs/AUDIO_BGM.md (no bare synth tones)
+- [Look limit 10%](identity-limit-10.md) — max 10% alike earlier videos + video_history.json check/add (hook, palette, texture, layout, transition, bgm)
 - [Channel watermarks](darkworld-watermark.md) — DW + HD + Zumba own handles burned into future finals (auto); never mixed, none for others; old finals untouched
 - [Read with haiku](read-with-haiku.md) — exploration/reading via haiku Explore agent, short answers, save tokens
 - [Final named by title](hd-channel-folder-after-final.md) — every final (HD + DW): rename output/ video to its best title; channel folder Health_Decode_Channel too
@@ -56,7 +56,11 @@
 - [Fresh subscribe per video](subscribe-fresh-per-video.md) - Subscribe/bell drawn new in every video's kit, all channels
 - [Cover private parts](cover-private-parts.md) - clothing or a crop on every figure, anatomy included; monetization
 - [Zumba end card](zumba-end-card.md) - every Zumba video ends with Prashanth + BlazeBeats card and SFX
-- [Hollywood visuals by default](hollywood-visuals-default.md) - ALL channels: beat-synced audio+SFX, graded AI stills, parallax 3D, dynamic pacing, kinetic typography, match cuts
+- [Hollywood visuals by default](hollywood-visuals-default.md) - ALL channels: docs/EDITING_RULES.md 1-10 (pacing, 3 layers, motion physics, word sync, qa_preview, chapters.txt)
 - [Dark World logo](darkworld-logo.md) - use tools/templates/darkworld_brand/logo.png in new DW videos where needed
 - [Title style](title-style.md) - all channels: longer Telugu + English titles ending with | English keyword; pick without asking
 - [Mid-video CTA pop-ups](cta-mid-video-popups.md) - small Like/Subscribe/bell in a corner mid-video with SFX; ref sheet in tools/templates/cta_ref
+- [Web evidence scenes](web-evidence-scenes.md) - all channels: cited news/study -> page screenshot + word highlight, docs/WEB_EVIDENCE.md
+- [Deep Think audio rule](deep-think-channel.md) — every Deep Think video: 1.0x, voice preset english (smooth, -18 LUFS), projects/Deep Think
+- [Blender hero shots](blender-hero-shots.md) — from the next video: 1-2 per long video via kaggle\blender.cmd, machines / glass / planets only, CPU preview first
+- [Flat-video checks](flat-video-checks.md) — precheck stops on repeated photos / no depth shots; measure first, then write rules

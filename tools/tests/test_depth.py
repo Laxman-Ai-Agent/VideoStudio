@@ -36,7 +36,8 @@ def test_ensure_only_for_wkdepth_scenes(tmp_path):
         (tpl / code / "index.html").write_text(f"<script>{js}</script>", "utf-8")
     pic(root / "ai" / "L01.png")
     pic(root / "ai" / "L02.png")
-    plan = NS(scenes=[NS(params={"code": "a_01", "images": ["ai/L01.png"]}),
+    (root / "ai" / "B01.mp4").write_bytes(b"x")
+    plan = NS(scenes=[NS(params={"code": "a_01", "images": ["ai/L01.png", "ai/B01.mp4"]}),  # a clip is not a picture
                       NS(params={"code": "b_01", "images": ["ai/L02.png"]})])
     made = []
     assert depth.ensure(plan, root, tpl, maker=made.append) == 1 and made == [root / "ai" / "L01.png"]
