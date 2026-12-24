@@ -1,0 +1,13 @@
+{
+ "name": "xs_l05_stock",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Dark Room 001; reuse only when the user asks",
+  "kit": "copyscan_kit"
+ },
+ "description": "Epoch AI estimated in 2024: about three hundred trillion tokens of public human text"
+}

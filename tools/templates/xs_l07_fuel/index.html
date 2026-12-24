@@ -1,0 +1,17 @@
+<!doctype html>
+<!-- Dark World Dark Room 001, xs_l07_fuel: Ilya Sutskever compared data to fossil fuel: there is only one internet -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="xs.js"></script><script src="xs2.js"></script>
+<script>
+const { say, shot, source } = XS, END = XS.LEN, T = (x) => x;
+shot('L09', 0, .4, 'cut', [50, 50, 1.14, 50, 50, 1.14]);
+shot('L10', T(0.000), T(5.200), 'feed', [50, 50, 1.02, 50, 50, 1.16], { deep: true });
+say('Ilya [Sutskever],|OpenAI co-founder', T(0.500), T(2.900), 6, 28, 9);
+say('compared it|to [petrol]', T(3.100), T(5.200), 6, 28, 11);
+shot('L10', T(5.400), T(8.500), 'cut', [60, 40, 1.24, 50, 50, 1.36]);
+say('data is the|[fossil fuel] of AI', T(5.700), T(8.400), 6, 28, 10);
+source('NeurIPS talk, 2024', T(6.300), T(8.400));
+shot('L33', T(8.700), END, 'dots', [40, 50, 1.22, 60, 50, 1.06]);
+say('only [one]|internet', T(9.500), END, 6, 28, 13);
+XS.finish();
+</script></body></html>

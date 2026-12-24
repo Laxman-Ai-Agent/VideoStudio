@@ -32,7 +32,7 @@ SIZES = {"16:9": (1344, 768), "9:16": (768, 1344), "1:1": (864, 1152),  # square
 
 # Channels whose videos use real, copyright-free assets first; AI images only for scenes those leave uncovered.
 # Every other channel (Health Decode, Zumba ...) keeps AI images for every ai_generate asset.
-ASSETS_FIRST = {"The Dark World"}
+ASSETS_FIRST = {"The Dark World", "Dark Room", "The Human Files"}  # the last two follow Dark World's rules (user, 2026-12-24)
 FREE = ("cc0", "public domain", "pexels", "pixabay", "unsplash", "cc by")  # cc by / by-sa: credits.txt names the author
 NOT_FREE = ("nc", "nd", "copyright", "all rights", "editorial")
 MIN_SIDE = 720  # px, shorter side of a still that may stand in for an AI image (1080p finals)
@@ -127,7 +127,7 @@ def download(out: Path, tries: int = 10) -> None:
             print(f"  download dropped ({len(list(out.rglob('*.png')))} images so far), try {i + 2}")
             if i == tries - 1:
                 raise e
-            time.sleep(5)
+            time.sleep(min(60, 10 * (i + 1)))  # an outage of a few minutes must not end the job
 
 
 def main() -> int:
@@ -156,7 +156,10 @@ def main() -> int:
     code = (HERE / "kernels" / "images" / "runner.py").read_text("utf-8").replace("JOBS = []", "JOBS = " + repr(jobs), 1)
     key = hashlib.sha256(code.encode()).hexdigest()  # same jobs AND same runner code, else a stale run would be reused
     s = kg("kernels", "status", KERNEL, check=False)
-    if MARKER.exists() and MARKER.read_text("utf-8") == key and any(x in s for x in ("RUNNING", "QUEUED", "COMPLETE")):
+    same = MARKER.exists() and MARKER.read_text("utf-8") == key
+    if same and "KernelWorkerStatus" not in s:  # no answer (network): the run may be there, a push would spend the GPU twice
+        raise RuntimeError(f"Kaggle did not answer, nothing pushed; run this again: {s.strip()[-300:]}")
+    if same and any(x in s for x in ("RUNNING", "QUEUED", "COMPLETE")):
         print("  resuming the previous Kaggle run (no new GPU run)")
     else:
         k = WORK / "images"

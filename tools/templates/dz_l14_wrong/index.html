@@ -1,0 +1,21 @@
+<!doctype html>
+<!-- Dark World Dark Room 002, dz_l14_wrong: for over fifty years science was wrong on how water crosses; Yale, 2023: clusters through pores -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="dz.js"></script><script src="dz2.js"></script>
+<script>
+const { cite, ground, pore, view, words } = DZ, END = DZ.LEN, T = (x) => x;
+view('L18', T(0.000), T(6.300), 'tide', [50, 50, 1.2, 50, 50, 1.02]);
+words('few people know *this*', T(0.300), T(1.800), 5, 14, 104);
+words('science had it / *wrong*', T(2.900), T(6.200), 5, 14, 124);
+ground('L23', T(6.400), T(10.700), .84);
+pore(T(6.400), T(10.700), { old: T(6.600) });
+words('believed for / *50+ years*', T(8.900), T(10.700), 5, 24, 92);
+view('R03', T(10.800), T(15.200), 'press', [50, 50, 1.02, 50, 50, 1.16]);
+words('*Yale* / tested it again', T(12.300), T(15.200), 5, 14, 110);
+cite('Science Advances, 2023', T(11.900), T(19.100));
+view('L23', T(15.300), T(17.200), 'drop', [50, 50, 1.04, 50, 50, 1.22], { deep: true });
+words('in small / *clusters*', T(15.600), T(17.200), 5, 14, 120);
+ground('L23', T(17.300), END, .84);
+pore(T(17.300), END, { old: T(17.300), now: T(17.400) });
+DZ.close();
+</script></body></html>

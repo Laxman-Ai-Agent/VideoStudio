@@ -1,0 +1,17 @@
+<!doctype html>
+<!-- Dark World Dark Room 001, xs_l01_elephant: hook: Waymo's driverless cars get elephant scenes; neither the elephant nor the road is real -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="xs.js"></script><script src="xs2.js"></script>
+<script>
+const { say, shot } = XS, END = XS.LEN, T = (x) => x;
+shot('L01', T(0.000), T(2.900), 'cut', [40, 50, 1.02, 60, 50, 1.14], { deep: true });
+say('no [driver]', T(0.400), T(2.800), 6, 30, 13);
+shot('L02', T(3.000), T(6.900), 'scan', [50, 50, 1.02, 50, 50, 1.16], { deep: true });
+say('an elephant|on the [road]', T(3.900), T(6.800), 6, 28, 11);
+shot('L03', T(7.000), T(9.200), 'dots', [50, 50, 1.2, 50, 50, 1.04]);
+say('the elephant is|[not real]', T(7.100), T(8.300), 6, 28, 11);
+say('the road is|[not real]', T(8.400), T(9.300), 6, 28, 11);
+shot('L04', T(9.400), END, 'strips', [50, 50, 1.02, 50, 50, 1.2]);
+say('another AI|[made it all]', T(10.400), END, 6, 28, 11);
+XS.finish();
+</script></body></html>

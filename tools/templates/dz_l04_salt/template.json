@@ -1,0 +1,13 @@
+{
+ "name": "dz_l04_salt",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Dark Room 002; reuse only when the user asks",
+  "kit": "brinewall_kit"
+ },
+ "description": "part 1: thirty five grams in a litre; kidneys cannot clear that much"
+}

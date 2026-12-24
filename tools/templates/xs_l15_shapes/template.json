@@ -1,0 +1,13 @@
+{
+ "name": "xs_l15_shapes",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Dark Room 001; reuse only when the user asks",
+  "kit": "copyscan_kit"
+ },
+ "description": "the computer drew crores of line and circle figures, worked out what could be proved, ten crore examples"
+}

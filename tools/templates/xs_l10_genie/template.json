@@ -1,0 +1,13 @@
+{
+ "name": "xs_l10_genie",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Dark Room 001; reuse only when the user asks",
+  "kit": "copyscan_kit"
+ },
+ "description": "on top of DeepMind's Genie 3, Waymo built a virtual world where weather, traffic, road shape change at will"
+}

@@ -1,0 +1,13 @@
+{
+ "name": "dz_l06_nature",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Dark Room 002; reuse only when the user asks",
+  "kit": "brinewall_kit"
+ },
+ "description": "nature works against us: fresh water moves to the salty side, like soaked chickpeas; osmosis"
+}

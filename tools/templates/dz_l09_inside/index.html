@@ -1,0 +1,19 @@
+<!doctype html>
+<!-- Dark World Dark Room 002, dz_l09_inside: part 2: follow one drop: big pipes, then sand, algae and mud are strained out -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="dz.js"></script><script src="dz2.js"></script>
+<script>
+const { gate, note, view, words } = DZ, END = DZ.LEN, T = (x) => x;
+view('L14', 0, T(6.170), 'tide', [40, 50, 1.02, 60, 50, 1.22], { deep: true });
+gate(2, 'follow / one *drop*', .3, T(5.470));
+view('L15', T(6.370), T(9.270), 'drop', [50, 50, 1.02, 50, 50, 1.2], { deep: true });
+words('pulled from / the *sea*', T(6.870), T(9.170), 5, 14, 112);
+view('L16', T(9.370), T(14.270), 'press', [40, 50, 1.04, 60, 50, 1.2]);
+note('sand', T(10.070), T(12.470), 8, 26);
+note('algae', T(10.670), T(12.470), 14, 38, '#8CD867');
+note('fine mud', T(11.170), T(12.470), 8, 50, '#C2512B');
+words('they *clog* / the membrane', T(12.670), T(14.270), 5, 16, 112);
+view('L09', T(14.370), END, 'tide', [50, 40, 1.24, 50, 60, 1.04]);
+words('strain *first*', T(14.570), END, 5, 30, 130);
+DZ.close();
+</script></body></html>

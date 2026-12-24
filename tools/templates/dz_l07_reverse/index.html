@@ -1,0 +1,18 @@
+<!doctype html>
+<!-- Dark World Dark Room 002, dz_l07_reverse: we need the reverse: push salt water hard against the skin; the RO in your home filter -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="dz.js"></script><script src="dz2.js"></script>
+<script>
+const { ground, skin, view, words } = DZ, END = DZ.LEN, T = (x) => x;
+view('L18', T(0.000), T(2.400), 'press', [60, 50, 1.2, 40, 50, 1.04]);
+words('we need the / exact *reverse*', T(0.500), T(2.400), 5, 18, 116);
+ground('L18', T(2.500), T(8.200), .84);
+skin(T(2.500), T(8.200), { mode: 'push', go: T(5.300), long: 2.4 });
+words('pull fresh / out of *salt*', T(2.700), T(5.100), 5, 20, 100);
+words('so push. / *hard.*', T(5.400), T(8.100), 5, 20, 120);
+view('L17', T(8.300), T(10.600), 'tide', [50, 50, 1.02, 50, 50, 1.2], { deep: true });
+words('*reverse* osmosis', T(8.900), T(10.600), 50, 30, 170, 'mid');
+view('L12', T(10.700), END, 'drop', [50, 50, 1.02, 50, 50, 1.14]);
+words('the *RO* in / your kitchen', T(11.000), END, 5, 18, 116);
+DZ.close();
+</script></body></html>

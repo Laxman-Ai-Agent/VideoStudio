@@ -1,0 +1,13 @@
+{
+ "name": "xs_l17_enough",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Dark Room 001; reuse only when the user asks",
+  "kit": "copyscan_kit"
+ },
+ "description": "if it works this well, are human texts needed at all? yes: back to the jackrabbits"
+}

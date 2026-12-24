@@ -1,0 +1,19 @@
+<!doctype html>
+<!-- Dark World Dark Room 001, xs_l09_world: part 2, way one: build an artificial world; Waymo has driven nearly two hundred million real miles -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="xs.js"></script><script src="xs2.js"></script>
+<script>
+const { figure, part, say, shot } = XS, END = XS.LEN, T = (x) => x;
+shot('L34', 0, .4, 'cut', [50, 50, 1.14, 50, 50, 1.14]);
+shot('L12', 0, T(5.990), 'dots', [50, 50, 1.02, 50, 50, 1.2], { deep: true, dim: .3 });
+part('2', 'build a|[fake world]', .3, T(5.890));
+shot('L01', T(6.190), T(9.990), 'scan', [60, 50, 1.2, 40, 50, 1.06]);
+figure(200, T(8.090), T(9.990), 30, 24, 17, { under: 'million real miles', pre: '~' });
+say('on [real] roads', T(6.390), T(7.990), 6, 30, 11);
+shot('L13', T(10.190), T(12.490), 'cut', [50, 50, 1.02, 50, 50, 1.18]);
+say('a [tornado]?', T(10.690), T(12.490), 6, 30, 13);
+shot('R07', T(12.690), END, 'strips', [50, 50, 1.02, 50, 50, 1.16]);
+say('an [elephant]?', T(12.890), T(14.290), 6, 30, 13);
+say('almost [never]', T(14.390), END, 6, 30, 13);
+XS.finish();
+</script></body></html>

@@ -1,0 +1,13 @@
+{
+ "name": "xs_l16_olympiad",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Dark Room 001; reuse only when the user asks",
+  "kit": "copyscan_kit"
+ },
+ "description": "thirty olympiad geometry problems: it solved twenty five; the best earlier system managed ten"
+}

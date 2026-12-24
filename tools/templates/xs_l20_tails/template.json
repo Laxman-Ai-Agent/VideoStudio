@@ -1,0 +1,13 @@
+{
+ "name": "xs_l20_tails",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Dark Room 001; reuse only when the user asks",
+  "kit": "copyscan_kit"
+ },
+ "description": "in data too the rare things vanish first: what few people wrote, rare words"
+}

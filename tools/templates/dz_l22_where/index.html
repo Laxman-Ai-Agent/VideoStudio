@@ -1,0 +1,18 @@
+<!doctype html>
+<!-- Dark World Dark Room 002, dz_l22_where: part 6: for one litre of fresh water, a litre and a half of thick salt water is left: brine -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="dz.js"></script><script src="dz2.js"></script>
+<script>
+const { cite, gate, ground, rest, view, words } = DZ, END = DZ.LEN, T = (x) => x;
+view('L36', 0, .4, 'cut', [50, 40, 1.18, 50, 40, 1.18]);
+view('L29', 0, T(7.450), 'tide', [50, 50, 1.02, 50, 50, 1.2], { deep: true });
+gate(6, 'where does / the salt *go*?', .3, T(6.850));
+ground('L29', T(7.550), T(14.250), .8);
+cite('UN University, 2019', T(8.050), T(14.150));
+rest(T(7.550), T(14.250), { pure: T(9.850), brine: T(11.250) });
+words('for every / *litre*...', T(9.650), T(11.650), 5, 26, 110);
+words('*more* / is left', T(12.050), T(14.150), 5, 26, 130);
+view('L36', T(14.350), END, 'crust', [50, 40, 1.2, 50, 60, 1.04]);
+words('*brine*', T(15.050), END, 50, 28, 290, 'mid');
+DZ.close();
+</script></body></html>

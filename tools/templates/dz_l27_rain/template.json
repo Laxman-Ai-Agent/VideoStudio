@@ -1,0 +1,13 @@
+{
+ "name": "dz_l27_rain",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Dark Room 002; reuse only when the user asks",
+  "kit": "brinewall_kit"
+ },
+ "description": "in a year the rain fails the plant matters; forgetting the lakes is our loss"
+}

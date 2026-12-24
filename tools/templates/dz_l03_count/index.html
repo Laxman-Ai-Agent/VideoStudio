@@ -1,0 +1,21 @@
+<!doctype html>
+<!-- Dark World Dark Room 002, dz_l03_count: about sixteen thousand plants worldwide; three questions -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="dz.js"></script><script src="dz2.js"></script>
+<script>
+const { cite, count, ground, view, words } = DZ, END = DZ.LEN, T = (x) => x;
+view('L03', 0, .4, 'cut', [50, 44, 1.02, 50, 44, 1.02]);
+view('L03', T(0.000), T(2.200), 'crust', [40, 44, 1.1, 60, 44, 1.24]);
+cite('UN University, 2019', T(0.500), T(5.300));
+ground('L26', T(2.300), T(5.700), .62);
+count(16000, T(3.300), T(5.400), 50, 48, 300, { a: '~', sub: 'plants around the world' });
+view('L05', T(5.900), T(9.000), 'drop', [50, 50, 1.02, 50, 50, 1.22], { deep: true });
+words('1. how do you / get the *salt* out?', T(6.300), T(8.900), 5, 16, 104);
+view('L25', T(9.100), T(12.100), 'press', [50, 50, 1.02, 50, 50, 1.15], { right: true });
+words('2. why so / *expensive*?', T(10.100), T(12.000), 94, 16, 120, 'end');
+view('L29', T(12.200), T(14.500), 'tide', [50, 50, 1.02, 50, 50, 1.16]);
+words('3. where does / the salt *go*?', T(12.500), T(14.500), 5, 40, 112);
+view('L05', T(14.600), END, 'drop', [50, 50, 1.02, 50, 50, 1.12]);
+words('one by one', T(14.800), END, 5, 30, 110);
+DZ.close();
+</script></body></html>

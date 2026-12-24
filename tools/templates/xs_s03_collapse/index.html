@@ -1,0 +1,17 @@
+<!doctype html>
+<!-- Dark World Dark Room 001, xs_s03_collapse: model collapse: like photocopying a photocopy; rare details go first -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="xs.js"></script><script src="xs2.js"></script>
+<script>
+const { bed, say, shot, tails } = XS, END = XS.LEN, T = (x) => x;
+shot('S03', 0, .4, 'cut', [50, 50, 1.2, 50, 50, 1.2]);
+shot('S02', T(0.000), T(2.100), 'dots', [50, 50, 1.2, 50, 50, 1.04]);
+say('[model|collapse]', T(0.300), T(2.000), 7, 20, 15);
+shot('S01', T(2.200), T(6.300), 'scan', [50, 60, 1.3, 50, 50, 1.12]);
+say('photocopy|a [photocopy]', T(2.400), T(4.400), 7, 20, 11.5);
+say('the letters|[wear away]', T(4.600), T(6.300), 7, 20, 11.5);
+bed('S05', T(6.400), END, .84);
+tails(T(6.400), END, { cut: T(7.200) });
+say('[rare] details|go first', T(7.200), END, 50, 12, 10, 'center');
+XS.finish();
+</script></body></html>

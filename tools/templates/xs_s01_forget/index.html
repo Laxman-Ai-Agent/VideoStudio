@@ -1,0 +1,17 @@
+<!doctype html>
+<!-- Dark World Dark Room 001, xs_s01_forget: hook: train an AI on another AI's text again and again and it can forget the subject itself -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="xs.js"></script><script src="xs2.js"></script>
+<script>
+const { say, shot, source } = XS, END = XS.LEN, T = (x) => x;
+shot('S01', T(0.000), T(2.400), 'cut', [50, 50, 1.02, 50, 50, 1.16], { deep: true });
+say('an AI taught|by [another AI]', T(0.100), T(2.300), 7, 20, 10.5);
+shot('S02', T(2.500), T(3.900), 'scan', [50, 50, 1.02, 50, 50, 1.14]);
+say('again|and [again]', T(2.600), T(3.900), 7, 20, 12);
+shot('R05', T(4.000), T(5.900), 'strips', [50, 50, 1.02, 50, 50, 1.16]);
+say('it can [forget]|the subject', T(4.200), T(5.900), 7, 20, 11);
+shot('S05', T(6.000), END, 'dots', [50, 50, 1.02, 50, 50, 1.16]);
+say('a [Nature] study|saw exactly this', T(6.200), END, 7, 20, 10);
+source('Nature, 2024', T(7.200), END);
+XS.finish();
+</script></body></html>

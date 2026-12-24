@@ -1,0 +1,13 @@
+{
+ "name": "dz_v01_four",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Dark Room 002; reuse only when the user asks",
+  "kit": "brinewall_kit"
+ },
+ "description": "hook: the sea can be made drinkable, but in Chennai it costs over four times ordinary water"
+}

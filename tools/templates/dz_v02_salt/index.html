@@ -1,0 +1,19 @@
+<!doctype html>
+<!-- Dark World Dark Room 002, dz_v02_salt: thirty five grams in a litre, an ordinary filter cannot stop it; a membrane can -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="dz.js"></script><script src="dz2.js"></script>
+<script>
+const { ground, litre, skin, view, words } = DZ, END = DZ.LEN, T = (x) => x;
+ground('S02', T(0.000), T(3.800), .6);
+litre(T(0.000), T(3.800), { salt: T(1.100) });
+words('one litre / of *sea*', T(0.100), T(3.700), 50, 13, 125, 'mid');
+view('S02', T(3.900), T(5.500), 'drop', [50, 40, 1.2, 50, 60, 1.04]);
+words('a filter / can *not* / stop it', T(4.000), T(5.500), 7, 12, 130);
+view('S03', T(5.600), T(8.500), 'press', [50, 50, 1.02, 50, 50, 1.2], { deep: true });
+words('a / *membrane* / can', T(6.300), T(8.500), 7, 12, 150);
+ground('S03', T(8.600), END, .84);
+skin(T(8.600), END, { mode: 'push', go: T(8.900), long: 1.8, tag: 1 });
+words('water *passes*', T(8.700), T(9.700), 50, 13, 110, 'mid');
+words('salt *stays*', T(9.800), END, 50, 13, 110, 'mid');
+DZ.close();
+</script></body></html>

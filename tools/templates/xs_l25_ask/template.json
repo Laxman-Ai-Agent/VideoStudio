@@ -1,0 +1,13 @@
+{
+ "name": "xs_l25_ask",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Dark Room 001; reuse only when the user asks",
+  "kit": "copyscan_kit"
+ },
+ "description": "would you trust an AI taught by an AI, or do you want human text? comment below"
+}

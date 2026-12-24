@@ -1,0 +1,13 @@
+{
+ "name": "dz_v05_brine",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Dark Room 002; reuse only when the user asks",
+  "kit": "brinewall_kit"
+ },
+ "description": "where does the salt go: a litre and a half of brine for every litre, back to the sea"
+}

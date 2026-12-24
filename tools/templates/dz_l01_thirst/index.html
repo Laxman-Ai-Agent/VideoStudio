@@ -1,0 +1,14 @@
+<!doctype html>
+<!-- Dark World Dark Room 002, dz_l01_thirst: hook: Vizag beach, water to the horizon, yet you buy a bottle -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="dz.js"></script><script src="dz2.js"></script>
+<script>
+const { view, words } = DZ, END = DZ.LEN, T = (x) => x;
+view('L01', 0, T(4.500), 'cut', [50, 60, 1.02, 50, 40, 1.2], { deep: true });
+words('water to the / *horizon*', T(1.900), T(4.500), 5, 12, 120);
+view('L08', T(4.600), T(6.900), 'tide', [50, 50, 1.3, 50, 50, 1.08]);
+words('thirsty?', T(5.000), T(6.900), 94, 16, 150, 'end');
+view('L02', T(7.100), END, 'press', [50, 50, 1.02, 50, 50, 1.14], { deep: true });
+words('buy a *bottle*', T(7.700), END, 5, 26, 130);
+DZ.close();
+</script></body></html>

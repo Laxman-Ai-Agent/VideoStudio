@@ -1,0 +1,13 @@
+{
+ "name": "xs_s06_keep",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Dark Room 001; reuse only when the user asks",
+  "kit": "copyscan_kit"
+ },
+ "description": "one caution: Stanford and Harvard tests held up when synthetic data was added beside the real data"
+}

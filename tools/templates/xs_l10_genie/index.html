@@ -1,0 +1,18 @@
+<!doctype html>
+<!-- Dark World Dark Room 001, xs_l10_genie: on top of DeepMind's Genie 3, Waymo built a virtual world where weather, traffic, road shape change at will -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="xs.js"></script><script src="xs2.js"></script>
+<script>
+const { bed, knobs, say, shot, source } = XS, END = XS.LEN, T = (x) => x;
+shot('R07', 0, .4, 'cut', [50, 50, 1.16, 50, 50, 1.16]);
+shot('L03', T(0.000), T(6.100), 'scan', [40, 50, 1.02, 60, 50, 1.2]);
+say('built on|[Genie 3]', T(0.700), T(3.800), 6, 28, 12);
+say('a [virtual] world|for Waymo', T(4.000), T(6.000), 6, 28, 10.5);
+source('Waymo, 2026', T(4.500), T(6.000));
+bed('L14', T(6.200), T(11.400), .8);
+knobs(T(6.200), T(11.400), { ids: ['L12', 'L14', 'L01', 'L34'], at: [T(6.900), T(7.700), T(8.400)] });
+shot('L14', T(11.600), END, 'dots', [50, 50, 1.16, 50, 50, 1.02]);
+say('what the car|[sees]', T(11.800), T(13.300), 6, 28, 11);
+say('looks just|like a [real road]', T(13.500), END, 6, 28, 10.5);
+XS.finish();
+</script></body></html>

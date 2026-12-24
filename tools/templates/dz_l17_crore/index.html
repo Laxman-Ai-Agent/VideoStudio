@@ -1,0 +1,14 @@
+<!doctype html>
+<!-- Dark World Dark Room 002, dz_l17_crore: under seven paise a litre sounds small; at twenty crore litres a day it is 1.36 crore rupees -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="dz.js"></script><script src="dz2.js"></script>
+<script>
+const { count, ground, view, words } = DZ, END = DZ.LEN, T = (x) => x;
+view('L04', T(0.000), T(2.600), 'tide', [50, 50, 1.2, 50, 50, 1.04]);
+words('under *7 paise* / a litre', T(0.400), T(2.600), 5, 14, 120);
+view('L24', T(2.700), T(5.200), 'press', [40, 50, 1.02, 60, 50, 1.18]);
+words('but *20 crore* / litres a day', T(3.200), T(5.200), 5, 14, 116);
+ground('L04', T(5.300), END, .7);
+count(1.36, T(5.600), END, 50, 50, 290, { a: '₹', z: ' crore', dec: 2, sub: 'every single day' });
+DZ.close();
+</script></body></html>

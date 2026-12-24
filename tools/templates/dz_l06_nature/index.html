@@ -1,0 +1,19 @@
+<!doctype html>
+<!-- Dark World Dark Room 002, dz_l06_nature: nature works against us: fresh water moves to the salty side, like soaked chickpeas; osmosis -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="dz.js"></script><script src="dz2.js"></script>
+<script>
+const { ground, skin, view, words } = DZ, END = DZ.LEN, T = (x) => x;
+view('L01', T(0.000), T(2.300), 'drop', [50, 50, 1.06, 50, 50, 1.2]);
+words('nature pushes / *back*', T(0.500), T(2.300), 5, 16, 120);
+ground('L06', T(2.400), T(7.400), .84);
+skin(T(2.400), T(7.400), { mode: 'soak', go: T(5.500), long: 1.8, tag: 1 });
+words('leave it / alone...', T(2.600), T(5.400), 5, 20, 100);
+words('fresh goes / to *salty*', T(5.600), T(7.400), 5, 20, 100);
+view('L11', T(7.500), T(12.500), 'tide', [50, 50, 1.02, 50, 50, 1.22], { deep: true });
+words('soaked *chickpeas*', T(8.000), T(10.400), 5, 14, 110);
+words('water goes *in*', T(10.700), T(12.500), 5, 14, 110);
+ground('L11', T(12.600), END, .7);
+words('*osmosis*', T(12.800), END, 50, 32, 260, 'mid');
+DZ.close();
+</script></body></html>

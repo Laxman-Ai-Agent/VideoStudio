@@ -1,0 +1,14 @@
+<!doctype html>
+<!-- Dark World Dark Room 002, dz_l13_coalinga: five years later the small town of Coalinga got about nineteen thousand litres a day -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="dz.js"></script><script src="dz2.js"></script>
+<script>
+const { count, ground, view, words } = DZ, END = DZ.LEN, T = (x) => x;
+view('L21', 0, .4, 'cut', [60, 50, 1.2, 60, 50, 1.2]);
+view('L22', T(0.000), T(3.600), 'press', [50, 50, 1.02, 50, 50, 1.18], { deep: true });
+words('5 years *later*', T(0.200), T(1.600), 5, 14, 120);
+words('*Coalinga*, / a small town', T(1.700), T(3.600), 5, 14, 116);
+ground('R04', T(3.700), END, .5);
+count(19000, T(4.500), END, 50, 46, 290, { a: '~', sub: 'litres of clean water a day' });
+DZ.close();
+</script></body></html>

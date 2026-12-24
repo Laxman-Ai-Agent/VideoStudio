@@ -1,0 +1,13 @@
+<!doctype html>
+<!-- Dark World Dark Room 001, xs_l12_lesson: good pages are the seed; a big model writes new questions and answers, then reads and fixes its own work -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="xs.js"></script><script src="xs2.js"></script>
+<script>
+const { bed, lesson, say } = XS, END = XS.LEN, T = (x) => x;
+bed('L16', T(0.000), END, .82);
+lesson(T(0.000), END, { seed: T(0.300), write: T(5.300), read: T(9.900), fix: T(11.600) });
+say('small parts of good pages', T(1.300), T(5.000), 50, 76, 4.8, 'center');
+say('questions, answers, explanations', T(6.100), T(9.600), 50, 76, 4.8, 'center');
+say('then it marks [its own work]', T(10.300), END, 50, 76, 4.8, 'center');
+XS.finish();
+</script></body></html>

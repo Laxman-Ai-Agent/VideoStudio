@@ -1,0 +1,18 @@
+<!doctype html>
+<!-- Dark World Dark Room 001, xs_l19_pickle: like a family avakaya recipe passed on by mouth: each time a detail is lost, the name stays, the taste is gone -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="xs.js"></script><script src="xs2.js"></script>
+<script>
+const { say, shot } = XS, END = XS.LEN, T = (x) => x;
+shot('L35', 0, .4, 'cut', [50, 50, 1.2, 50, 50, 1.2]);
+shot('L25', T(0.000), T(2.400), 'strips', [50, 50, 1.02, 50, 50, 1.16], { deep: true });
+say('think of|[avakaya]', T(0.500), T(2.400), 6, 28, 12);
+shot('L26', T(2.600), T(6.100), 'feed', [50, 50, 1.02, 50, 50, 1.14]);
+say("grandmother's|[measures]", T(2.800), T(6.000), 6, 28, 11);
+shot('L25', T(6.300), T(8.800), 'cut', [40, 55, 1.3, 50, 50, 1.42]);
+say('each time, one|detail [slips away]', T(6.500), T(8.800), 6, 28, 9.5);
+shot('L25', T(9.000), END, 'dots', [60, 50, 1.5, 50, 50, 1.3], { dim: .35 });
+say('same [name]', T(10.000), T(11.500), 50, 32, 12, 'center');
+say('different [taste]', T(11.700), END, 50, 32, 12, 'center');
+XS.finish();
+</script></body></html>

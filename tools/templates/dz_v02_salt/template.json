@@ -1,0 +1,13 @@
+{
+ "name": "dz_v02_salt",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Dark Room 002; reuse only when the user asks",
+  "kit": "brinewall_kit"
+ },
+ "description": "thirty five grams in a litre, an ordinary filter cannot stop it; a membrane can"
+}

@@ -1,0 +1,21 @@
+<!doctype html>
+<!-- Dark World Dark Room 001, xs_l23_recap: all together: human text is limited, so virtual roads, AI lessons and drawn figures; good where answers can be checked -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="xs.js"></script><script src="xs2.js"></script>
+<script>
+const { bed, check, print, say, shot } = XS, END = XS.LEN, T = (x) => x;
+shot('L17', 0, .4, 'cut', [50, 50, 1.16, 50, 50, 1.16]);
+shot('L08', T(0.000), T(4.300), 'feed', [50, 60, 1.18, 50, 40, 1.02]);
+say('put it|[together]', T(0.200), T(2.400), 6, 28, 11);
+say('human text|has a [limit]', T(2.600), T(4.300), 6, 28, 11);
+bed('L15', T(4.400), T(8.900), .7);
+print('L12', T(4.800), T(8.900), 20, 42, 44, -4, 'virtual roads');
+print('L16', T(6.000), T(8.900), 50, 44, 44, 3, 'AI lessons');
+print('L20', T(7.300), T(8.900), 80, 42, 44, -2, 'drawn figures');
+bed('L19', T(9.000), T(16.600), .84);
+check(T(9.000), T(16.600), { easy: T(9.400), hard: T(13.400) });
+shot('L32', T(16.800), END, 'scan', [50, 50, 1.02, 50, 50, 1.18], { deep: true });
+say('however good|the copy...', T(16.900), T(18.200), 6, 28, 10.5);
+say('it needs an|[original]', T(18.400), END, 6, 28, 12);
+XS.finish();
+</script></body></html>

@@ -1,0 +1,13 @@
+{
+ "name": "dz_l05_cloth",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Dark Room 002; reuse only when the user asks",
+  "kit": "brinewall_kit"
+ },
+ "description": "if salt were dirt you could strain it through cloth; it is dissolved, so you need a membrane"
+}

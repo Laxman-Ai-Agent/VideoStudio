@@ -1,0 +1,16 @@
+<!doctype html>
+<!-- Dark World Dark Room 001, xs_l02_name: data no human wrote and no camera shot: synthetic data; chatbots learn from it too -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="xs.js"></script><script src="xs2.js"></script>
+<script>
+const { bed, say, shot } = XS, END = XS.LEN, T = (x) => x;
+shot('L04', 0, .4, 'cut', [50, 50, 1.2, 50, 50, 1.2]);
+shot('L08', T(0.000), T(5.200), 'feed', [50, 40, 1.02, 50, 60, 1.18]);
+say('not written|by a [person]', T(0.400), T(1.900), 6, 28, 10.5);
+say('not shot|by a [camera]', T(2.000), T(5.100), 6, 28, 10.5);
+bed('L03', T(5.300), T(7.700), .6);
+say('[synthetic data]', T(5.400), T(7.700), 50, 38, 15, 'center');
+shot('L05', T(7.800), END, 'scan', [50, 50, 1.16, 50, 50, 1.02]);
+say('chatbots learn|from it [too]', T(8.000), END, 6, 28, 10.5);
+XS.finish();
+</script></body></html>

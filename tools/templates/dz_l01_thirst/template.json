@@ -1,0 +1,13 @@
+{
+ "name": "dz_l01_thirst",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Dark Room 002; reuse only when the user asks",
+  "kit": "brinewall_kit"
+ },
+ "description": "hook: Vizag beach, water to the horizon, yet you buy a bottle"
+}

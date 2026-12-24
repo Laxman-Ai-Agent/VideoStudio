@@ -1,0 +1,23 @@
+<!doctype html>
+<!-- Dark World Dark Room 002, dz_l04_salt: part 1: thirty five grams in a litre; kidneys cannot clear that much -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="dz.js"></script><script src="dz2.js"></script>
+<script>
+const { cite, count, drain, gate, ground, litre, view, words } = DZ, END = DZ.LEN, T = (x) => x;
+view('L05', 0, .4, 'cut', [50, 50, 1.12, 50, 50, 1.12]);
+view('L06', 0, T(4.210), 'tide', [50, 50, 1.02, 50, 50, 1.16], { deep: true });
+gate(1, 'why the sea / can *not* / be drunk', .3, T(3.610));
+ground('L06', T(4.210), T(6.210), .55);
+litre(T(4.210), T(6.210), { salt: T(4.210) });
+count(35, T(4.710), T(6.210), 24, 48, 330, { z: ' g', sub: 'of salt in every litre' });
+view('L07', T(6.310), T(11.310), 'drop', [50, 50, 1.02, 50, 50, 1.2], { deep: true, x: 60 });
+cite('NOAA', T(7.410), T(11.210));
+words('kidneys can not / *keep up*', T(9.310), T(11.210), 5, 16, 112);
+ground('L07', T(11.410), T(15.610), .8);
+drain(T(11.410), T(15.610), { sip: T(11.910), loss: T(13.710) });
+words('to flush the salt / you *lose more*', T(11.610), T(15.510), 5, 24, 92);
+view('L08', T(15.710), END, 'press', [50, 50, 1.02, 50, 50, 1.3]);
+words('thirst does not stop', T(16.510), T(18.010), 5, 16, 104);
+words('it *grows*', T(18.210), END, 5, 16, 170);
+DZ.close();
+</script></body></html>

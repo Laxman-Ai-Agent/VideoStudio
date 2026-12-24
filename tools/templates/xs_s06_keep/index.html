@@ -1,0 +1,14 @@
+<!doctype html>
+<!-- Dark World Dark Room 001, xs_s06_keep: one caution: Stanford and Harvard tests held up when synthetic data was added beside the real data -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="xs.js"></script><script src="xs2.js"></script>
+<script>
+const { bed, mend, say, shot } = XS, END = XS.LEN, T = (x) => x;
+shot('S08', T(0.000), T(4.000), 'feed', [50, 50, 1.02, 50, 50, 1.16], { deep: true });
+say('one more|[caution]', T(0.100), T(1.700), 7, 20, 12);
+say('Stanford +|[Harvard] tests', T(1.800), T(4.000), 7, 20, 11);
+bed('S08', T(4.100), T(8.600), .84);
+mend(T(4.100), T(8.600), { swap: T(4.200), keep: T(5.600) });
+say('keep the [real] data', T(4.300), T(8.500), 50, 13, 8.4, 'center');
+XS.finish();
+</script></body></html>

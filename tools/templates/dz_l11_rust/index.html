@@ -1,0 +1,16 @@
+<!doctype html>
+<!-- Dark World Dark Room 002, dz_l11_rust: it is not sent straight home: water without minerals eats pipes, so minerals go back in -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="dz.js"></script><script src="dz2.js"></script>
+<script>
+const { ground, view, words, works } = DZ, END = DZ.LEN, T = (x) => x;
+view('L35', 0, .4, 'cut', [50, 50, 1.2, 50, 50, 1.2]);
+view('L19', T(0.000), T(5.000), 'press', [50, 50, 1.02, 50, 50, 1.26], { deep: true });
+words('not ready / *yet*', T(0.200), T(2.000), 5, 16, 124);
+words('no minerals: / it eats *pipes*', T(2.200), T(4.900), 5, 16, 110);
+view('L20', T(5.100), T(8.500), 'drop', [50, 50, 1.02, 50, 50, 1.18], { deep: true });
+words('*minerals* / go back in', T(5.500), T(8.400), 5, 16, 116);
+ground('L22', T(8.600), END, .82);
+works(T(8.600), END, { on: [T(8.700), T(9.200), T(9.700), T(10.300), T(11.200), T(12.200)] });
+DZ.close();
+</script></body></html>

@@ -1,0 +1,16 @@
+<!doctype html>
+<!-- Dark World Dark Room 002, dz_l12_ucla: part 3: UCLA; Loeb and Sourirajan make the first useful membrane, patent applied 1960 -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="dz.js"></script><script src="dz2.js"></script>
+<script>
+const { count, gate, view, words } = DZ, END = DZ.LEN, T = (x) => x;
+view('L20', 0, .4, 'cut', [50, 50, 1.18, 50, 50, 1.18]);
+view('R02', 0, T(7.150), 'tide', [50, 50, 1.02, 50, 50, 1.16]);
+gate(3, 'the story / behind the *skin*', .3, T(5.050));
+words('*UCLA*, / California', T(5.350), T(7.050), 5, 14, 120);
+view('L21', T(7.250), END, 'drop', [40, 50, 1.02, 60, 50, 1.2], { deep: true });
+words('Sidney *Loeb* / Srinivasa *Sourirajan*', T(7.350), T(11.050), 5, 14, 96);
+words('the first *useful* / membrane', T(11.350), T(13.550), 5, 14, 110);
+count(1960, T(13.750), END, 20, 38, 230, { from: 1900, year: 1, sub: 'patent applied for' });
+DZ.close();
+</script></body></html>

@@ -1,0 +1,18 @@
+<!doctype html>
+<!-- Dark World Dark Room 002, dz_v04_power: that push needs power: about three units per thousand litres, plus building and upkeep -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="dz.js"></script><script src="dz2.js"></script>
+<script>
+const { count, ground, view, words } = DZ, END = DZ.LEN, T = (x) => x;
+view('S09', 0, .4, 'cut', [50, 50, 1.04, 50, 50, 1.04]);
+view('S07', T(0.000), T(2.500), 'tide', [50, 60, 1.02, 50, 40, 1.2], { deep: true });
+words('push needs / *power*', T(0.400), T(2.500), 7, 13, 140);
+ground('S07', T(2.600), T(6.300), .7);
+count(3, T(4.200), T(6.300), 50, 36, 380, { a: '~', z: ' units', sub: 'for 1,000 litres', run: .5 });
+words('every *1,000* litres', T(2.700), T(4.100), 50, 14, 104, 'mid');
+view('S05', T(6.400), T(8.400), 'press', [50, 50, 1.2, 50, 50, 1.04]);
+words('+ *building* it', T(6.800), T(8.400), 7, 13, 116);
+view('S06', T(8.500), END, 'drop', [40, 50, 1.2, 60, 50, 1.06]);
+words('+ *upkeep*', T(8.700), END, 7, 13, 130);
+DZ.close();
+</script></body></html>

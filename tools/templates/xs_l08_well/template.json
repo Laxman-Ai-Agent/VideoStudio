@@ -1,0 +1,13 @@
+{
+ "name": "xs_l08_well",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Dark Room 001; reuse only when the user asks",
+  "kit": "copyscan_kit"
+ },
+ "description": "when the well runs dry you bring water; so companies began to make data: three ways"
+}

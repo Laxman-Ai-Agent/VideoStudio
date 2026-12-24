@@ -1,0 +1,21 @@
+<!doctype html>
+<!-- Dark World Dark Room 002, dz_v03_bar: water will not cross by itself: a tyre holds two bar, these pumps need fifty five to seventy -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="dz.js"></script><script src="dz2.js"></script>
+<script>
+const { dial, ground, view, words } = DZ, END = DZ.LEN, T = (x) => x;
+view('S04', T(0.000), T(1.900), 'tide', [50, 50, 1.02, 50, 50, 1.2], { deep: true });
+words('not by / *itself*', T(0.300), T(1.900), 7, 13, 150);
+ground('S04', T(2.000), T(4.400), .76);
+dial(T(2.000), T(4.400), { car: T(2.500) });
+words('a car *tyre*', T(2.100), T(4.300), 50, 13, 130, 'mid');
+ground('S05', T(4.500), T(9.100), .7);
+dial(T(4.500), T(9.100), { car: T(4.500), plant: T(5.800) });
+words('these *pumps*', T(4.700), T(9.000), 50, 13, 130, 'mid');
+view('S06', T(9.200), T(11.500), 'press', [50, 50, 1.02, 50, 50, 1.2], { deep: true });
+words('*reverse* / osmosis', T(9.800), T(11.500), 7, 13, 140);
+view('S09', T(11.600), END, 'drop', [50, 50, 1.2, 50, 50, 1.04]);
+words('your home *RO*', T(12.300), T(14.300), 7, 13, 110);
+words('only *huge*', T(14.400), END, 7, 13, 140);
+DZ.close();
+</script></body></html>

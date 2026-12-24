@@ -1,0 +1,13 @@
+{
+ "name": "xs_l11_teacher",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Dark Room 001; reuse only when the user asks",
+  "kit": "copyscan_kit"
+ },
+ "description": "part 3, way two: an AI writes lessons like a teacher; Microsoft's Phi-4, forty per cent synthetic"
+}

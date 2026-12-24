@@ -1,0 +1,16 @@
+<!doctype html>
+<!-- Dark World Dark Room 002, dz_l20_swap: a clever machine: the pressure exchanger hands the brine's leftover push to new sea water -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="dz.js"></script><script src="dz2.js"></script>
+<script>
+const { ground, note, swap, view, words } = DZ, END = DZ.LEN, T = (x) => x;
+view('L28', T(0.000), T(2.500), 'drop', [50, 50, 1.02, 50, 50, 1.22], { deep: true });
+words('one clever / *machine*', T(0.500), T(2.500), 5, 14, 120);
+ground('L28', T(2.600), T(11.400), .84);
+swap(T(2.600), T(11.400), { brine: T(3.000), give: T(8.600) });
+words('*pressure* / exchanger', T(6.900), T(8.500), 5, 10, 84);
+view('L28', T(11.500), END, 'press', [60, 50, 1.3, 40, 50, 1.1]);
+words('up to *60%* / less power', T(12.500), END, 5, 14, 124);
+note('the maker says so', T(13.600), END, 5, 48);
+DZ.close();
+</script></body></html>

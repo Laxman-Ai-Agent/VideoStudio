@@ -1,0 +1,13 @@
+{
+ "name": "xs_l24_mine",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Dark Room 001; reuse only when the user asks",
+  "kit": "copyscan_kit"
+ },
+ "description": "my view: synthetic data raises the value of human writing; what was lost was the link to the real world"
+}

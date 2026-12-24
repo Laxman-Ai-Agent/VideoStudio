@@ -89,6 +89,8 @@ CHANNELS = {
     # folders 11-26 took their topic names on 2026-12-16; 03-10 are not in the sheet
     "The Dark World": Channel("Dark-World", darkworld_cells, {f"{n:02d}": "" for n in range(3, 11)}),
     "Healthdecode": Channel("Health-Decode", darkworld_cells, {}),  # same two output files, same headings
+    "Dark Room": Channel("Dark-Room", darkworld_cells, {}),  # both follow Dark World's rules (user, 2026-12-24)
+    "The Human Files": Channel("The-Human-Files", darkworld_cells, {}),
     "Deep Think": Channel("Deep-Think", zumba_cells, {}),  # English; texts in metadata.json like Zumba (user, 2026-12-23)
 }
 

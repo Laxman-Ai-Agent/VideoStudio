@@ -1,0 +1,19 @@
+<!doctype html>
+<!-- Dark World Dark Room 001, xs_l04_hungry: part 1: a chatbot needs web pages, books, articles; the text is cut into tokens -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="xs.js"></script><script src="xs2.js"></script>
+<script>
+const { bed, part, say, shot, slip, tokens } = XS, END = XS.LEN, T = (x) => x;
+shot('L24', 0, .4, 'cut', [50, 50, 1.18, 50, 50, 1.18]);
+shot('L06', 0, T(7.840), 'scan', [50, 50, 1.02, 50, 50, 1.22], { deep: true, dim: .35 });
+part('1', 'where the text|[runs short]', .3, T(5.240));
+say('a model has|to [read]', T(5.540), T(7.640), 6, 28, 11);
+shot('L07', T(7.840), T(11.640), 'feed', [50, 50, 1.04, 50, 50, 1.16]);
+slip('web pages', T(7.940), T(11.540), 8, 26);
+slip('books', T(8.940), T(11.540), 12, 38, 'b');
+slip('articles', T(9.540), T(11.540), 8, 50);
+bed('L08', T(11.740), END, .74);
+tokens(T(11.940), END, { cut: T(12.640) });
+say('[tokens]', T(14.840), END, 50, 66, 8, 'center');
+XS.finish();
+</script></body></html>

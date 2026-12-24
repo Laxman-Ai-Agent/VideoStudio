@@ -1,0 +1,17 @@
+<!doctype html>
+<!-- Dark World Dark Room 002, dz_l10_tubes: pumps raise the pressure, long tubes with rolled membranes, fresh water comes out -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="dz.js"></script><script src="dz2.js"></script>
+<script>
+const { view, words } = DZ, END = DZ.LEN, T = (x) => x;
+view('L09', 0, .4, 'cut', [50, 60, 1.04, 50, 60, 1.04]);
+view('L14', T(0.000), T(2.100), 'press', [60, 60, 1.3, 40, 50, 1.1]);
+words('pressure *up*', T(0.600), T(2.100), 5, 16, 130);
+view('L17', T(2.200), T(3.400), 'tide', [50, 50, 1.3, 50, 50, 1.16]);
+words('long tubes', T(2.300), T(3.400), 5, 16, 120);
+view('L18', T(3.500), T(5.700), 'drop', [50, 50, 1.02, 50, 50, 1.16], { deep: true });
+words('*rolled* / membranes', T(3.600), T(5.700), 5, 16, 116);
+view('L35', T(5.800), END, 'tide', [50, 50, 1.04, 50, 50, 1.2], { deep: true });
+words('water / without *salt*', T(6.200), END, 5, 24, 120);
+DZ.close();
+</script></body></html>

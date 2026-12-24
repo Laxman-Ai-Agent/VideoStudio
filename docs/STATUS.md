@@ -1,9 +1,17 @@
 # Status
 
-Updated 2026-12-23. Pipeline: transcript (Kaggle Whisper + align_mms) -> fact check -> scenes -> assets brief -> Kaggle stills + image QC
+Updated 2026-12-24. Pipeline: transcript (Kaggle Whisper + align_mms) -> fact check -> scenes -> assets brief -> Kaggle stills + image QC
 -> precheck / pacing / hook / layout QA -> render (HyperFrames, depth parallax) -> mix (own music, SFX, -14 LUFS) -> QA -> finals,
 metadata, sheet. Health Decode finals up to 31, Dark World up to 26. Per-project history: `docs/STATUS_ARCHIVE_2026-11.md`
 (read only the project you need, `grep -n`), `docs/CHANGELOG.md`, git log. Commands: `docs/COMMANDS.md`.
+
+## Dark Room 001 + 002, The Human Files 001 + 002 (2026-12-24) - two new Telugu channels
+- Dark World rules for both (user). Folders `projects/Dark Room`, `projects/The Human Files`; sheet tabs `Dark-Room`, `The-Human-Files`.
+- Dark Room 001 synthetic data (318 s + 70 s, `copyscan_kit` + `xs_`), 002 desalination (381 s + 73 s, `brinewall_kit` + `dz_`).
+- Human Files 001 Marie Brown (300 s + 71 s, `doorchain_kit` + `mb_`), 002 Van Gogh and Jo (334 s + 75 s, `impasto_kit` + `jo_`).
+- No watermark: the channels' own handles are not known yet. When the user gives them, add them like Dark World's.
+- Learned: check how often each picture is used BEFORE the preview (precheck stops at > 3 scenes; a shot that runs to the end of a
+  sequence also counts in the next one). Do not start two `studio.py run` at the same second: they share one Chrome profile for the storyboard.
 
 ## Deep Think 003 + 004 narration (2026-12-23) - AUDIO READY, videos not started
 - Frank voice (VibeVoice, `kaggle\tts.cmd <script folder>`): `script.mp3` / `short.mp3` + lossless `frank/01.wav` in both script folders (393 / 72 s, 339 / 78 s).

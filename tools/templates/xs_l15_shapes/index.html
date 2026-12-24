@@ -1,0 +1,14 @@
+<!doctype html>
+<!-- Dark World Dark Room 001, xs_l15_shapes: the computer drew crores of line and circle figures, worked out what could be proved, ten crore examples -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="xs.js"></script><script src="xs2.js"></script>
+<script>
+const { bed, figure, geometry, say, source } = XS, END = XS.LEN, T = (x) => x;
+bed('L20', T(0.000), END, .86);
+geometry(T(0.000), T(7.100), { cx: 118, proof: T(4.600) });
+say('lines,|[circles]', T(0.600), T(3.300), 7, 30, 10);
+say('what can|be [proved]?', T(3.600), T(7.000), 7, 30, 10);
+figure(100, T(7.300), END, 50, 26, 26, { under: 'million examples', run: 1.4 });
+source('Nature, January 2024', T(8.000), END);
+XS.finish();
+</script></body></html>

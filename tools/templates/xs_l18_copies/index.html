@@ -1,0 +1,20 @@
+<!doctype html>
+<!-- Dark World Dark Room 001, xs_l18_copies: part 5: Nature, 2024; each model trained on the last one's text; by generation nine, a list of jackrabbits -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="xs.js"></script><script src="xs2.js"></script>
+<script>
+const { bed, copies, part, say, shot } = XS, END = XS.LEN, T = (x) => x;
+shot('R04', 0, .4, 'cut', [50, 42, 1.16, 50, 42, 1.16]);
+shot('L23', 0, T(5.750), 'feed', [50, 50, 1.02, 50, 50, 1.16], { deep: true, dim: .3 });
+part('5', 'a copy|of a [copy]', .3, T(4.450));
+say('[Nature], 2024', T(4.650), T(5.750), 6, 30, 12);
+bed('R02', T(5.950), T(19.750), .84);
+copies(T(5.950), T(19.750), { id: 'R02', end: 'R04', at: [T(6.250), T(8.050), T(10.050), T(11.850), T(12.650), T(13.450), T(14.250), T(15.450), T(17.450)] });
+say('each model reads [the last one]', T(6.850), T(13.750), 50, 76, 5, 'center');
+say('it began with [old buildings]', T(14.050), T(17.250), 50, 76, 5, 'center');
+say('it ended with [jackrabbits]', T(17.650), T(19.750), 50, 76, 5, 'center');
+shot('L35', T(19.950), END, 'scan', [50, 50, 1.02, 50, 50, 1.2], { deep: true });
+say('[model collapse]', T(20.250), T(22.450), 6, 30, 12);
+say('it forgets|the [real thing]', T(22.650), END, 6, 28, 11);
+XS.finish();
+</script></body></html>

@@ -1,0 +1,17 @@
+<!doctype html>
+<!-- Dark World Dark Room 002, dz_v01_four: hook: the sea can be made drinkable, but in Chennai it costs over four times ordinary water -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="dz.js"></script><script src="dz2.js"></script>
+<script>
+const { count, ground, view, words } = DZ, END = DZ.LEN, T = (x) => x;
+view('S01', 0, T(2.200), 'cut', [50, 60, 1.02, 50, 40, 1.24], { deep: true });
+words('drink / the *sea*?', T(0.050), T(2.200), 7, 13, 175);
+view('S09', T(2.300), T(4.100), 'tide', [50, 50, 1.02, 50, 50, 1.16]);
+words('Chennai / *does*', T(2.600), T(4.100), 7, 13, 165);
+ground('S01', T(4.200), T(6.400), .5);
+count(4, T(4.500), T(6.400), 50, 36, 420, { a: '>', z: 'x', col: '#C8F03C', sub: 'the cost of ordinary water', run: .6 });
+view('S10', T(6.500), END, 'press', [50, 60, 1.2, 50, 44, 1.02], { deep: true });
+words('the sea / is *free*', T(6.600), T(7.700), 7, 13, 150);
+words('so *why*?', T(7.800), END, 7, 13, 170);
+DZ.close();
+</script></body></html>

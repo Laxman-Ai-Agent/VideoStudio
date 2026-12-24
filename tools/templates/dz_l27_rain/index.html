@@ -1,0 +1,14 @@
+<!doctype html>
+<!-- Dark World Dark Room 002, dz_l27_rain: in a year the rain fails the plant matters; forgetting the lakes is our loss -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="dz.js"></script><script src="dz2.js"></script>
+<script>
+const { view, words } = DZ, END = DZ.LEN, T = (x) => x;
+view('L34', 0, .4, 'cut', [50, 50, 1.04, 50, 50, 1.04]);
+view('L32', T(0.000), T(3.100), 'tide', [50, 50, 1.22, 50, 50, 1.04]);
+words('when *rain* fails, / it matters', T(0.300), T(3.100), 5, 14, 108);
+view('L33', T(3.200), END, 'drop', [50, 50, 1.02, 50, 50, 1.2], { deep: true });
+words('forget the *lakes*...', T(4.200), T(5.700), 5, 14, 112);
+words('and we *lose*', T(5.800), END, 5, 14, 140);
+DZ.close();
+</script></body></html>

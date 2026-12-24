@@ -1,0 +1,13 @@
+{
+ "name": "xs_l19_pickle",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Dark Room 001; reuse only when the user asks",
+  "kit": "copyscan_kit"
+ },
+ "description": "like a family avakaya recipe passed on by mouth: each time a detail is lost, the name stays, the taste is gone"
+}

@@ -17,7 +17,7 @@ KAGGLE = ROOT / "kaggle" / ".work"
 PAGE = Path(__file__).with_name("index.html")
 PORT = 8790
 IMG_EXT = {".png", ".jpg", ".jpeg", ".webp"}
-ASSETS_FIRST = {"The Dark World"}  # same rule as kaggle/images.py: real free assets first, AI only for gaps
+ASSETS_FIRST = {"The Dark World", "Dark Room", "The Human Files"}  # same rule as kaggle/images.py: real free assets first, AI only for gaps
 STAGES = ("script", "transcribe", "plan", "stock", "ai", "preview", "final")
 
 

@@ -1,0 +1,16 @@
+<!doctype html>
+<!-- Dark World Dark Room 001, xs_l21_mend: part 6: Stanford and Harvard researchers: replacing old data breaks the model, adding beside it does not -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="xs.js"></script><script src="xs2.js"></script>
+<script>
+const { bed, mend, part, say, shot } = XS, END = XS.LEN, T = (x) => x;
+shot('L27', 0, .4, 'cut', [50, 50, 1.02, 50, 50, 1.02]);
+shot('L29', 0, T(8.460), 'dots', [50, 50, 1.02, 50, 50, 1.2], { deep: true, dim: .25 });
+part('6', 'is there|a [fix]?', .3, T(4.960));
+say('Stanford + Harvard|saw a [difference]', T(5.160), T(8.360), 6, 28, 9.5);
+bed('L28', T(8.560), END, .84);
+mend(T(8.560), END, { swap: T(8.760), keep: T(13.760) });
+say('the model [breaks]', T(11.760), T(13.460), 28, 74, 5, 'center');
+say('no collapse in [their tests]', T(17.060), END, 72, 74, 5, 'center');
+XS.finish();
+</script></body></html>

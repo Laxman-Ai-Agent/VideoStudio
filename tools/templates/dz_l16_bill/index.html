@@ -1,0 +1,19 @@
+<!doctype html>
+<!-- Dark World Dark Room 002, dz_l16_bill: part 4: Chennai water board, 2019: sixty eight thousand against fourteen and a half thousand -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="dz.js"></script><script src="dz2.js"></script>
+<script>
+const { bills, cite, gate, ground, note, view, words } = DZ, END = DZ.LEN, T = (x) => x;
+view('L16', 0, .4, 'cut', [50, 50, 1.04, 50, 50, 1.04]);
+view('R01', 0, T(7.110), 'press', [60, 50, 1.16, 40, 50, 1.02]);
+gate(4, 'what does / it *cost*?', .3, T(4.110));
+words('Chennai water / board, *2019*', T(4.410), T(7.010), 5, 14, 104);
+ground('L34', T(7.210), END, .84);
+note('to run the plant, per 10 lakh litres', T(7.410), T(16.510), 5, 24);
+bills(T(7.310), END, { sea: T(10.410), lake: T(14.110), times: T(16.710) });
+words('*sea* water', T(9.010), T(12.210), 5, 32, 130);
+words('*lakes*, / rivers', T(12.510), T(16.010), 5, 32, 130);
+words('more than / *4 times*', T(16.610), END, 5, 30, 150);
+cite('CMWSSB, 2019', T(10.610), END);
+DZ.close();
+</script></body></html>

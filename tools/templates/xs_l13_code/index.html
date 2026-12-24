@@ -1,0 +1,12 @@
+<!doctype html>
+<!-- Dark World Dark Room 001, xs_l13_code: computer code is actually run; only code that works goes to training -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="xs.js"></script><script src="xs2.js"></script>
+<script>
+const { bed, runcode, say, shot } = XS, END = XS.LEN, T = (x) => x;
+shot('L18', T(0.000), T(1.400), 'scan', [50, 50, 1.02, 50, 50, 1.14]);
+say('and [code]?', T(0.200), T(1.400), 6, 30, 13);
+bed('L18', T(1.500), END, .82);
+runcode(T(1.500), END, { run: T(2.300), pass: T(3.600) });
+XS.finish();
+</script></body></html>

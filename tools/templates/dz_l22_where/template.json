@@ -1,0 +1,13 @@
+{
+ "name": "dz_l22_where",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Dark Room 002; reuse only when the user asks",
+  "kit": "brinewall_kit"
+ },
+ "description": "part 6: for one litre of fresh water, a litre and a half of thick salt water is left: brine"
+}

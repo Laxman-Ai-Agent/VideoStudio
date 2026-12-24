@@ -1,0 +1,15 @@
+<!doctype html>
+<!-- Dark World Dark Room 002, dz_l19_power: part 5: can the power bill come down; from seven to nine units down to about three -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="dz.js"></script><script src="dz2.js"></script>
+<script>
+const { gate, ground, power, view, words } = DZ, END = DZ.LEN, T = (x) => x;
+view('L27', 0, .4, 'cut', [50, 50, 1.22, 50, 50, 1.22]);
+view('L25', 0, T(5.340), 'tide', [60, 40, 1.24, 40, 50, 1.06]);
+gate(5, 'can the bill / come *down*?', .3, T(5.240));
+ground('L25', T(5.440), END, .84);
+power(T(5.440), END, { then: T(8.140), now: T(5.640) });
+words('it already / *has*', T(5.540), T(7.940), 5, 24, 130);
+words('it once took / *7 to 9*', T(8.240), END, 5, 24, 120);
+DZ.close();
+</script></body></html>

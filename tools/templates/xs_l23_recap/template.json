@@ -1,0 +1,13 @@
+{
+ "name": "xs_l23_recap",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Dark Room 001; reuse only when the user asks",
+  "kit": "copyscan_kit"
+ },
+ "description": "all together: human text is limited, so virtual roads, AI lessons and drawn figures; good where answers can be checked"
+}

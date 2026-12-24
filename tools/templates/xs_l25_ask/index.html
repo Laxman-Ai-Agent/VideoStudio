@@ -1,0 +1,14 @@
+<!doctype html>
+<!-- Dark World Dark Room 001, xs_l25_ask: would you trust an AI taught by an AI, or do you want human text? comment below -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="xs.js"></script><script src="xs2.js"></script>
+<script>
+const { ballot, bed, say, shot, subscribe } = XS, END = XS.LEN, T = (x) => x;
+bed('L35', T(0.000), T(6.400), .8);
+say('which would you [trust]?', T(0.100), T(6.300), 50, 12, 7.4, 'center');
+ballot(T(0.000), T(6.400), { x: T(1.400), y: T(4.000), one: 'an AI taught by AI lessons', two: 'only what people wrote' });
+shot('L22', T(6.600), END, 'scan', [50, 50, 1.02, 50, 50, 1.12], { dim: .45 });
+say('tell us [below]', T(6.700), END, 50, 18, 9, 'center');
+subscribe(T(7.200), END, 42);
+XS.finish();
+</script></body></html>

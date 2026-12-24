@@ -1,0 +1,13 @@
+{
+ "name": "xs_l04_hungry",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Dark Room 001; reuse only when the user asks",
+  "kit": "copyscan_kit"
+ },
+ "description": "part 1: a chatbot needs web pages, books, articles; the text is cut into tokens"
+}

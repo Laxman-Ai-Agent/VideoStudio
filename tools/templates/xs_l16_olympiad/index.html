@@ -1,0 +1,15 @@
+<!doctype html>
+<!-- Dark World Dark Room 001, xs_l16_olympiad: thirty olympiad geometry problems: it solved twenty five; the best earlier system managed ten -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="xs.js"></script><script src="xs2.js"></script>
+<script>
+const { bed, olympiad, say, shot } = XS, END = XS.LEN, T = (x) => x;
+shot('L21', T(0.000), T(3.300), 'feed', [50, 50, 1.02, 50, 50, 1.18], { deep: true });
+say('Maths [Olympiad]', T(0.500), T(3.200), 6, 30, 11);
+bed('L21', T(3.400), END, .84);
+olympiad(T(3.400), END, { ai: T(5.200), before: T(8.500) });
+say('30 problems', T(3.500), T(5.000), 50, 10, 7, 'center');
+say('AlphaGeometry solved [25]', T(5.200), T(8.300), 50, 10, 7, 'center');
+say('the best before it: [10]', T(8.500), END, 50, 10, 7, 'center');
+XS.finish();
+</script></body></html>

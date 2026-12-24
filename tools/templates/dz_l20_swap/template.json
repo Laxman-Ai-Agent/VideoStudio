@@ -1,0 +1,13 @@
+{
+ "name": "dz_l20_swap",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Dark Room 002; reuse only when the user asks",
+  "kit": "brinewall_kit"
+ },
+ "description": "a clever machine: the pressure exchanger hands the brine's leftover push to new sea water"
+}

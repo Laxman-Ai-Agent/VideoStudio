@@ -1,0 +1,13 @@
+{
+ "name": "dz_l08_bar",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Dark Room 002; reuse only when the user asks",
+  "kit": "brinewall_kit"
+ },
+ "description": "a car tyre holds about two bar; these pumps push with fifty five to seventy"
+}

@@ -11,7 +11,7 @@ import sys
 from pathlib import Path
 
 NAME = "description.txt"
-OWN_FILES = ("The Dark World", "Healthdecode", "Zumba Fitness")
+OWN_FILES = ("The Dark World", "Healthdecode", "Zumba Fitness", "Dark Room", "The Human Files")
 LINE = "-" * 48
 
 

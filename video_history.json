@@ -1,25 +1,5 @@
 [
  {
-  "project": "022 Space Solar Power",
-  "date": "2026-12-20",
-  "hook": "daily_problem",
-  "palette": "graphite + solar yellow + signal mint",
-  "texture": "engineering_grid",
-  "layout": "orbit_and_beam",
-  "transition": "solar_tiles_wavefront",
-  "bgm": "E mixolydian 92 BPM 7/8 pizzicato horn glockenspiel"
- },
- {
-  "project": "025 Super Ice BioPykrete",
-  "date": "2026-12-21",
-  "hook": "hammer_blow",
-  "palette": "ink teal + frost green + warm brass",
-  "texture": "crack_vein",
-  "layout": "ice_core_cards",
-  "transition": "fracture_spread",
-  "bgm": "F sharp minor 72 BPM 4/4 harp cello glockenspiel celesta"
- },
- {
   "project": "026 Brain Cell Biocomputer",
   "date": "2026-12-21",
   "hook": "game_first",
@@ -48,5 +28,25 @@
   "layout": "specimen diagrams + photo",
   "transition": "focus pull",
   "bgm": "E-flat lydian oboe, 6/8 92 BPM"
+ },
+ {
+  "project": "Dark Room 001 Synthetic Data",
+  "date": "2026-12-24",
+  "hook": "empty_seat_car",
+  "palette": "night black + scanner rose + electric blue",
+  "texture": "halftone_dots",
+  "layout": "marker_blocks_photo",
+  "transition": "scanner_bar",
+  "bgm": "A minor 84 BPM 4/4 felt piano"
+ },
+ {
+  "project": "Dark Room 002 Desalination",
+  "date": "2026-12-24",
+  "hook": "horizon_thirst",
+  "palette": "deep navy + acid lime + aqua",
+  "texture": "salt_crystals",
+  "layout": "diagram_tanks_gauge",
+  "transition": "salt_crust",
+  "bgm": "D dorian 96 BPM 6/8 marimba"
  }
 ]

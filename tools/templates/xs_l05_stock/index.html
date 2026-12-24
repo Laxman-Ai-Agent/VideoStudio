@@ -1,0 +1,16 @@
+<!doctype html>
+<!-- Dark World Dark Room 001, xs_l05_stock: Epoch AI estimated in 2024: about three hundred trillion tokens of public human text -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="xs.js"></script><script src="xs2.js"></script>
+<script>
+const { bed, figure, say, shot, source } = XS, END = XS.LEN, T = (x) => x;
+shot('R06', T(0.000), T(4.000), 'strips', [50, 50, 1.16, 50, 50, 1.02]);
+say('[Epoch AI]|did the sum', T(0.200), T(3.900), 6, 28, 11);
+source('Epoch AI, 2024', T(1.500), T(3.900));
+bed('L07', T(4.100), T(14.700), .76);
+say('all public|human text', T(4.400), T(7.000), 50, 30, 10, 'center');
+figure(300, T(7.100), T(12.600), 50, 24, 26, { under: 'trillion tokens', run: 1.6 });
+say('300 lakh crore [pieces]', T(10.300), T(12.600), 50, 66, 6.6, 'center');
+say('huge... [for now]', T(12.800), END, 50, 38, 12, 'center');
+XS.finish();
+</script></body></html>

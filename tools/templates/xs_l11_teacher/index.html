@@ -1,0 +1,17 @@
+<!doctype html>
+<!-- Dark World Dark Room 001, xs_l11_teacher: part 3, way two: an AI writes lessons like a teacher; Microsoft's Phi-4, forty per cent synthetic -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="xs.js"></script><script src="xs2.js"></script>
+<script>
+const { bed, figure, part, say, share, shot, source } = XS, END = XS.LEN, T = (x) => x;
+shot('L14', 0, .4, 'cut', [50, 50, 1.02, 50, 50, 1.02]);
+shot('L15', 0, T(5.710), 'feed', [50, 50, 1.02, 50, 50, 1.18], { deep: true, dim: .3 });
+part('3', 'an AI that|[teaches] an AI', .3, T(5.610));
+shot('L04', T(5.910), T(9.410), 'strips', [50, 50, 1.2, 50, 50, 1.04]);
+say('Microsoft|[Phi-4]', T(6.610), T(9.410), 6, 28, 13);
+bed('L16', T(9.610), END, .78);
+share(T(9.610), END, { fill: T(10.510) });
+figure(40, T(10.710), END, 25, 24, 22, { post: '%', under: 'synthetic text' });
+source('Phi-4 technical report', T(12.210), END);
+XS.finish();
+</script></body></html>

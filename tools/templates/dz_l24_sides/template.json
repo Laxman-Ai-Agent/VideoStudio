@@ -1,0 +1,13 @@
+{
+ "name": "dz_l24_sides",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Dark Room 002; reuse only when the user asks",
+  "kit": "brinewall_kit"
+ },
+ "description": "two arguments: water even without rain, a forty crore litre plant at Perur; or do we need so many"
+}
