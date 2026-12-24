@@ -1,0 +1,13 @@
+{
+ "name": "jo_l24_museum",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Human Files 002; reuse only when the user asks",
+  "kit": "impasto_kit"
+ },
+ "description": "Jo died the next year; her son Vincent guarded the rest; the Van Gogh Museum opened in 1973"
+}

@@ -1,0 +1,13 @@
+{
+ "name": "jo_l16_jo",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Human Files 002; reuse only when the user asks",
+  "kit": "impasto_kit"
+ },
+ "description": "part 4: the name: Jo van Gogh-Bonger, Theo's wife; twenty eight, with a baby, married less than two years"
+}

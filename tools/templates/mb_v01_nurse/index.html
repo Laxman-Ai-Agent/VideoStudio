@@ -1,0 +1,15 @@
+<!doctype html>
+<!-- Dark World Human Files 001, mb_v01_nurse: hook: a video doorbell system designed almost sixty years ago, by a nurse -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="mb.js"></script><script src="mb2.js"></script>
+<script>
+const { room, sign } = MB, END = MB.END, T = (x) => x;
+room('S08', 0, T(2.500), 'cut', [50, 50, 1.02, 50, 50, 1.2], { deep: true });
+sign('a video / {doorbell}...', .05, T(2.500), 50, 14, 11, { mid: 1 });
+room('S01', T(2.600), T(4.500), 'hinge', [50, 50, 1.02, 50, 50, 1.18], { deep: true });
+sign('from {1966}?', T(2.800), T(4.500), 50, 14, 13, { mid: 1 });
+room('S02', T(4.600), END, 'holes', [50, 50, 1.02, 50, 50, 1.2], { deep: true });
+sign('by a {nurse}', T(4.800), T(6.300), 50, 14, 13, { mid: 1 });
+sign('Marie Van / Brittan {Brown}', T(6.400), END, 50, 14, 10.4, { mid: 1 });
+MB.wrap();
+</script></body></html>

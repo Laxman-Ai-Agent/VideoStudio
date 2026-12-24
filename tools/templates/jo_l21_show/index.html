@@ -1,0 +1,18 @@
+<!doctype html>
+<!-- Dark World Human Files 002, jo_l21_show: 1905: a huge show at the Stedelijk in Amsterdam; 484 works; never again a show that large -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="jo.js"></script><script src="jo2.js"></script>
+<script>
+const { cite, paint, quiet, say, swarm } = JO, END = JO.LEN, T = (x) => x;
+paint('R10', T(0.000), T(2.000), 'dabs', [40, 50, 1.02, 60, 50, 1.14]);
+say('Amsterdam, *1905*', T(0.300), T(2.000), 6, 16, 100);
+paint('L27', T(2.100), T(6.400), 'strokes', [50, 50, 1.02, 50, 50, 1.2], { deep: true });
+say('*Stedelijk*|Museum', T(2.400), T(4.500), 6, 16, 112);
+quiet('L27', T(6.500), T(9.200), .84);
+swarm(T(6.500), T(9.200), { n: 484, go: T(6.600), done: T(8.300) });
+say('*484* works', T(6.800), T(9.200), 5, 28, 108);
+cite('Van Gogh Museum', T(6.600), T(9.200));
+paint('L27', T(9.300), END, 'knife', [60, 50, 1.4, 45, 50, 1.2]);
+say('never one|so *big* again', T(10.300), END, 6, 16, 104);
+JO.done();
+</script></body></html>

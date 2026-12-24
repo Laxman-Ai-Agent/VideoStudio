@@ -1,0 +1,13 @@
+{
+ "name": "mb_l06_see",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Human Files 001; reuse only when the user asks",
+  "kit": "doorchain_kit"
+ },
+ "description": "one question was not enough: she wanted to see who is there without going near the door"
+}

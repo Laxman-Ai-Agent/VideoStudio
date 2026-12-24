@@ -1,0 +1,13 @@
+{
+ "name": "mb_l04_queens",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Human Files 001; reuse only when the user asks",
+  "kit": "doorchain_kit"
+ },
+ "description": "part 1: born 1922, living in Jamaica, Queens with her husband Albert, an electronics technician"
+}

@@ -1,0 +1,16 @@
+<!doctype html>
+<!-- Dark World Human Files 001, mb_l08_holes: part 2: four small holes at different heights so that every face shows, from a tall adult to a child -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="mb.js"></script><script src="mb2.js"></script>
+<script>
+const { floor, hush, peep, room, sign } = MB, END = MB.END, T = (x) => x;
+room('L34', 0, .4, 'cut', [50, 50, 1.18, 50, 50, 1.18]);
+room('L05', 0, T(5.440), 'hinge', [50, 50, 1.02, 50, 50, 1.18], { deep: true });
+floor(2, 'how it {worked}', .3, T(5.340));
+room('L16', T(5.540), T(9.240), 'lift', [50, 60, 1.24, 50, 46, 1.02], { deep: true });
+sign('{four} holes', T(7.040), T(9.240), 6, 16, 12);
+hush('L16', T(9.340), T(15.240), .84);
+peep(T(9.340), T(15.240), [[T(9.640), 0], [T(10.840), 2], [T(12.040), 3], [T(13.540), 1]]);
+sign('tall or small, / a {face}', T(11.440), T(15.140), 5, 24, 7.4);
+MB.wrap();
+</script></body></html>

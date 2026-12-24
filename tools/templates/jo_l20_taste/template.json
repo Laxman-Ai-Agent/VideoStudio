@@ -1,0 +1,13 @@
+{
+ "name": "jo_l20_taste",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Human Files 002; reuse only when the user asks",
+  "kit": "impasto_kit"
+ },
+ "description": "part 5: like a new sweet shop giving a taste first: she did not sell all at once, lent to shows, sold only a few"
+}

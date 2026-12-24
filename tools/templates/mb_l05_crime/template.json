@@ -1,0 +1,13 @@
+{
+ "name": "mb_l05_crime",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Human Files 001; reuse only when the user asks",
+  "kit": "doorchain_kit"
+ },
+ "description": "break-ins were rising, police took long; like us asking 'who is it' from inside on a dark night"
+}

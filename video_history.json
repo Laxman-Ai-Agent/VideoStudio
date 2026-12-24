@@ -1,25 +1,5 @@
 [
  {
-  "project": "026 Brain Cell Biocomputer",
-  "date": "2026-12-21",
-  "hook": "game_first",
-  "palette": "carbon black + petri violet + signal lime",
-  "texture": "electrode_dots",
-  "layout": "dish_rings",
-  "transition": "spike_wipe",
-  "bgm": "C dorian 96 BPM 5/4 kalimba pizzicato clarinet upright bass"
- },
- {
-  "project": "Deep Think 001 How AI Actually Thinks",
-  "date": "2026-12-22",
-  "hook": "kinetic_question",
-  "palette": "near-black + ember orange + ice blue",
-  "texture": "blurred photo bed + dust",
-  "layout": "photo + token tiles, serif type",
-  "transition": "cut + slide",
-  "bgm": "F# minor harp, 70 BPM"
- },
- {
   "project": "Deep Think 002 Biocomputing",
   "date": "2026-12-22",
   "hook": "other",
@@ -48,5 +28,25 @@
   "layout": "diagram_tanks_gauge",
   "transition": "salt_crust",
   "bgm": "D dorian 96 BPM 6/8 marimba"
+ },
+ {
+  "project": "Human Files 001 Marie Brown",
+  "date": "2026-12-24",
+  "hook": "night_door_nurse",
+  "palette": "petrol teal + cream enamel + brass",
+  "texture": "none_lamp_light",
+  "layout": "hanging_signs_patent_page",
+  "transition": "door_hinge",
+  "bgm": "D minor 72 BPM 12/8 vibraphone"
+ },
+ {
+  "project": "Human Files 002 Van Gogh Jo",
+  "date": "2026-12-24",
+  "hook": "auction_price_jump",
+  "palette": "bottle green + chrome yellow + cobalt",
+  "texture": "canvas_grain",
+  "layout": "framed_paintings_brush_highlight",
+  "transition": "brush_stripes",
+  "bgm": "G major 92 BPM 3/4 harp waltz"
  }
 ]

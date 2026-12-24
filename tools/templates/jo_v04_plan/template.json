@@ -1,0 +1,13 @@
+{
+ "name": "jo_v04_plan",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Human Files 002; reuse only when the user asks",
+  "kit": "impasto_kit"
+ },
+ "description": "how did unwanted pictures get so famous? she did not sell all at once: lent to shows, sold only some"
+}

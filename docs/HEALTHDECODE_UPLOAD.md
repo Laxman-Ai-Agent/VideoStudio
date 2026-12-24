@@ -6,30 +6,25 @@ Process and file shape: `docs/UPLOAD_METADATA.md`. Sheet only, never posted to t
 **Voice: `NATURAL_VOICE.md` first (user, 2026-12-16); it wins over bullet and emoji rules below.**
 
 ## Rules
-- Title style (user, 2026-11-20; replaces the 2026-11-18 rules). Format:
-  `[Main Topic] + [what the video explains] | [curiosity question or key detail]`
-  Examples of the style (do not copy one sentence shape for every video; keep the identity, fit the wording
-  to this video's actual content):
-  - Acidity అంటే ఏమిటి? | కారణాలు, లక్షణాలు & అసలు సమస్య ఏంటి?
-  - Acidity ఎందుకు వస్తుంది? | కడుపులో అసలు ఏం జరుగుతుంది?
-  - Acidity సమస్య | కేవలం Acid ఎక్కువ అవ్వడమే కారణమా?
-  - Thyroid సమస్యలు ఎందుకు వస్తాయి? | లక్షణాలు & అసలు కారణాలు
-  - Thyroid అంటే ఏమిటి? | మన Body పై ఎలాంటి ప్రభావం చూపిస్తుంది?
-  - Asthma ఎందుకు వస్తుంది? | ఊపిరితిత్తుల్లో అసలు ఏం జరుగుతుంది?
-  - Asthma లక్షణాలు | శ్వాస తీసుకోవడంలో ఇబ్బంది ఎందుకు వస్తుంది?
-  - Diabetes ఎందుకు వస్తుంది? | Blood Sugar పెరగడానికి అసలు కారణం ఏంటి?
-  - Diabetes లక్షణాలు | Body లో Sugar పెరిగితే ఏం జరుగుతుంది?
-  Rules:
-  1. First identify the video's main health topic from the script; the title ALWAYS starts with that exact
-     name (Acidity, Thyroid, Asthma, Diabetes), instantly recognizable.
-  2. Natural Telugu + English medical terms; never a fully English title, never overly formal Telugu.
-  3. Keywords where they fit: కారణాలు, లక్షణాలు, సమస్య, ఎందుకు వస్తుంది, ఎలా పనిచేస్తుంది.
-  4. Curiosity only when the video's content supports it; never invent a medical fact for a hook.
-  5. Never generic (the health topic must be clear); concise, readable, SEO-friendly.
-  6. Kept from before: no "cure", no fear words, no ALL CAPS / "!!!"; never repeat the thumbnail text.
-  7. Three options (user, 2026-12-02): `title_options` (3 titles, the first = the recommended one = `title`) in the 16x9
-     metadata.json -> sheet column G; tell the user which one is recommended and why in one line.
-  8. Shorts title: same identity (topic first), under 40 characters + " #shorts".
+- Titles (user, 2026-12-23; long `title` / `title_options` -> sheet LV Title, and the Shorts title -> SV Title). Same rules as
+  script-writing `script-system/health-decode/03-ymyl-and-structure.md` Module 4.1:
+  1. No textbook jargon in the title (`Plaque`, `Penumbra`, `Renal Colic`, `Insulin Resistance`, `H. pylori`,
+     `Androgens`, `Cartilage`...): explain it inside the video.
+  2. Keep the searchable everyday English words: Heart Attack, BP, Sugar, Vitamin D, Fatty Liver, PCOS, Stroke, Iron,
+     Vitamin B12.
+  3. Symptom / daily problem first, then a curiosity hook ("ఎందుకు?", "అసలు కారణం", "లోపల ఏం జరుగుతుంది?"), only what
+     the video's content supports.
+  4. Under 60-70 characters (mobile cuts longer ones).
+  5. Calm, documentary tone: no clickbait or fear words ("షాకింగ్", "భయంకరమైన", "cure"), no ALL CAPS / "!!!"; never repeat
+     the thumbnail text.
+  6. Rotate the shape across videos: (A) symptom question, (B) myth-busting, (C) inside-the-body, (D) A vs B / twist.
+     Never "[Topic] ఎందుకు వస్తుంది? | ...ఎందుకు?" again and again.
+  7. Three options (first = recommended = `title`) in the 16x9 metadata.json and `### TITLES`; tell the user which one
+     is recommended and why in one line. When the user asks only for titles: 4 options (A-D) + the best one.
+  8. Shorts title: short, same topic, + " #shorts".
+  - Examples: `జ్వరంతో మెడ కర్రలా బిగుసుకుపోతోందా? మెదడు చుట్టూ ఏం జరుగుతోంది?` ·
+    `Sugar Report నార్మల్.. అయినా పొట్ట తగ్గట్లేదా? లోపల జరుగుతున్నది ఇదే!` ·
+    `మందు తాగకపోయినా Fatty Liver వస్తుందా? మైదా, షుగర్ చేసే పని ఇదే!`
 - Description: the templates below (long and Shorts).
 - Tags: NO Telugu letters (user, 2026-11-18): English ("thyroid symptoms") + Tenglish / misspellings people type
   ("thyroid lakshanalu", "thairoid telugu"), 500 characters max as YouTube counts them (commas count, a tag with
@@ -134,8 +129,6 @@ Never on Dark World / Zumba / other projects. QC clip: `python -m pipeline.hd_in
   subscribe, disclaimer + 108 + AI line near the end) but their order, headings, bullet style, myth wording, subscribe
   and follow lines change per video. Compare with the last 5 videos first. Sources / credits headings end in
   `Sources:` / `Credits:`. Target: repeated lines under 10 % of the text (001-031 went from 22 % to 5 %).
-- Titles too: not "[Topic] ఎందుకు వస్తుంది? | ...ఎందుకు?" again. Change the shape (statement, mechanism, comparison,
-  question) and the place of the keyword.
 - No "Comment X, full video link వస్తుంది" in texts or in new scripts: nobody sends it. Say where the full video is.
 
 ## Wording rules (user, 2026-12-02)

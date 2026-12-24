@@ -1,0 +1,16 @@
+<!doctype html>
+<!-- Dark World Human Files 001, mb_l19_threads: yet more than thirty later patents pointed back to it -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="mb.js"></script><script src="mb2.js"></script>
+<script>
+const { hush, patent, room, sign, threads } = MB, END = MB.END, T = (x) => x;
+room('L33', 0, .4, 'cut', [50, 50, 1.06, 50, 50, 1.06]);
+room('L34', T(0.000), T(2.400), 'lift', [40, 50, 1.2, 60, 50, 1.04]);
+sign('but not {forgotten}', T(0.600), T(2.400), 6, 16, 9.6);
+hush('L34', T(2.500), T(7.400), .84);
+threads(T(2.500), T(7.400), { go: T(3.000), done: T(5.800) });
+sign('{30+} later / patents cite it', T(3.500), T(7.300), 4, 26, 7);
+patent('R02', T(7.500), END, [[T(7.500), 48, 46, .95], [T(9.400), 55, 24, 1.6]], { w: 3408, h: 2320 });
+sign("a nurse's {work}", T(9.600), END, 6, 12, 8.6);
+MB.wrap();
+</script></body></html>

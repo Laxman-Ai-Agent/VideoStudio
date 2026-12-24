@@ -1,0 +1,13 @@
+{
+ "name": "jo_v02_one",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Human Files 002; reuse only when the user asks",
+  "kit": "impasto_kit"
+ },
+ "description": "by his death in 1890 only one sale has solid proof; Theo, who paid for him, died within six months"
+}

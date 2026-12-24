@@ -1,0 +1,13 @@
+<!doctype html>
+<!-- Dark World Human Files 002, jo_l27_choice: her greatest decision was not selling pictures but putting the letters before everyone -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="jo.js"></script><script src="jo2.js"></script>
+<script>
+const { paint, say } = JO, END = JO.LEN, T = (x) => x;
+paint('L26', 0, .4, 'cut', [50, 50, 1.04, 50, 50, 1.04]);
+paint('L24', T(0.000), T(2.800), 'dabs', [50, 50, 1.3, 50, 50, 1.14]);
+say('not the *sales*', T(1.100), T(2.800), 6, 16, 112);
+paint('L09', T(2.900), END, 'strokes', [50, 50, 1.5, 50, 50, 1.1]);
+say('the *letters*', T(3.300), END, 6, 16, 124);
+JO.done();
+</script></body></html>

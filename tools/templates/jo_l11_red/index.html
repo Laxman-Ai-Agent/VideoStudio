@@ -1,0 +1,16 @@
+<!doctype html>
+<!-- Dark World Human Files 002, jo_l11_red: The Red Vineyard, bought by the Belgian painter Anna Boch for 400 francs in 1890 -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="jo.js"></script><script src="jo2.js"></script>
+<script>
+const { hang, paint, quiet, say } = JO, END = JO.LEN, T = (x) => x;
+paint('L21', 0, .4, 'cut', [50, 50, 1.2, 50, 50, 1.2]);
+paint('R03', T(0.000), T(4.400), 'strokes', [65, 60, 1.5, 45, 50, 1.05]);
+say('The *Red*|Vineyard', T(0.400), T(2.600), 6, 16, 120);
+quiet('R03', T(4.500), END, .72);
+hang('R03', T(4.600), END, [70, 40, 50], 1.254);
+say('Anna Boch', T(5.200), END, 6, 18, 92);
+say('*400* francs', T(6.300), END, 6, 34, 116);
+say('1890', T(8.600), END, 6, 54, 92);
+JO.done();
+</script></body></html>

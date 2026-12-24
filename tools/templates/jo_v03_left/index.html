@@ -1,0 +1,19 @@
+<!doctype html>
+<!-- Dark World Human Files 002, jo_v03_left: Jo was twenty eight with a baby; hundreds of unsold pictures and letters; told to leave them; she took them all -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="jo.js"></script><script src="jo2.js"></script>
+<script>
+const { hang, paint, quiet, road, say } = JO, END = JO.LEN, T = (x) => x;
+quiet('S02', T(0.000), T(4.000), .7);
+hang('R12', T(0.100), T(4.000), [50, 44, 40], .646);
+say('Jo, *28*', T(0.400), T(1.900), 50, 11, 140, { c: 1 });
+say('and a *baby*', T(2.000), T(4.000), 50, 11, 130, { c: 1 });
+paint('S01', T(4.100), T(8.400), 'knife', [50, 50, 1.24, 50, 50, 1.04]);
+say('hundreds|*unsold*', T(5.200), T(8.400), 50, 13, 140, { c: 1 });
+paint('S04', T(8.500), T(10.600), 'dabs', [50, 50, 1.02, 50, 50, 1.14], { deep: true });
+say('"leave them"', T(8.800), T(10.600), 50, 14, 130, { c: 1 });
+quiet('S04', T(10.700), END, .82);
+road(T(10.700), END, T(10.800), T(12.300));
+say('she took *all*', T(10.900), END, 50, 14, 124, { c: 1 });
+JO.done();
+</script></body></html>

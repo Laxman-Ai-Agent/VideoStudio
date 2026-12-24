@@ -1,0 +1,14 @@
+<!doctype html>
+<!-- Dark World Human Files 002, jo_l02_brother: but Vincent himself lived ten painting years on the money his brother sent -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="jo.js"></script><script src="jo2.js"></script>
+<script>
+const { paint, post, quiet, say } = JO, END = JO.LEN, T = (x) => x;
+paint('L02', 0, .4, 'cut', [50, 50, 1.2, 50, 50, 1.2]);
+paint('R08', T(0.000), T(2.900), 'knife', [40, 60, 1.05, 60, 50, 1.3]);
+say('Vincent|*van Gogh*', T(1.500), T(2.900), 6, 16, 120);
+quiet('L03', T(3.000), END, .76);
+say('*ten years*|on a brother\'s money', T(3.300), END, 5, 24, 78);
+post(T(3.200), END, T(4.100));
+JO.done();
+</script></body></html>

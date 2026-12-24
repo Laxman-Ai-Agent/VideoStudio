@@ -1,0 +1,14 @@
+<!doctype html>
+<!-- Dark World Human Files 001, mb_v05_buttons: watch and talk; one button opens the door, another raises an alarm at the guard -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="mb.js"></script><script src="mb2.js"></script>
+<script>
+const { hush, panel, room, sign } = MB, END = MB.END, T = (x) => x;
+hush('S05', T(0.000), T(4.600), .82);
+panel(T(0.000), T(4.600), { screen: T(0.300), mic: T(1.400), lock: T(3.000), alarm: 999 });
+sign('see, {talk},', T(0.400), T(2.600), 50, 13, 12, { mid: 1 });
+sign('{open}', T(2.800), T(4.600), 50, 13, 13, { mid: 1, from: 'left' });
+room('S06', T(4.700), END, 'holes', [50, 50, 1.02, 50, 50, 1.2], { deep: true });
+sign('or call / the {guard}', T(5.200), END, 50, 14, 12, { mid: 1 });
+MB.wrap();
+</script></body></html>

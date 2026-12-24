@@ -1,0 +1,13 @@
+<!doctype html>
+<!-- Dark World Human Files 002, jo_v08_ask: did you know about Jo before? yes or no, tell us -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="jo.js"></script><script src="jo2.js"></script>
+<script>
+const { paint, say, sign } = JO, END = JO.LEN, T = (x) => x;
+paint('S02', T(0.000), T(2.000), 'strokes', [50, 50, 1.3, 50, 50, 1.14]);
+say('did you know|*Jo*?', T(0.300), T(2.000), 50, 13, 140, { c: 1 });
+paint('R02', T(2.100), END, 'knife', [50, 45, 1.2, 60, 30, 1.6]);
+say('*yes* or *no*?', T(2.200), END, 50, 14, 140, { c: 1 });
+sign(T(2.400), END, 38);
+JO.done();
+</script></body></html>

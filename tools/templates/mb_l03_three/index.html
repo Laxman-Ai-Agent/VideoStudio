@@ -1,0 +1,16 @@
+<!doctype html>
+<!-- Dark World Human Files 001, mb_l03_three: three questions: why a nurse, how without internet, why it never reached the shops -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="mb.js"></script><script src="mb2.js"></script>
+<script>
+const { room, sign } = MB, END = MB.END, T = (x) => x;
+room('L07', T(0.000), T(2.300), 'tube', [50, 50, 1.02, 50, 50, 1.16]);
+sign('1. why a {nurse}?', T(0.400), T(2.300), 6, 16, 9.6);
+room('L24', T(2.400), T(5.200), 'lift', [50, 60, 1.02, 50, 44, 1.18]);
+sign('2. how, without / {internet}?', T(2.800), T(5.200), 6, 16, 8.8);
+room('L31', T(5.300), T(8.300), 'hinge', [40, 50, 1.02, 60, 50, 1.16]);
+sign('3. why was it / never {sold}?', T(5.800), T(8.300), 6, 16, 9);
+room('L14', T(8.400), END, 'holes', [50, 50, 1.04, 50, 50, 1.2]);
+sign('one at a time', T(8.800), END, 6, 16, 9, { from: 'left' });
+MB.wrap();
+</script></body></html>

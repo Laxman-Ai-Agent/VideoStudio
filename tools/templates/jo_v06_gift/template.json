@@ -1,0 +1,13 @@
+{
+ "name": "jo_v06_gift",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Human Files 002; reuse only when the user asks",
+  "kit": "impasto_kit"
+ },
+ "description": "at last she gave her beloved Sunflowers to London, a sacrifice for Vincent's glory"
+}

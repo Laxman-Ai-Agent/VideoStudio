@@ -1,0 +1,16 @@
+<!doctype html>
+<!-- Dark World Human Files 001, mb_l23_ask: is an invention great for how much it sold, or for how many it guided? comment -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="mb.js"></script><script src="mb2.js"></script>
+<script>
+const { buzz, choose, hush, room, sign } = MB, END = MB.END, T = (x) => x;
+room('L22', 0, .4, 'cut', [50, 50, 1.02, 50, 50, 1.02]);
+room('L16', T(0.000), T(3.800), 'hinge', [50, 40, 1.02, 50, 60, 1.18]);
+sign('what makes an / invention {great}?', T(0.900), T(3.700), 6, 16, 8.8);
+hush('L28', T(3.900), T(8.900), .82);
+choose(T(3.900), T(8.900), [T(4.000), T(5.100), ['how much', 'it sold']], [T(6.300), T(7.500), ['how many', 'it guided']]);
+room('L03', T(9.000), END, 'lift', [50, 50, 1.02, 50, 50, 1.12]);
+sign('tell us {below}', T(9.500), END, 50, 14, 9, { mid: 1 });
+buzz(T(9.700), END, 52);
+MB.wrap();
+</script></body></html>

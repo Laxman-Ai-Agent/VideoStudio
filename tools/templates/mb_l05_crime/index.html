@@ -1,0 +1,17 @@
+<!doctype html>
+<!-- Dark World Human Files 001, mb_l05_crime: break-ins were rising, police took long; like us asking 'who is it' from inside on a dark night -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="mb.js"></script><script src="mb2.js"></script>
+<script>
+const { room, sign } = MB, END = MB.END, T = (x) => x;
+room('L09', 0, .4, 'cut', [50, 50, 1.2, 50, 50, 1.2]);
+room('L11', T(0.000), T(4.200), 'hinge', [50, 50, 1.02, 50, 50, 1.18]);
+sign('break-ins were / {rising}', T(1.200), T(4.200), 6, 16, 9);
+room('L12', T(4.300), T(7.200), 'tube', [50, 50, 1.02, 50, 50, 1.16], { deep: true });
+sign('call... and {wait}', T(4.800), T(7.200), 6, 16, 9.6);
+room('L13', T(7.300), T(10.100), 'holes', [50, 50, 1.02, 50, 50, 1.16], { deep: true });
+sign('power cut. / a {knock}.', T(8.200), T(10.100), 6, 16, 9.6);
+room('L13', T(10.200), END, 'lift', [50, 50, 1.3, 50, 50, 1.14]);
+sign('{"who is it?"}', T(10.300), END, 6, 18, 14, { from: 'left' });
+MB.wrap();
+</script></body></html>

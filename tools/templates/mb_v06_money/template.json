@@ -1,0 +1,13 @@
+{
+ "name": "mb_v06_money",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Human Files 001; reuse only when the user asks",
+  "kit": "doorchain_kit"
+ },
+ "description": "patent in 1969, yet no company made it and she earned nothing; more than thirty later patents cite it"
+}

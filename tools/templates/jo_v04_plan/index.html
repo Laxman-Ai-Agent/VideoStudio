@@ -1,0 +1,19 @@
+<!doctype html>
+<!-- Dark World Human Files 002, jo_v04_plan: how did unwanted pictures get so famous? she did not sell all at once: lent to shows, sold only some -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="jo.js"></script><script src="jo2.js"></script>
+<script>
+const { few, paint, quiet, say, swarm } = JO, END = JO.LEN, T = (x) => x;
+paint('R04', T(0.000), T(3.400), 'strokes', [50, 35, 1.3, 50, 55, 1.08]);
+say('unwanted...|then *famous*?', T(0.700), T(3.400), 50, 12, 120, { c: 1 });
+quiet('S05', T(3.500), T(7.700), .82);
+few(T(3.500), T(7.700), T(5.900));
+say('lend *many*', T(3.800), T(5.800), 50, 14, 130, { c: 1 });
+say('sell *few*', T(6.000), T(7.700), 50, 14, 140, { c: 1 });
+paint('S05', T(7.800), T(11.100), 'dabs', [50, 50, 1.24, 50, 50, 1.06]);
+say('her show, *1905*', T(8.700), T(11.100), 50, 14, 116, { c: 1 });
+quiet('S05', T(11.200), END, .86);
+swarm(T(11.200), END, { n: 484, go: T(11.300), done: T(12.900) });
+say('*484* works', T(11.500), END, 50, 14, 136, { c: 1 });
+JO.done();
+</script></body></html>

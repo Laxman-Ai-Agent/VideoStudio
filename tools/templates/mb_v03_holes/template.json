@@ -1,0 +1,13 @@
+{
+ "name": "mb_v03_holes",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Human Files 001; reuse only when the user asks",
+  "kit": "doorchain_kit"
+ },
+ "description": "with her husband Albert she designed it: four holes, and a camera that moves up and down behind them"
+}

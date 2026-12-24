@@ -1,0 +1,24 @@
+<!doctype html>
+<!-- Dark World Human Files 001, mb_l04_queens: part 1: born 1922, living in Jamaica, Queens with her husband Albert, an electronics technician -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="mb.js"></script><script src="mb2.js"></script>
+<script>
+const { floor, hush, room, shifts, sign, strip } = MB, END = MB.END, T = (x) => x;
+room('L14', 0, .4, 'cut', [50, 50, 1.2, 50, 50, 1.2]);
+room('L03', 0, T(5.670), 'hinge', [60, 50, 1.2, 44, 50, 1.04]);
+floor(1, 'her {nights}', .3, T(4.470));
+strip('born 1922', T(4.670), T(5.670), 6, 20, 4.4);
+room('L15', T(5.770), T(10.970), 'lift', [50, 50, 1.02, 50, 50, 1.18], { deep: true });
+sign('Jamaica, / {Queens}', T(6.670), T(8.470), 6, 16, 9.6);
+sign('with {Albert}', T(8.770), T(10.970), 6, 16, 10);
+room('L07', T(11.070), T(11.970), 'tube', [50, 50, 1.16, 50, 50, 1.22]);
+sign('she: a {nurse}', T(11.070), T(11.970), 6, 16, 10, { from: 'left' });
+room('L08', T(12.070), T(13.870), 'tube', [40, 50, 1.02, 60, 50, 1.14], { deep: true });
+sign('he: {electronics}', T(12.270), T(13.870), 6, 16, 10, { from: 'left' });
+hush('L10', T(13.970), T(16.570));
+shifts(T(13.970), T(16.570));
+sign('two jobs, / no fixed {hours}', T(14.270), T(16.570), 5, 34, 7.6);
+room('L09', T(16.670), END, 'lift', [50, 50, 1.02, 50, 50, 1.2], { deep: true });
+sign('many nights {alone}', T(18.070), END, 6, 16, 9.6);
+MB.wrap();
+</script></body></html>

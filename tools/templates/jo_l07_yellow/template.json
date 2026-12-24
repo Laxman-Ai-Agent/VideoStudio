@@ -1,0 +1,13 @@
+{
+ "name": "jo_l07_yellow",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Human Files 002; reuse only when the user asks",
+  "kit": "impasto_kit"
+ },
+ "description": "like the sunflower yellow in our fields; he put that yellow on thick, line by line"
+}

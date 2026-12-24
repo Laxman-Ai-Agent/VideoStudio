@@ -1,0 +1,13 @@
+{
+ "name": "mb_l18_cost",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Human Files 001; reuse only when the user asks",
+  "kit": "doorchain_kit"
+ },
+ "description": "camera, motors and radio gear made it costly, probably the real reason; no market, no money"
+}

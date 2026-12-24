@@ -1,0 +1,17 @@
+<!doctype html>
+<!-- Dark World Human Files 002, jo_l10_one: part 3: did he sell only one? not fully true; a few small sales may have happened; only one has solid proof -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="jo.js"></script><script src="jo2.js"></script>
+<script>
+const { paint, part, quiet, say, swarm } = JO, END = JO.LEN, T = (x) => x;
+paint('R13', 0, T(4.770), 'knife', [50, 40, 1.35, 50, 50, 1.06]);
+part(3, 'only *one*?', .3, T(4.670));
+quiet('L21', T(4.870), T(9.770), .84);
+swarm(T(4.870), T(9.770), { n: 60, go: T(4.970), done: T(6.770), hot: 24, show: T(7.370) });
+say('*not quite*|true', T(7.970), T(9.770), 6, 24, 104);
+paint('L03', T(9.870), T(13.370), 'dabs', [50, 50, 1.02, 50, 50, 1.2], { deep: true });
+say('small sales?|*maybe*', T(10.970), T(13.370), 6, 16, 104);
+paint('L21', T(13.470), END, 'strokes', [50, 50, 1.02, 50, 50, 1.2], { deep: true });
+say('proof for *one*', T(14.370), END, 6, 16, 112);
+JO.done();
+</script></body></html>

@@ -1,0 +1,19 @@
+<!doctype html>
+<!-- Dark World Human Files 002, jo_l04_born: part 1: born 1853 in the Netherlands, did not plan to be a painter; an art firm, teacher, bookshop, preacher; nothing lasted -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="jo.js"></script><script src="jo2.js"></script>
+<script>
+const { crossed, paint, part, quiet, say } = JO, END = JO.LEN, T = (x) => x;
+paint('L29', 0, .4, 'cut', [50, 50, 1.18, 50, 50, 1.18]);
+paint('R15', 0, T(5.880), 'dabs', [30, 50, 1.3, 60, 50, 1.08]);
+part(1, 'a late *start*', .3, T(3.280));
+say('born *1853*', T(3.580), T(5.880), 6, 16, 116);
+paint('L04', T(5.980), T(8.980), 'strokes', [40, 50, 1.02, 60, 50, 1.16], { deep: true });
+say('no plan|to *paint*', T(6.380), T(8.980), 6, 16, 108);
+paint('L04', T(9.080), T(10.880), 'cut', [60, 50, 1.2, 50, 50, 1.3]);
+say('he *sold* pictures', T(9.380), T(10.880), 6, 16, 96);
+quiet('L06', T(10.980), END, .78);
+crossed(T(10.980), END, [[T(11.180), 'art dealer', T(11.880)], [T(13.280), 'teacher', T(13.980)], [T(14.180), 'bookshop', T(14.980)], [T(15.380), 'preacher', T(16.580)]]);
+say('many jobs,|none *lasted*', T(16.880), END, 6, 28, 88);
+JO.done();
+</script></body></html>

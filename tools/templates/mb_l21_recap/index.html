@@ -1,0 +1,15 @@
+<!doctype html>
+<!-- Dark World Human Files 001, mb_l21_recap: the story in three steps: a problem at night, a drawing by two people, an idea the market ignored but that lived -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="mb.js"></script><script src="mb2.js"></script>
+<script>
+const { doors, hush, room, sign, strip } = MB, END = MB.END, T = (x) => x;
+hush('L35', T(0.000), T(13.500), .8);
+doors(T(0.000), T(13.500), [[T(2.300), '1', 'a problem at the door'], [T(6.100), '2', 'two people draw it'], [T(9.500), '3', 'no buyer...']]);
+strip('the whole story', T(0.200), T(2.200), 7, 10, 4.6);
+strip('...but the idea lived', T(11.500), T(13.400), 62, 76, 4.2);
+room('L04', T(13.600), END, 'holes', [50, 50, 1.2, 50, 50, 1.02]);
+sign('who lives the / {problem}', T(14.700), T(16.900), 6, 16, 9);
+sign('knows the {answer}', T(17.300), END, 6, 16, 9.6, { from: 'left' });
+MB.wrap();
+</script></body></html>

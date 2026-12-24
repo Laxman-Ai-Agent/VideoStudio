@@ -1,0 +1,13 @@
+{
+ "name": "mb_l17_market",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Human Files 001; reuse only when the user asks",
+  "kit": "doorchain_kit"
+ },
+ "description": "part 4: did it reach every home? it did not; they hoped for makers and builders; nobody came"
+}

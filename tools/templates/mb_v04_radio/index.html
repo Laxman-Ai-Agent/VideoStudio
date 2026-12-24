@@ -1,0 +1,15 @@
+<!doctype html>
+<!-- Dark World Human Files 001, mb_v04_radio: no internet: radio signals carried the picture to the bedroom; it says so in the patent -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="mb.js"></script><script src="mb2.js"></script>
+<script>
+const { hush, origin, patent, radio, room, sign } = MB, END = MB.END, T = (x) => x;
+room('S05', T(0.000), T(2.800), 'tube', [50, 50, 1.02, 50, 50, 1.18], { deep: true });
+sign('no {internet}?', T(0.600), T(2.800), 50, 14, 12, { mid: 1 });
+hush('S05', T(2.900), T(4.800), .78);
+radio(T(2.900), T(4.800), { go: T(3.100) });
+sign('{radio}!', T(3.400), T(4.800), 50, 13, 14, { mid: 1 });
+patent('R02', T(4.900), END, [[T(4.900), 46, 50, 1.5], [T(6.000), 45, 62, 3]], { w: 3408, h: 2320 });
+origin('US patent 3,482,037', T(5.100), END);
+MB.wrap();
+</script></body></html>

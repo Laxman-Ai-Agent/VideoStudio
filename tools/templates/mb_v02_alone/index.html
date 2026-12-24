@@ -1,0 +1,19 @@
+<!doctype html>
+<!-- Dark World Human Files 001, mb_v02_alone: New York nights alone, crime rising, police slow; she wanted to see who is outside without going to the door -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="mb.js"></script><script src="mb2.js"></script>
+<script>
+const { hush, room, shifts, sign } = MB, END = MB.END, T = (x) => x;
+room('S02', 0, .4, 'cut', [50, 50, 1.2, 50, 50, 1.2]);
+room('S09', T(0.000), T(2.500), 'lift', [40, 50, 1.02, 60, 50, 1.16]);
+sign('New York / {nights}', T(0.200), T(2.500), 50, 14, 12, { mid: 1 });
+hush('S01', T(2.600), T(4.900), .7);
+shifts(T(2.600), T(4.900));
+sign('often {alone}', T(2.900), T(4.900), 50, 14, 12, { mid: 1 });
+room('S09', T(5.000), T(9.600), 'tube', [60, 50, 1.3, 50, 50, 1.14]);
+sign('crime {rising}', T(5.400), T(7.100), 50, 14, 12, { mid: 1 });
+sign('police {slow}', T(7.300), T(9.600), 50, 14, 12, { mid: 1, from: 'left' });
+room('S02', T(9.700), END, 'hinge', [50, 50, 1.24, 50, 50, 1.04]);
+sign('see them / {without} opening', T(10.500), END, 50, 14, 9.6, { mid: 1 });
+MB.wrap();
+</script></body></html>

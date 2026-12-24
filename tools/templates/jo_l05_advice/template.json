@@ -1,0 +1,13 @@
+{
+ "name": "jo_l05_advice",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Human Files 002; reuse only when the user asks",
+  "kit": "impasto_kit"
+ },
+ "description": "brother Theo advised: your drawings in the letters are good, focus on that; at 27 he took the first step"
+}

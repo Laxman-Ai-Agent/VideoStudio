@@ -1,0 +1,13 @@
+{
+ "name": "mb_l01_bell",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Human Files 001; reuse only when the user asks",
+  "kit": "doorchain_kit"
+ },
+ "description": "hook: the delivery bell rings and we look at the phone, not the door; the idea is not from phone makers"
+}

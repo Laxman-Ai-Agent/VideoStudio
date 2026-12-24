@@ -1,0 +1,18 @@
+<!doctype html>
+<!-- Dark World Human Files 001, mb_l17_market: part 4: did it reach every home? it did not; they hoped for makers and builders; nobody came -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="mb.js"></script><script src="mb2.js"></script>
+<script>
+const { floor, room, sign } = MB, END = MB.END, T = (x) => x;
+room('L35', 0, T(6.490), 'hinge', [40, 50, 1.02, 60, 50, 1.16]);
+floor(4, 'to every / {home}?', .3, T(5.490));
+room('L33', T(6.590), T(8.190), 'tube', [50, 50, 1.02, 50, 50, 1.14]);
+sign('{no.}', T(6.990), T(8.190), 6, 16, 15, { from: 'left' });
+room('L31', T(8.290), T(9.690), 'lift', [60, 50, 1.04, 40, 50, 1.14]);
+sign('{makers}?', T(8.490), T(9.690), 6, 16, 11);
+room('L32', T(9.790), T(12.390), 'lift', [40, 50, 1.02, 60, 50, 1.16], { deep: true });
+sign('{builders}?', T(9.990), T(12.390), 6, 16, 11);
+room('L10', T(12.490), END, 'holes', [50, 50, 1.02, 50, 50, 1.18], { deep: true });
+sign('nobody {came}', T(12.890), END, 6, 16, 11);
+MB.wrap();
+</script></body></html>

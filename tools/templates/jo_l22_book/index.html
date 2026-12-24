@@ -1,0 +1,15 @@
+<!doctype html>
+<!-- Dark World Human Files 002, jo_l22_book: 1914: she published the brothers' letters; people could now read the man's mind too -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="jo.js"></script><script src="jo2.js"></script>
+<script>
+const { letter, paint, quiet, say } = JO, END = JO.LEN, T = (x) => x;
+paint('L27', 0, .4, 'cut', [45, 50, 1.2, 45, 50, 1.2]);
+paint('L28', T(0.000), T(3.900), 'strokes', [40, 50, 1.2, 60, 50, 1.03]);
+say('*1914*:|the letters', T(0.500), T(3.900), 6, 16, 116);
+paint('L27', T(4.000), T(7.100), 'dabs', [50, 50, 1.24, 50, 50, 1.4]);
+say('first, only|his *pictures*', T(4.500), T(7.100), 6, 16, 104);
+quiet('R09', T(7.200), END, .6);
+letter('now they could read|his mind', T(7.300), END, 20, 24, 90, { done: T(8.900) });
+JO.done();
+</script></body></html>

@@ -1,0 +1,13 @@
+{
+ "name": "mb_v02_alone",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Human Files 001; reuse only when the user asks",
+  "kit": "doorchain_kit"
+ },
+ "description": "New York nights alone, crime rising, police slow; she wanted to see who is outside without going to the door"
+}

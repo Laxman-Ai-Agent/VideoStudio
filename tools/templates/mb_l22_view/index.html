@@ -1,0 +1,20 @@
+<!doctype html>
+<!-- Dark World Human Files 001, mb_l22_view: my view: calling her the inventor of CCTV hides what she really did -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="mb.js"></script><script src="mb2.js"></script>
+<script>
+const { floor, room, sign } = MB, END = MB.END, T = (x) => x;
+room('L04', 0, .4, 'cut', [50, 50, 1.02, 50, 50, 1.02]);
+room('L27', 0, T(9.560), 'hinge', [50, 50, 1.2, 50, 50, 1.02]);
+floor(5, 'my {view}', .3, T(4.660));
+sign('the wrong {praise}', T(5.260), T(7.560), 6, 16, 9.6);
+sign('hides the {real} one', T(7.760), T(9.560), 6, 16, 9.6, { from: 'left' });
+room('L29', T(9.660), T(12.760), 'tube', [50, 50, 1.2, 50, 50, 1.34]);
+sign('the camera / saw {rockets}', T(10.860), T(12.760), 6, 16, 9.4);
+room('L09', T(12.860), T(16.160), 'lift', [50, 50, 1.2, 50, 50, 1.04]);
+sign('she gave it to / someone {alone}', T(13.460), T(16.160), 6, 16, 9);
+room('L22', T(16.260), END, 'holes', [50, 50, 1.2, 50, 50, 1.02], { deep: true });
+sign('open, or {not}?', T(16.560), T(18.460), 6, 16, 10.6);
+sign('the person {inside} / decides', T(18.560), END, 6, 16, 9.2, { from: 'left' });
+MB.wrap();
+</script></body></html>

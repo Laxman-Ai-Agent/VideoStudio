@@ -1,0 +1,16 @@
+<!doctype html>
+<!-- Dark World Human Files 002, jo_l14_auvers: in the last days in Auvers about seventy paintings in seventy days, one a day -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="jo.js"></script><script src="jo2.js"></script>
+<script>
+const { paint, quiet, say, swarm } = JO, END = JO.LEN, T = (x) => x;
+paint('R08', 0, .4, 'cut', [50, 50, 1.15, 50, 50, 1.15]);
+paint('L17', T(0.000), T(1.900), 'dabs', [50, 50, 1.02, 50, 50, 1.14], { deep: true });
+say('*Auvers*, 1890', T(0.300), T(1.900), 6, 16, 112);
+quiet('R07', T(2.000), T(4.800), .8);
+swarm(T(2.000), T(4.800), { n: 70, go: T(2.200), done: T(4.400) });
+say('*70* paintings|in 70 days', T(2.600), T(4.800), 5, 26, 90);
+paint('R07', T(4.900), END, 'strokes', [50, 30, 1.5, 50, 50, 1.2], { right: true });
+say('one a *day*', T(5.100), END, 6, 18, 112);
+JO.done();
+</script></body></html>

@@ -1,0 +1,13 @@
+{
+ "name": "mb_l21_recap",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Human Files 001; reuse only when the user asks",
+  "kit": "doorchain_kit"
+ },
+ "description": "the story in three steps: a problem at night, a drawing by two people, an idea the market ignored but that lived"
+}

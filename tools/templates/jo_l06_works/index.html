@@ -1,0 +1,20 @@
+<!doctype html>
+<!-- Dark World Human Files 002, jo_l06_works: part 2: Theo kept sending money; in ten years about 2,100 works, up to 860 of them oils -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="jo.js"></script><script src="jo2.js"></script>
+<script>
+const { paint, part, post, quiet, say, swarm } = JO, END = JO.LEN, T = (x) => x;
+paint('L08', 0, .4, 'cut', [50, 50, 1.2, 50, 50, 1.2]);
+paint('R14', 0, T(4.900), 'dabs', [50, 60, 1.25, 50, 50, 1.05]);
+part(2, 'the *yellow* years', .3, T(4.800));
+quiet('L03', T(5.000), T(7.800), .76);
+post(T(5.000), T(7.800), T(5.400));
+say('Theo kept|*paying*', T(5.200), T(7.800), 5, 24, 92);
+quiet('L08', T(7.900), T(11.800), .86);
+swarm(T(7.900), T(11.800), { n: 700, go: T(8.000), done: T(10.800) });
+say('*2,100* works', T(9.800), T(11.800), 5, 18, 104);
+say('in ten years', T(10.200), T(11.800), 5, 34, 66);
+paint('L12', T(11.900), END, 'knife', [40, 50, 1.02, 60, 50, 1.22], { deep: true });
+say('about *860*|in oil', T(12.800), END, 6, 16, 116);
+JO.done();
+</script></body></html>

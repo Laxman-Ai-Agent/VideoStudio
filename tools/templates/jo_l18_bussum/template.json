@@ -1,0 +1,13 @@
+{
+ "name": "jo_l18_bussum",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Human Files 002; reuse only when the user asks",
+  "kit": "impasto_kit"
+ },
+ "description": "she took all to the Netherlands, ran a guest house in Bussum and raised the boy; her diary: another task Theo left me"
+}

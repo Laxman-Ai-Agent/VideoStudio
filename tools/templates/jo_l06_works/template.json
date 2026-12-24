@@ -1,0 +1,13 @@
+{
+ "name": "jo_l06_works",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Human Files 002; reuse only when the user asks",
+  "kit": "impasto_kit"
+ },
+ "description": "part 2: Theo kept sending money; in ten years about 2,100 works, up to 860 of them oils"
+}

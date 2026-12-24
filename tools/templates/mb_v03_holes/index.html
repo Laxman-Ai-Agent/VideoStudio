@@ -1,0 +1,16 @@
+<!doctype html>
+<!-- Dark World Human Files 001, mb_v03_holes: with her husband Albert she designed it: four holes, and a camera that moves up and down behind them -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="mb.js"></script><script src="mb2.js"></script>
+<script>
+const { hush, patent, peep, room, sign } = MB, END = MB.END, T = (x) => x;
+patent('R01', T(0.000), T(5.700), [[T(0.000), 47, 14, 1.35], [T(2.500), 64, 84.5, 1.9]]);
+sign('with {Albert}, her husband', T(0.800), T(3.500), 50, 14, 7.6, { mid: 1 });
+sign('they {drew} this', T(3.700), T(5.700), 50, 14, 10.4, { mid: 1 });
+room('S03', T(5.800), T(8.900), 'lift', [50, 60, 1.24, 50, 46, 1.02], { deep: true });
+sign('{4} holes', T(6.300), T(8.900), 50, 14, 14, { mid: 1 });
+hush('S04', T(9.000), END, .84);
+peep(T(9.000), END, [[T(9.300), 0], [T(10.400), 1], [T(11.500), 2], [T(12.600), 3]]);
+sign('the camera {climbs}', T(9.300), END, 50, 14, 9.6, { mid: 1 });
+MB.wrap();
+</script></body></html>

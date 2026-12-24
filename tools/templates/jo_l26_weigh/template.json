@@ -1,0 +1,13 @@
+{
+ "name": "jo_l26_weigh",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Human Files 002; reuse only when the user asks",
+  "kit": "impasto_kit"
+ },
+ "description": "on one side critics already praised him; on the other without Jo the pictures would have scattered; my view: the second"
+}

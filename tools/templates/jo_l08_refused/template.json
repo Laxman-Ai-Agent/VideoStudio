@@ -1,0 +1,13 @@
+{
+ "name": "jo_l08_refused",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Human Files 002; reuse only when the user asks",
+  "kit": "impasto_kit"
+ },
+ "description": "many disliked the new style; The Art Newspaper adds: he may have asked a little too much"
+}

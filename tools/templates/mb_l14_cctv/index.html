@@ -1,0 +1,18 @@
+<!doctype html>
+<!-- Dark World Human Files 001, mb_l14_cctv: part 3: many say she invented CCTV; not quite true; what CCTV means -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="mb.js"></script><script src="mb2.js"></script>
+<script>
+const { floor, hush, radio, room, sign } = MB, END = MB.END, T = (x) => x;
+room('L28', 0, .4, 'cut', [50, 50, 1.16, 50, 50, 1.16]);
+room('L17', 0, T(5.340), 'hinge', [50, 50, 1.24, 50, 50, 1.06]);
+floor(3, 'one thing to / get {right}', .3, T(5.240));
+room('L35', T(5.440), T(9.040), 'lift', [60, 50, 1.02, 40, 50, 1.16]);
+sign('"she invented / {CCTV}"', T(5.940), T(9.040), 6, 16, 10);
+room('L17', T(9.140), T(11.040), 'tube', [50, 50, 1.2, 50, 50, 1.08]);
+sign('not {quite}', T(9.440), T(11.040), 6, 16, 12, { from: 'left' });
+hush('L19', T(11.140), END, .8);
+radio(T(11.140), END, { go: T(13.240) });
+sign('CCTV: only / {some} screens', T(13.040), END, 5, 26, 8);
+MB.wrap();
+</script></body></html>

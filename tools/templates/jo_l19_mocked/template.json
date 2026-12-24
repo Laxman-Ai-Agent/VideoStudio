@@ -1,0 +1,13 @@
+{
+ "name": "jo_l19_mocked",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Human Files 002; reuse only when the user asks",
+  "kit": "impasto_kit"
+ },
+ "description": "an artist mocked her words as schoolgirl talk; later he designed the cover for a big Van Gogh show book"
+}

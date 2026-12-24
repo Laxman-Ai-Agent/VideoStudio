@@ -1,6 +1,7 @@
 # Changelog
 
 - 2026-12-24: Two new Telugu channels, Dark Room and The Human Files (`config.CHANNELS`, `script_sheet` tabs `Dark-Room` / `The-Human-Files`, assets-first, publishing files as Dark World): Dark Room 001 synthetic data + 002 desalination, Human Files 001 Marie Brown + 002 Van Gogh and Jo. Four new kits (`copyscan_kit` + `xs_`, `brinewall_kit` + `dz_`, `doorchain_kit` + `mb_`, `impasto_kit` + `jo_` sequences), own music, thumbnails, publishing packages.
+- 2026-12-24: Kaggle images: a download interrupted by DNS / network drops keeps waiting longer between tries, and when Kaggle gives no status answer nothing is pushed (`kaggle/test_no_double_push.py`); before, a rerun pushed the same batch again.
 - 2026-12-23: English narration on Kaggle (`kaggle/tts.py`, `kernels/tts`, tests): VibeVoice-Realtime-0.5B preset voices, every piece read back by Whisper, best take kept. Deep Think 003 + 004 narrated with Frank (user's choice), long + short.
 - 2026-12-23: Deep Think in the script sheet: tab `Deep-Think` J..R filled from metadata.json (`script_sheet.CHANNELS`, test), topic + project folder = LV Title; 001 + 002 done, their plans repointed and scene cache keys kept. `fix_paths.py` skips work files that are not JSON (test).
 - 2026-12-23: Blender hero shots on Kaggle (`kaggle/blender.py`, `kernels/blender`, tests): free CPU preview, then a GPU final; ~36 min per 5 s 1080p shot. `depth.ensure` skips video clips among a scene's images (it would have crashed; test).

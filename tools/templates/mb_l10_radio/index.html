@@ -1,0 +1,15 @@
+<!doctype html>
+<!-- Dark World Human Files 001, mb_l10_radio: picture goes by radio to a screen in the bedroom; mic and speaker let her talk from the bed -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="mb.js"></script><script src="mb2.js"></script>
+<script>
+const { hush, patent, radio, room, sign } = MB, END = MB.END, T = (x) => x;
+hush('L24', T(0.000), T(5.200), .74);
+radio(T(0.000), T(5.200), { go: T(2.100) });
+sign('by {radio}', T(2.300), T(5.100), 5, 30, 10);
+room('L20', T(5.300), T(7.900), 'tube', [50, 50, 1.02, 50, 50, 1.16], { deep: true });
+sign('a mic, / a {speaker}', T(5.600), T(7.900), 6, 16, 9.6);
+patent('R01', T(8.000), END, [[T(8.000), 27, 33, 1.75]], {});
+sign('talk from the {bed}', T(8.400), END, 6, 12, 8);
+MB.wrap();
+</script></body></html>

@@ -1,0 +1,15 @@
+<!doctype html>
+<!-- Dark World Human Files 001, mb_l16_home: what Marie did was different: brought it to an ordinary door and joined mic, lock and alarm into one system -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="mb.js"></script><script src="mb2.js"></script>
+<script>
+const { hush, panel, room, sign } = MB, END = MB.END, T = (x) => x;
+room('L29', 0, .4, 'cut', [50, 50, 1.22, 50, 50, 1.22]);
+room('L36', T(0.000), T(5.000), 'lift', [50, 50, 1.2, 50, 50, 1.02]);
+sign('Marie did something / {else}', T(0.700), T(2.500), 6, 16, 8.4);
+sign('to an ordinary / {front door}', T(2.900), T(5.000), 6, 16, 8.8, { from: 'left' });
+hush('L06', T(5.100), END, .82);
+panel(T(5.100), END, { screen: T(5.200), mic: T(5.300), lock: T(5.800), alarm: T(6.300) });
+sign('all in {one} / system', T(6.700), END, 5, 26, 9);
+MB.wrap();
+</script></body></html>

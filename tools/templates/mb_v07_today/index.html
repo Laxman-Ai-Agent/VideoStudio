@@ -1,0 +1,15 @@
+<!doctype html>
+<!-- Dark World Human Files 001, mb_v07_today: the camera on your phone started at a nurse's front door; subscribe -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="mb.js"></script><script src="mb2.js"></script>
+<script>
+const { buzz, room, sign } = MB, END = MB.END, T = (x) => x;
+room('S08', T(0.000), T(3.300), 'tube', [50, 50, 1.24, 50, 50, 1.04]);
+sign('the door on / your {phone}', T(0.700), T(3.300), 50, 14, 11, { mid: 1 });
+room('S03', T(3.400), T(5.700), 'lift', [50, 40, 1.02, 50, 60, 1.18]);
+sign("began at a / {nurse's} door", T(3.700), T(5.700), 50, 14, 10.6, { mid: 1 });
+room('S01', T(5.800), END, 'hinge', [50, 50, 1.2, 50, 50, 1.02]);
+sign('more {stories} like this', T(6.100), T(8.000), 50, 14, 8.4, { mid: 1 });
+buzz(T(8.000), END, 36);
+MB.wrap();
+</script></body></html>

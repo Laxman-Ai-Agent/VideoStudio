@@ -1,0 +1,17 @@
+<!doctype html>
+<!-- Dark World Human Files 002, jo_l03_three: why did they not sell, is the only-one-sold story true, who carried the name to the world; one unheard name -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="jo.js"></script><script src="jo2.js"></script>
+<script>
+const { paint, say } = JO, END = JO.LEN, T = (x) => x;
+paint('R06', T(0.000), T(2.700), 'dabs', [50, 40, 1.1, 50, 60, 1.35], { right: true });
+say('why did|nobody *buy*?', T(0.400), T(2.700), 6, 16, 104);
+paint('R03', T(2.800), T(5.400), 'strokes', [40, 50, 1.05, 60, 50, 1.25]);
+say('only *one* sold?', T(3.300), T(5.400), 6, 16, 104);
+paint('R02', T(5.500), T(8.900), 'knife', [30, 40, 1.08, 65, 40, 1.3]);
+say('who told|*the world*?', T(6.100), T(8.900), 6, 16, 104);
+paint('L29', T(9.000), END, 'strokes', [50, 50, 1.02, 50, 50, 1.18], { deep: true });
+say('a name you|rarely *hear*', T(9.700), T(11.500), 6, 16, 100);
+say('the *answer*', T(11.700), END, 6, 16, 120);
+JO.done();
+</script></body></html>

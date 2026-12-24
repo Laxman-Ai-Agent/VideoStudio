@@ -1,0 +1,17 @@
+<!doctype html>
+<!-- Dark World Human Files 002, jo_l20_taste: part 5: like a new sweet shop giving a taste first: she did not sell all at once, lent to shows, sold only a few -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="jo.js"></script><script src="jo2.js"></script>
+<script>
+const { few, paint, part, quiet, say } = JO, END = JO.LEN, T = (x) => x;
+paint('L28', 0, .4, 'cut', [50, 50, 1.2, 50, 50, 1.2]);
+paint('L26', 0, T(4.690), 'knife', [50, 50, 1.02, 50, 50, 1.14], { deep: true });
+part(5, 'her *plan*', .3, T(4.590));
+paint('L25', T(4.790), T(8.890), 'strokes', [50, 50, 1.02, 50, 50, 1.22], { deep: true });
+say('first, *a taste*', T(5.990), T(8.890), 6, 16, 108);
+quiet('L13', T(8.990), END, .82);
+few(T(8.990), END, T(12.990));
+say('lend *many*', T(10.690), T(12.790), 6, 28, 108);
+say('sell *few*', T(12.990), END, 6, 28, 116);
+JO.done();
+</script></body></html>

@@ -1,0 +1,13 @@
+{
+ "name": "jo_l22_book",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Human Files 002; reuse only when the user asks",
+  "kit": "impasto_kit"
+ },
+ "description": "1914: she published the brothers' letters; people could now read the man's mind too"
+}

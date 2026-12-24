@@ -1,0 +1,16 @@
+<!doctype html>
+<!-- Dark World Human Files 001, mb_l01_bell: hook: the delivery bell rings and we look at the phone, not the door; the idea is not from phone makers -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="mb.js"></script><script src="mb2.js"></script>
+<script>
+const { room, sign } = MB, END = MB.END, T = (x) => x;
+room('L01', 0, T(2.300), 'cut', [50, 50, 1.04, 50, 50, 1.2], { deep: true });
+sign('ding {dong}', T(0.900), T(2.300), 6, 16, 11);
+room('L36', T(2.400), T(5.000), 'hinge', [50, 50, 1.2, 50, 50, 1.04]);
+sign('nobody goes / to the {door}', T(2.700), T(5.000), 6, 16, 8.4);
+room('L02', T(5.100), T(8.300), 'tube', [50, 50, 1.02, 50, 50, 1.16], { deep: true });
+sign('"leave it {there}"', T(6.600), T(8.300), 6, 16, 9);
+room('L26', T(8.500), END, 'holes', [50, 50, 1.24, 50, 50, 1.06]);
+sign('not a phone / company {idea}', T(9.400), END, 6, 16, 8.4);
+MB.wrap();
+</script></body></html>

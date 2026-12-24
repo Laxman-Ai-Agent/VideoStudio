@@ -1,0 +1,17 @@
+<!doctype html>
+<!-- Dark World Human Files 001, mb_l11_buttons: one button opens the lock, another raises an alarm at a security guard who also gets picture and sound -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="mb.js"></script><script src="mb2.js"></script>
+<script>
+const { hush, panel, patent, room, sign } = MB, END = MB.END, T = (x) => x;
+hush('L19', T(0.000), T(3.700), .82);
+panel(T(0.000), T(3.700), { screen: T(0.200), mic: T(0.600), lock: T(1.300), alarm: 999 });
+sign('a {friend}? / press one', T(0.500), T(3.600), 5, 26, 8.4);
+room('L22', T(3.800), T(5.100), 'tube', [50, 50, 1.02, 50, 50, 1.14]);
+room('L21', T(5.200), T(7.100), 'holes', [50, 50, 1.02, 50, 50, 1.2]);
+sign('not {sure}?', T(5.400), T(7.100), 6, 16, 11);
+room('L23', T(7.200), T(10.100), 'hinge', [50, 50, 1.02, 50, 50, 1.18], { deep: true });
+sign('the {guard} / hears an alarm', T(7.700), T(10.100), 6, 16, 9);
+patent('R02', T(10.200), END, [[T(10.200), 48, 40, .95], [T(11.300), 56, 24, 1.7]], { w: 3408, h: 2320 });
+MB.wrap();
+</script></body></html>

@@ -1,0 +1,13 @@
+{
+ "name": "mb_l08_holes",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Human Files 001; reuse only when the user asks",
+  "kit": "doorchain_kit"
+ },
+ "description": "part 2: four small holes at different heights so that every face shows, from a tall adult to a child"
+}

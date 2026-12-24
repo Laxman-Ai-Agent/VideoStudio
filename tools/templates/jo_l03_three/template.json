@@ -1,0 +1,13 @@
+{
+ "name": "jo_l03_three",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Human Files 002; reuse only when the user asks",
+  "kit": "impasto_kit"
+ },
+ "description": "why did they not sell, is the only-one-sold story true, who carried the name to the world; one unheard name"
+}

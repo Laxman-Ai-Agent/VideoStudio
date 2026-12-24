@@ -1,0 +1,16 @@
+<!doctype html>
+<!-- Dark World Human Files 001, mb_l02_nurse: about sixty years ago a New York nurse, Marie Van Brittan Brown, designed it; her name is on the patent -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="mb.js"></script><script src="mb2.js"></script>
+<script>
+const { origin, patent, room, sign } = MB, END = MB.END, T = (x) => x;
+room('L26', 0, .4, 'cut', [50, 50, 1.06, 50, 50, 1.06]);
+room('L03', T(0.000), T(2.200), 'lift', [40, 50, 1.02, 60, 50, 1.16], { deep: true });
+sign('New York, {1966}', T(0.400), T(2.200), 6, 16, 10);
+room('L04', T(2.300), T(6.600), 'hinge', [50, 50, 1.02, 50, 50, 1.18], { deep: true });
+sign('Marie Van / Brittan {Brown}', T(2.500), T(4.400), 6, 16, 9);
+sign('a {nurse}', T(4.600), T(6.600), 6, 16, 12, { from: 'left' });
+patent('R03', T(6.700), END, [[T(6.700), 48, 13, 1.25], [T(8.400), 64, 84.5, 1.75]]);
+origin('US patent 3,482,037', T(7.100), END);
+MB.wrap();
+</script></body></html>

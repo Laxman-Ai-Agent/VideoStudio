@@ -1,0 +1,13 @@
+{
+ "name": "jo_v07_two",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Human Files 002; reuse only when the user asks",
+  "kit": "impasto_kit"
+ },
+ "description": "Vincent painted them, Jo showed them; in November 2026 one passed 190 million dollars"
+}

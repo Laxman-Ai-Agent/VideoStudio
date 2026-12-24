@@ -1,0 +1,13 @@
+{
+ "name": "jo_l13_praise",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Human Files 002; reuse only when the user asks",
+  "kit": "impasto_kit"
+ },
+ "description": "January 1890: Albert Aurier wrote a six page article praising him; Monet admired him too; recognition was knocking"
+}

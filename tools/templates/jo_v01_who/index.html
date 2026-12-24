@@ -1,0 +1,14 @@
+<!doctype html>
+<!-- Dark World Human Files 002, jo_v01_who: hook: Vincent is famous today not because of a gallery but his brother's wife, Jo -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="jo.js"></script><script src="jo2.js"></script>
+<script>
+const { paint, say } = JO, END = JO.LEN, T = (x) => x;
+paint('R02', 0, T(2.000), 'cut', [60, 30, 1.6, 50, 45, 1.2]);
+say('why is he|*famous*?', .05, T(2.000), 50, 13, 150, { c: 1 });
+paint('S05', T(2.100), T(4.400), 'knife', [50, 50, 1.02, 50, 50, 1.16], { deep: true });
+say('*not* a gallery', T(2.600), T(4.400), 50, 14, 120, { c: 1 });
+paint('S01', T(4.500), END, 'strokes', [50, 50, 1.02, 50, 50, 1.14], { deep: true });
+say('his brother\'s|wife, *Jo*', T(4.700), END, 50, 13, 126, { c: 1 });
+JO.done();
+</script></body></html>

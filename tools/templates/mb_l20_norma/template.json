@@ -1,0 +1,13 @@
+{
+ "name": "mb_l20_norma",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Human Files 001; reuse only when the user asks",
+  "kit": "doorchain_kit"
+ },
+ "description": "she died in 1999 at seventy six; her daughter Norma became a nurse and an inventor"
+}
