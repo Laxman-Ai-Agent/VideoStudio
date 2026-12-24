@@ -5,7 +5,7 @@ Updated 2026-12-24. Pipeline: transcript (Kaggle Whisper + align_mms) -> fact ch
 metadata, sheet. Health Decode finals up to 31, Dark World up to 26. Per-project history: `docs/STATUS_ARCHIVE_2026-11.md`
 (read only the project you need, `grep -n`), `docs/CHANGELOG.md`, git log. Commands: `docs/COMMANDS.md`.
 
-## Dark Room 001 + 002, The Human Files 001 + 002 (2026-12-24) - two new Telugu channels
+## Dark Room 001 + 002, The Human Files 001 + 002 (2026-12-24) - ALL 8 FINALS DONE (long + short each), sheet texts in, VIDEO GENERATED; user uploads
 - Dark World rules for both (user). Folders `projects/Dark Room`, `projects/The Human Files`; sheet tabs `Dark-Room`, `The-Human-Files`.
 - Dark Room 001 synthetic data (318 s + 70 s, `copyscan_kit` + `xs_`), 002 desalination (381 s + 73 s, `brinewall_kit` + `dz_`).
 - Human Files 001 Marie Brown (300 s + 71 s, `doorchain_kit` + `mb_`), 002 Van Gogh and Jo (334 s + 75 s, `impasto_kit` + `jo_`).
