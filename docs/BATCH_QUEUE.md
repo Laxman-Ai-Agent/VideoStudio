@@ -15,7 +15,7 @@ Scripts: `E:\My-AI-Studio\scriprt writing\script-system\<human-files|dark-room>\
   running session in this folder, stop at once. Before redoing a step, look for its output and for a render still running.
 
 ## Heartbeat
-last active: 2026-12-25 23:37
+last active: 2026-12-26 00:33
 
 ## Progress
 - [x] Pair 1: human-files 003, 004 (4 finals, thumbnails, publishing files, sheet = VIDEO GENERATED)
@@ -50,6 +50,7 @@ Never shut down while any pair is unticked.
 - Older finals Human Files 002, Dark Room 001 / 002: a chapter pause after the first word of a sentence (user told, not changed).
 
 ## Pair 4 state (25 Dec, 19:55; started early, user asked not to sit idle while images generate)
+- 26 Dec 00:45: previews of 005 (both) and 006 short PASS and viewed. 006 long: label overlaps fixed, scenes viewed as frames, goes straight to the final. Running in this order: 005 finals, 006 finals (run.log in each work folder). After each: sample frames, `pub.sh`, `studio.py sheet`, `sheet_status.py Dark-Room 005|006 "VIDEO GENERATED"`, `history.py add` (bgm = the track's name). Then Zoho check, docs, shutdown.
 - Projects `005_Radar`, `006_Humanoid robots`: voice done; 104 stills pushed (`005_Radar/work/kaggle_dr56.json`, log `work/kaggle_images.log`; rerun `kaggle/images.py <json>` resumes); alignment running.
 - Looks: 005 = misty pearl white + bottle green + signal red; 006 = coral red track + white + pale teal. Prompts in `005_Radar/scripts/prompts.py`.
 - 20:52: kits `mistdial_kit` (005, md_) and `lanestep_kit` (006, lp_), sequences, themes, music, publish_data, thumb_words, real photos done and checked with stand-ins; 104 stills finished on Kaggle, download running (resumes). Pair 3: all four previews PASS, finals running (004, then 003).

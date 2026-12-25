@@ -69,7 +69,7 @@
   }
   // zero moment point: pushes under the foot gather in one point; at the edge the foot tips. ts = [arrows, gather, edge]
   function zmp(a, b, ts, name) {
-    const x = M + (wide ? 16 : 0), y = wide ? 70 : 104, w = wide ? 74 : 66, $ = board(a, b, ground(y + 1.5) + `<g class="b"></g>` + (name ? `<g class="nm">${word(x, y + (wide ? 14 : 15), wide ? 6.4 : 6, name, C.teal)}</g>` : "")); if (name) { tl.set($(".nm"), { opacity: 0 }, a); show($(".nm"), ts[1] + .3); }
+    const x = M + (wide ? 16 : 0), y = wide ? 63 : 104, w = wide ? 74 : 66, $ = board(a, b, ground(y + 1.5) + `<g class="b"></g>` + (name ? `<g class="nm">${word(x, y + (wide ? 14 : 15), wide ? 6.4 : 6, name, C.teal)}</g>` : "")); if (name) { tl.set($(".nm"), { opacity: 0 }, a); show($(".nm"), ts[1] + .3); }
     act(a, b, (t) => { const up = k(t, ts[0], .5), ga = k(t, ts[1], .7), ed = ts[2] ? k(t, ts[2], .9) : 0, tip = ts[2] ? 20 * Math.pow(lim((t - ts[2] - .8) / .9), 2) : 0, px = x + (ts[2] ? 0 : Math.sin((t - ts[1]) * 1.6) * w * .2 * ga) + ed * w * .47; put($, "b", `<g transform="rotate(${n2(tip)} ${n2(x + w * .5)} ${y})"><path d="M${x - w / 2} ${y} v-6 q0 -5 7 -6 l${w * .24} -3 V${y - 42} h${w * .26} V${y - 16} l${w * .3} 5 q6 1.4 6 6 V${y} Z" fill="${C.white}"/><circle cx="${n2(x - w / 2 + 7 + w * .37)}" cy="${y - 18}" r="4.6" fill="${C.pale}"/></g>` + Array.from({ length: 7 }, (_, i) => { const x0 = x - w * .42 + i * w * .14, xx = x0 + (px - x0) * ga; return `<path d="M${n2(xx)} ${y + 19} V${n2(y + 19 - 15 * up)} m-2.4 3.4 l2.4 -3.4 l2.4 3.4" fill="none" stroke="${C.teal}" stroke-width="${n2(1.4 + ga)}" stroke-linecap="round" opacity="${n2(up * (i === 3 ? 1 : 1 - ga))}"/>`; }).join("") + (ga > .02 ? `<circle cx="${n2(px)}" cy="${y}" r="${n2(4 * ga)}" fill="${ed > .8 ? C.ink : C.teal}" stroke="${C.white}" stroke-width="1"/>` : "")); });
   }
   // size and weight of P2 beside a person
@@ -109,7 +109,7 @@
   }
   // seven days, no fall
   function week(a, b, t0, zero) {
-    const $ = board(a, b, ground() + `<g class="b"></g>` + Array.from({ length: 7 }, (_, i) => { const x = (wide ? 88 : 11) + i * (wide ? 13 : 13), y = wide ? 24 : 62; return `<g class="d"><circle cx="${x}" cy="${y}" r="5.4" fill="${C.white}"/><path d="M${x - 2.6} ${y} l2 2.2 l3.4 -4.4" fill="none" stroke="${C.track}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g>`; }).join("") + `<g class="z">${word(wide ? 116 : 50, wide ? 42 : 80, wide ? 9 : 8, "0 falls", C.teal)}</g>`); pop($(".d"), t0, .2); tl.set($(".z"), { opacity: 0 }, a); show($(".z"), zero); act(a, b, (t) => put($, "b", bot({ x: (wide ? 62 : 14) + (t - a) * (wide ? 15 : 10), s: wide ? .92 : 1.05, ...walk((t - a) * 330) })));
+    const $ = board(a, b, ground() + `<g class="b"></g>` + Array.from({ length: 7 }, (_, i) => { const x = (wide ? 88 : 11) + i * (wide ? 13 : 13), y = wide ? 24 : 62; return `<g class="d"><circle cx="${x}" cy="${y}" r="5.4" fill="${C.white}"/><path d="M${x - 2.6} ${y} l2 2.2 l3.4 -4.4" fill="none" stroke="${C.track}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g>`; }).join("") + `<g class="z">${word(wide ? 152 : 82, wide ? 42 : 80, wide ? 9 : 8, "0 falls", C.teal)}</g>`); pop($(".d"), t0, .2); tl.set($(".z"), { opacity: 0 }, a); show($(".z"), zero); act(a, b, (t) => put($, "b", bot({ x: (wide ? 62 : 14) + (t - a) * (wide ? 15 : 10), s: wide ? .92 : 1.05, ...walk((t - a) * 330) })));
   }
   // ball and stick
   function push(a, b, ts) {
