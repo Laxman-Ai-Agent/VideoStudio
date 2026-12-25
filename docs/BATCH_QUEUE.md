@@ -15,7 +15,7 @@ Scripts: `E:\My-AI-Studio\scriprt writing\script-system\<human-files|dark-room>\
   running session in this folder, stop at once. Before redoing a step, look for its output and for a render still running.
 
 ## Heartbeat
-last active: 2026-12-25 11:41
+last active: 2026-12-25 11:47
 
 ## Progress
 - [x] Pair 1: human-files 003, 004 (4 finals, thumbnails, publishing files, sheet = VIDEO GENERATED)
@@ -30,7 +30,10 @@ last active: 2026-12-25 11:41
   Lessons: count pictures per scene from work/scenes.json (max 3, the outgoing one counts too); sample finals evenly, never by
   keyframes; `CH_POS` in publish_data.py must differ between the two videos (desc_check compares the order of parts);
   the sheet watcher renames a finished project folder to its LV title, so find folders by number (`003_*`).
-- Pair 2: starting (setup, voice).
+- Pair 2 projects: `005_*` (Alluri), `006_*` (Disney). Setup + voice done; align running; real photos R01.. (`work/getreal.log`);
+  103 stills in one Kaggle job (`005/work/kaggle_hf56.json`, log `005/work/kaggle_images.log`; rerun `python kaggle/images.py <json>` resumes).
+  Looks: 005 `arrowpost_kit` + `ar_` (indigo dusk, lantern orange, chilli red); 006 `pegbar_kit` + `pb_` (white animation paper, pencil blue / coral).
+  006: never show Mickey, Oswald or other Disney characters, only our own simple shapes. 005: calm on the death, no shooting shown.
 
 ## When all 4 pairs are ticked (user asked for this, 2026-12-25)
 1. Update `docs/STATUS.md` + `docs/CHANGELOG.md`, commit, push, check the push worked.
