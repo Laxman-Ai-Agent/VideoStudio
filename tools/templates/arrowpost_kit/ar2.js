@@ -35,7 +35,7 @@
   }
   // three days, three outposts on one trail
   function stations(a, b, ts, go = a) {
-    const p = up ? [[24, 115], [70, 95], [34, 75]] : [[34, 78], [92, 56], [150, 40]], n = ["Chintapalli", "Krishnadevipeta", "Rajavommangi"], d = `M${up ? "4 134" : "0 92"} Q${p[0][0] - 8} ${p[0][1] + 14} ${p[0]} T${p[1]} T${p[2]}`;
+    const p = up ? [[24, 107], [70, 89], [34, 71]] : [[34, 78], [92, 56], [150, 40]], n = ["Chintapalli", "Krishnadevipeta", "Rajavommangi"], d = `M${up ? "4 124" : "0 92"} Q${p[0][0] - 8} ${p[0][1] + 14} ${p[0]} T${p[1]} T${p[2]}`;
     const $ = sketch(a, b, `<path d="${d}" stroke="${K.deep}" stroke-width="5" fill="none" opacity=".6"/><path class="tl" pathLength="1" d="${d}" stroke="${K.lamp}" stroke-width="1.7" fill="none" stroke-dasharray="1"/>${p.map(([x, y], i) => `<g class="s${i}"><circle class="gl" cx="${x}" cy="${y - 5}" r="17" fill="${K.lamp}" opacity="0"/>${hut(x, y, up ? 1 : 1.35, "#6B4A33", K.chilli)}${tx(x + (up && i === 1 ? -2 : 0), y + 8, up ? 5 : 5.6, n[i])}<g class="fl">${tx(x, y - (up ? 18 : 23), up ? 7 : 9, `${22 + i} Aug`, K.lamp)}</g></g>`).join("")}`);
     line.fromTo($(".tl"), { strokeDashoffset: 1 }, { strokeDashoffset: .8, duration: .5 }, go); ts.forEach((t, i) => { line.fromTo($(".s" + i), { opacity: .25 }, { opacity: 1, duration: .3 }, t); line.to($(".tl"), { strokeDashoffset: [.76, .4, 0][i], duration: .6, ease: "power2.inOut" }, t - .5); line.fromTo($(".s" + i + " .fl"), { opacity: 0, y: -14 }, { opacity: 1, y: 0, duration: .4, ease: "bounce.out" }, t); line.fromTo($(".s" + i + " .gl"), { opacity: 0 }, { opacity: .3, duration: .3, yoyo: true, repeat: 1 }, t); });
   }
