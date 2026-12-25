@@ -15,12 +15,12 @@ Scripts: `E:\My-AI-Studio\scriprt writing\script-system\<human-files|dark-room>\
   running session in this folder, stop at once. Before redoing a step, look for its output and for a render still running.
 
 ## Heartbeat
-last active: 2026-12-25 22:39
+last active: 2026-12-25 23:37
 
 ## Progress
 - [x] Pair 1: human-files 003, 004 (4 finals, thumbnails, publishing files, sheet = VIDEO GENERATED)
 - [x] Pair 2: human-files 005, 006 (4 finals, thumbnails, publishing files, sheet = VIDEO GENERATED)
-- [ ] Pair 3: dark-room 003, 004
+- [x] Pair 3: dark-room 003, 004 (4 finals, thumbnails, publishing files, sheet = VIDEO GENERATED)
 - [ ] Pair 4: dark-room 005, 006
 
 ## Notes for the next session

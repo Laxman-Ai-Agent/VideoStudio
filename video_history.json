@@ -1,25 +1,5 @@
 [
  {
-  "project": "003_రే క్రాక్ McDonalds",
-  "date": "2026-12-25",
-  "hook": "name_not_mcdonald",
-  "palette": "espresso maroon + cream tile + cherry + mint",
-  "texture": "checker_tiles",
-  "layout": "letterboard_order_slips",
-  "transition": "conveyor_belt",
-  "bgm": "B-flat major 120 BPM swing organ trio"
- },
- {
-  "project": "004_శ్రీధర్ వెంబు Zoho",
-  "date": "2026-12-25",
-  "hook": "man_walks_backwards",
-  "palette": "paddy green + laterite orange + palm leaf",
-  "texture": "palm_leaf_fibre",
-  "layout": "milestone_road_leaves",
-  "transition": "palm_fronds",
-  "bgm": "G mixolydian 84 BPM in 7 bamboo flute"
- },
- {
   "project": "005_అల్లూరి సీతారామరాజు",
   "date": "2026-12-25",
   "hook": "arrow_letter_warning",
@@ -47,6 +27,16 @@
   "texture": "soft studio yellow with blurred stills",
   "layout": "stacked label strips, ring robots in rows",
   "transition": "strip wipes and dot-grid shutters",
-  "bgm": "own track (work music.mp3)"
+  "bgm": "One Thousand Coins, D dorian, 104 BPM"
+ },
+ {
+  "project": "projects/Dark Room/003_Federated learning",
+  "date": "2026-12-25",
+  "hook": "your messages never leave the phone, yet the AI learns from them",
+  "palette": "electric blue, midnight, lamp orange, cream",
+  "texture": "glassy blue gradient with night photographs",
+  "layout": "keyboard keys, chat bubbles, small cards",
+  "transition": "tile grid and light sweeps",
+  "bgm": "Night Charge, E-flat lydian 74 BPM, electric piano and kalimba"
  }
 ]

@@ -1,5 +1,6 @@
 # Changelog
 
+- 2026-12-25: Dark Room 003 federated learning and 004 swarm robots: four finals, two new kits, own music ("Night Charge", "One Thousand Coins"), thumbnails, publishing files, sheet rows. `tools/.cache/nap.ps1` sleeps the PC between usage-limit sessions.
 - 2026-12-25: Human Files 005 Alluri Sitarama Raju and 006 Walt Disney: four finals, two new kits (`arrowpost_kit` + 45 `ar_`, `pegbar_kit` + 53 `pb_` sequences), 103 Kaggle stills in one batch, own music, thumbnails, publishing files, sheet rows. 003 + 004 long finals replaced (chapter pauses moved to sentence ends).
 - 2026-12-25: Pipeline fixes, each with a test: documentary pauses only in real silence at a sentence end (`pauses.settle`); an apostrophe in the project folder no longer breaks the clip list; clicks in the encoded sound came from ffmpeg's AAC noise substitution, now off in every encode (`assemble.AAC`); Kaggle output downloads in parallel and resumes (`kaggle/fetch_output.py`).
 - 2026-12-25: Human Files 003 Ray Kroc and 004 Sridhar Vembu: four finals, two new kits (`tilelot_kit` + `rk_`, `palmroute_kit` + `zv_`, 87 sequences), 98 Kaggle stills in one batch, own music, thumbnails, publishing files, sheet rows.

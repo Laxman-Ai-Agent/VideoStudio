@@ -8,7 +8,8 @@ metadata, sheet. Health Decode finals up to 31, Dark World up to 26. Per-project
 ## Batch of 8 topics (2026-12-25): `docs/BATCH_QUEUE.md`, 2 topics at a time
 - Done: Human Files 003 Ray Kroc (376 s + 84 s, `tilelot_kit` + `rk_`), 004 Sridhar Vembu (345 s + 79 s, `palmroute_kit` + `zv_`): 4 finals,
   sheet texts in, VIDEO GENERATED. 
-  005 Alluri (340 s + 77 s, `arrowpost_kit` + `ar_`), 006 Disney (353 s + 92 s, `pegbar_kit` + `pb_`): the same. Next: Dark Room 003 + 004, then 005 + 006.
+  005 Alluri (340 s + 77 s, `arrowpost_kit` + `ar_`), 006 Disney (353 s + 92 s, `pegbar_kit` + `pb_`): the same. 
+  Dark Room 003 federated learning (328 s + 72 s), 004 swarm robots (366 s + 74 s): the same. Now: 005 radar + 006 humanoid robots, previews rendering.
 
 ## Dark Room 001 + 002, The Human Files 001 + 002 (2026-12-24) - ALL 8 FINALS DONE (long + short each), sheet texts in, VIDEO GENERATED; user uploads
 - Dark World rules for both (user). Folders `projects/Dark Room`, `projects/The Human Files`; sheet tabs `Dark-Room`, `The-Human-Files`.
