@@ -1,0 +1,13 @@
+{
+ "name": "ar_l28_year",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Human Files 005; reuse only when the user asks",
+  "kit": "arrowpost_kit"
+ },
+ "description": "over a year and no result; an officer's letter in October 1923: we are where we were a year ago"
+}

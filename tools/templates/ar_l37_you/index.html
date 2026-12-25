@@ -1,0 +1,13 @@
+<!doctype html>
+<!-- Dark World Human Files 005, ar_l37_you: you: would you have gone to the forest, or helped from far; think for a minute -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="ar.js"></script><script src="ar2.js"></script>
+<script>
+const { dusk, fork, ink, trek } = AR, END = AR.LEN, T = (x) => x;
+dusk('L41', T(0.000), T(6.600), 'arrow', .5);
+fork(T(0.200), T(6.600), [T(2.600), 'go to the hills'], [T(4.600), 'help from far']);
+ink('what would *you* do?', T(0.300), T(6.600), 50, 8, 8.6, 'c');
+trek('L41', T(6.700), END, 'lantern', [50, 56, 1.04, 50, 44, 1.22], { deep: true, at: [50, 60] });
+ink('think, one ~minute~', T(6.900), END, 50, 12, 9.4, 'c');
+AR.campfire();
+</script></body></html>

@@ -1,0 +1,12 @@
+<!doctype html>
+<!-- Dark World Human Files 005, ar_l31_cost: it cost the government over forty lakh rupees, a hundred years ago -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="ar.js"></script><script src="ar2.js"></script>
+<script>
+const { count, dusk, ink, lakhs } = AR, END = AR.LEN, T = (x) => x;
+dusk('L32', T(0.000), END, 'ridge', .7);
+count(0, 40, T(1.700), .9, END, 5, 10, 24, '', ' lakh+');
+lakhs(T(1.700), END, 1.6);
+ink('rupees, to stop / *one* man', T(2.700), END, 5, 42, 7.4);
+AR.campfire();
+</script></body></html>

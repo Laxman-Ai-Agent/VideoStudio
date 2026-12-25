@@ -1,0 +1,13 @@
+{
+ "name": "ar_l29_squeeze",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Human Files 005; reuse only when the user asks",
+  "kit": "arrowpost_kit"
+ },
+ "description": "part 4: January 1924 the Assam Rifles came; Rutherford took charge; extra taxes on the villages that fed him"
+}

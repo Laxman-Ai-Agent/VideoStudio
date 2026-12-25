@@ -1,0 +1,15 @@
+<!doctype html>
+<!-- Dark World Human Files 005, ar_l20_taken: 26 muskets and 2,500 rounds; a musket is a long old army weapon -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="ar.js"></script><script src="ar2.js"></script>
+<script>
+const { count, ink, pin, trek } = AR, END = AR.LEN, T = (x) => x;
+trek('L28', T(0.000), T(3.800), 'arrow', [44, 50, 1.02, 56, 50, 1.16], { deep: true });
+count(0, 26, T(0.200), .8, T(3.800), 5, 9, 22);
+ink('muskets', T(1.000), T(3.800), 5, 35, 8);
+count(0, 2500, T(1.800), .9, T(3.800), 95, 9, 14, '', '', 'r');
+ink('rounds', T(2.600), T(3.800), 95, 27, 7, 'r');
+trek('L28', T(3.900), END, 'cut', [56, 50, 1.16, 50, 36, 1.46]);
+pin('[musket]: a long old / army weapon', T(4.600), END, 6, 9, 5.2);
+AR.campfire();
+</script></body></html>

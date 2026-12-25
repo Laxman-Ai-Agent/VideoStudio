@@ -1,0 +1,18 @@
+<!doctype html>
+<!-- Dark World Human Files 005, ar_l30_may7: 7 May 1924 he was caught; killed in the Mampa, Koyyuru area; most accounts say without a trial, another says while fleeing; he was 26 -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="ar.js"></script><script src="ar2.js"></script>
+<script>
+const { ink, trek } = AR, END = AR.LEN, T = (x) => x;
+trek('L34', 0, .4, 'cut', [50, 50, 1.18, 50, 50, 1.18]);
+trek('L04', T(0.000), T(5.300), 'haze', [50, 42, 1.3, 50, 56, 1.06]);
+ink('7 May ~1924~', T(0.600), T(2.500), 5, 12, 12);
+ink('Mampa, Koyyuru', T(2.900), T(5.300), 5, 12, 9);
+trek('L36', T(5.400), T(8.600), 'arrow', [50, 50, 1.2, 50, 44, 1.04], { deep: true });
+ink('most accounts: / *no trial*', T(5.900), T(8.600), 5, 12, 10);
+trek('L36', T(8.700), T(11.100), 'cut', [50, 44, 1.04, 56, 50, 1.2]);
+ink('others: while / he fled', T(9.000), T(11.100), 5, 12, 9.4);
+trek('L35', T(11.200), END, 'lantern', [50, 56, 1.2, 50, 46, 1.02], { deep: true, at: [50, 60] });
+ink('he was ~26~', T(11.700), END, 5, 12, 13);
+AR.campfire();
+</script></body></html>

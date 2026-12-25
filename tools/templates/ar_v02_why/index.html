@@ -1,0 +1,17 @@
+<!doctype html>
+<!-- Dark World Human Files 005, ar_v02_why: why did it start: the British forest law barred podu; clearing land to farm became wrong; pay even for firewood -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="ar.js"></script><script src="ar2.js"></script>
+<script>
+const { dusk, ink, podu, trek } = AR, END = AR.LEN, T = (x) => x;
+trek('S01', 0, .4, 'cut', [50, 46, 1.24, 50, 46, 1.24]);
+trek('R07', T(0.000), T(2.000), 'ridge', [50, 50, 1.02, 50, 46, 1.14]);
+ink('*why* did / he fight?', T(0.100), T(2.000), 50, 11, 13, 'c');
+dusk('S03', T(2.100), T(9.600), 'haze', .52);
+podu(T(2.100), T(9.600), T(3.900), 0, T(7.500));
+ink('forest ~law~: / *no podu*', T(2.500), T(5.800), 50, 13, 12, 'c');
+ink('farming became / a *crime*', T(6.300), T(9.600), 50, 13, 10.4, 'c');
+trek('S03', T(9.700), END, 'arrow', [44, 50, 1.2, 56, 50, 1.06]);
+ink('*pay* even for / firewood', T(9.900), END, 50, 11, 10.6, 'c');
+AR.campfire();
+</script></body></html>

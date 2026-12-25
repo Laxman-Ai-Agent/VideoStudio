@@ -1,0 +1,13 @@
+{
+ "name": "ar_l24_notthief",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Human Files 005; reuse only when the user asks",
+  "kit": "arrowpost_kit"
+ },
+ "description": "we do not come like thieves; and do not attack the Indians in the British force"
+}

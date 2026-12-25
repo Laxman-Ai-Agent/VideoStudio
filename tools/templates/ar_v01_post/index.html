@@ -1,0 +1,17 @@
+<!doctype html>
+<!-- Dark World Human Files 005, ar_v01_post: hook: before going to a police station he sent word that he was coming; arrow, green chillies, a letter; the chilli post -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="ar.js"></script><script src="ar2.js"></script>
+<script>
+const { dusk, ink, post, trek } = AR, END = AR.LEN, T = (x) => x;
+trek('S02', 0, T(2.900), 'cut', [46, 50, 1.02, 54, 50, 1.2], { deep: true });
+ink('a police / *station*', .2, T(2.900), 50, 11, 13, 'c');
+trek('S08', T(3.000), T(5.200), 'arrow', [50, 50, 1.02, 50, 44, 1.18], { deep: true, y: 45 });
+ink('"we are / *coming*"', T(3.200), T(5.200), 50, 11, 14, 'c');
+dusk('S01', T(5.300), T(9.400), 'ember', .6);
+post(T(5.300), T(9.400), [T(5.500), T(6.400), T(7.600)]);
+ink('day and ~time~ / inside', T(7.800), T(9.400), 50, 13, 10, 'c');
+trek('S01', T(9.500), END, 'lantern', [50, 54, 1.04, 50, 46, 1.24], { deep: true, at: [50, 50] });
+ink('the ~chilli~ / *post*', T(10.700), END, 50, 11, 15, 'c');
+AR.campfire();
+</script></body></html>

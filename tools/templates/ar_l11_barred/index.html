@@ -1,0 +1,15 @@
+<!doctype html>
+<!-- Dark World Human Files 005, ar_l11_barred: the Madras Forest Act of 1882 barred it; dues for grazing, fruit and firewood -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="ar.js"></script><script src="ar2.js"></script>
+<script>
+const { count, dues, dusk, ink, trek } = AR, END = AR.LEN, T = (x) => x;
+trek('L15', T(0.000), T(4.100), 'ember', [44, 50, 1.02, 56, 50, 1.18]);
+count(1800, 1882, T(0.100), .9, T(4.100), 5, 10, 20);
+ink('Madras Forest Act', T(1.300), T(4.100), 5, 34, 7.4);
+trek('L16', T(2.900), T(4.100), 'arrow', [50, 50, 1.2, 50, 50, 1.3]);
+dusk('L18', T(4.200), END, 'ridge', .62);
+dues(T(4.200), END, [T(4.400), T(5.300), T(6.000)]);
+ink('now you *pay* for', T(4.300), END, 50, 8, 7, 'c');
+AR.campfire();
+</script></body></html>

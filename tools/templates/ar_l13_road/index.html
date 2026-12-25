@@ -1,0 +1,14 @@
+<!doctype html>
+<!-- Dark World Human Files 005, ar_l13_road: the second trouble: road work, forced, for very little pay -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="ar.js"></script><script src="ar2.js"></script>
+<script>
+const { ink, trek } = AR, END = AR.LEN, T = (x) => x;
+trek('L17', 0, .4, 'cut', [50, 46, 1.18, 50, 46, 1.18]);
+trek('L19', T(0.000), T(5.300), 'ridge', [38, 50, 1.02, 62, 50, 1.2], { deep: true });
+ink('trouble ~2~: / the *road*', T(0.300), T(2.600), 5, 12, 11);
+ink('*forced* work', T(3.200), T(5.300), 5, 12, 12);
+trek('L20', T(5.400), END, 'arrow', [50, 50, 1.02, 50, 50, 1.22]);
+ink('almost ~no pay~', T(5.800), END, 5, 12, 10.6);
+AR.campfire();
+</script></body></html>

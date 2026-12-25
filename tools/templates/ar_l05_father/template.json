@@ -1,0 +1,13 @@
+{
+ "name": "ar_l05_father",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Human Files 005; reuse only when the user asks",
+  "kit": "arrowpost_kit"
+ },
+ "description": "his father, a photographer, scolded him for saluting Europeans; died when the boy was eight; school stopped"
+}

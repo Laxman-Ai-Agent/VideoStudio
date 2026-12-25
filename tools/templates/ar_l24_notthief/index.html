@@ -1,0 +1,12 @@
+<!doctype html>
+<!-- Dark World Human Files 005, ar_l24_notthief: we do not come like thieves; and do not attack the Indians in the British force -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="ar.js"></script><script src="ar2.js"></script>
+<script>
+const { ink, trek } = AR, END = AR.LEN, T = (x) => x;
+trek('L25', T(0.000), T(3.100), 'lantern', [56, 50, 1.24, 44, 50, 1.06], { at: [50, 70] });
+ink('"we do not come / like *thieves*"', T(0.200), T(3.100), 5, 12, 9);
+trek('R07', T(3.200), END, 'haze', [42, 50, 1.02, 56, 50, 1.16]);
+ink('Indians in that force: / do *not* attack', T(4.300), END, 5, 12, 8.6);
+AR.campfire();
+</script></body></html>

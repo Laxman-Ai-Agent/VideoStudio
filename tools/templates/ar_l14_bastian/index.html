@@ -1,0 +1,14 @@
+<!doctype html>
+<!-- Dark World Human Files 005, ar_l14_bastian: Open magazine: people were angry with deputy tahsildar Bastian; Gam Gantam Dora lost lands because of him -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="ar.js"></script><script src="ar2.js"></script>
+<script>
+const { ink, origin, pin, trek } = AR, END = AR.LEN, T = (x) => x;
+trek('L20', 0, .4, 'cut', [50, 50, 1.22, 50, 50, 1.22]);
+trek('L21', T(0.000), T(5.100), 'ember', [56, 50, 1.02, 44, 50, 1.18], { deep: true });
+pin('Bastian / deputy tahsildar, [Gudem]', T(1.700), T(5.100), 6, 9, 5.2);
+origin('Open magazine', T(0.300), T(5.100));
+trek('L14', T(5.200), END, 'haze', [58, 50, 1.2, 42, 50, 1.04]);
+ink('Gantam Dora / *lost* his land', T(5.900), END, 5, 12, 10);
+AR.campfire();
+</script></body></html>

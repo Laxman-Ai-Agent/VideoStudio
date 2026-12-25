@@ -1,0 +1,13 @@
+{
+ "name": "ar_l23_risk",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Human Files 005; reuse only when the user asks",
+  "kit": "arrowpost_kit"
+ },
+ "description": "is it not a risk to announce it; yes, but the fear moved to the other side"
+}

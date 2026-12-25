@@ -1,0 +1,13 @@
+{
+ "name": "ar_l20_taken",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Human Files 005; reuse only when the user asks",
+  "kit": "arrowpost_kit"
+ },
+ "description": "26 muskets and 2,500 rounds; a musket is a long old army weapon"
+}

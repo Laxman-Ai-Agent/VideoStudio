@@ -1,0 +1,11 @@
+<!doctype html>
+<!-- Dark World Human Files 005, ar_l19_three: next day Krishnadevipeta, then Rajavommangi: three days, three stations -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="ar.js"></script><script src="ar2.js"></script>
+<script>
+const { dusk, ink, stations } = AR, END = AR.LEN, T = (x) => x;
+dusk('L31', T(0.000), END, 'ridge', .5);
+stations(T(0.000), END, [T(0.200), T(1.100), T(2.400)]);
+ink('*3* days, ~3~ stations', T(3.200), END, 5, 9, 9);
+AR.campfire();
+</script></body></html>

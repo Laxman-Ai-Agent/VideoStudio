@@ -1,0 +1,13 @@
+{
+ "name": "ar_l31_cost",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Human Files 005; reuse only when the user asks",
+  "kit": "arrowpost_kit"
+ },
+ "description": "it cost the government over forty lakh rupees, a hundred years ago"
+}

@@ -1,0 +1,15 @@
+<!doctype html>
+<!-- Dark World Human Files 005, ar_l12_field: imagine needing permission to enter the field your grandfather ploughed -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="ar.js"></script><script src="ar2.js"></script>
+<script>
+const { ink, trek } = AR, END = AR.LEN, T = (x) => x;
+trek('L16', 0, .4, 'cut', [50, 50, 1.3, 50, 50, 1.3]);
+trek('L14', T(0.000), T(3.300), 'lantern', [40, 50, 1.02, 58, 50, 1.2], { deep: true, at: [40, 60] });
+ink('~your~ land, since / your grandfather', T(1.300), T(3.300), 5, 12, 8.8);
+trek('L16', T(3.400), T(5.800), 'arrow', [56, 50, 1.14, 46, 50, 1.3]);
+ink('now ask / *permission*', T(3.900), T(5.800), 5, 12, 11);
+trek('L17', T(5.900), END, 'haze', [50, 54, 1.02, 50, 46, 1.18]);
+ink('that was / their *life*', T(6.200), END, 5, 12, 10.6);
+AR.campfire();
+</script></body></html>

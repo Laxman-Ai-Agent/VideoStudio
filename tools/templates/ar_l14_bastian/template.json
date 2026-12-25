@@ -1,0 +1,13 @@
+{
+ "name": "ar_l14_bastian",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Human Files 005; reuse only when the user asks",
+  "kit": "arrowpost_kit"
+ },
+ "description": "Open magazine: people were angry with deputy tahsildar Bastian; Gam Gantam Dora lost lands because of him"
+}

@@ -1,0 +1,15 @@
+<!doctype html>
+<!-- Dark World Human Files 005, ar_l09_trust: he knew herbs, so trust grew; and he saw their troubles close up -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="ar.js"></script><script src="ar2.js"></script>
+<script>
+const { ink, trek } = AR, END = AR.LEN, T = (x) => x;
+trek('L11', 0, .4, 'cut', [50, 46, 1.2, 50, 46, 1.2]);
+trek('L12', T(0.000), T(2.100), 'ember', [50, 50, 1.02, 50, 50, 1.2], { deep: true });
+ink('he knew ~herbs~', T(0.300), T(2.100), 5, 12, 11);
+trek('L40', T(2.200), T(4.300), 'arrow', [44, 50, 1.02, 54, 50, 1.12]);
+ink('*trust* grew', T(2.600), T(4.300), 5, 12, 12);
+trek('L13', T(4.400), END, 'ridge', [54, 50, 1.24, 42, 54, 1.04]);
+ink('their *troubles* / came close', T(5.300), END, 5, 12, 10);
+AR.campfire();
+</script></body></html>

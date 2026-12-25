@@ -1,0 +1,13 @@
+<!doctype html>
+<!-- Dark World Human Files 005, ar_l18_rising: part 3: 22 August 1922; with a few hundred men he goes to Chintapalli station -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="ar.js"></script><script src="ar2.js"></script>
+<script>
+const { camp, ink, trek } = AR, END = AR.LEN, T = (x) => x;
+trek('L02', 0, .4, 'cut', [44, 50, 1.04, 44, 50, 1.04]);
+trek('L25', 0, T(9.210), 'ember', [40, 56, 1.02, 58, 46, 1.24], { deep: true });
+camp(3, 'the *rising*', .4, T(3.510));
+ink('22 August ~1922~', T(3.910), T(6.110), 5, 12, 10.6);
+ink('a few ~hundred~ people / one *station*', T(6.410), T(9.210), 5, 12, 9);
+AR.campfire();
+</script></body></html>

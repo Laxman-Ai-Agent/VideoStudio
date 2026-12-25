@@ -1,0 +1,15 @@
+<!doctype html>
+<!-- Dark World Human Files 005, ar_l04_birth: part 1: born 4 July 1897, most say; Pandrangi near Visakhapatnam or Mogallu near Bhimavaram -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="ar.js"></script><script src="ar2.js"></script>
+<script>
+const { camp, coast, dusk, ink, trek } = AR, END = AR.LEN, T = (x) => x;
+trek('L04', 0, .4, 'cut', [50, 42, 1.3, 50, 42, 1.3]);
+trek('L05', 0, T(7.900), 'ridge', [42, 50, 1.02, 58, 50, 1.18]);
+camp(1, 'the ~boy~', .4, T(3.800));
+ink('4 July ~1897~', T(4.400), T(7.900), 5, 12, 13);
+dusk('L05', T(8.000), END, 'haze', .62);
+coast(T(8.000), END, T(9.200), T(11.200));
+ink('born / *where*?', T(8.200), END, 5, 14, 11);
+AR.campfire();
+</script></body></html>

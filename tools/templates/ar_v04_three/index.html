@@ -1,0 +1,14 @@
+<!doctype html>
+<!-- Dark World Human Files 005, ar_v04_three: August 1922: Chintapalli, Krishnadevipeta, Rajavommangi, three days, three stations -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="ar.js"></script><script src="ar2.js"></script>
+<script>
+const { dusk, ink, stations, trek } = AR, END = AR.LEN, T = (x) => x;
+trek('S04', 0, .4, 'cut', [58, 50, 1.2, 58, 50, 1.2]);
+trek('S05', T(0.000), T(3.900), 'ridge', [50, 58, 1.02, 50, 44, 1.24], { deep: true });
+ink('August / ~1922~', T(0.300), T(3.900), 50, 11, 15, 'c');
+dusk('S05', T(4.000), END, 'arrow', .62);
+stations(T(4.000), END, [T(4.100), T(4.900), T(5.800)]);
+ink('*3* days / ~3~ stations', T(6.700), END, 50, 10, 11, 'c');
+AR.campfire();
+</script></body></html>

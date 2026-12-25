@@ -1,0 +1,16 @@
+<!doctype html>
+<!-- Dark World Human Files 005, ar_l10_law: part 2: the forest law; how podu farming works: clear, burn, sow, move on -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="ar.js"></script><script src="ar2.js"></script>
+<script>
+const { camp, dusk, ink, podu, trek } = AR, END = AR.LEN, T = (x) => x;
+trek('L13', 0, .4, 'cut', [42, 54, 1.04, 42, 54, 1.04]);
+trek('L16', 0, T(5.130), 'ridge', [50, 50, 1.02, 50, 50, 1.2], { deep: true });
+camp(2, 'the forest *law*', .4, T(5.130));
+dusk('L14', T(5.230), END, 'haze', .5);
+podu(T(5.230), END, T(6.430), T(9.630));
+ink('clear, burn, / ~sow~', T(5.630), T(9.230), 5, 12, 9);
+ink('then *move on*', T(9.730), T(12.030), 5, 12, 9);
+ink('this is *podu*', T(12.330), END, 5, 12, 10.4);
+AR.campfire();
+</script></body></html>

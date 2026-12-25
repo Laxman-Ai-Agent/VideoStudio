@@ -1,0 +1,13 @@
+<!doctype html>
+<!-- Dark World Human Files 005, ar_l27_reward: the Malabar Special Police came; ten thousand rupees on Raju's head -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="ar.js"></script><script src="ar2.js"></script>
+<script>
+const { count, ink, trek } = AR, END = AR.LEN, T = (x) => x;
+trek('R06', 0, .4, 'cut', [60, 50, 1.26, 60, 50, 1.26]);
+trek('L30', T(0.000), T(2.800), 'arrow', [60, 50, 1.2, 44, 50, 1.04]);
+ink('Malabar / *Special Police*', T(1.100), T(2.800), 5, 12, 9.6);
+trek('L32', T(2.900), END, 'ember', [50, 50, 1.02, 50, 50, 1.2], { deep: true });
+count(0, 10000, T(3.900), .9, END, 5, 10, 17, 'Rs ');
+AR.campfire();
+</script></body></html>

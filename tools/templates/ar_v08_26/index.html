@@ -1,0 +1,17 @@
+<!doctype html>
+<!-- Dark World Human Files 005, ar_v08_26: 7 May 1924 his life was taken; he was only 26; one young man stood against an empire almost two years on the trust of the hills; next video? -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="ar.js"></script><script src="ar2.js"></script>
+<script>
+const { ink, ringpost, trek } = AR, END = AR.LEN, T = (x) => x;
+trek('S09', T(0.000), T(7.000), 'lantern', [50, 56, 1.02, 50, 46, 1.2], { deep: true, at: [50, 55] });
+ink('7 May / ~1924~', T(0.900), T(4.300), 50, 11, 15, 'c');
+ink('only *26*', T(4.900), T(7.000), 50, 13, 18, 'c');
+trek('S08', T(7.100), T(12.800), 'haze', [50, 44, 1.2, 50, 52, 1.04]);
+ink('one *young* man', T(7.300), T(8.900), 50, 12, 11, 'c');
+ink('~2~ years, on / their *trust*', T(9.100), T(12.800), 50, 11, 12, 'c');
+trek('R01', T(12.900), END, 'arrow', [50, 50, 1.0, 50, 46, 1.1], { y: 45, pos: '50% 20%' });
+ink('who is / *next*?', T(13.200), END, 50, 9, 14, 'c');
+ringpost(T(13.800), END, 56);
+AR.campfire();
+</script></body></html>

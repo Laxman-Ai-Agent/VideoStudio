@@ -1,0 +1,13 @@
+{
+ "name": "ar_l37_you",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Human Files 005; reuse only when the user asks",
+  "kit": "arrowpost_kit"
+ },
+ "description": "you: would you have gone to the forest, or helped from far; think for a minute"
+}

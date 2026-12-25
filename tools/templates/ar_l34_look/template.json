@@ -1,0 +1,13 @@
+{
+ "name": "ar_l34_look",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Human Files 005; reuse only when the user asks",
+  "kit": "arrowpost_kit"
+ },
+ "description": "look back: the monk came, their trouble became his, words became three stations, the man was stopped but not the name"
+}

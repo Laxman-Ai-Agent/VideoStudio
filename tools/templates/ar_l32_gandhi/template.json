@@ -1,0 +1,13 @@
+{
+ "name": "ar_l32_gandhi",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Human Files 005; reuse only when the user asks",
+  "kit": "arrowpost_kit"
+ },
+ "description": "five years later Gandhi in Young India: I cannot admire armed revolt, but cannot withhold tribute from such a brave youth"
+}

@@ -1,0 +1,15 @@
+<!doctype html>
+<!-- Dark World Human Files 005, ar_v06_paths: why could they not catch him: the hill people knew every path and were on his side -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="ar.js"></script><script src="ar2.js"></script>
+<script>
+const { dusk, ghat, ink, trek } = AR, END = AR.LEN, T = (x) => x;
+trek('S07', T(0.000), T(3.300), 'arrow', [50, 40, 1.02, 50, 58, 1.24], { deep: true });
+ink('why not / *caught*?', T(1.200), T(3.300), 50, 11, 14, 'c');
+dusk('S07', T(3.400), T(6.700), 'cut', .6);
+ghat(T(3.400), T(6.700), T(3.500), T(4.600));
+ink('they knew / every ~path~', T(3.600), T(6.700), 50, 9, 12, 'c');
+trek('R03', T(6.800), END, 'ember', [42, 50, 1.02, 58, 50, 1.14]);
+ink('all on / *his* side', T(6.900), END, 50, 11, 14, 'c');
+AR.campfire();
+</script></body></html>

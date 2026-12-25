@@ -1,0 +1,13 @@
+{
+ "name": "ar_l17_watch",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Human Files 005; reuse only when the user asks",
+  "kit": "arrowpost_kit"
+ },
+ "description": "the government did not like even words; early 1922 police questioned him and kept watch"
+}

@@ -1,0 +1,13 @@
+{
+ "name": "ar_l16_words",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Human Files 005; reuse only when the user asks",
+  "kit": "arrowpost_kit"
+ },
+ "description": "at first no weapons: quit drink, wear khadi, settle quarrels in our own panchayat"
+}

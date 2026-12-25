@@ -1,0 +1,14 @@
+<!doctype html>
+<!-- Dark World Human Files 005, ar_l17_watch: the government did not like even words; early 1922 police questioned him and kept watch -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="ar.js"></script><script src="ar2.js"></script>
+<script>
+const { ink, trek } = AR, END = AR.LEN, T = (x) => x;
+trek('L23', 0, .4, 'cut', [50, 50, 1.1, 50, 50, 1.1]);
+trek('L21', T(0.000), T(1.700), 'arrow', [44, 50, 1.2, 56, 50, 1.08]);
+ink('even words / were *too much*', T(0.200), T(1.700), 5, 12, 9);
+trek('L02', T(1.800), END, 'haze', [56, 50, 1.24, 44, 50, 1.04]);
+ink('early ~1922~', T(2.200), T(4.500), 5, 12, 12);
+ink('*questioned*, / then watched', T(4.600), END, 5, 12, 10.4);
+AR.campfire();
+</script></body></html>

@@ -1,0 +1,13 @@
+{
+ "name": "ar_v05_diary",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Human Files 005; reuse only when the user asks",
+  "kit": "arrowpost_kit"
+ },
+ "description": "26 muskets, long old weapons; the list was written in the station diary, and signed"
+}

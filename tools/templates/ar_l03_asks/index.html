@@ -1,0 +1,15 @@
+<!doctype html>
+<!-- Dark World Human Files 005, ar_l03_asks: not born in the hills, how did he lead them; why did it take the British almost two years; walk the forest path -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="ar.js"></script><script src="ar2.js"></script>
+<script>
+const { ink, trek } = AR, END = AR.LEN, T = (x) => x;
+trek('L26', 0, .4, 'cut', [50, 56, 1.18, 50, 56, 1.18]);
+trek('L03', T(0.000), T(3.700), 'haze', [40, 50, 1.02, 56, 46, 1.18], { deep: true });
+ink('not *born* / in the hills', T(0.500), T(3.700), 5, 12, 11);
+trek('L30', T(3.800), T(7.800), 'arrow', [58, 50, 1.02, 42, 50, 1.16]);
+ink('almost ~2 years~ / to find him', T(5.200), T(7.800), 5, 12, 10.6);
+trek('L04', T(7.900), END, 'lantern', [50, 60, 1.02, 50, 42, 1.3], { deep: true, at: [50, 62] });
+ink('follow the *path*', T(8.400), END, 50, 12, 11, 'c');
+AR.campfire();
+</script></body></html>

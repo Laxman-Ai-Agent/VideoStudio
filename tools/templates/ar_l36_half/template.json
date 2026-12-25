@@ -1,0 +1,13 @@
+{
+ "name": "ar_l36_half",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Human Files 005; reuse only when the user asks",
+  "kit": "arrowpost_kit"
+ },
+ "description": "the villages lost much too; tell one hero's name and it is half the story"
+}

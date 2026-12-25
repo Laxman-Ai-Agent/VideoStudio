@@ -1,0 +1,13 @@
+{
+ "name": "ar_l13_road",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Human Files 005; reuse only when the user asks",
+  "kit": "arrowpost_kit"
+ },
+ "description": "the second trouble: road work, forced, for very little pay"
+}

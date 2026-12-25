@@ -1,0 +1,17 @@
+<!doctype html>
+<!-- Dark World Human Files 005, ar_l01_post: hook: you work in a British police station; an arrow, green chillies and a letter arrive: we come on this day, at this time -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="ar.js"></script><script src="ar2.js"></script>
+<script>
+const { dusk, ink, pin, post, trek } = AR, END = AR.LEN, T = (x) => x;
+trek('L02', 0, T(4.200), 'cut', [44, 50, 1.02, 56, 52, 1.22], { deep: true });
+ink('~100~ years ago', .2, T(2.600), 5, 12, 12);
+ink('your *station*', T(2.700), T(4.200), 5, 12, 12);
+trek('L01', T(4.300), T(8.800), 'arrow', [50, 50, 1.04, 50, 46, 1.24], { deep: true });
+pin('an [arrow]', T(5.100), T(8.800), 6, 9, 5.6);
+pin('green [chillies]', T(6.600), T(8.800), 34, 9, 5.6, 2);
+dusk('L01', T(8.900), END, 'ember', .66);
+post(T(8.900), END, [T(9.000), T(9.400), T(9.900)]);
+ink('"on *this* day, / at *this* time..."', T(9.400), T(13.200), 5, 24, 8.6);
+AR.campfire();
+</script></body></html>

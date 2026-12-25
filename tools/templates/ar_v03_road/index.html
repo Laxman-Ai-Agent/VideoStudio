@@ -1,0 +1,12 @@
+<!doctype html>
+<!-- Dark World Human Files 005, ar_v03_road: forced road work for very little pay -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="ar.js"></script><script src="ar2.js"></script>
+<script>
+const { ink, trek } = AR, END = AR.LEN, T = (x) => x;
+trek('S03', 0, .4, 'cut', [56, 50, 1.06, 56, 50, 1.06]);
+trek('S04', T(0.000), END, 'ember', [42, 50, 1.02, 58, 50, 1.2], { deep: true });
+ink('*forced* / road work', T(0.900), T(2.500), 50, 11, 13, 'c');
+ink('almost / ~no pay~', T(2.600), END, 50, 11, 14, 'c');
+AR.campfire();
+</script></body></html>

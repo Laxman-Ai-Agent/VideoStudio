@@ -1,0 +1,17 @@
+<!doctype html>
+<!-- Dark World Human Files 005, ar_l07_film: you may think of the film RRR: a police officer there; pure fiction, said its director; the real Raju never served in the police -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="ar.js"></script><script src="ar2.js"></script>
+<script>
+const { dusk, ink, origin, trek } = AR, END = AR.LEN, T = (x) => x;
+trek('L09', 0, .4, 'cut', [58, 46, 1.2, 58, 46, 1.2]);
+trek('L10', T(0.000), T(5.200), 'ridge', [50, 50, 1.02, 50, 44, 1.2]);
+ink('the *film*', T(0.400), T(2.100), 50, 26, 11, 'c');
+ink('film Raju: / police officer', T(2.400), T(5.200), 50, 22, 9, 'c');
+dusk('L10', T(5.300), T(9.700), 'ember', .5);
+ink('*fiction*', T(6.000), T(9.700), 50, 18, 20, 'c');
+origin('S. S. Rajamouli', T(7.600), T(9.700));
+trek('R02', T(9.800), END, 'arrow', [46, 50, 1.0, 46, 46, 1.1], { side: 'l', pos: '50% 21%' });
+ink('the ~real~ man: / *never* police', T(10.400), END, 5, 14, 10);
+AR.campfire();
+</script></body></html>

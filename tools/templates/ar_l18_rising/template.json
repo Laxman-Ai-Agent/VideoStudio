@@ -1,0 +1,13 @@
+{
+ "name": "ar_l18_rising",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Human Files 005; reuse only when the user asks",
+  "kit": "arrowpost_kit"
+ },
+ "description": "part 3: 22 August 1922; with a few hundred men he goes to Chintapalli station"
+}

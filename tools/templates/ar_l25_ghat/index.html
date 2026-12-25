@@ -1,0 +1,16 @@
+<!doctype html>
+<!-- Dark World Human Files 005, ar_l25_ghat: late September, Dammanapalli ghat: a clash on a narrow hill road, two British officers lost their lives -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="ar.js"></script><script src="ar2.js"></script>
+<script>
+const { dusk, ghat, ink, trek } = AR, END = AR.LEN, T = (x) => x;
+trek('R07', 0, .4, 'cut', [56, 50, 1.16, 56, 50, 1.16]);
+trek('L29', T(0.000), T(3.900), 'ember', [50, 50, 1.02, 50, 56, 1.2], { deep: true });
+ink('~Dammanapalli~ / ghat', T(1.100), T(3.900), 5, 12, 11);
+dusk('L29', T(4.000), T(8.500), 'haze', .62);
+ghat(T(4.000), T(8.500), T(4.200), T(6.400));
+ink('one *narrow* / road', T(4.200), T(8.500), 5, 14, 10);
+trek('L35', T(8.600), END, 'lantern', [50, 50, 1.02, 50, 50, 1.16], { at: [50, 60] });
+ink('two officers / lost their lives', T(9.200), END, 5, 12, 8.6);
+AR.campfire();
+</script></body></html>

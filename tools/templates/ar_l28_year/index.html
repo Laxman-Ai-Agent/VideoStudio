@@ -1,0 +1,16 @@
+<!doctype html>
+<!-- Dark World Human Files 005, ar_l28_year: over a year and no result; an officer's letter in October 1923: we are where we were a year ago -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="ar.js"></script><script src="ar2.js"></script>
+<script>
+const { dusk, ink, origin, pin, trek, year } = AR, END = AR.LEN, T = (x) => x;
+dusk('R06', T(0.000), T(4.200), 'haze', .62);
+year(T(0.000), T(4.200), 1.5);
+ink('*one year* / later...', T(0.600), T(4.200), 5, 14, 11);
+trek('L33', T(4.300), T(8.500), 'arrow', [44, 50, 1.02, 56, 50, 1.18], { deep: true });
+pin('to the [Governor] / October 1923', T(5.600), T(8.500), 6, 9, 5.6);
+trek('L33', T(8.600), END, 'cut', [56, 50, 1.18, 50, 40, 1.44]);
+ink('"where we were / a year ago, we are / *still* there"', T(8.800), END, 5, 12, 8.6);
+origin('Live History India', T(8.800), END);
+AR.campfire();
+</script></body></html>

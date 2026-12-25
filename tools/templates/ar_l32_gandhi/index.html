@@ -1,0 +1,15 @@
+<!doctype html>
+<!-- Dark World Human Files 005, ar_l32_gandhi: five years later Gandhi in Young India: I cannot admire armed revolt, but cannot withhold tribute from such a brave youth -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="ar.js"></script><script src="ar2.js"></script>
+<script>
+const { ink, pin, trek, wicket } = AR, END = AR.LEN, T = (x) => x;
+trek('L37', T(0.000), T(2.400), 'arrow', [44, 50, 1.02, 56, 50, 1.14], { deep: true });
+ink('~5~ years later', T(0.200), T(2.400), 5, 12, 11);
+trek('R04', T(2.500), T(7.400), 'haze', [44, 40, 1.02, 58, 44, 1.2], { side: 'l' });
+pin('[Young India], 1929', T(3.000), T(7.400), 6, 9, 5.2);
+trek('R05', T(7.500), END, 'ember', [50, 40, 1.02, 50, 44, 1.16], { side: 'r' });
+ink('tribute to a / *brave* youth', T(8.000), END, 95, 14, 9.6, 'r');
+wicket(T(3.400));
+AR.campfire();
+</script></body></html>
