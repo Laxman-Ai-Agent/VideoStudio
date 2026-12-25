@@ -1,15 +1,5 @@
 [
  {
-  "project": "Human Files 002 Van Gogh Jo",
-  "date": "2026-12-24",
-  "hook": "auction_price_jump",
-  "palette": "bottle green + chrome yellow + cobalt",
-  "texture": "canvas_grain",
-  "layout": "framed_paintings_brush_highlight",
-  "transition": "brush_stripes",
-  "bgm": "G major 92 BPM 3/4 harp waltz"
- },
- {
   "project": "003_రే క్రాక్ McDonalds",
   "date": "2026-12-25",
   "hook": "name_not_mcdonald",
@@ -48,5 +38,15 @@
   "layout": "animation_table_cels",
   "transition": "peg_strip_iris",
   "bgm": "The Peg Bar, own track, music box"
+ },
+ {
+  "project": "projects/Dark Room/004_Swarm robots",
+  "date": "2026-12-25",
+  "hook": "1,024 robots build a star with no leader",
+  "palette": "egg-yolk yellow, black, signal red",
+  "texture": "soft studio yellow with blurred stills",
+  "layout": "stacked label strips, ring robots in rows",
+  "transition": "strip wipes and dot-grid shutters",
+  "bgm": "own track (work music.mp3)"
  }
 ]
