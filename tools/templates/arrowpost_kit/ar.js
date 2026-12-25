@@ -74,7 +74,7 @@
     line.fromTo($(".ft"), { opacity: 0 }, { opacity: .85, duration: .12, stagger: .09 }, a + .4); return ink(txt, a + .45, b, (cx + 14) / X * 100, y - (up ? 3.6 : 7), up ? 8 : 12);
   }
   function count(from, to, a, d, b, x, y, size, pre = "", post = "", side = "l") {
-    const e = live(put(over, "brush", `left:${x}%;top:${y}%;font-size:${size * q}px;color:${HUE.lamp};text-shadow:0 0 .35em ${HUE.deep},0 .03em .1em ${HUE.deep}`), a, b), n = { v: from }, show = () => { e.textContent = pre + Math.round(n.v).toLocaleString("en-IN") + post; }; show();
+    const e = live(put(over, "brush", `left:${x}%;top:${y}%;font-size:${size * q}px;color:${HUE.lamp};text-shadow:0 0 .35em ${HUE.deep},0 .03em .1em ${HUE.deep}`), a, b), n = { v: from }, show = () => { e.textContent = pre + Math.round(n.v).toLocaleString("en-IN", { useGrouping: !(to > 1700 && to < 2100) }) + post; }; show();
     gsap.set(e, { xPercent: side === "c" ? -50 : side === "r" ? -100 : 0 }); line.fromTo(n, { v: from }, { v: to, duration: d, ease: "power3.out", onUpdate: show }, a); line.fromTo(e, { clipPath: "inset(-10% 100% -10% -5%)" }, { clipPath: "inset(-10% -5% -10% -5%)", duration: .4, ease: "power2.out" }, a); return e;
   }
   function campfire() { // sparks rise from below through the whole scene, then the timeline is closed

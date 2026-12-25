@@ -19,11 +19,12 @@
 
   // photo on a sheet. how: cut | flip | roll | iris | rub | onion. cam = [x, y, zoom, x, y, zoom]
   function sheet(k, a, b, how, cam, o = {}) {
-    const till = b < LAST - .05 ? b + 1 : b, box = show(make(low, "sh"), a, till), ph = make(box, "ph"), len = till - a, url = S.images[idx[k]], dm = (S.depths || [])[idx[k]]; if (o.pos) ph.style.backgroundPosition = o.pos; if (o.org) ph.style.transformOrigin = o.org;
+    const till = b < LAST - .05 ? b + 1 : b, box = show(make(low, "sh"), a, till), ph = make(box, "ph"), len = till - a, url = S.images[idx[k]], dm = (S.depths || [])[idx[k]]; if (o.pos) ph.style.backgroundPosition = o.pos; if (o.org) ph.style.transformOrigin = o.org; if (o.right) ph.style.left = "44%";
     if (!(o.deep && dm && window.WKDepth.attach(ph, url, dm, film, a, len, { dir: [cam[3] < cam[0] ? -1 : 1, .15], amt: .031, zoom: 1.075, ease: "sine.inOut" }))) ph.style.backgroundImage = `url("${url}")`;
     const at = (i) => ({ scale: cam[i + 2] + (o.wash ? .08 : 0), x: (50 - cam[i]) * W / 600, y: (50 - cam[i + 1]) * H / 600 }); film.fromTo(ph, at(0), { ...at(3), duration: len, ease: "power1.out" }, a);
     if (o.wash) { ph.style.filter = `blur(${1.5 * m}px) saturate(.8)`; make(box, "", `position:absolute;inset:0;background:rgba(251,248,241,${o.wash})`); }
     else make(box, "", `position:absolute;inset:0;background:linear-gradient(0deg,rgba(251,248,241,.96) ${port ? 14 : 7}%,rgba(251,248,241,.8) ${port ? 26 : 16}%,rgba(251,248,241,0) ${port ? 42 : 30}%)`);
+    if (o.right) make(box, "", `position:absolute;inset:0;background:linear-gradient(90deg,${P.sheet} 45%,rgba(251,248,241,0) 62%)`);
     if (how === "flip") { // the sheet swings down on its pegs from above
       box.style.transformOrigin = "50% 0"; film.fromTo(box, { transformPerspective: W * 1.1, rotationX: -104 }, { rotationX: 0, duration: .62, ease: "back.out(1.15)" }, a);
       const bar = show(make(low, "", `visibility:hidden;position:absolute;left:0;right:0;top:0;height:${3.4 * m}px;background:${P.ink}`, [22, 50, 78].map((x) => `<span style="position:absolute;left:${x}%;top:22%;width:${(x === 50 ? 2 : 5) * m}px;height:56%;border-radius:9px;background:${P.sheet};transform:translateX(-50%)"></span>`).join("")), a - .05, a + 1.15); film.fromTo(bar, { yPercent: -100 }, { yPercent: 0, duration: .14 }, a - .05); film.to(bar, { yPercent: -110, duration: .25, ease: "power2.in" }, a + .85);
