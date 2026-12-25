@@ -54,3 +54,8 @@ Never shut down while any pair is unticked.
 - 20:52: kits `mistdial_kit` (005, md_) and `lanestep_kit` (006, lp_), sequences, themes, music, publish_data, thumb_words, real photos done and checked with stand-ins; 104 stills finished on Kaggle, download running (resumes). Pair 3: all four previews PASS, finals running (004, then 003).
 - Next for pair 4: look at stills (`csheet.py`), `tools/depth.py` on all four, rebuild, previews, finals, `pub.sh`, sheet.
 - **Before shutdown also check:** Human Files 004 (Zoho) is being re-rendered from another session (25 Dec, evening; 2 workers). Do not touch that project or `tools/templates/zv_*`, and do not shut down until its finals are done and published.
+
+## Sleep between sessions (user, 25 Dec 22:00)
+- `tools/.cache/nap.ps1` (Windows tasks `vs-wake-26-0317`, `-26-0827`, `-27-0642`) keeps the PC awake while a render, Kaggle job or Claude works, and sleeps it after ~13 quiet minutes; the same tasks wake it 3 minutes before `vs-batch-*` (22:13, 03:20, 08:30, 27 Dec 06:45). Log: `tools/.cache/nap.log`.
+- The renders 004 -> 003 finals -> 005/006 previews are already queued from the first session: check the processes, never start a second copy.
+- Final shutdown: also unregister `vs-wake-*`. If the limit resets at another time, move the next pair of tasks.
