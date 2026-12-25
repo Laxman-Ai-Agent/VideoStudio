@@ -15,7 +15,7 @@ Scripts: `E:\My-AI-Studio\scriprt writing\script-system\<human-files|dark-room>\
   running session in this folder, stop at once. Before redoing a step, look for its output and for a render still running.
 
 ## Heartbeat
-last active: 2026-12-25 12:01
+last active: 2026-12-25 12:14
 
 ## Progress
 - [x] Pair 1: human-files 003, 004 (4 finals, thumbnails, publishing files, sheet = VIDEO GENERATED)
@@ -41,3 +41,9 @@ last active: 2026-12-25 12:01
 3. Disable the remaining `vs-batch-*` scheduled tasks.
 4. `shutdown /s /t 300` (5 minutes; the user can cancel with `shutdown /a`).
 Never shut down while any pair is unticked.
+
+## Pair 2 state (25 Dec, 12:15)
+- 005 + 006: voice, pauses, kits, sequences, themes, music, publish_data.py, thumb_words.json done for both formats. Waiting for the Kaggle stills (`005/work/kaggle_hf56.json`).
+- Then per project: image QC, `tools/depth.py`, `scripts/build.py <fmt>`, `scripts/run.sh`, `FLAG=--final scripts/run.sh`, thumbs, publish, `batch.py finish`, sheet, history.
+- 003 + 004 long: a chapter pause sat after the first word of a sentence; pauses moved, 1080p finals rendering again. After that: replace the title-named mp4 in `16x9/output/` and tell the user to re-upload if the old file is already on YouTube.
+- Not touched: the same slip exists in Human Files 002 and Dark Room 001 / 002 (older finals), tell the user.
