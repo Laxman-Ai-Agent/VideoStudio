@@ -1,25 +1,5 @@
 [
  {
-  "project": "Dark Room 002 Desalination",
-  "date": "2026-12-24",
-  "hook": "horizon_thirst",
-  "palette": "deep navy + acid lime + aqua",
-  "texture": "salt_crystals",
-  "layout": "diagram_tanks_gauge",
-  "transition": "salt_crust",
-  "bgm": "D dorian 96 BPM 6/8 marimba"
- },
- {
-  "project": "Human Files 001 Marie Brown",
-  "date": "2026-12-24",
-  "hook": "night_door_nurse",
-  "palette": "petrol teal + cream enamel + brass",
-  "texture": "none_lamp_light",
-  "layout": "hanging_signs_patent_page",
-  "transition": "door_hinge",
-  "bgm": "D minor 72 BPM 12/8 vibraphone"
- },
- {
   "project": "Human Files 002 Van Gogh Jo",
   "date": "2026-12-24",
   "hook": "auction_price_jump",
@@ -48,5 +28,25 @@
   "layout": "milestone_road_leaves",
   "transition": "palm_fronds",
   "bgm": "G mixolydian 84 BPM in 7 bamboo flute"
+ },
+ {
+  "project": "005_అల్లూరి సీతారామరాజు",
+  "date": "2026-12-25",
+  "hook": "arrow_letter_warning",
+  "palette": "dusk violet + lamp gold + chilli red",
+  "texture": "none_night_lantern",
+  "layout": "arrow_post_notes_trail",
+  "transition": "arrow_hill_ridges",
+  "bgm": "Lantern Trail, own track, folk trail"
+ },
+ {
+  "project": "006_వాల్ట్ డిస్నీ",
+  "date": "2026-12-25",
+  "hook": "commentator_for_rabbit",
+  "palette": "animation paper white + yellow + red + pencil blue",
+  "texture": "paper_peg_holes",
+  "layout": "animation_table_cels",
+  "transition": "peg_strip_iris",
+  "bgm": "The Peg Bar, own track, music box"
  }
 ]

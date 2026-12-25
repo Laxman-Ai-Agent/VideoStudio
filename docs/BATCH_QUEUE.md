@@ -15,11 +15,11 @@ Scripts: `E:\My-AI-Studio\scriprt writing\script-system\<human-files|dark-room>\
   running session in this folder, stop at once. Before redoing a step, look for its output and for a render still running.
 
 ## Heartbeat
-last active: 2026-12-25 17:30
+last active: 2026-12-25 17:43
 
 ## Progress
 - [x] Pair 1: human-files 003, 004 (4 finals, thumbnails, publishing files, sheet = VIDEO GENERATED)
-- [ ] Pair 2: human-files 005, 006
+- [x] Pair 2: human-files 005, 006 (4 finals, thumbnails, publishing files, sheet = VIDEO GENERATED)
 - [ ] Pair 3: dark-room 003, 004
 - [ ] Pair 4: dark-room 005, 006
 
@@ -42,8 +42,7 @@ last active: 2026-12-25 17:30
 4. `shutdown /s /t 300` (5 minutes; the user can cancel with `shutdown /a`).
 Never shut down while any pair is unticked.
 
-## Pair 2 state (25 Dec, 12:15)
-- 005 + 006: voice, pauses, kits, sequences, themes, music, publish_data.py, thumb_words.json done for both formats. Waiting for the Kaggle stills (`005/work/kaggle_hf56.json`).
-- Then per project: image QC, `tools/depth.py`, `scripts/build.py <fmt>`, `scripts/run.sh`, `FLAG=--final scripts/run.sh`, thumbs, publish, `batch.py finish`, sheet, history.
-- 003 + 004 long: a chapter pause sat after the first word of a sentence; pauses moved, 1080p finals rendering again. After that: replace the title-named mp4 in `16x9/output/` and tell the user to re-upload if the old file is already on YouTube.
-- Not touched: the same slip exists in Human Files 002 and Dark Room 001 / 002 (older finals), tell the user.
+## Pair 3 state (25 Dec, 17:55)
+- Projects `projects/Dark Room/003_Federated learning`, `004_Swarm robots`: voice done (1.15x), scripts in `<fmt>/input/script.txt`.
+- After finals: `bash tools/.cache/pub.sh "<project>"` = publish, thumbnails, finish, desc_check in one go.
+- Older finals Human Files 002, Dark Room 001 / 002: a chapter pause after the first word of a sentence (user told, not changed).
