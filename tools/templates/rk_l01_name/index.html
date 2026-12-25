@@ -5,14 +5,14 @@
 <script>
 const { say, serve } = RK, END = RK.LEN, T = (x) => x;
 serve('R04', 0, T(2.400), 'cut', [50, 50, 1.02, 46, 50, 1.16]);
-say('whose / {name}?', .25, T(2.400), 5, 12, 13);
+say('whose / {name}?', .25, T(2.400), 95, 12, 12, 'r');
 serve('L02', T(2.500), T(4.700), 'tiles', [40, 50, 1.04, 56, 50, 1.16], { deep: true });
 say('not a / McDonald', T(2.700), T(3.800), 5, 12, 11);
 say('{Ray Kroc}', T(3.900), T(4.700), 5, 14, 16);
 serve('L01', T(4.800), T(6.800), 'belt', [50, 50, 1.02, 50, 50, 1.18], { deep: true });
 say('not his / [burger]', T(5.200), T(6.800), 5, 12, 12);
 serve('L20', T(6.900), T(9.200), 'belt', [40, 50, 1.02, 58, 50, 1.14]);
-say('not his / [system]', T(7.400), T(9.200), 95, 12, 12, 'r');
+say('not his / [system]', T(7.400), T(9.200), 5, 12, 12);
 serve('L03', T(9.300), T(11.600), 'shutter', [50, 54, 1.16, 50, 46, 1.02], { deep: true });
 say('he sold / {mixers}', T(9.800), T(11.600), 5, 12, 12);
 serve('L09', T(11.700), END, 'belt', [40, 50, 1.02, 60, 50, 1.16]);

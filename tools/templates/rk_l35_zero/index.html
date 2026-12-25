@@ -4,7 +4,7 @@
 <body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="rk.js"></script><script src="rk2.js"></script>
 <script>
 const { say, serve, tally } = RK, END = RK.LEN, T = (x) => x;
-serve('L04', 0, .4, 'cut', [50, 50, 1.16, 50, 50, 1.16]);
+serve('R04', 0, .4, 'cut', [50, 50, 1.16, 50, 50, 1.16]);
 serve('L02', T(0.000), T(4.100), 'shutter', [40, 50, 1.04, 58, 50, 1.22]);
 tally(0, 52, T(0.100), .9, T(4.100), 5, 10, 26);
 say('and back to {zero}', T(1.800), T(4.100), 5, 46, 8.4);

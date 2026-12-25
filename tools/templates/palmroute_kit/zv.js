@@ -6,7 +6,7 @@
   const order = (params && params.names) || [], port = h > w, m = (port ? w : h) / 100;
   const tone = { slate: "#1F4A3A", deep: "#0C231C", paddy: "#8CC06A", clay: "#E2703A", leaf: "#EBE3B6", rain: "#A9C4D4", bark: "#3B2A17", white: "#F7F8F2" };
   const T0 = gsap.timeline({ paused: true });
-  const css = (o) => Object.entries(o).map(([k, v]) => `${k}:${typeof v === "number" ? v + "px" : v}`).join(";");
+  const css = (o) => Object.entries(o).map(([k, v]) => `${k}:${typeof v === "number" && !/^(opacity|line-height|font-weight)$/.test(k) ? v + "px" : v}`).join(";");
   const el = (tag, cls, style, into) => { const e = document.createElement(tag); if (cls) e.className = cls; if (style) e.setAttribute("style", css(style)); (into || document.getElementById("stage")).append(e); return e; };
   el("style", "", null, document.head).textContent = [
     `#stage{position:absolute;inset:0;overflow:hidden;background:linear-gradient(170deg,#2C6149,${tone.slate} 45%,${tone.deep})}`,
@@ -24,7 +24,7 @@
   const last = (b) => over - b <= .05;
 
   // the ridge of the hills as a clip path; k = 0 below the frame, 1 above it
-  const ridge = [0, 14, 9, 22, 12, 27, 17, 30, 13, 19, 6, 12, 0], hill = (k) => `polygon(${ridge.map((q, i) => `${(i * 100 / 12).toFixed(1)}% ${(132 - q - k * 134).toFixed(1)}%`).join(",")},100% 101%,0% 101%)`;
+  const ridge = [0, 14, 9, 22, 12, 27, 17, 30, 13, 19, 6, 12, 0], hill = `polygon(${ridge.map((q, i) => `${(i * 100 / 12).toFixed(1)}% calc(${132 - q}% - var(--k) * 134%)`).join(",")},100% 101%,0% 101%)`;
   function view(name, a, b, way, cam, more) {
     const o = more || {}, i = order.indexOf(name), stay = last(b) ? b : b + 1, box = on(el("div", "view", null, ground), a, stay), img = el("div", "img", null, box), run = stay - a;
     let live = null; if (o.deep && relief[i]) live = window.WKDepth.attach(img, pics[i], relief[i], T0, a, run, { dir: [cam[3] >= cam[0] ? .9 : -.9, -.2], amt: .031, zoom: 1.08, ease: "sine.inOut" });
@@ -41,7 +41,7 @@
         T0.fromTo(box, { clipPath: "polygon(100% 0%,100% 0%,82% 100%,82% 100%)" }, { clipPath: "polygon(-22% 0%,122% 0%,104% 100%,-40% 100%)", duration: .75, ease: "power3.inOut" }, a);
         for (let q = 0; q < 14; q++) { const d = el("div", "", { position: "absolute", opacity: 0, left: (q * 7.6) + "%", top: "-20%", width: .28 * m, height: (12 + (q * 5) % 13) * m, background: tone.rain, transform: "rotate(9deg)" }, ground); T0.fromTo(d, { y: 0, opacity: .8 }, { y: h * 1.4, x: -w * .12, duration: .5, ease: "none", immediateRender: false }, a + (13 - q) * .035); T0.set(d, { opacity: 0 }, a + (13 - q) * .035 + .5); }
       },
-      ghat() { T0.fromTo(box, { clipPath: hill(0) }, { clipPath: hill(1), duration: .95, ease: "power2.inOut" }, a); },
+      ghat() { box.style.clipPath = hill; T0.fromTo(box, { "--k": a < .3 ? .5 : 0 }, { "--k": 1, duration: a < .3 ? .6 : .85, ease: a < .3 ? "power2.out" : "power2.inOut" }, a); },
       fronds() { // six palm leaves swing over the old picture and swing away from the new one
         T0.set(box, { opacity: 0 }, a); T0.set(box, { opacity: 1 }, a + .3);
         for (let q = 0; q < 6; q++) { const f = el("div", "", { position: "absolute", opacity: 0, left: "-10%", width: "120%", top: (q * 17 - 2) + "%", height: "21%", background: `linear-gradient(180deg,#5F8F45,#3E6B33 48%,#2B4F27 52%,#4D7D3B)`, "clip-path": "polygon(0 50%,8% 6%,60% 0,100% 42%,100% 58%,62% 100%,7% 94%)" }, ground); on(f, a - .02, a + .95); T0.fromTo(f, { xPercent: q % 2 ? 104 : -104 }, { xPercent: 0, duration: .32, ease: "power3.out" }, a + q * .012); T0.to(f, { xPercent: q % 2 ? -104 : 104, duration: .4, ease: "power3.in" }, a + .44 + q * .012); }
@@ -67,7 +67,7 @@
     const e = on(el("div", "ink", { "white-space": "nowrap", color: "#A9E07F" }, front), a, b), s = { z: p }, wr = () => (e.textContent = before + Math.round(s.z).toLocaleString("en-IN") + after); s.z = q; wr(); anchor(e, x, y, size, side); s.z = p; wr();
     T0.fromTo(s, { z: p }, { z: q, duration: len, ease: "power3.out", onUpdate: wr }, a); T0.fromTo(e, { y: 6 * m }, { y: 0, duration: .5, ease: "back.out(2)" }, a); return e;
   }
-  const source = (txt, a, b) => { const e = on(el("div", "src", { left: (port ? 6 : 4) + "%", top: (port ? 71 : 73) + "%", "font-size": 3.3 * m }, front), a, b); e.textContent = "Source: " + txt; T0.fromTo(e, { x: -w * .4 }, { x: 0, duration: .5, ease: "power3.out" }, a); };
+  const source = (txt, a, b) => { const e = on(el("div", "src", { left: (port ? 6 : 4) + "%", top: (port ? 68.5 : 73) + "%", "font-size": 3.3 * m }, front), a, b); e.textContent = "Source: " + txt; T0.fromTo(e, { x: -w * .4 }, { x: 0, duration: .5, ease: "power3.out" }, a); };
   // a rubber stamp cut in clay: the answer this story keeps giving
   function stamp(txt, a, b, x, y, size) {
     const e = on(el("div", "", { position: "absolute", opacity: 0, left: x + "%", top: y + "%", "font-size": size * m, "font-family": "var(--font-hero)", "font-weight": 800, color: tone.clay, border: ".09em solid " + tone.clay, "border-radius": ".18em", padding: ".04em .3em .1em", background: "rgba(8,28,22,.6)", "line-height": 1 }, front), a, b); e.textContent = txt; gsap.set(e, { xPercent: -50, yPercent: -50 });

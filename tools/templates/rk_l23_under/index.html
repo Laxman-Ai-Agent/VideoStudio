@@ -7,7 +7,7 @@ const { fog, plot, say, serve } = RK, END = RK.LEN, T = (x) => x;
 serve('L05', 0, .4, 'cut', [50, 50, 1.2, 50, 50, 1.2]);
 serve('L39', T(0.000), T(2.300), 'belt', [50, 50, 1.2, 50, 50, 1.04], { shade: 'left' });
 say('you see a / {burger}', T(0.500), T(2.300), 5, 12, 12);
-fog('L28', T(2.400), END, 'dig', .78);
+fog('R07', T(2.400), END, 'dig', .78);
 plot(T(2.400), END, { lift: T(4.000), tag: 'the business' });
 say('it stands on / {land}', T(4.100), END, 6, 14, 11);
 RK.serveUp();

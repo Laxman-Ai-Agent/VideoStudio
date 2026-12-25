@@ -1,25 +1,5 @@
 [
  {
-  "project": "Deep Think 002 Biocomputing",
-  "date": "2026-12-22",
-  "hook": "other",
-  "palette": "deep green + coral + mint",
-  "texture": "microscope murk",
-  "layout": "specimen diagrams + photo",
-  "transition": "focus pull",
-  "bgm": "E-flat lydian oboe, 6/8 92 BPM"
- },
- {
-  "project": "Dark Room 001 Synthetic Data",
-  "date": "2026-12-24",
-  "hook": "empty_seat_car",
-  "palette": "night black + scanner rose + electric blue",
-  "texture": "halftone_dots",
-  "layout": "marker_blocks_photo",
-  "transition": "scanner_bar",
-  "bgm": "A minor 84 BPM 4/4 felt piano"
- },
- {
   "project": "Dark Room 002 Desalination",
   "date": "2026-12-24",
   "hook": "horizon_thirst",
@@ -48,5 +28,25 @@
   "layout": "framed_paintings_brush_highlight",
   "transition": "brush_stripes",
   "bgm": "G major 92 BPM 3/4 harp waltz"
+ },
+ {
+  "project": "003_రే క్రాక్ McDonalds",
+  "date": "2026-12-25",
+  "hook": "name_not_mcdonald",
+  "palette": "espresso maroon + cream tile + cherry + mint",
+  "texture": "checker_tiles",
+  "layout": "letterboard_order_slips",
+  "transition": "conveyor_belt",
+  "bgm": "B-flat major 120 BPM swing organ trio"
+ },
+ {
+  "project": "004_శ్రీధర్ వెంబు Zoho",
+  "date": "2026-12-25",
+  "hook": "man_walks_backwards",
+  "palette": "paddy green + laterite orange + palm leaf",
+  "texture": "palm_leaf_fibre",
+  "layout": "milestone_road_leaves",
+  "transition": "palm_fronds",
+  "bgm": "G mixolydian 84 BPM in 7 bamboo flute"
  }
 ]

@@ -5,9 +5,9 @@
 <script>
 const { say, serve } = RK, END = RK.LEN, T = (x) => x;
 serve('L40', 0, .4, 'cut', [70, 50, 1.2, 70, 50, 1.2]);
-serve('L22', T(0.000), T(3.000), 'tiles', [56, 50, 1.2, 44, 50, 1.04], { shade: 'left' });
+serve('R05', T(0.000), T(3.000), 'tiles', [56, 50, 1.2, 44, 50, 1.04], { shade: 'left' });
 say('he {built} it', T(1.600), T(3.000), 5, 14, 13);
-serve('L04', T(3.100), END, 'belt', [50, 50, 1.02, 50, 50, 1.16]);
+serve('R04', T(3.100), END, 'belt', [50, 50, 1.02, 50, 50, 1.16]);
 say('he did not / [start] it', T(3.500), T(5.000), 5, 12, 11);
 say('the system was / {ready} that day', T(5.900), END, 5, 12, 9);
 RK.serveUp();

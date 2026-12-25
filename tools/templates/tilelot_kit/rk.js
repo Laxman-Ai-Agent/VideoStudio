@@ -46,9 +46,9 @@
       reel.fromTo(box, { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: .75, ease: "expo.out" }, a); reel.fromTo(ph, { yPercent: 9 }, { yPercent: 0, duration: 1, ease: "expo.out" }, a);
       const edge = add(back, `visibility:hidden;position:absolute;left:0;right:0;top:0;height:${2.2 * u}px;background:${C.soil}`); span(edge, a, a + .7); reel.fromTo(edge, { y: H }, { y: -3 * u, duration: .75, ease: "expo.out" }, a);
     } else if (how === "tiles") {
-      const nx = tall ? 5 : 10, ny = tall ? 9 : 6, floor = add(back, "visibility:hidden", "", "full"); floor.style.position = "absolute"; span(floor, a - .28, a + .7);
+      const nx = tall ? 5 : 10, ny = tall ? 9 : 6, floor = add(back, "visibility:hidden", "", "full"); floor.style.position = "absolute"; const early = a < .3, z0 = early ? 0 : a - .28; span(floor, z0, a + .75);
       for (let i = 0; i < nx * ny; i++) { const cx = i % nx, cy = (i / nx) | 0, d = (cx + cy) * .018; const q = add(floor, `position:absolute;left:${cx * 100 / nx}%;top:${cy * 100 / ny}%;width:${100 / nx + .1}%;height:${100 / ny + .1}%;background:${(cx + cy) % 2 ? C.cherry : C.cream}`);
-        reel.fromTo(q, { scale: 0 }, { scale: 1, duration: .2, ease: "power2.out" }, a - .28 + d); reel.to(q, { scaleX: 0, duration: .26, ease: "power2.in" }, a + .16 + d); }
+        if (!early) reel.fromTo(q, { scale: 0 }, { scale: 1, duration: .2, ease: "power2.out" }, z0 + d); reel.to(q, { scaleX: 0, duration: .26, ease: "power2.in" }, a + .16 + d); }
       back.appendChild(floor);
     }
     before = box; return box;

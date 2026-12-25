@@ -4,13 +4,13 @@
 <body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="rk.js"></script><script src="rk2.js"></script>
 <script>
 const { fog, roads, say, serve, tally } = RK, END = RK.LEN, T = (x) => x;
-fog('L05', T(0.000), T(5.900), 'plate', .66);
+fog('R06', T(0.000), T(5.900), 'plate', .66);
 roads(T(0.100), T(5.900), T(0.800), T(4.800), 32);
 say('{100+} countries', T(2.500), T(3.900), 50, 10, 9, 'c');
 tally(0, 45000, T(3.900), 1.3, T(5.900), 50, 12, 19, '', '+', 'c');
 serve('L04', T(6.000), T(8.700), 'tiles', [50, 50, 1.02, 50, 50, 1.2], { deep: true });
 say('what did he / {see} here?', T(6.400), T(8.700), 5, 12, 10);
-serve('L17', T(8.800), END, 'shutter', [44, 50, 1.02, 56, 50, 1.16]);
+serve('L34', T(8.800), END, 'shutter', [44, 50, 1.02, 56, 50, 1.16]);
 say('why sell / your own {name}?', T(9.600), END, 5, 12, 9.4);
 RK.serveUp();
 </script></body></html>

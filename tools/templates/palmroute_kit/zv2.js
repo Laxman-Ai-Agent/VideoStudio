@@ -47,7 +47,7 @@
   }
   // six people, and then twelve hundred: every dot is one of them
   function crowd(a, b, more) {
-    const nx = port ? 30 : 48, ny = 1200 / nx, x0 = port ? 7 : 84, dx = port ? 2.97 : 1.9, y0 = port ? 46 : 8, dy = port ? 1.95 : 2.7, mid = [Math.floor(nx / 2), Math.floor(ny / 2)], ring = Array.from({ length: 14 }, () => []);
+    const nx = port ? 30 : 48, ny = 1200 / nx, x0 = port ? 7 : 84, dx = port ? 2.97 : 1.9, y0 = port ? 46 : 8, dy = port ? 1.85 : 2.7, mid = [Math.floor(nx / 2), Math.floor(ny / 2)], ring = Array.from({ length: 14 }, () => []);
     for (let i = 0; i < 1200; i++) { const p = i % nx, q = (i / nx) | 0, d = Math.min(13, Math.floor(Math.hypot((p - mid[0]) / nx * 2, (q - mid[1]) / ny * 2) * 10)); ring[d].push(`<circle cx="${(x0 + p * dx).toFixed(2)}" cy="${(y0 + q * dy).toFixed(2)}" r=".74"/>`); }
     const cx = x0 + mid[0] * dx, cy = y0 + mid[1] * dy; const $ = draw(a, b, `<g fill="${tone.paddy}">${ring.map((r, i) => `<g class="r r${i}">${r.join("")}</g>`).join("")}</g><g class="six">${[-2, -1, 0, 1, 2, 3].map((i) => man(cx + (i - .5) * 8.4, cy + 6, 1.15, i % 2 ? tone.leaf : tone.clay)).join("")}</g>`);
     T0.set($(".r"), { opacity: 0 }, a); sprout($(".six > g"), a + .1, .09); T0.to($(".six"), { scale: .1, opacity: 0, transformOrigin: "50% 50%", duration: .4, ease: "power2.in" }, more); ring.forEach((_, i) => T0.to($(".r" + i), { opacity: 1, duration: .25 }, more + .3 + i * .1));
