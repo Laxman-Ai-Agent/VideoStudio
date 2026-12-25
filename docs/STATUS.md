@@ -1,9 +1,13 @@
 # Status
 
-Updated 2026-12-24. Pipeline: transcript (Kaggle Whisper + align_mms) -> fact check -> scenes -> assets brief -> Kaggle stills + image QC
+Updated 2026-12-25. Pipeline: transcript (Kaggle Whisper + align_mms) -> fact check -> scenes -> assets brief -> Kaggle stills + image QC
 -> precheck / pacing / hook / layout QA -> render (HyperFrames, depth parallax) -> mix (own music, SFX, -14 LUFS) -> QA -> finals,
 metadata, sheet. Health Decode finals up to 31, Dark World up to 26. Per-project history: `docs/STATUS_ARCHIVE_2026-11.md`
 (read only the project you need, `grep -n`), `docs/CHANGELOG.md`, git log. Commands: `docs/COMMANDS.md`.
+
+## Batch of 8 topics (2026-12-25): `docs/BATCH_QUEUE.md`, 2 topics at a time
+- Done: Human Files 003 Ray Kroc (376 s + 84 s, `tilelot_kit` + `rk_`), 004 Sridhar Vembu (345 s + 79 s, `palmroute_kit` + `zv_`): 4 finals,
+  sheet texts in, VIDEO GENERATED. Next: 005 Alluri + 006 Disney, then Dark Room 003-006.
 
 ## Dark Room 001 + 002, The Human Files 001 + 002 (2026-12-24) - ALL 8 FINALS DONE (long + short each), sheet texts in, VIDEO GENERATED; user uploads
 - Dark World rules for both (user). Folders `projects/Dark Room`, `projects/The Human Files`; sheet tabs `Dark-Room`, `The-Human-Files`.

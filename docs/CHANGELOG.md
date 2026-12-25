@@ -1,5 +1,6 @@
 # Changelog
 
+- 2026-12-25: Human Files 003 Ray Kroc and 004 Sridhar Vembu: four finals, two new kits (`tilelot_kit` + `rk_`, `palmroute_kit` + `zv_`, 87 sequences), 98 Kaggle stills in one batch, own music, thumbnails, publishing files, sheet rows.
 - 2026-12-24: Two new Telugu channels, Dark Room and The Human Files (`config.CHANNELS`, `script_sheet` tabs `Dark-Room` / `The-Human-Files`, assets-first, publishing files as Dark World): Dark Room 001 synthetic data + 002 desalination, Human Files 001 Marie Brown + 002 Van Gogh and Jo. Four new kits (`copyscan_kit` + `xs_`, `brinewall_kit` + `dz_`, `doorchain_kit` + `mb_`, `impasto_kit` + `jo_` sequences), own music, thumbnails, publishing packages.
 - 2026-12-24: Kaggle images: a download interrupted by DNS / network drops keeps waiting longer between tries, and when Kaggle gives no status answer nothing is pushed (`kaggle/test_no_double_push.py`); before, a rerun pushed the same batch again.
 - 2026-12-23: English narration on Kaggle (`kaggle/tts.py`, `kernels/tts`, tests): VibeVoice-Realtime-0.5B preset voices, every piece read back by Whisper, best take kept. Deep Think 003 + 004 narrated with Frank (user's choice), long + short.
