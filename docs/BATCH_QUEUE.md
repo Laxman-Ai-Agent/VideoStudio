@@ -15,7 +15,7 @@ Scripts: `E:\My-AI-Studio\scriprt writing\script-system\<human-files|dark-room>\
   running session in this folder, stop at once. Before redoing a step, look for its output and for a render still running.
 
 ## Heartbeat
-last active: 2026-12-25 19:54
+last active: 2026-12-25 20:51
 
 ## Progress
 - [x] Pair 1: human-files 003, 004 (4 finals, thumbnails, publishing files, sheet = VIDEO GENERATED)
@@ -51,3 +51,5 @@ Never shut down while any pair is unticked.
 ## Pair 4 state (25 Dec, 19:55; started early, user asked not to sit idle while images generate)
 - Projects `005_Radar`, `006_Humanoid robots`: voice done; 104 stills pushed (`005_Radar/work/kaggle_dr56.json`, log `work/kaggle_images.log`; rerun `kaggle/images.py <json>` resumes); alignment running.
 - Looks: 005 = misty pearl white + bottle green + signal red; 006 = coral red track + white + pale teal. Prompts in `005_Radar/scripts/prompts.py`.
+- 20:52: kits `mistdial_kit` (005, md_) and `lanestep_kit` (006, lp_), sequences, themes, music, publish_data, thumb_words, real photos done and checked with stand-ins; 104 stills finished on Kaggle, download running (resumes). Pair 3: all four previews PASS, finals running (004, then 003).
+- Next for pair 4: look at stills (`csheet.py`), `tools/depth.py` on all four, rebuild, previews, finals, `pub.sh`, sheet.

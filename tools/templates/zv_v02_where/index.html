@@ -4,8 +4,8 @@
 <body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="zv.js"></script><script src="zv2.js"></script><script>// Zoho video only (user, 25 Dec 2026): the real face, the company page and its logo as cards. Inlined by build.py in the scenes that use them.
 (() => {
   const { w, h, m, tone, T0, over } = window.ZVX, S = window.SCENE, pic = (n) => S.images[S.params.names.indexOf(n)];
-  const top = document.createElement("div"); top.style.cssText = "position:absolute;inset:0;pointer-events:none"; document.getElementById("stage").append(top);
-  const put = (css, html, a, b) => { const e = document.createElement("div"); e.style.cssText = "position:absolute;opacity:0;" + css; e.innerHTML = html; top.append(e); T0.set(e, { opacity: 1 }, Math.max(0, a)); if (over - b > .05) T0.to(e, { opacity: 0, y: -3 * m, duration: .2 }, b - .2); return e; };
+  const cards3 = document.createElement("div"); cards3.style.cssText = "position:absolute;inset:0;pointer-events:none"; document.getElementById("stage").append(cards3);
+  const put = (css, html, a, b) => { const e = document.createElement("div"); e.style.cssText = "position:absolute;opacity:0;" + css; e.innerHTML = html; cards3.append(e); T0.set(e, { opacity: 1 }, Math.max(0, a)); if (over - b > .05) T0.to(e, { opacity: 0, y: -3 * m, duration: .2 }, b - .2); return e; };
   // x, y = centre in %, size = picture height in hundredths of the short side
   window.ZV.portrait = (n, a, b, x, y, size, name, credit) => {
     const e = put(`left:${x}%;top:${y}%;width:${size * .917 * m}px;margin:${-size * m / 2}px 0 0 ${-size * .4585 * m}px;padding:${1.6 * m}px;box-sizing:content-box;background:#FBF7E6;box-shadow:0 ${2 * m}px ${5 * m}px rgba(4,16,12,.6)`,
