@@ -15,7 +15,7 @@ Scripts: `E:\My-AI-Studio\scriprt writing\script-system\<human-files|dark-room>\
   running session in this folder, stop at once. Before redoing a step, look for its output and for a render still running.
 
 ## Heartbeat
-last active: 2026-12-25 19:04
+last active: 2026-12-25 19:54
 
 ## Progress
 - [x] Pair 1: human-files 003, 004 (4 finals, thumbnails, publishing files, sheet = VIDEO GENERATED)
@@ -47,3 +47,7 @@ Never shut down while any pair is unticked.
 - 19:05: 104 stills in, checked. Previews: `bash tools/.cache/pair.sh - "<003>" "<004>"`; finals: same with `FLAG=--final`.
 - After finals: `bash tools/.cache/pub.sh "<project>"` = publish, thumbnails, finish, desc_check in one go.
 - Older finals Human Files 002, Dark Room 001 / 002: a chapter pause after the first word of a sentence (user told, not changed).
+
+## Pair 4 state (25 Dec, 19:55; started early, user asked not to sit idle while images generate)
+- Projects `005_Radar`, `006_Humanoid robots`: voice done; 104 stills pushed (`005_Radar/work/kaggle_dr56.json`, log `work/kaggle_images.log`; rerun `kaggle/images.py <json>` resumes); alignment running.
+- Looks: 005 = misty pearl white + bottle green + signal red; 006 = coral red track + white + pale teal. Prompts in `005_Radar/scripts/prompts.py`.
