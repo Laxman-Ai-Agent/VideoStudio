@@ -15,7 +15,7 @@ Scripts: `E:\My-AI-Studio\scriprt writing\script-system\<human-files|dark-room>\
   running session in this folder, stop at once. Before redoing a step, look for its output and for a render still running.
 
 ## Heartbeat
-last active: 2026-12-25 18:16
+last active: 2026-12-25 19:04
 
 ## Progress
 - [x] Pair 1: human-files 003, 004 (4 finals, thumbnails, publishing files, sheet = VIDEO GENERATED)
@@ -44,5 +44,6 @@ Never shut down while any pair is unticked.
 
 ## Pair 3 state (25 Dec, 17:55)
 - Projects `projects/Dark Room/003_Federated learning`, `004_Swarm robots`: voice done (1.15x), scripts in `<fmt>/input/script.txt`.
+- 19:05: 104 stills in, checked. Previews: `bash tools/.cache/pair.sh - "<003>" "<004>"`; finals: same with `FLAG=--final`.
 - After finals: `bash tools/.cache/pub.sh "<project>"` = publish, thumbnails, finish, desc_check in one go.
 - Older finals Human Files 002, Dark Room 001 / 002: a chapter pause after the first word of a sentence (user told, not changed).
