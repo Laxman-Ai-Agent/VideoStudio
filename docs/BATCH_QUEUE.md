@@ -15,7 +15,7 @@ Scripts: `E:\My-AI-Studio\scriprt writing\script-system\<human-files|dark-room>\
   running session in this folder, stop at once. Before redoing a step, look for its output and for a render still running.
 
 ## Heartbeat
-last active: 2026-12-25 09:43
+last active: 2026-12-25 09:49
 
 ## Progress
 - [ ] Pair 1: human-files 003, 004
@@ -29,7 +29,7 @@ last active: 2026-12-25 09:43
   98 stills pushed to Kaggle (`003/work/kaggle_hf34.json`, log next to it; rerun `kaggle\images.cmd <that json>` resumes).
 - Setup recipe: 11labs/*.txt is the spoken text (not script.txt). Copy script_to_json / commons_search / getreal / build / publish
   helpers from Human Files 001 `scripts/`. Also done for both: kits (tilelot_kit rk_, palmroute_kit zv_), sequences, themes, music, publish_data.py.
-  98 images in (QC passed), depth maps, thumbnails done. Previews: run.sh logs in <fmt>/work/run.log. Next: preview QC, FLAG=--final run.sh, 017 publish.py, sheet.
+  98 images in, thumbnails done, 004 short preview viewed (OK). 1080p finals started (run.sh, FLAG=--final, 003 then 004; <fmt>/work/run.log). Next: view finals, 017 publish.py, sheet.
 
 ## When all 4 pairs are ticked (user asked for this, 2026-12-25)
 1. Update `docs/STATUS.md` + `docs/CHANGELOG.md`, commit, push, check the push worked.
