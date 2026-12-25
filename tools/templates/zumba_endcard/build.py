@@ -17,6 +17,7 @@ from scipy.io import wavfile
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1]))
+from pipeline.assemble import AAC  # noqa: E402
 BLACK, PINK, CYAN, GOLD, WHITE = (10, 9, 16), (255, 45, 136), (64, 224, 255), (255, 196, 76), (255, 253, 250)
 FONTS = Path("C:/Windows/Fonts")
 BLACKF, BOLD, MED = FONTS / "seguibl.ttf", FONTS / "segoeuib.ttf", FONTS / "segoeui.ttf"
@@ -139,7 +140,7 @@ def clip(w: int, h: int, name: str) -> Path:
             f"fade=in:0:12,fade=out:{int(DUR * FPS) - 15}:15,format=yuv420p")
     subprocess.run(["ffmpeg", "-y", "-loop", "1", "-i", str(png), "-i", str(wav), "-t", str(DUR),
                     "-vf", zoom, "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-r", str(FPS),
-                    "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2", "-shortest", str(mp4)],
+                    *AAC, "-ar", "48000", "-ac", "2", "-shortest", str(mp4)],
                    check=True, capture_output=True)
     print(f"{mp4.name}  {mp4.stat().st_size // 1024} KB")
     return mp4

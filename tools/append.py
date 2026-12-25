@@ -11,6 +11,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+from pipeline.assemble import AAC
+
 CARD = Path(__file__).resolve().parent / "templates/zumba_endcard"
 
 
@@ -45,7 +47,7 @@ def append(video: Path, fmt: str) -> Path:
                         f"[0:v]scale={a['w']}:{a['h']},fps=30,format=yuv420p[v0];[1:v]scale={a['w']}:{a['h']},fps=30,format=yuv420p[v1];"
                         "[0:a]aresample=48000[a0];[1:a]aresample=48000[a1];[v0][a0][v1][a1]concat=n=2:v=1:a=1[v][a]",
                         "-map", "[v]", "-map", "[a]", "-c:v", "libx264", "-preset", "veryfast", "-crf", "16",
-                        "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", str(out)], check=True, capture_output=True)
+                        *AAC, "-movflags", "+faststart", str(out)], check=True, capture_output=True)
     got, want = probe(out)["dur"], a["dur"] + b["dur"]
     if abs(got - want) > 1.0:
         raise SystemExit(f"appended file is {got:.1f} s, expected about {want:.1f} s - left as {out}")

@@ -15,6 +15,9 @@ CHANNEL_LUFS = {"Deep Think": -16.0}  # user, 2026-12-22: this channel's voice s
 # twice: one pass let a single peak through (Zumba 008, 6.2 s: +1.2 dBTP)
 _LIMIT = "alimiter=limit=0.794:level=false"
 PEAK_GUARD = f"{_LIMIT},{_LIMIT}"
+# ffmpeg's AAC noise substitution (pns) writes loud clicks on some frames of a clean mix (Human Files 005 final:
+# +2.8 dBTP at 326.8 s): off, with the coder / tools that measured closest to the mix. Every AAC encode uses this.
+AAC = ["-c:a", "aac", "-b:a", "192k", "-aac_coder", "fast", "-aac_pns", "0", "-aac_is", "0", "-aac_tns", "0"]
 MUSIC_UNDER, SFX_UNDER, POP_UNDER = 15.0, 10.0, 20.0  # LU below the narration before ducking
 IMPACT_UNDER = 12.0  # sub drop at a documentary pause: felt, under the music swell (tools/sfx_gen.py makes them)
 # user 2026-12-03: music was inaudible at 18 LU + ratio 8; now low but heard under speech
@@ -175,25 +178,6 @@ def mix_graph(narration_lufs: float | None, length: float, music: Path | None,
     return inputs, ";".join(parts)
 
 
-def peak_db(audio: Path) -> float:
-    """Sample peak in dBFS."""
-    p = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", str(audio), "-af", "astats=measure_perchannel=none",
-                        "-f", "null", "-"], capture_output=True, text=True, encoding="utf-8", errors="replace")
-    return max(float(x) for x in re.findall(r"Peak level dB: (\S+)", p.stderr))
-
-
-def clean_mix(cmd: list[str], wav: Path, tries: int = 3) -> None:
-    """Run the audio mix until its peak respects the limiter. ffmpeg now and then writes a one-sample click past
-    alimiter (Human Files 006 preview: +2.4 dBTP at 177.2 s, gone on the same command run again)."""
-    for _ in range(tries):
-        p = subprocess.run([*cmd, str(wav)], capture_output=True, text=True, encoding="utf-8", errors="replace")
-        if p.returncode:
-            raise RuntimeError(f"audio mix failed: {p.stderr.strip()[-400:]}")
-        if peak_db(wav) < -1.5:
-            return
-    raise RuntimeError(f"audio mix peaks at {peak_db(wav):.1f} dBFS after {tries} tries")
-
-
 def assemble(clips: list[Path], audio: Path, out: Path, fps: int, frames: int,
              music: Path | None = None, sfx: list[tuple[float, Path]] = (),
              swell: list[tuple[float, float]] = ()) -> None:
@@ -204,21 +188,17 @@ def assemble(clips: list[Path], audio: Path, out: Path, fps: int, frames: int,
     atomic_write(lst, "".join(concat_line(c) for c in clips))
     tmp = out.with_name(out.stem + ".tmp.mp4")
     extra, graph = mix_graph(loudness(audio) if (music or sfx) else None, length, music, list(sfx), list(swell))
-    wav = out.with_name(out.stem + ".mix.wav")  # audio first: a bad mix is redone in seconds, before the video encode
     srcs = ["-f", "concat", "-safe", "0", "-i", str(lst), "-i", str(audio), *extra]
     try:
         m = _loudnorm_json(srcs + ["-filter_complex", graph + f";[mix]{_probe_json(lufs)}[o]", "-map", "[o]"])
-        clean_mix(["ffmpeg", "-y", "-v", "error", *srcs, "-filter_complex",
-                   graph + f";[mix]{loudnorm_filter(m, lufs)},{PEAK_GUARD},aresample=48000[a]",
-                   "-map", "[a]", "-c:a", "pcm_f32le"], wav)
-        p = subprocess.run(["ffmpeg", "-y", "-v", "error", *srcs[:6], "-i", str(wav),
-                            "-map", "0:v:0", "-map", "1:a:0", "-frames:v", str(frames), "-r", str(fps),
+        p = subprocess.run(["ffmpeg", "-y", "-v", "error", *srcs, "-filter_complex",
+                            graph + f";[mix]{loudnorm_filter(m, lufs)},{PEAK_GUARD},aresample=48000[a]",
+                            "-map", "0:v:0", "-map", "[a]", "-frames:v", str(frames), "-r", str(fps),
                             "-t", f"{length:.4f}", "-c:v", "libx264", "-preset", "veryfast", "-crf", "16",  # 16: closer to the clips than 18, same time; medium 16 is no better
-                            "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart",
+                            "-pix_fmt", "yuv420p", *AAC, "-movflags", "+faststart",
                             str(tmp)], capture_output=True, text=True, encoding="utf-8", errors="replace")
     finally:
         lst.unlink(missing_ok=True)
-        wav.unlink(missing_ok=True)
     if p.returncode:
         tmp.unlink(missing_ok=True)
         raise RuntimeError(f"assemble failed: {p.stderr.strip()[-400:]}")

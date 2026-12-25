@@ -40,22 +40,11 @@ def test_concat_list_survives_an_apostrophe(tmp_path):
     subprocess.run(["ffmpeg", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(lst), "-f", "null", "-"], check=True)
 
 
-def test_a_clicked_mix_is_mixed_again(tmp_path, monkeypatch):
-    """Human Files 006: one run of the mix had a +2.4 dB click, the next run of the same command was clean."""
-    import pytest
-    cmd = ["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", "sine=d=0.2"]
-    assert_peak = iter([2.4, -2.0])
-    monkeypatch.setattr(assemble, "peak_db", lambda f: next(assert_peak))
-    assemble.clean_mix(cmd, tmp_path / "a.wav")
-    assert next(assert_peak, None) is None
-    monkeypatch.setattr(assemble, "peak_db", lambda f: 2.4)
-    with pytest.raises(RuntimeError, match="peaks at"):
-        assemble.clean_mix(cmd, tmp_path / "a.wav")
-
-
-def test_peak_db_reads_a_full_scale_click(tmp_path):
-    import subprocess
-    f = tmp_path / "a.wav"
-    subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", "aevalsrc='if(eq(n,4000),1.2,0.1)':d=0.2",
-                    "-c:a", "pcm_f32le", str(f)], check=True)
-    assert 1.4 < assemble.peak_db(f) < 1.8
+def test_every_aac_encode_has_noise_substitution_off():
+    """Human Files 005 final: the AAC encoder's pns put a +2.8 dBTP click into a clean mix."""
+    from pathlib import Path
+    assert assemble.AAC[assemble.AAC.index("-aac_pns") + 1] == "0"
+    tools = Path(assemble.__file__).parents[1]
+    for f in ("pipeline/assemble.py", "pipeline/hd_intro.py", "append.py", "templates/zumba_endcard/build.py"):
+        src = (tools / f).read_text("utf-8")
+        assert "*AAC" in src and src.count('"aac"') == (f == "pipeline/assemble.py"), f
