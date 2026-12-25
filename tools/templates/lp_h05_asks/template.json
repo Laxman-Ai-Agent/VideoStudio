@@ -1,0 +1,13 @@
+{
+ "name": "lp_h05_asks",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Dark Room 006; reuse only when the user asks",
+  "kit": "lanestep_kit"
+ },
+ "description": "why is standing hard? how did they learn to walk? what happened at the finish?"
+}

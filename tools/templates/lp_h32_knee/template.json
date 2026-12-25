@@ -1,0 +1,13 @@
+{
+ "name": "lp_h32_knee",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Dark Room 006; reuse only when the user asks",
+  "kit": "lanestep_kit"
+ },
+ "description": "the reason it won: wheels at its knees; it knelt and rolled smoothly"
+}

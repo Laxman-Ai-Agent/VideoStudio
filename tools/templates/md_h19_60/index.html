@@ -1,0 +1,11 @@
+<!doctype html>
+<!-- Dark World Dark Room 005, md_h19_60: a plane sixty kilometres away: one 2,500th of a second -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="md.js"></script><script src="md2.js"></script>
+<script>
+const { range, say, veil } = MD, END = MD.LEN, T = (x) => x;
+veil('L20', T(0.000), END, 'part', .86);
+range(T(0.000), END, T(2.000), '60 km', '1/2500 second');
+say('there and *back*', T(0.400), END, 5, 7, 9.4);
+MD.clear();
+</script></body></html>

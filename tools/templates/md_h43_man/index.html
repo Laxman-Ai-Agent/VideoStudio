@@ -1,0 +1,12 @@
+<!doctype html>
+<!-- Dark World Dark Room 005, md_h43_man: remember the man? 1950s, Watson-Watt was driving in Canada -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="md.js"></script><script src="md2.js"></script>
+<script>
+const { say, view } = MD, END = MD.LEN, T = (x) => x;
+view('R03', T(0.000), T(2.100), 'rings', [50, 42, 1.12, 50, 46, 1.02], { keep: '50% 22%' });
+say('remember / [him?]', T(0.300), T(2.100), 5, 9, 12);
+view('L41', T(2.200), END, 'sweep', [58, 50, 1.2, 42, 50, 1.03], { deep: true });
+say('1950s, *Canada*', T(2.600), END, 5, 9, 11);
+MD.clear();
+</script></body></html>

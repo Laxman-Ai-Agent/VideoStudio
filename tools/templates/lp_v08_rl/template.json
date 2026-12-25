@@ -1,0 +1,13 @@
+{
+ "name": "lp_v08_rl",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Dark Room 006; reuse only when the user asks",
+  "kit": "lanestep_kit"
+ },
+ "description": "learning by mistakes: reinforcement learning"
+}

@@ -1,0 +1,14 @@
+<!doctype html>
+<!-- Dark World Dark Room 006, lp_h26_p2: December 1996: Honda shows P2 to the world, 210 kg, nearly six feet -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="ls.js"></script><script src="ls2.js"></script>
+<script>
+const { bib, count, heavy, shot, track } = LS, END = LS.LEN, T = (x) => x;
+shot('L22', 0, .4, 'cut', [46, 50, 1.03, 46, 50, 1.03]);
+shot('R01', T(0.000), T(6.300), 'topple', [54, 54, 1.03, 46, 44, 1.2], { keep: '50% 30%' });
+count(1996, T(1.300), 1.2, T(6.300), 5, 8, 20);
+bib('Honda [P2]', T(3.500), T(6.300), 5, 33, 10);
+track('R01', T(6.400), END, 'cut');
+heavy(T(6.400), END, [T(7.000), T(8.700)], ['210 kg', '~6 ft']);
+LS.finish();
+</script></body></html>

@@ -1,0 +1,13 @@
+{
+ "name": "lp_h01_record",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Dark Room 006; reuse only when the user asks",
+  "kit": "lanestep_kit"
+ },
+ "description": "April 2026, Beijing: a robot runs a half marathon in 50 min 26 s"
+}

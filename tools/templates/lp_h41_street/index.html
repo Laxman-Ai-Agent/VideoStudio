@@ -1,0 +1,11 @@
+<!doctype html>
+<!-- Dark World Dark Room 006, lp_h41_street: because a real road is never the same: cement, a pit, sand -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="ls.js"></script><script src="ls2.js"></script>
+<script>
+const { bib, shot } = LS, END = LS.LEN, T = (x) => x;
+shot('L35', T(0.000), END, 'topple', [44, 50, 1.03, 56, 50, 1.24], { deep: true });
+bib('real roads / [change]', T(0.600), T(3.600), 5, 8, 11);
+bib('cement / ~ a pit / [sand]', T(3.700), END, 5, 8, 9.6);
+LS.finish();
+</script></body></html>

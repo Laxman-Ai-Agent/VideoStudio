@@ -1,0 +1,13 @@
+<!doctype html>
+<!-- Dark World Dark Room 005, md_h25_002: a cloud is the same crowd; NASA: a cloud droplet is about 0.02 mm -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="md.js"></script><script src="md2.js"></script>
+<script>
+const { cite, read, say, view } = MD, END = MD.LEN, T = (x) => x;
+view('L25', T(0.000), T(1.900), 'iris', [50, 46, 1.22, 50, 52, 1.05], { deep: true });
+say('a cloud = / [droplets]', T(0.200), T(1.900), 5, 9, 12);
+view('L26', T(2.000), END, 'part', [54, 50, 1.03, 48, 50, 1.3], { deep: true });
+read(.02, T(3.600), 1.2, END, 5, 9, 21, { dec: 2, post: ' mm' });
+cite('NASA', T(2.300), END);
+MD.clear();
+</script></body></html>

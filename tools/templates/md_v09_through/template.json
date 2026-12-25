@@ -1,0 +1,13 @@
+{
+ "name": "md_v09_through",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Dark Room 005; reuse only when the user asks",
+  "kit": "mistdial_kit"
+ },
+ "description": "droplets hardly stop the wave; the plane is big and metal, part comes straight back"
+}

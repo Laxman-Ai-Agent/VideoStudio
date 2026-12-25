@@ -1,0 +1,14 @@
+<!doctype html>
+<!-- Dark World Dark Room 006, lp_v14_end: one step we take without thinking is not that simple; the real game has just begun; Subscribe -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="ls.js"></script><script src="ls2.js"></script>
+<script>
+const { bib, shot, stomp, track } = LS, END = LS.LEN, T = (x) => x;
+shot('S06', 0, .4, 'cut', [50, 48, 1.16, 50, 48, 1.16]);
+shot('S02', T(0.000), T(2.600), 'lanes', [50, 56, 1.03, 50, 46, 1.2]);
+bib('one [step]... / not so simple', T(0.800), T(2.600), 50, 9, 10.4, 'c');
+track('S03', T(2.700), END, 'cut', .86);
+bib('the game / ~ just [began]', T(4.300), END, 50, 12, 11, 'c');
+stomp(T(2.800), END, T(4.200));
+LS.finish();
+</script></body></html>

@@ -1,0 +1,16 @@
+<!doctype html>
+<!-- Dark World Dark Room 006, lp_h05_asks: why is standing hard? how did they learn to walk? what happened at the finish? -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="ls.js"></script><script src="ls2.js"></script>
+<script>
+const { bib, shot, swing, track } = LS, END = LS.LEN, T = (x) => x;
+shot('L05', 0, .4, 'cut', [50, 46, 1.2, 50, 46, 1.2]);
+shot('L06', T(0.000), T(3.500), 'lanes', [44, 50, 1.03, 56, 50, 1.22], { deep: true });
+bib('fast, but / [standing?]', T(0.800), T(3.500), 5, 8, 11);
+track('L10', T(3.600), T(6.300), 'cut');
+swing(T(3.600), T(6.300));
+bib('how did it / [learn?]', T(3.900), T(6.300), 5, 8, 11);
+shot('L42', T(6.400), END, 'topple', [54, 50, 1.03, 46, 50, 1.2], { deep: true });
+bib('and the / [finish?]', T(7.400), END, 5, 8, 12);
+LS.finish();
+</script></body></html>

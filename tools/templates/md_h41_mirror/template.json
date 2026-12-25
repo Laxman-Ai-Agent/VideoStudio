@@ -1,0 +1,13 @@
+{
+ "name": "md_h41_mirror",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Dark Room 005; reuse only when the user asks",
+  "kit": "mistdial_kit"
+ },
+ "description": "the surfaces send the signal elsewhere; the coating absorbs some"
+}

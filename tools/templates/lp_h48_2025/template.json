@@ -1,0 +1,13 @@
+{
+ "name": "lp_h48_2025",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Dark Room 006; reuse only when the user asks",
+  "kit": "lanestep_kit"
+ },
+ "description": "part 6: back to Beijing: in 2025 the winner took 2 h 40 min and fell once"
+}

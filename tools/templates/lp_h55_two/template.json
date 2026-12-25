@@ -1,0 +1,13 @@
+{
+ "name": "lp_h55_two",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Dark Room 006; reuse only when the user asks",
+  "kit": "lanestep_kit"
+ },
+ "description": "speed on an empty road is one job; standing when something unexpected comes is another"
+}

@@ -1,0 +1,15 @@
+<!doctype html>
+<!-- Dark World Dark Room 005, md_h22_dark: part 3: the real question; darkness is no barrier; the eye needs light -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="md.js"></script><script src="md2.js"></script>
+<script>
+const { ownlight, part, say, veil, view } = MD, END = MD.LEN, T = (x) => x;
+veil('L24', 0, T(4.268), 'part', .72);
+part(3, 'dark + / [cloud]', 0, T(4.268));
+view('L22', T(4.368), T(6.068), 'iris', [50, 50, 1.2, 50, 50, 1.05]);
+say('dark? *fine*', T(4.668), T(6.068), 5, 9, 14);
+veil('L22', T(6.168), END, 'cut', .86);
+ownlight(T(6.168), END, T(9.068), T(10.268));
+say('day or [night], / the same', T(12.668), END, 5, 7, 8.4);
+MD.clear();
+</script></body></html>

@@ -1,0 +1,16 @@
+<!doctype html>
+<!-- Dark World Dark Room 006, lp_v09_real: the learnt skill goes into the real robot; a week outside, no falls -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="ls.js"></script><script src="ls2.js"></script>
+<script>
+const { bib, carry, shot, track, week } = LS, END = LS.LEN, T = (x) => x;
+track('S07', T(0.000), T(3.000), 'lanes');
+carry(T(0.000), T(3.000), T(0.700));
+bib('into the / [real one]', T(1.100), T(3.000), 50, 9, 11, 'c');
+shot('S01', T(3.100), T(5.400), 'stride', [50, 48, 1.2, 50, 54, 1.03], { deep: true });
+bib('one [week] / outside', T(3.300), T(5.400), 50, 9, 12, 'c');
+track('S06', T(5.500), END, 'cut');
+week(T(5.500), END, T(5.600), T(6.500));
+bib('not [once]', T(6.300), END, 50, 9, 12, 'c');
+LS.finish();
+</script></body></html>

@@ -1,0 +1,13 @@
+{
+ "name": "md_h38_blind",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Dark Room 005; reuse only when the user asks",
+  "kit": "mistdial_kit"
+ },
+ "description": "part 5: things radar cannot see; first the curve of the Earth"
+}

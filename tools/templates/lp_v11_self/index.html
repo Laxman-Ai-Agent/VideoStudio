@@ -1,0 +1,12 @@
+<!doctype html>
+<!-- Dark World Dark Room 006, lp_v11_self: left leg up, right arm forward: it learnt that in the game on its own -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="ls.js"></script><script src="ls2.js"></script>
+<script>
+const { bib, swing, track } = LS, END = LS.LEN, T = (x) => x;
+track('S02', T(0.000), END, 'topple');
+swing(T(0.000), END, { pair: true, lit: T(0.500) });
+bib('left leg, / [right arm]', T(0.400), T(2.600), 50, 9, 11, 'c');
+bib('learnt / ~ [by itself]', T(2.700), END, 50, 9, 11, 'c');
+LS.finish();
+</script></body></html>

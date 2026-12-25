@@ -1,0 +1,11 @@
+<!doctype html>
+<!-- Dark World Dark Room 006, lp_h52_steps: fifty years in steps: slow and safe, one point under the foot, falls inside a computer -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="ls.js"></script><script src="ls2.js"></script>
+<script>
+const { bib, steps, track } = LS, END = LS.LEN, T = (x) => x;
+track('L09', T(0.000), END, 'stride', .87);
+steps(T(0.000), END, [T(3.700), T(7.700), T(11.300)], ['slow + safe', 'one point', 'fall inside']);
+bib('50 years, / [3 steps]', T(0.600), T(6.700), 5, 8, 9);
+LS.finish();
+</script></body></html>

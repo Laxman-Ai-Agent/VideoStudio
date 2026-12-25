@@ -1,0 +1,13 @@
+<!doctype html>
+<!-- Dark World Dark Room 005, md_h31_drop: a raindrop is about a hundred times a cloud droplet; it returns a little signal -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="md.js"></script><script src="md2.js"></script>
+<script>
+const { rain, say, veil, view } = MD, END = MD.LEN, T = (x) => x;
+veil('L31', T(0.000), T(3.800), 'iris', .88);
+rain(T(0.000), T(3.800), [T(1.300)]);
+say('100 times / [bigger]', T(1.900), T(3.800), 5, 7, 9);
+view('L31', T(3.900), END, 'cut', [50, 54, 1.03, 50, 46, 1.22], { deep: true });
+say('it *answers* / a little', T(4.300), END, 5, 9, 11);
+MD.clear();
+</script></body></html>

@@ -1,0 +1,13 @@
+{
+ "name": "md_h19_60",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Dark Room 005; reuse only when the user asks",
+  "kit": "mistdial_kit"
+ },
+ "description": "a plane sixty kilometres away: one 2,500th of a second"
+}

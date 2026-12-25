@@ -1,0 +1,13 @@
+{
+ "name": "md_h17_pulse",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Dark Room 005; reuse only when the user asks",
+  "kit": "mistdial_kit"
+ },
+ "description": "the antenna sends a short signal into the sky; a small part returns from the metal body"
+}

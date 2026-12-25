@@ -1,0 +1,13 @@
+<!doctype html>
+<!-- Dark World Dark Room 006, lp_v13_inout: it fell and fell inside, and learnt to stand outside -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="ls.js"></script><script src="ls2.js"></script>
+<script>
+const { bib, game, shot, track } = LS, END = LS.LEN, T = (x) => x;
+track('S03', T(0.000), T(2.300), 'stride');
+game(T(0.000), T(2.300), [T(0.500), T(2.000)], { points: false, tries: 900 });
+bib('[fell] inside', T(0.400), T(2.300), 50, 11, 12, 'c');
+shot('S06', T(2.400), END, 'hurdle', [50, 54, 1.03, 50, 48, 1.16], { deep: true });
+bib('[stands] / outside', T(2.600), END, 50, 9, 13, 'c');
+LS.finish();
+</script></body></html>

@@ -1,0 +1,12 @@
+<!doctype html>
+<!-- Dark World Dark Room 006, lp_h15_static: both kept the body weight over the foot and stepped slowly: static walking -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="ls.js"></script><script src="ls2.js"></script>
+<script>
+const { bib, plumb, track } = LS, END = LS.LEN, T = (x) => x;
+track('L15', T(0.000), END, 'topple');
+plumb(T(0.000), END);
+bib('weight stays / on the [foot]', T(1.400), T(4.900), 5, 8, 9.6);
+bib('~ static / [walking]', T(5.000), END, 5, 8, 11);
+LS.finish();
+</script></body></html>

@@ -1,0 +1,11 @@
+<!doctype html>
+<!-- Dark World Dark Room 006, lp_h09_up: fall, get up, step again: that is the way to learn -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="ls.js"></script><script src="ls2.js"></script>
+<script>
+const { bib, track, tumble } = LS, END = LS.LEN, T = (x) => x;
+track('L09', T(0.000), END, 'topple');
+tumble(T(0.000), END, T(1.000), { kind: 'kid', up: T(2.000), s: 1.7 });
+bib('fall, get up, / [again]', T(0.700), END, 5, 8, 11);
+LS.finish();
+</script></body></html>

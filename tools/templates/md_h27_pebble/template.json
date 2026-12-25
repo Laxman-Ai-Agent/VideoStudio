@@ -1,0 +1,13 @@
+{
+ "name": "md_h27_pebble",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Dark Room 005; reuse only when the user asks",
+  "kit": "mistdial_kit"
+ },
+ "description": "like a big sea wave past a pebble, the wave goes through the cloud"
+}

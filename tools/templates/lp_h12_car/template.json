@@ -1,0 +1,13 @@
+{
+ "name": "lp_h12_car",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Dark Room 006; reuse only when the user asks",
+  "kit": "lanestep_kit"
+ },
+ "description": "a car's four wheels always touch the ground; a two-legged robot lacks that comfort"
+}

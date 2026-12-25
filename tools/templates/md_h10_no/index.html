@@ -1,0 +1,14 @@
+<!doctype html>
+<!-- Dark World Dark Room 005, md_h10_no: too much power is needed, not practical; but radio waves could find where it is -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="md.js"></script><script src="md2.js"></script>
+<script>
+const { beam, say, veil, view } = MD, END = MD.LEN, T = (x) => x;
+veil('L10', T(0.000), T(4.300), 'part', .84);
+beam(T(0.000), END, T(2.700), T(7.300));
+say('too much / [power]', T(0.500), T(4.300), 5, 7, 11);
+view('L11', T(4.400), T(7.200), 'cut', [50, 52, 1.05, 50, 48, 1.16], { veil: .7 });
+veil('L11', T(7.300), END, 'rings', .82);
+say('stop it? no. / [find it?] *yes*', T(5.500), END, 5, 7, 9.6);
+MD.clear();
+</script></body></html>

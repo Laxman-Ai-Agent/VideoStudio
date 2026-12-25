@@ -1,0 +1,13 @@
+{
+ "name": "md_h44_gun",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Dark Room 005; reuse only when the user asks",
+  "kit": "mistdial_kit"
+ },
+ "description": "a policeman stops him for speeding; what caught him was a radar gun"
+}

@@ -1,0 +1,13 @@
+{
+ "name": "md_h48_sides",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Dark Room 005; reuse only when the user asks",
+  "kit": "mistdial_kit"
+ },
+ "description": "the transponder tells more and works farther; if it stops, no answer comes"
+}

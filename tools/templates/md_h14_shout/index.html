@@ -1,0 +1,12 @@
+<!doctype html>
+<!-- Dark World Dark Room 005, md_h14_shout: part 2: inside radar; shout at the hills and your voice returns -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="md.js"></script><script src="md2.js"></script>
+<script>
+const { part, say, veil, view } = MD, END = MD.LEN, T = (x) => x;
+veil('L17', 0, T(4.877), 'rings', .74);
+part(2, 'the / [echo]', 0, T(4.877));
+view('L15', T(5.077), END, 'part', [44, 52, 1.03, 56, 48, 1.18], { deep: true });
+say('shout... it / comes [back]', T(6.677), END, 5, 9, 11);
+MD.clear();
+</script></body></html>

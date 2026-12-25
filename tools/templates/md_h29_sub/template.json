@@ -1,0 +1,13 @@
+{
+ "name": "md_h29_sub",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Dark Room 005; reuse only when the user asks",
+  "kit": "mistdial_kit"
+ },
+ "description": "Subscribe for hidden logic and science mysteries"
+}

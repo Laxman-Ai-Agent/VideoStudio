@@ -1,0 +1,11 @@
+<!doctype html>
+<!-- Dark World Dark Room 005, md_h12_13km: the plane was tracked to about thirteen kilometres -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="md.js"></script><script src="md2.js"></script>
+<script>
+const { range, read, veil } = MD, END = MD.LEN, T = (x) => x;
+veil('R01', T(0.000), END, 'cut', .84);
+range(T(0.000), END, T(0.400), 'about 13 km');
+read(13, T(0.300), 1.2, END, 5, 6, 15, { post: ' km' });
+MD.clear();
+</script></body></html>

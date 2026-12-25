@@ -1,0 +1,14 @@
+<!doctype html>
+<!-- Dark World Dark Room 005, md_h11_bbc: the Daventry test proves it: BBC station waves hit the plane and reached the van -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="md.js"></script><script src="md2.js"></script>
+<script>
+const { cite, say, view } = MD, END = MD.LEN, T = (x) => x;
+view('L11', 0, .4, 'cut', [50, 48, 1.16, 50, 48, 1.16]);
+view('L12', T(0.000), T(3.700), 'iris', [50, 56, 1.03, 50, 44, 1.2], { deep: true });
+say('the test: / a [BBC] station', T(0.900), T(3.700), 5, 9, 11);
+view('R01', T(3.800), END, 'sweep', [54, 50, 1.2, 46, 50, 1.03]);
+say('waves *hit* / the plane', T(4.300), END, 5, 9, 11);
+cite('Heyford bomber, archive photo', T(4.800), END);
+MD.clear();
+</script></body></html>

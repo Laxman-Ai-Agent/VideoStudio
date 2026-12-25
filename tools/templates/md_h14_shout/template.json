@@ -1,0 +1,13 @@
+{
+ "name": "md_h14_shout",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Dark Room 005; reuse only when the user asks",
+  "kit": "mistdial_kit"
+ },
+ "description": "part 2: inside radar; shout at the hills and your voice returns"
+}

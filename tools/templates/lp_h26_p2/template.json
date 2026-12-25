@@ -1,0 +1,13 @@
+{
+ "name": "lp_h26_p2",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Dark Room 006; reuse only when the user asks",
+  "kit": "lanestep_kit"
+ },
+ "description": "December 1996: Honda shows P2 to the world, 210 kg, nearly six feet"
+}

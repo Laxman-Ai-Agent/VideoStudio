@@ -1,0 +1,15 @@
+<!doctype html>
+<!-- Dark World Dark Room 006, lp_h17_lean: we do not walk like that: our weight passes the foot, the next leg catches it -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="ls.js"></script><script src="ls2.js"></script>
+<script>
+const { bib, plumb, shot, track } = LS, END = LS.LEN, T = (x) => x;
+shot('L15', 0, .4, 'cut', [50, 46, 1.2, 50, 46, 1.2]);
+shot('L18', T(0.000), T(2.400), 'lanes', [44, 50, 1.03, 56, 50, 1.2], { deep: true });
+bib('we [lean]', T(0.500), T(2.400), 5, 8, 14);
+track('L18', T(2.500), END, 'cut');
+plumb(T(2.500), END, { out: true });
+bib('past the / [foot]...', T(2.900), T(4.700), 5, 8, 11);
+bib('~ next leg / ~ [catches]', T(4.800), END, 5, 8, 11);
+LS.finish();
+</script></body></html>

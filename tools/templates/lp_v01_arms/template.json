@@ -1,0 +1,13 @@
+{
+ "name": "lp_v01_arms",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Dark Room 006; reuse only when the user asks",
+  "kit": "lanestep_kit"
+ },
+ "description": "nobody taught a robot to swing its arms, still it walked like us"
+}

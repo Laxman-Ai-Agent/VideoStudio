@@ -1,0 +1,15 @@
+<!doctype html>
+<!-- Dark World Dark Room 005, md_h21_turn: the plane is in the direction the antenna faced when the signal returned; about 5 s per turn, 110 km -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="md.js"></script><script src="md2.js"></script>
+<script>
+const { cite, read, say, turn, veil } = MD, END = MD.LEN, T = (x) => x;
+veil('L21', T(0.000), END, 'sweep', .84);
+turn(T(0.000), END, 5, { spots: [[.7, 58], [.45, 215]] });
+say('where it / [faces]', T(0.500), T(4.100), 5, 12, 12);
+read(5, T(5.300), .8, T(9.500), 5, 12, 20, { post: ' s' });
+say('for one *turn*', T(6.300), T(9.500), 5, 36, 8.4);
+read(110, T(10.300), .9, END, 5, 12, 20, { post: ' km' });
+cite('FAA', T(8.700), END);
+MD.clear();
+</script></body></html>

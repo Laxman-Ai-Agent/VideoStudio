@@ -1,0 +1,14 @@
+<!doctype html>
+<!-- Dark World Dark Room 005, md_v09_through: droplets hardly stop the wave; the plane is big and metal, part comes straight back -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="md.js"></script><script src="md2.js"></script>
+<script>
+const { say, through, veil, view } = MD, END = MD.LEN, T = (x) => x;
+view('S06', T(0.000), T(1.800), 'rings', [50, 46, 1.22, 50, 56, 1.03], { deep: true });
+say('rolls [past]', T(0.400), T(1.800), 50, 10, 13, 'c');
+veil('S06', T(1.900), END, 'cut', .88);
+through(T(1.900), END, T(2.400), T(7.400));
+say('big + *metal*', T(4.300), T(6.800), 50, 11, 12, 'c');
+say('straight [back]', T(7.400), END, 50, 11, 11.4, 'c');
+MD.clear();
+</script></body></html>

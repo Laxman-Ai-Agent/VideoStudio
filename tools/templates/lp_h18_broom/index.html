@@ -1,0 +1,13 @@
+<!doctype html>
+<!-- Dark World Dark Room 006, lp_h18_broom: the game of standing a broom on your palm: the hand moves where the stick leans -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="ls.js"></script><script src="ls2.js"></script>
+<script>
+const { bib, broom, shot, track } = LS, END = LS.LEN, T = (x) => x;
+shot('L16', T(0.000), T(2.800), 'hurdle', [50, 56, 1.03, 50, 44, 1.2], { deep: true });
+bib('the [broom] / game', T(0.500), T(2.800), 5, 8, 12);
+track('L17', T(2.900), END, 'cut');
+broom(T(2.900), END);
+bib('it leans, / ~ hand [moves]', T(3.200), END, 5, 8, 10);
+LS.finish();
+</script></body></html>

@@ -1,0 +1,14 @@
+<!doctype html>
+<!-- Dark World Dark Room 005, md_h13_1904: the idea is older: 1904, Christian Huelsmeyer in Germany showed a device that detected objects -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="md.js"></script><script src="md2.js"></script>
+<script>
+const { read, say, view } = MD, END = MD.LEN, T = (x) => x;
+view('L13', T(0.000), T(5.500), 'part', [44, 52, 1.03, 56, 48, 1.24], { deep: true });
+read(1904, T(2.400), 1.2, T(5.500), 5, 9, 22);
+say('older than / [that]', T(0.300), T(2.300), 5, 9, 11);
+view('L14', T(5.600), END, 'sweep', [54, 50, 1.2, 46, 50, 1.02]);
+say('Christian / [Hülsmeyer]', T(5.800), END, 5, 9, 9.6);
+say('nobody *cared*', T(9.500), END, 5, 40, 8.4);
+MD.clear();
+</script></body></html>

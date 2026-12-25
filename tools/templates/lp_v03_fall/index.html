@@ -1,0 +1,12 @@
+<!doctype html>
+<!-- Dark World Dark Room 006, lp_v03_fall: a little sideways and it falls; how did it learn? -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="ls.js"></script><script src="ls2.js"></script>
+<script>
+const { bib, track, tumble } = LS, END = LS.LEN, T = (x) => x;
+track('S04', T(0.000), END, 'topple');
+tumble(T(0.000), END, T(1.600));
+bib('a little off... / ~ [down]', T(0.400), T(2.500), 50, 10, 10.4, 'c');
+bib('how did / it [learn?]', T(2.600), END, 50, 10, 12, 'c');
+LS.finish();
+</script></body></html>

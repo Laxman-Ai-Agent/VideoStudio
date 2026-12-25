@@ -1,0 +1,13 @@
+{
+ "name": "md_h05_night",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Dark Room 005; reuse only when the user asks",
+  "kit": "mistdial_kit"
+ },
+ "description": "today the same idea shows a plane behind thick clouds at midnight in a control room"
+}

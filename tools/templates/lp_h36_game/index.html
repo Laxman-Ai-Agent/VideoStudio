@@ -1,0 +1,13 @@
+<!doctype html>
+<!-- Dark World Dark Room 006, lp_h36_game: so all the falling happens inside a computer, in a game-like world -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="ls.js"></script><script src="ls2.js"></script>
+<script>
+const { bib, game, shot, track } = LS, END = LS.LEN, T = (x) => x;
+track('L31', T(0.000), T(2.900), 'lanes');
+game(T(0.000), T(2.900), [T(1.200)], { points: false });
+bib('fall here, / ~ [not there]', T(0.600), T(2.900), 5, 8, 9);
+shot('L31', T(3.000), END, 'stride', [54, 50, 1.2, 46, 50, 1.03], { deep: true });
+bib('like a / [video game]', T(3.300), END, 5, 8, 11);
+LS.finish();
+</script></body></html>

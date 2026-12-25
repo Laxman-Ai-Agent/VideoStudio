@@ -1,0 +1,14 @@
+<!doctype html>
+<!-- Dark World Dark Room 005, md_h17_pulse: the antenna sends a short signal into the sky; a small part returns from the metal body -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="md.js"></script><script src="md2.js"></script>
+<script>
+const { echo, say, veil, view } = MD, END = MD.LEN, T = (x) => x;
+view('L17', T(0.000), T(3.600), 'rings', [48, 56, 1.03, 52, 46, 1.22], { deep: true });
+say('one short / *pulse*', T(1.000), T(3.600), 5, 9, 13);
+veil('L18', T(3.700), T(6.000), 'cut', .8);
+echo(T(3.700), T(6.000), T(3.900));
+view('L18', T(6.100), END, 'part', [56, 50, 1.22, 46, 50, 1.04], { deep: true });
+say('a [little] / returns', T(6.200), END, 5, 9, 11);
+MD.clear();
+</script></body></html>

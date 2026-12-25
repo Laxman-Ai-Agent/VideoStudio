@@ -1,0 +1,13 @@
+{
+ "name": "lp_h14_e0",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Dark Room 006; reuse only when the user asks",
+  "kit": "lanestep_kit"
+ },
+ "description": "1986: Honda began with a robot called E0"
+}

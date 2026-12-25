@@ -1,0 +1,15 @@
+<!doctype html>
+<!-- Dark World Dark Room 006, lp_h34_way: part 5: another road: instead of programming every step, let the robot learn by falling -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="ls.js"></script><script src="ls2.js"></script>
+<script>
+const { bib, lane, shot, track, tumble } = LS, END = LS.LEN, T = (x) => x;
+track('L29', 0, T(4.702), 'lanes');
+lane(5, 'fall [inside]', 0, T(4.702));
+shot('L29', T(4.802), T(7.402), 'stride', [46, 50, 1.03, 54, 50, 1.18], { deep: true });
+bib('no more / [step by step]', T(5.202), T(7.402), 5, 8, 10);
+track('L31', T(7.502), END, 'cut');
+tumble(T(7.502), END, T(8.302), { up: T(9.202) });
+bib('let it [fall]', T(7.802), END, 5, 8, 11);
+LS.finish();
+</script></body></html>

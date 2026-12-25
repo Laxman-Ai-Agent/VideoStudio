@@ -1,0 +1,14 @@
+<!doctype html>
+<!-- Dark World Dark Room 005, md_h06_ask: three questions: why the cloud does not stop it, how it knows distance, what it cannot see -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="md.js"></script><script src="md2.js"></script>
+<script>
+const { range, say, veil, view } = MD, END = MD.LEN, T = (x) => x;
+view('L07', 0, .4, 'cut', [46, 50, 1.03, 46, 50, 1.03]);
+view('L08', T(0.000), T(3.300), 'iris', [50, 50, 1.3, 50, 50, 1.06], { deep: true });
+say('cloud stops / the [eye]', T(0.400), T(3.300), 5, 9, 11);
+veil('L06', T(3.400), END, 'sweep', .8);
+range(T(3.400), END, T(3.800), 'how far?');
+say('what can it / [not see?]', T(6.200), END, 5, 7, 9);
+MD.clear();
+</script></body></html>

@@ -1,0 +1,13 @@
+{
+ "name": "lp_v14_end",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Dark Room 006; reuse only when the user asks",
+  "kit": "lanestep_kit"
+ },
+ "description": "one step we take without thinking is not that simple; the real game has just begun; Subscribe"
+}

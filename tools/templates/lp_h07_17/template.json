@@ -1,0 +1,13 @@
+{
+ "name": "lp_h07_17",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Dark Room 006; reuse only when the user asks",
+  "kit": "lanestep_kit"
+ },
+ "description": "Psychological Science: they fall 17 times an hour on average while playing"
+}

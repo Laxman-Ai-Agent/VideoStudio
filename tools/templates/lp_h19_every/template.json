@@ -1,0 +1,13 @@
+{
+ "name": "lp_h19_every",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Dark Room 006; reuse only when the user asks",
+  "kit": "lanestep_kit"
+ },
+ "description": "a fast walking robot must do the same work every moment"
+}

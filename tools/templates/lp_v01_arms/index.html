@@ -1,0 +1,13 @@
+<!doctype html>
+<!-- Dark World Dark Room 006, lp_v01_arms: nobody taught a robot to swing its arms, still it walked like us -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="ls.js"></script><script src="ls2.js"></script>
+<script>
+const { bib, shot, swing, track } = LS, END = LS.LEN, T = (x) => x;
+shot('S01', 0, T(4.400), 'cut', [50, 58, 1.02, 50, 44, 1.24], { deep: true });
+bib('nobody / [taught it]', .1, T(4.400), 50, 9, 11, 'c');
+track('S01', T(4.500), END, 'stride');
+swing(T(4.500), END, { lit: T(5.400) });
+bib('~ it swings / ~ its arms', T(5.300), END, 50, 9, 11, 'c');
+LS.finish();
+</script></body></html>

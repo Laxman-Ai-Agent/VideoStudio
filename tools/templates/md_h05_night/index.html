@@ -1,0 +1,13 @@
+<!doctype html>
+<!-- Dark World Dark Room 005, md_h05_night: today the same idea shows a plane behind thick clouds at midnight in a control room -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="md.js"></script><script src="md2.js"></script>
+<script>
+const { say, view } = MD, END = MD.LEN, T = (x) => x;
+view('L12', 0, .4, 'cut', [48, 50, 1.06, 48, 50, 1.06]);
+view('L06', T(0.000), T(3.300), 'part', [44, 50, 1.03, 56, 50, 1.2], { deep: true });
+say('midnight, / thick [cloud]', T(0.500), T(3.300), 5, 9, 11);
+view('L07', T(3.400), END, 'sweep', [54, 50, 1.2, 46, 50, 1.03], { deep: true });
+say('still *seen*', T(3.900), END, 5, 9, 13);
+MD.clear();
+</script></body></html>

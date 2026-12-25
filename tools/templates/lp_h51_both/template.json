@@ -1,0 +1,13 @@
+{
+ "name": "lp_h51_both",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Dark Room 006; reuse only when the user asks",
+  "kit": "lanestep_kit"
+ },
+ "description": "wheels are safer, HUBO's win showed; on stairs the same HUBO stood up on its legs"
+}

@@ -1,0 +1,13 @@
+<!doctype html>
+<!-- Dark World Dark Room 005, md_h39_horizon: a radar ten metres up sees nothing on the ground beyond about 13 km; low planes hide -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="md.js"></script><script src="md2.js"></script>
+<script>
+const { bulge, say, veil } = MD, END = MD.LEN, T = (x) => x;
+veil('L37', T(0.000), T(5.400), 'cut', .86);
+bulge(T(0.000), END, [T(1.500), T(5.600)]);
+veil('L38', T(5.500), T(7.200), 'cut', .82);
+say('radar 10 m [up]', T(0.300), T(5.400), 5, 6, 9);
+say('low planes [hide]', T(5.700), END, 5, 6, 9);
+MD.clear();
+</script></body></html>

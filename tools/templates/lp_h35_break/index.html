@@ -1,0 +1,11 @@
+<!doctype html>
+<!-- Dark World Dark Room 006, lp_h35_break: a 45 kg robot falling thousands of times would break -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="ls.js"></script><script src="ls2.js"></script>
+<script>
+const { bib, count, shot } = LS, END = LS.LEN, T = (x) => x;
+shot('L30', T(0.000), END, 'topple', [50, 46, 1.22, 50, 54, 1.03], { deep: true });
+count(45, T(0.500), .9, END, 5, 8, 20, { post: ' kg' });
+bib('~ × 1,000 falls', T(1.900), END, 5, 32, 8.4);
+LS.finish();
+</script></body></html>

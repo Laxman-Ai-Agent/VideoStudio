@@ -1,0 +1,15 @@
+<!doctype html>
+<!-- Dark World Dark Room 006, lp_v07_game: a game-like world with thousands of conditions; good steps earn points, a fall restarts -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="ls.js"></script><script src="ls2.js"></script>
+<script>
+const { bib, game, track, worlds } = LS, END = LS.LEN, T = (x) => x;
+track('S05', T(0.000), T(3.700), 'lanes', .82);
+worlds(T(0.000), T(3.700), T(0.500));
+bib('1,000s of / [worlds]', T(1.700), T(3.700), 50, 8, 11, 'c');
+track('S05', T(3.800), END, 'cut', .86);
+game(T(3.800), END, [T(5.700)]);
+bib('walk = [points]', T(4.000), T(5.500), 50, 10, 11, 'c');
+bib('fall = [restart]', T(5.600), END, 50, 10, 11, 'c');
+LS.finish();
+</script></body></html>

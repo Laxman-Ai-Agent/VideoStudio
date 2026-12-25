@@ -1,0 +1,12 @@
+<!doctype html>
+<!-- Dark World Dark Room 006, lp_h06_kids: part 1: to understand it, watch a child learning to walk at home -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="ls.js"></script><script src="ls2.js"></script>
+<script>
+const { bib, lane, shot, track } = LS, END = LS.LEN, T = (x) => x;
+track('L06', 0, T(4.275), 'stride');
+lane(1, 'first [steps]', 0, T(4.275));
+shot('L07', T(4.375), END, 'hurdle', [46, 52, 1.03, 54, 48, 1.18], { deep: true });
+bib('watch a / [toddler]', T(5.175), END, 5, 8, 11);
+LS.finish();
+</script></body></html>

@@ -1,0 +1,15 @@
+<!doctype html>
+<!-- Dark World Dark Room 005, md_h08_beam: part 1: the Air Ministry asked for a radio beam to damage enemy aircraft -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="md.js"></script><script src="md2.js"></script>
+<script>
+const { beam, part, say, veil, view } = MD, END = MD.LEN, T = (x) => x;
+veil('L09', 0, T(4.443), 'sweep', .74);
+part(1, 'a strange / [question]', 0, T(4.443));
+view('L09', T(4.543), T(6.843), 'cut', [50, 52, 1.04, 46, 48, 1.18], { deep: true });
+say('the Air / *Ministry* asks', T(4.743), T(6.843), 5, 9, 10.4);
+veil('L03', T(6.943), END, 'part', .84);
+beam(T(6.943), END, 99);
+say('a radio beam / as a [weapon?]', T(7.443), END, 5, 7, 9);
+MD.clear();
+</script></body></html>

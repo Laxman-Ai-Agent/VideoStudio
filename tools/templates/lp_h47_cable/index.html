@@ -1,0 +1,14 @@
+<!doctype html>
+<!-- Dark World Dark Room 006, lp_h47_cable: the problem is not fully gone: pull its cable very hard and it may fall, the team admits -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="ls.js"></script><script src="ls2.js"></script>
+<script>
+const { bib, shot, track, yank } = LS, END = LS.LEN, T = (x) => x;
+shot('L40', 0, .4, 'cut', [54, 50, 1.18, 54, 50, 1.18]);
+shot('L41', T(0.000), T(2.300), 'hurdle', [54, 50, 1.03, 46, 50, 1.2], { deep: true });
+bib('not / [perfect]', T(0.700), T(2.300), 5, 8, 13);
+track('L41', T(2.400), END, 'cut');
+yank(T(2.400), END, T(4.300));
+bib('pull [hard]... / ~ it falls', T(3.000), END, 5, 8, 10.4);
+LS.finish();
+</script></body></html>

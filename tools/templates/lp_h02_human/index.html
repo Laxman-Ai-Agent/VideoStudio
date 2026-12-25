@@ -1,0 +1,13 @@
+<!doctype html>
+<!-- Dark World Dark Room 006, lp_h02_human: the human world record for the same distance is 57:20 -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="ls.js"></script><script src="ls2.js"></script>
+<script>
+const { bib, race, shot, track } = LS, END = LS.LEN, T = (x) => x;
+shot('L03', 0, .4, 'cut', [46, 50, 1.03, 46, 50, 1.03]);
+shot('L04', T(0.000), T(2.100), 'stride', [46, 50, 1.03, 54, 50, 1.18], { deep: true });
+bib('human / [record?]', T(0.200), T(2.100), 5, 8, 11);
+track('L04', T(2.200), END, 'cut');
+race(T(2.200), END, [T(2.300), T(2.400)], ['50:26', '57:20']);
+LS.finish();
+</script></body></html>

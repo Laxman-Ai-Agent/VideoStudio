@@ -1,0 +1,14 @@
+<!doctype html>
+<!-- Dark World Dark Room 006, lp_h45_arms: the sweetest part: nobody taught it how to swing its arms -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="ls.js"></script><script src="ls2.js"></script>
+<script>
+const { bib, shot, swing, track } = LS, END = LS.LEN, T = (x) => x;
+shot('L37', 0, .4, 'cut', [50, 50, 1.12, 50, 50, 1.12]);
+shot('L39', T(0.000), T(2.300), 'stride', [54, 50, 1.2, 46, 50, 1.03], { deep: true });
+bib('the / [sweetest] part', T(0.500), T(2.300), 5, 8, 11);
+track('L39', T(2.400), END, 'cut');
+swing(T(2.400), END, { none: T(5.900) });
+bib('arms: / [not taught]', T(3.100), END, 5, 8, 11);
+LS.finish();
+</script></body></html>

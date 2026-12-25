@@ -1,0 +1,13 @@
+{
+ "name": "md_h28_window",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Dark Room 005; reuse only when the user asks",
+  "kit": "mistdial_kit"
+ },
+ "description": "the cloud, a wall to us, is almost a glass window to radar"
+}

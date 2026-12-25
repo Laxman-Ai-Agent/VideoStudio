@@ -1,0 +1,13 @@
+{
+ "name": "md_h20_where",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Dark Room 005; reuse only when the user asks",
+  "kit": "mistdial_kit"
+ },
+ "description": "which direction? the big antenna that turns on the airport tower"
+}

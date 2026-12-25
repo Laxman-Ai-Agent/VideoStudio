@@ -1,0 +1,13 @@
+{
+ "name": "lp_h49_crash",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Dark Room 006; reuse only when the user asks",
+  "kit": "lanestep_kit"
+ },
+ "description": "the record robot hit a barricade near the finish and fell; staff lifted it, it finished"
+}

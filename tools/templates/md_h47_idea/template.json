@@ -1,0 +1,13 @@
+{
+ "name": "md_h47_idea",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Dark Room 005; reuse only when the user asks",
+  "kit": "mistdial_kit"
+ },
+ "description": "an idea that failed can open a new road in the right hands"
+}

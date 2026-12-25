@@ -1,0 +1,15 @@
+<!doctype html>
+<!-- Dark World Dark Room 005, md_v10_rain: a raindrop is a hundred times a cloud droplet and answers a little: weather radar -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="md.js"></script><script src="md2.js"></script>
+<script>
+const { rain, rainmap, say, veil, view } = MD, END = MD.LEN, T = (x) => x;
+view('S07', T(0.000), T(2.000), 'part', [50, 42, 1.22, 50, 55, 1.03], { deep: true });
+say('but [rain]...', T(0.300), T(2.000), 50, 11, 13, 'c');
+veil('S07', T(2.100), T(6.500), 'cut', .86);
+rain(T(2.100), T(6.500), [T(2.600), T(4.400)]);
+veil('S07', T(6.600), END, 'sweep', .9);
+rainmap(T(6.600), END, T(7.400));
+say('where it / [rains]', T(7.000), END, 50, 9, 12, 'c');
+MD.clear();
+</script></body></html>

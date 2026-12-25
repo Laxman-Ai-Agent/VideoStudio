@@ -1,0 +1,14 @@
+<!doctype html>
+<!-- Dark World Dark Room 006, lp_h55_two: speed on an empty road is one job; standing when something unexpected comes is another -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="ls.js"></script><script src="ls2.js"></script>
+<script>
+const { bib, push, shot, track } = LS, END = LS.LEN, T = (x) => x;
+shot('L30', 0, .4, 'cut', [54, 48, 1.18, 54, 48, 1.18]);
+shot('L01', T(0.000), T(2.100), 'lanes', [56, 50, 1.03, 44, 50, 1.2], { deep: true });
+bib('empty road: / [speed]', T(0.300), T(2.100), 5, 8, 10);
+track('L37', T(2.200), END, 'cut');
+push(T(2.200), END, [T(3.500), T(4.700)]);
+bib('surprise: / ~ [stand]', T(2.700), END, 5, 8, 10.4);
+LS.finish();
+</script></body></html>

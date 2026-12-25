@@ -1,0 +1,13 @@
+{
+ "name": "md_h46_turns",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Dark Room 005; reuse only when the user asks",
+  "kit": "mistdial_kit"
+ },
+ "description": "part 6: the turns: a weapon question, the time, the wavelength, the plane that speaks"
+}

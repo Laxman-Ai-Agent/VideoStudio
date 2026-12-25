@@ -1,0 +1,13 @@
+{
+ "name": "md_h50_ask",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Dark Room 005; reuse only when the user asks",
+  "kit": "mistdial_kit"
+ },
+ "description": "is the plane's answer enough, or should the old radar stay beside it?"
+}

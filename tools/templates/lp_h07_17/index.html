@@ -1,0 +1,15 @@
+<!doctype html>
+<!-- Dark World Dark Room 006, lp_h07_17: Psychological Science: they fall 17 times an hour on average while playing -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="ls.js"></script><script src="ls2.js"></script>
+<script>
+const { bib, count, falls, shot, src, track } = LS, END = LS.LEN, T = (x) => x;
+shot('L07', 0, .4, 'cut', [54, 48, 1.18, 54, 48, 1.18]);
+shot('L08', T(0.000), T(2.500), 'lanes', [54, 50, 1.2, 46, 50, 1.03], { deep: true });
+src('Psychological Science', T(0.400), END);
+track('L08', T(2.600), END, 'cut', .87);
+falls(T(2.600), END, 17, T(3.400), 2.2);
+count(17, T(3.400), 2.2, END, 5, 8, 20);
+bib('~ falls an hour', T(5.000), END, 26, 14, 8);
+LS.finish();
+</script></body></html>

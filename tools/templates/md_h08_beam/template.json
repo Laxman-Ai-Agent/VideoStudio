@@ -1,0 +1,13 @@
+{
+ "name": "md_h08_beam",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Dark Room 005; reuse only when the user asks",
+  "kit": "mistdial_kit"
+ },
+ "description": "part 1: the Air Ministry asked for a radio beam to damage enemy aircraft"
+}

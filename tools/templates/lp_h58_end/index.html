@@ -1,0 +1,12 @@
+<!doctype html>
+<!-- Dark World Dark Room 006, lp_h58_end: share with a friend, comment; new here: Subscribe -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="ls.js"></script><script src="ls2.js"></script>
+<script>
+const { bib, stomp, track } = LS, END = LS.LEN, T = (x) => x;
+track('L05', T(0.000), END, 'lanes');
+bib('tell a [friend]', T(0.200), T(2.800), 50, 10, 10, 'c');
+bib('new here? / ~ [Subscribe]', T(2.900), END, 50, 6, 7.6, 'c');
+stomp(T(1.800), END, T(3.800));
+LS.finish();
+</script></body></html>

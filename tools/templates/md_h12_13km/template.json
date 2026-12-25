@@ -1,0 +1,13 @@
+{
+ "name": "md_h12_13km",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Dark Room 005; reuse only when the user asks",
+  "kit": "mistdial_kit"
+ },
+ "description": "the plane was tracked to about thirteen kilometres"
+}

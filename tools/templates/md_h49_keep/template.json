@@ -1,0 +1,13 @@
+{
+ "name": "md_h49_keep",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Dark Room 005; reuse only when the user asks",
+  "kit": "mistdial_kit"
+ },
+ "description": "my view: never put the old primary radar aside; it finds a plane that does not answer"
+}

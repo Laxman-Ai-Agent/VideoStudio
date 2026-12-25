@@ -1,0 +1,11 @@
+<!doctype html>
+<!-- Dark World Dark Room 006, lp_h57_ask: a helper robot at home: two legs like us, or are wheels enough? -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="ls.js"></script><script src="ls2.js"></script>
+<script>
+const { bib, choose, track } = LS, END = LS.LEN, T = (x) => x;
+track('L44', T(0.000), END, 'cut');
+choose(T(0.000), END, [T(2.300), T(3.800)], ['legs', 'wheels']);
+bib('your / [pick?]', T(0.500), END, 4, 8, 9);
+LS.finish();
+</script></body></html>

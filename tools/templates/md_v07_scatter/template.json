@@ -1,0 +1,13 @@
+{
+ "name": "md_v07_scatter",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Dark Room 005; reuse only when the user asks",
+  "kit": "mistdial_kit"
+ },
+ "description": "light scatters off droplets in all directions; a bike lamp in fog shows only white"
+}

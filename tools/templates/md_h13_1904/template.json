@@ -1,0 +1,13 @@
+{
+ "name": "md_h13_1904",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Dark Room 005; reuse only when the user asks",
+  "kit": "mistdial_kit"
+ },
+ "description": "the idea is older: 1904, Christian Huelsmeyer in Germany showed a device that detected objects"
+}
