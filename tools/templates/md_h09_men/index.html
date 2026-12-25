@@ -4,7 +4,7 @@
 <body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="md.js"></script><script src="md2.js"></script>
 <script>
 const { say, view } = MD, END = MD.LEN, T = (x) => x;
-view('R03', T(0.000), T(2.500), 'iris', [50, 46, 1.02, 50, 42, 1.1], { keep: '50% 22%' });
+view('R03', T(0.000), T(2.500), 'iris', [50, 46, 1.02, 50, 42, 1.1], { side: true });
 say('Robert / [Watson-Watt]', T(0.300), T(2.500), 5, 9, 9.6);
 view('L10', T(2.600), END, 'sweep', [52, 50, 1.2, 46, 50, 1.04], { deep: true });
 say('Arnold / *Wilkins*', T(2.700), END, 5, 9, 11);

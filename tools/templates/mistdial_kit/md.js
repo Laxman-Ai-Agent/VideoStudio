@@ -21,6 +21,7 @@
   // photograph; at = [x, y, zoom, x, y, zoom]; o.deep parallax, o.veil 0..1 mist over it for drawings, o.keep focus point
   function view(key, a, b, enter, at, o = {}) {
     const stay = b < len - .05 ? b + 1.12 : b, n = list.indexOf(key), box = live(document.createElement("div"), a, stay), im = document.createElement("i"), dur = stay - a; box.className = "ph"; box.append(im); L.photo.append(box); if (o.keep) im.style.backgroundPosition = o.keep;
+    if (o.side) { im.style.background = "no-repeat 86% 50% / auto 104%"; im.style.webkitMaskImage = im.style.maskImage = "linear-gradient(90deg,transparent 47%,#000 62%,#000 88%,transparent 95%)"; box.style.background = P.mist; } // a portrait stands on the right
     const d3 = o.deep && (S.depths || [])[n] && window.WKDepth.attach(im, S.images[n], S.depths[n], T, a, dur, { dir: [Math.sign(at[0] - at[3]) || 1, .25], amt: .034, zoom: 1.09, ease: "sine.out" }); if (!d3) im.style.backgroundImage = `url("${S.images[n]}")`;
     T.fromTo(im, { x: (50 - at[0]) * .0021 * w, y: (50 - at[1]) * .0021 * h, scale: at[2], rotation: o.roll || 0 }, { x: (50 - at[3]) * .0021 * w, y: (50 - at[4]) * .0021 * h, scale: at[5], rotation: 0, duration: dur, ease: "sine.out" }, a);
     const m = document.createElement("div"); m.className = "ly"; box.append(m);
@@ -43,7 +44,7 @@
   function read(to, a, d, b, x, y, size, o = {}) {
     const year = to > 1900 && to < 2100 && !o.post, show = (v) => (o.pre || "") + (year ? Math.round(v) : v.toLocaleString("en-US", { minimumFractionDigits: o.dec || 0, maximumFractionDigits: o.dec || 0 })) + (o.post || ""), e = say(show(to), a, b, x, y, size, o.side), s = e.querySelector(".wd").parentNode, v = { k: year ? to - 31 : 0 }, put = () => { s.textContent = show(v.k); }; put(); s.style.color = o.ink || P.red; T.to(v, { k: to, duration: d, ease: "power3.out", onUpdate: put }, a + .05); return e;
   }
-  const cite = (who, a, b) => { const e = live(document.createElement("div"), a, b); e.className = "cite"; e.textContent = "Source: " + who; e.style.cssText += `;left:${wide ? 5 : 7}%;top:${wide ? 75 : 62}%;font-size:${(wide ? 3 : 4) * u}px`; L.words.append(e); T.fromTo(e, { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: .5 }, a); };
+  const cite = (who, a, b) => { const e = live(document.createElement("div"), a, b); e.className = "cite"; e.textContent = who[0] === "~" ? who.slice(1) : "Source: " + who; e.style.cssText += `;left:${wide ? 5 : 7}%;top:${wide ? 75 : 62}%;font-size:${(wide ? 3 : 4) * u}px`; L.words.append(e); T.fromTo(e, { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: .5 }, a); };
 
   // svg sheet, units = hundredths of the short side
   function sheet(a, b, inner) { const s = live(document.createElementNS("http://www.w3.org/2000/svg", "svg"), a, b); s.setAttribute("class", "dr"); s.setAttribute("viewBox", `0 0 ${UW} ${UH}`); s.innerHTML = inner; L.draw.append(s); if (b < len - .05) T.to(s, { opacity: 0, duration: .18 }, b - .19); return (q) => s.querySelectorAll(q); }
