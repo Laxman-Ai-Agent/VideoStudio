@@ -15,13 +15,14 @@ Scripts: `E:\My-AI-Studio\scriprt writing\script-system\<human-files|dark-room>\
   running session in this folder, stop at once. Before redoing a step, look for its output and for a render still running.
 
 ## Heartbeat
-last active: 2026-12-26 00:33
+last active: 2026-12-26 04:23
 
 ## Progress
 - [x] Pair 1: human-files 003, 004 (4 finals, thumbnails, publishing files, sheet = VIDEO GENERATED)
 - [x] Pair 2: human-files 005, 006 (4 finals, thumbnails, publishing files, sheet = VIDEO GENERATED)
 - [x] Pair 3: dark-room 003, 004 (4 finals, thumbnails, publishing files, sheet = VIDEO GENERATED)
-- [ ] Pair 4: dark-room 005, 006
+- [x] Pair 4: dark-room 005, 006 (4 finals, thumbnails, publishing files, sheet = VIDEO GENERATED)
+- [x] Human Files 004 Zoho re-render (founder photo, page, logo): finals in output, viewed. Its QA line FAIL is only the look check against the newer Federated Learning video (24% alike)
 
 ## Notes for the next session
 (where each topic stands: project folder, done steps, next step)

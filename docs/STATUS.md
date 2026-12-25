@@ -9,7 +9,8 @@ metadata, sheet. Health Decode finals up to 31, Dark World up to 26. Per-project
 - Done: Human Files 003 Ray Kroc (376 s + 84 s, `tilelot_kit` + `rk_`), 004 Sridhar Vembu (345 s + 79 s, `palmroute_kit` + `zv_`): 4 finals,
   sheet texts in, VIDEO GENERATED. 
   005 Alluri (340 s + 77 s, `arrowpost_kit` + `ar_`), 006 Disney (353 s + 92 s, `pegbar_kit` + `pb_`): the same. 
-  Dark Room 003 federated learning (328 s + 72 s), 004 swarm robots (366 s + 74 s): the same. Now: 005 radar + 006 humanoid robots, previews rendering.
+  Dark Room 003 federated learning (328 s + 72 s), 004 swarm robots (366 s + 74 s): the same. 005 radar (343 s + 78 s, `mistdial_kit` + `md_`),
+  006 humanoid robots (358 s + 82 s, `lanestep_kit` + `lp_`): the same. The 8-topic batch (16 videos) is complete; user uploads. E: had only 1.2 GB free on 26 Dec: free space before the next batch.
 
 ## Dark Room 001 + 002, The Human Files 001 + 002 (2026-12-24) - ALL 8 FINALS DONE (long + short each), sheet texts in, VIDEO GENERATED; user uploads
 - Dark World rules for both (user). Folders `projects/Dark Room`, `projects/The Human Files`; sheet tabs `Dark-Room`, `The-Human-Files`.

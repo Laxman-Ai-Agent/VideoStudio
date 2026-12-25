@@ -1,15 +1,5 @@
 [
  {
-  "project": "005_అల్లూరి సీతారామరాజు",
-  "date": "2026-12-25",
-  "hook": "arrow_letter_warning",
-  "palette": "dusk violet + lamp gold + chilli red",
-  "texture": "none_night_lantern",
-  "layout": "arrow_post_notes_trail",
-  "transition": "arrow_hill_ridges",
-  "bgm": "Lantern Trail, own track, folk trail"
- },
- {
   "project": "006_వాల్ట్ డిస్నీ",
   "date": "2026-12-25",
   "hook": "commentator_for_rabbit",
@@ -38,5 +28,25 @@
   "layout": "keyboard keys, chat bubbles, small cards",
   "transition": "tile grid and light sweeps",
   "bgm": "Night Charge, E-flat lydian 74 BPM, electric piano and kalimba"
+ },
+ {
+  "project": "projects/Dark Room/005_Radar",
+  "date": "2026-12-26",
+  "hook": "a plane found behind a cloud, and the inventor caught by his own radar",
+  "palette": "mist white, bottle green, crimson",
+  "texture": "fog fading over photographs",
+  "layout": "open headings on mist, radar dials, distance rulers",
+  "transition": "ring ripples and soft fades",
+  "bgm": "Thirteen Kilometres, D dorian 82 BPM, vibraphone echo"
+ },
+ {
+  "project": "projects/Dark Room/006_Humanoid robots",
+  "date": "2026-12-26",
+  "hook": "a robot beats the human record and falls at the finish",
+  "palette": "running-track coral, white, teal",
+  "texture": "flat track colour with tinted photographs",
+  "layout": "race bib labels, drawn robot on lane lines",
+  "transition": "lane strips and toppling panels",
+  "bgm": "Seventeen Falls, G major 104 BPM, pizzicato and marimba"
  }
 ]
