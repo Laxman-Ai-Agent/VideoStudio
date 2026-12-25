@@ -53,3 +53,4 @@ Never shut down while any pair is unticked.
 - Looks: 005 = misty pearl white + bottle green + signal red; 006 = coral red track + white + pale teal. Prompts in `005_Radar/scripts/prompts.py`.
 - 20:52: kits `mistdial_kit` (005, md_) and `lanestep_kit` (006, lp_), sequences, themes, music, publish_data, thumb_words, real photos done and checked with stand-ins; 104 stills finished on Kaggle, download running (resumes). Pair 3: all four previews PASS, finals running (004, then 003).
 - Next for pair 4: look at stills (`csheet.py`), `tools/depth.py` on all four, rebuild, previews, finals, `pub.sh`, sheet.
+- **Before shutdown also check:** Human Files 004 (Zoho) is being re-rendered from another session (25 Dec, evening; 2 workers). Do not touch that project or `tools/templates/zv_*`, and do not shut down until its finals are done and published.
