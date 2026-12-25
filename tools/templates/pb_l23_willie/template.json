@@ -1,0 +1,13 @@
+{
+ "name": "pb_l23_willie",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Human Files 006; reuse only when the user asks",
+  "kit": "pegbar_kit"
+ },
+ "description": "18 November 1928: Steamboat Willie; music and sounds locked to every movement"
+}

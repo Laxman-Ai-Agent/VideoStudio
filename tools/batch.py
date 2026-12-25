@@ -134,6 +134,8 @@ def add_pauses(fmt_dir: Path, every: float = 0, at: list[str] = ()) -> list:
     want += [(pauses.snap(float(s.split(":")[0]), words), float(s.split(":")[1]) if ":" in s else 3.0) for s in at]
     if not want:
         raise SystemExit("give --auto N or --at TIME:LEN")
+    clean = next(f for f in (fmt_dir / "input/audio_nopause.mp3", fmt_dir / "input/audio.mp3", fmt_dir / "audio.mp3") if f.exists())
+    want = [(pauses.settle(clean, p), n) for p, n in want]
     used = pauses.apply(fmt_dir, want)
     print(f"{len(used)} pause(s): " + ", ".join(f"{p:.1f}s+{n:.0f}" for p, n in used) + f" -> {w / 'pauses.json'}")
     return used

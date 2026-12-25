@@ -1,0 +1,14 @@
+<!doctype html>
+<!-- Dark World Human Files 006, pb_l12_laugh: part 2: in 1921 he opens his own cartoon studio, Laugh-O-Gram; it lasts two years -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="pb.js"></script><script src="pb2.js"></script>
+<script>
+const { cel, scene, sheet, table } = PB, END = PB.LEN, T = (x) => x;
+table('L14', 0, T(4.254), 'iris', .7);
+scene(2, 'first (studio)', .4, T(4.254));
+sheet('L14', T(4.354), T(7.254), 'flip', [42, 50, 1.02, 58, 50, 1.2], { deep: true });
+cel('Laugh-O-(Gram)', T(4.854), T(7.254), 5, 12, 13);
+sheet('L05', T(7.354), END, 'roll', [54, 50, 1.02, 44, 50, 1.16]);
+cel('only <2 years>', T(7.654), END, 5, 12, 13);
+PB.wrap();
+</script></body></html>

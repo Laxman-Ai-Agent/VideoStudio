@@ -1,0 +1,15 @@
+<!doctype html>
+<!-- Dark World Human Files 006, pb_l05_follow: the banks did not believe in Disneyland; follow the rabbit for the three answers -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="pb.js"></script><script src="pb2.js"></script>
+<script>
+const { cel, drawbunny, sheet, slate, table } = PB, END = PB.LEN, T = (x) => x;
+sheet('L14', 0, .4, 'cut', [56, 50, 1.2, 56, 50, 1.2]);
+sheet('R05', T(0.000), T(3.500), 'onion', [50, 46, 1.0, 50, 42, 1.12], { pos: '50% 40%' });
+cel('the banks / said <no>', T(0.600), T(3.500), 5, 12, 11);
+table('L20', T(3.600), END, 'roll', .8);
+drawbunny(T(3.600), END, T(4.700));
+cel('follow the / (rabbit)', T(3.900), END, 5, 12, 11);
+slate('{3} answers', T(5.500), END, 6, 44, 6.4, -2);
+PB.wrap();
+</script></body></html>

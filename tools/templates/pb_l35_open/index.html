@@ -1,0 +1,12 @@
+<!doctype html>
+<!-- Dark World Human Files 006, pb_l35_open: 17 July 1955: Disneyland opens; chaos on the very first day -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="pb.js"></script><script src="pb2.js"></script>
+<script>
+const { cel, sheet } = PB, END = PB.LEN, T = (x) => x;
+sheet('R06', T(0.000), T(3.800), 'iris', [50, 50, 1.0, 50, 46, 1.14], { at: [50, 45] });
+cel('17 July (1955)', T(0.900), T(3.800), 5, 11, 12);
+sheet('L42', T(3.900), END, 'roll', [40, 50, 1.02, 60, 50, 1.2], { deep: true });
+cel('day one: / <chaos>', T(4.300), END, 5, 12, 14);
+PB.wrap();
+</script></body></html>

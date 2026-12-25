@@ -1,0 +1,13 @@
+{
+ "name": "pb_v03_forty",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Human Files 006; reuse only when the user asks",
+  "kit": "pegbar_kit"
+ },
+ "description": "1923: the first studio goes bankrupt; forty dollars, Los Angeles, brother Roy, starting again"
+}

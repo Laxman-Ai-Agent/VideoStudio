@@ -1,0 +1,14 @@
+<!doctype html>
+<!-- Dark World Human Files 006, pb_l16_mintz: part 3, the rabbit: in 1927 Disney and Iwerks make Oswald for a trader, Charles Mintz -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="pb.js"></script><script src="pb2.js"></script>
+<script>
+const { cel, scene, sheet, table } = PB, END = PB.LEN, T = (x) => x;
+table('L22', 0, T(4.361), 'iris', .72);
+scene(3, 'the <rabbit>', .4, T(4.361));
+sheet('L27', T(4.461), T(7.761), 'flip', [44, 50, 1.02, 56, 50, 1.18], { deep: true });
+cel('(1927)', T(4.761), T(7.761), 5, 11, 18);
+sheet('L01', T(7.861), END, 'rub', [54, 50, 1.16, 46, 50, 1.02], { deep: true });
+cel('made for / <Charles Mintz>', T(8.061), END, 5, 12, 11);
+PB.wrap();
+</script></body></html>

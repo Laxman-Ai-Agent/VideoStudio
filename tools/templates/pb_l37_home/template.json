@@ -1,0 +1,13 @@
+{
+ "name": "pb_l37_home",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Human Files 006; reuse only when the user asks",
+  "kit": "pegbar_kit"
+ },
+ "description": "he died in December 1966; forty years later, in 2006, Oswald came back to Disney"
+}

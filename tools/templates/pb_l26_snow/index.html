@@ -1,0 +1,15 @@
+<!doctype html>
+<!-- Dark World Human Files 006, pb_l26_snow: Snow White; no American hand-drawn film had been that long; the papers called it madness -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="pb.js"></script><script src="pb2.js"></script>
+<script>
+const { cel, sheet } = PB, END = PB.LEN, T = (x) => x;
+sheet('L33', 0, .4, 'cut', [56, 50, 1.16, 56, 50, 1.16]);
+sheet('L32', T(0.000), T(2.600), 'iris', [50, 54, 1.02, 50, 46, 1.18], { deep: true, at: [50, 55] });
+cel('Snow (White)', T(0.100), T(2.600), 5, 12, 14);
+sheet('L33', T(2.700), T(4.900), 'roll', [56, 50, 1.18, 42, 50, 1.04]);
+cel('all drawn / by (hand)', T(2.900), T(4.900), 5, 12, 12);
+sheet('L10', T(5.000), END, 'flip', [50, 50, 1.2, 50, 46, 1.02], { deep: true });
+cel('papers: / "<madness>"', T(6.400), END, 5, 12, 13);
+PB.wrap();
+</script></body></html>

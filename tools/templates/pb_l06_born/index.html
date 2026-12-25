@@ -1,0 +1,15 @@
+<!doctype html>
+<!-- Dark World Human Files 006, pb_l06_born: part 1: born 5 December 1901 in Chicago; childhood on a farm in Missouri -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="pb.js"></script><script src="pb2.js"></script>
+<script>
+const { cel, scene, sheet, slate, table } = PB, END = PB.LEN, T = (x) => x;
+table('L07', 0, T(3.950), 'iris', .72);
+scene(1, 'the (paper) boy', .4, T(3.950));
+sheet('L07', T(4.050), T(7.350), 'flip', [46, 54, 1.02, 54, 46, 1.2], { deep: true });
+cel('5 December / (1901)', T(4.650), T(7.350), 5, 12, 12);
+slate('Chicago', T(6.350), T(7.350), 68, 14, 6.4, 3);
+sheet('L08', T(7.450), END, 'roll', [40, 50, 1.02, 60, 50, 1.16]);
+cel('a farm in / (Missouri)', T(8.250), END, 5, 12, 12);
+PB.wrap();
+</script></body></html>

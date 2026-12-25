@@ -1,0 +1,15 @@
+<!doctype html>
+<!-- Dark World Human Files 006, pb_l25_full: part 4: after a hit most people play safe; he wanted a full-length cartoon film -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="pb.js"></script><script src="pb2.js"></script>
+<script>
+const { cel, scene, sheet, table } = PB, END = PB.LEN, T = (x) => x;
+table('L32', 0, T(3.493), 'iris', .7);
+scene(4, 'the "<mad>" film', .4, T(3.493));
+sheet('R03', T(3.593), T(8.293), 'flip', [42, 50, 1.02, 58, 50, 1.2]);
+cel('after a hit: / play (safe)', T(3.893), T(6.493), 5, 12, 11);
+cel('not <him>', T(6.693), T(8.293), 5, 12, 13);
+sheet('L33', T(8.393), END, 'rub', [44, 50, 1.02, 56, 50, 1.16], { deep: true });
+cel('a (full-length) / cartoon', T(8.693), END, 5, 12, 11.4);
+PB.wrap();
+</script></body></html>

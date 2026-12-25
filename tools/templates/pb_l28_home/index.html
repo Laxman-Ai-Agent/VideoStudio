@@ -1,0 +1,13 @@
+<!doctype html>
+<!-- Dark World Human Files 006, pb_l28_home: he mortgaged his own home; released in December 1937; a big hit -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="pb.js"></script><script src="pb2.js"></script>
+<script>
+const { cel, sheet } = PB, END = PB.LEN, T = (x) => x;
+sheet('L34', T(0.000), T(3.600), 'rub', [44, 50, 1.02, 56, 48, 1.2], { deep: true });
+cel('his own / <home>: pledged', T(1.200), T(3.600), 5, 12, 11);
+sheet('L36', T(3.700), END, 'iris', [50, 54, 1.02, 50, 44, 1.2], { deep: true, at: [50, 50] });
+cel('December (1937)', T(4.100), T(6.300), 5, 12, 11);
+cel('a big (hit)!', T(6.400), END, 5, 12, 14);
+PB.wrap();
+</script></body></html>

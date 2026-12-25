@@ -1,0 +1,18 @@
+<!doctype html>
+<!-- Dark World Human Files 006, pb_l36_chaos: fresh asphalt melted, fake tickets, not enough food and drink; still people kept coming, wrote Smithsonian magazine -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="pb.js"></script><script src="pb2.js"></script>
+<script>
+const { cel, cite, sheet } = PB, END = PB.LEN, T = (x) => x;
+sheet('L42', 0, .4, 'cut', [60, 50, 1.2, 60, 50, 1.2]);
+sheet('L41', T(0.000), T(2.400), 'rub', [50, 50, 1.02, 50, 50, 1.2], { deep: true });
+cel('<melting> road', T(0.400), T(2.400), 5, 12, 12);
+sheet('L42', T(2.500), T(5.100), 'flip', [60, 50, 1.36, 42, 50, 1.2]);
+cel('<fake> tickets', T(2.700), T(5.100), 5, 12, 12);
+sheet('L43', T(5.200), T(7.300), 'roll', [50, 50, 1.02, 50, 50, 1.16], { deep: true });
+cel('too little / <food, water>', T(5.500), T(7.300), 5, 12, 11);
+sheet('R07', T(7.400), END, 'iris', [50, 50, 1.02, 50, 46, 1.18], { at: [50, 45] });
+cel('still they (came)', T(8.400), END, 5, 12, 12);
+cite('Smithsonian Magazine', T(9.200), END);
+PB.wrap();
+</script></body></html>

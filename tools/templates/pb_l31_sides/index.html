@@ -1,0 +1,13 @@
+<!doctype html>
+<!-- Dark World Human Files 006, pb_l31_sides: fans: his stubbornness made great films; critics: his need to control everything hurt the staff -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="pb.js"></script><script src="pb2.js"></script>
+<script>
+const { cel, pair, sheet, table } = PB, END = PB.LEN, T = (x) => x;
+table('R03', T(0.000), T(6.400), 'flip');
+pair(T(0.000), T(6.400), [T(0.600), 'his fans', 'stubborn = great films'], [T(4.000), 'his critics', 'all in his own hands']);
+cel('two (sides)', T(0.200), T(6.400), 50, 9, 11, 'c');
+sheet('R04', T(6.500), END, 'onion', [50, 46, 1.0, 50, 42, 1.12], { pos: '50% 22%' });
+cel('hard to / <work with>', T(7.000), END, 5, 12, 11);
+PB.wrap();
+</script></body></html>

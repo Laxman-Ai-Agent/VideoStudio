@@ -1,0 +1,18 @@
+<!doctype html>
+<!-- Dark World Human Files 006, pb_l11_fired: after Christmas the work dried up; he and his friend Ub Iwerks were let go; he was just eighteen -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="pb.js"></script><script src="pb2.js"></script>
+<script>
+const { cel, sheet, slate, tick } = PB, END = PB.LEN, T = (x) => x;
+sheet('L12', 0, .4, 'cut', [56, 50, 1.2, 56, 50, 1.2]);
+sheet('L12', T(0.000), T(2.300), 'cut', [56, 50, 1.2, 40, 60, 1.5]);
+cel('after Christmas: / <no work>', T(0.500), T(2.300), 5, 12, 10);
+sheet('L13', T(2.400), T(7.500), 'flip', [44, 50, 1.02, 56, 50, 1.22], { deep: true });
+slate('Walt Disney', T(2.700), T(7.500), 6, 10, 6, -2);
+slate('Ub Iwerks', T(4.100), T(7.500), 70, 10, 6, 2);
+cel('both <out>', T(6.100), T(7.500), 50, 26, 13, 'c');
+sheet('L13', T(7.600), END, 'cut', [56, 50, 1.22, 48, 40, 1.5]);
+tick(1, 18, T(7.700), .9, END, 5, 10, 24);
+cel('years old', T(8.700), END, 5, 38, 9);
+PB.wrap();
+</script></body></html>

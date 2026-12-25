@@ -1,0 +1,14 @@
+<!doctype html>
+<!-- Dark World Human Files 006, pb_l20_mango: simply: you plant a mango in a rented yard; when you leave, the tree is the owner's -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="pb.js"></script><script src="pb2.js"></script>
+<script>
+const { cel, mango, sheet, table } = PB, END = PB.LEN, T = (x) => x;
+sheet('L25', T(0.000), T(2.200), 'flip', [44, 50, 1.02, 56, 50, 1.16], { deep: true });
+cel('think of / a (mango tree)', T(0.400), T(2.200), 5, 12, 11);
+table('L25', T(2.300), END, 'onion');
+mango(T(2.300), END, T(2.800), T(5.400));
+cel('you / (grow) it', T(2.800), T(5.100), 4, 14, 10);
+cel('you <leave>, / it stays', T(5.300), END, 4, 14, 10);
+PB.wrap();
+</script></body></html>

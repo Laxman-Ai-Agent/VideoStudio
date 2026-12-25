@@ -9,6 +9,7 @@ Re-applying starts again from audio_nopause.mp3, so it can be run any number of 
 from __future__ import annotations
 
 import json
+import re
 import shutil
 import subprocess
 from pathlib import Path
@@ -40,9 +41,19 @@ def windows(pauses: list[tuple[float, float]]) -> list[tuple[float, float]]:
 
 
 def snap(t: float, words: list[dict]) -> float:
-    """Middle of the word gap nearest to t (never inside a word)."""
-    gaps = [((a["end"] + b["start"]) / 2) for a, b in zip(words, words[1:])]
-    return min(gaps, key=lambda g: abs(g - t)) if gaps else t
+    """Middle of the word gap nearest to t (never inside a word); a sentence end within 1.2 s wins over a nearer gap."""
+    gaps = [((a["end"] + b["start"]) / 2, a["text"].rstrip().endswith(END)) for a, b in zip(words, words[1:])]
+    ends = [g for g, end in gaps if end and abs(g - t) <= 1.2]
+    return min(ends or [g for g, _ in gaps], key=lambda g: abs(g - t)) if gaps else t
+
+
+def settle(audio: Path, t: float, reach: float = 0.35) -> float:
+    """Word times are off by up to 0.1 s: move the pause to the middle of the longest real silence around t."""
+    r = subprocess.run(["ffmpeg", "-hide_banner", "-ss", str(max(0, t - reach)), "-t", str(2 * reach), "-i", str(audio),
+                        "-af", "silencedetect=-36dB:d=0.06", "-f", "null", "-"], capture_output=True, text=True, encoding="utf-8", errors="replace").stderr
+    x = [float(v) + max(0, t - reach) for v in re.findall(r"silence_(?:start|end): ([-\d.]+)", r)]
+    quiet = list(zip(x[::2], x[1::2]))
+    return round(sum(max(quiet, key=lambda q: q[1] - q[0])) / 2, 3) if quiet else t
 
 
 def suggest(words: list[dict], every: float = 45.0, length: float = 3.0) -> list[tuple[float, float]]:

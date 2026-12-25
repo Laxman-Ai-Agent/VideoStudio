@@ -1,0 +1,13 @@
+{
+ "name": "pb_l24_his",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Human Files 006; reuse only when the user asks",
+  "kit": "pegbar_kit"
+ },
+ "description": "the halls were full; and this time all the rights were his"
+}

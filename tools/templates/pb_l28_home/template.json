@@ -1,0 +1,13 @@
+{
+ "name": "pb_l28_home",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Human Files 006; reuse only when the user asks",
+  "kit": "pegbar_kit"
+ },
+ "description": "he mortgaged his own home; released in December 1937; a big hit"
+}

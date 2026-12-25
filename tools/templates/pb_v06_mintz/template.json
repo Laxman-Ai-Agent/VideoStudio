@@ -1,0 +1,13 @@
+{
+ "name": "pb_v06_mintz",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Human Files 006; reuse only when the user asks",
+  "kit": "pegbar_kit"
+ },
+ "description": "1928: Mintz demands a smaller budget, Disney refuses; Mintz keeps the rights and most of the animators"
+}

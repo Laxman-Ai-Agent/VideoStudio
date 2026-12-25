@@ -1,0 +1,13 @@
+<!doctype html>
+<!-- Dark World Human Files 006, pb_v12_join: more stories like this: join in, subscribe -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="pb.js"></script><script src="pb2.js"></script>
+<script>
+const { cel, flipbook, sheet, table } = PB, END = PB.LEN, T = (x) => x;
+sheet('R05', T(0.000), T(2.600), 'iris', [50, 50, 1.0, 50, 46, 1.12], { at: [50, 45] });
+cel('more (human) / stories', T(0.400), T(2.600), 50, 10, 14, 'c');
+table('R05', T(2.700), END, 'cut', .5);
+flipbook(T(2.700), END, 48);
+cel('who is / <next>?', T(2.900), END, 50, 10, 16, 'c');
+PB.wrap();
+</script></body></html>

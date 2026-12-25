@@ -1,0 +1,13 @@
+<!doctype html>
+<!-- Dark World Human Files 006, pb_v04_hit: four years later they draw Oswald for a trader, Charles Mintz; people go mad for him -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="pb.js"></script><script src="pb2.js"></script>
+<script>
+const { cel, sheet } = PB, END = PB.LEN, T = (x) => x;
+sheet('R02', 0, .4, 'cut', [50, 46, 1.14, 50, 46, 1.14]);
+sheet('S04', T(0.000), T(4.500), 'rub', [44, 50, 1.02, 56, 50, 1.2], { deep: true });
+cel('drawn for / <Charles / Mintz>', T(1.300), T(4.500), 50, 9, 13, 'c');
+sheet('S08', T(4.600), END, 'iris', [50, 52, 1.02, 50, 46, 1.2], { deep: true, at: [50, 45] });
+cel('a huge / (hit)!', T(5.000), END, 50, 10, 17, 'c');
+PB.wrap();
+</script></body></html>

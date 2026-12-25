@@ -1,0 +1,14 @@
+<!doctype html>
+<!-- Dark World Human Files 006, pb_l03_oswald: the rabbit is Oswald; Walt Disney had him made; in 1928 he slipped away -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="pb.js"></script><script src="pb2.js"></script>
+<script>
+const { cel, sheet } = PB, END = PB.LEN, T = (x) => x;
+sheet('L01', T(0.000), T(1.800), 'rub', [44, 50, 1.02, 54, 50, 1.16], { deep: true });
+cel('(Oswald)', T(0.800), T(1.800), 5, 12, 17);
+sheet('R01', T(1.900), T(4.300), 'iris', [50, 46, 1.0, 50, 42, 1.12], { pos: '50% 22%', at: [50, 40] });
+cel('Walt / (Disney)', T(2.700), T(4.300), 5, 14, 13);
+sheet('L23', T(4.400), END, 'roll', [44, 50, 1.02, 58, 50, 1.22]);
+cel('<1928>: / gone', T(5.500), END, 5, 12, 14);
+PB.wrap();
+</script></body></html>

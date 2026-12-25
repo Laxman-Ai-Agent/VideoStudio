@@ -1,0 +1,13 @@
+{
+ "name": "pb_v11_lesson",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Human Files 006; reuse only when the user asks",
+  "kit": "pegbar_kit"
+ },
+ "description": "where one drawing was lost, another the whole world knows was born"
+}

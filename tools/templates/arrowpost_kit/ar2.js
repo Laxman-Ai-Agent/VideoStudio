@@ -35,7 +35,7 @@
   }
   // three days, three outposts on one trail
   function stations(a, b, ts, go = a) {
-    const p = up ? [[24, 124], [70, 102], [34, 80]] : [[34, 78], [92, 56], [150, 40]], n = ["Chintapalli", "Krishnadevipeta", "Rajavommangi"], d = `M${up ? "4 146" : "0 92"} Q${p[0][0] - 8} ${p[0][1] + 14} ${p[0]} T${p[1]} T${p[2]}`;
+    const p = up ? [[24, 115], [70, 95], [34, 75]] : [[34, 78], [92, 56], [150, 40]], n = ["Chintapalli", "Krishnadevipeta", "Rajavommangi"], d = `M${up ? "4 134" : "0 92"} Q${p[0][0] - 8} ${p[0][1] + 14} ${p[0]} T${p[1]} T${p[2]}`;
     const $ = sketch(a, b, `<path d="${d}" stroke="${K.deep}" stroke-width="5" fill="none" opacity=".6"/><path class="tl" pathLength="1" d="${d}" stroke="${K.lamp}" stroke-width="1.7" fill="none" stroke-dasharray="1"/>${p.map(([x, y], i) => `<g class="s${i}"><circle class="gl" cx="${x}" cy="${y - 5}" r="17" fill="${K.lamp}" opacity="0"/>${hut(x, y, up ? 1 : 1.35, "#6B4A33", K.chilli)}${tx(x + (up && i === 1 ? -2 : 0), y + 8, up ? 5 : 5.6, n[i])}<g class="fl">${tx(x, y - (up ? 18 : 23), up ? 7 : 9, `${22 + i} Aug`, K.lamp)}</g></g>`).join("")}`);
     line.fromTo($(".tl"), { strokeDashoffset: 1 }, { strokeDashoffset: .8, duration: .5 }, go); ts.forEach((t, i) => { line.fromTo($(".s" + i), { opacity: .25 }, { opacity: 1, duration: .3 }, t); line.to($(".tl"), { strokeDashoffset: [.76, .4, 0][i], duration: .6, ease: "power2.inOut" }, t - .5); line.fromTo($(".s" + i + " .fl"), { opacity: 0, y: -14 }, { opacity: 1, y: 0, duration: .4, ease: "bounce.out" }, t); line.fromTo($(".s" + i + " .gl"), { opacity: 0 }, { opacity: .3, duration: .3, yoyo: true, repeat: 1 }, t); });
   }
@@ -51,7 +51,7 @@
   }
   // the ghat road seen from above: a column on the one road, lamps on every hidden turn
   function ghat(a, b, march, lamps) {
-    const d = up ? "M-4 150 Q60 146 70 126 T38 102 T72 84 T40 64" : "M54 76 Q88 94 86 77 T116 66 T112 46 T150 36 T176 18", at = up ? [[86, 126], [22, 104], [88, 86], [24, 72], [58, 74]] : [[66, 70], [98, 84], [100, 40], [134, 58], [136, 22], [164, 44]];
+    const d = up ? "M-4 122 Q58 130 70 118 T38 102 T72 84 T40 64" : "M54 76 Q88 94 86 77 T116 66 T112 46 T150 36 T176 18", at = up ? [[86, 126], [22, 104], [88, 86], [24, 72], [58, 74]] : [[66, 70], [98, 84], [100, 40], [134, 58], [136, 22], [164, 44]];
     const $ = sketch(a, b, `<path d="${d}" stroke="${K.deep}" stroke-width="10" fill="none" opacity=".75"/><path class="rd" pathLength="1" d="${d}" stroke="#C49A63" stroke-width="6.4" fill="none" stroke-dasharray="1"/><path id="gp" d="${d}" fill="none"/>${Array.from({ length: 7 }, () => `<circle class="kh" r="2" fill="#6E6B45" stroke="${K.paper}" stroke-width=".5"/>`).join("")}${at.map(([x, y]) => `<g class="lp"><circle cx="${x}" cy="${y}" r="7" fill="${K.lamp}" opacity=".25"/><circle cx="${x}" cy="${y}" r="2.4" fill="${K.lamp}"/></g>`).join("")}`);
     trail($(".rd"), a, .8); const p = $("#gp")[0], len = p.getTotalLength(), s = { v: 0 }, k = $(".kh"), draw = () => k.forEach((c, i) => { const m = p.getPointAtLength(Math.max(0, Math.min(1, s.v - i * .045)) * len); c.setAttribute("cx", m.x); c.setAttribute("cy", m.y); }); draw(); line.fromTo(s, { v: 0 }, { v: .62, duration: b - march, ease: "none", onUpdate: draw }, march);
     line.fromTo($(".lp"), { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: .4, ease: "back.out(3)", stagger: .16 }, lamps); line.to($(".lp"), { opacity: .6, duration: .4, yoyo: true, repeat: 5, stagger: .07 }, lamps + 1);

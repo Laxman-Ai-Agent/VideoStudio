@@ -1,0 +1,15 @@
+<!doctype html>
+<!-- Dark World Human Files 006, pb_l23_willie: 18 November 1928: Steamboat Willie; music and sounds locked to every movement -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="pb.js"></script><script src="pb2.js"></script>
+<script>
+const { cel, sheet, sync, table } = PB, END = PB.LEN, T = (x) => x;
+sheet('L28', 0, .4, 'cut', [50, 50, 1.22, 50, 50, 1.22]);
+sheet('L29', T(0.000), T(4.800), 'roll', [40, 52, 1.02, 60, 48, 1.18], { deep: true });
+cel('18 November / (1928)', T(0.200), T(2.400), 5, 12, 12);
+cel('Steamboat / (Willie)', T(2.600), T(4.800), 5, 12, 13);
+table('L31', T(4.900), END, 'onion');
+sync(T(4.900), END);
+cel('every move has a (sound)', T(5.200), END, 50, 9, 9.4, 'c');
+PB.wrap();
+</script></body></html>

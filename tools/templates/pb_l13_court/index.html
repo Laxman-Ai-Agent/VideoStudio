@@ -1,0 +1,15 @@
+<!doctype html>
+<!-- Dark World Human Files 006, pb_l13_court: the court file in the US National Archives: bankrupt in 1923; what bankruptcy means -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="pb.js"></script><script src="pb2.js"></script>
+<script>
+const { cel, cite, sheet, slate } = PB, END = PB.LEN, T = (x) => x;
+sheet('L05', 0, .4, 'cut', [44, 50, 1.16, 44, 50, 1.16]);
+sheet('L15', T(0.000), T(5.600), 'rub', [48, 52, 1.02, 52, 46, 1.24], { deep: true });
+cel('the (court file)', T(0.700), T(2.600), 5, 12, 11);
+cel('1923: / <bankrupt>', T(2.800), T(5.600), 5, 12, 14);
+cite('US National Archives', T(0.700), T(5.600));
+sheet('L16', T(5.700), END, 'iris', [56, 50, 1.2, 44, 50, 1.04], { at: [50, 50] });
+slate('bankruptcy =<br>telling a court:<br>{"I cannot pay"}', T(6.900), END, 6, 12, 6.4, -2);
+PB.wrap();
+</script></body></html>

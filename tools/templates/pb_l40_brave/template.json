@@ -1,0 +1,13 @@
+{
+ "name": "pb_l40_brave",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Human Files 006; reuse only when the user asks",
+  "kit": "pegbar_kit"
+ },
+ "description": "that loss taught him to keep his rights; the risk won, so we call it courage"
+}

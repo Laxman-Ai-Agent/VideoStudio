@@ -1,0 +1,17 @@
+<!doctype html>
+<!-- Dark World Human Files 006, pb_l41_ask: had it failed, the papers' word would be history; did you know about the rabbit? comment below -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="pb.js"></script><script src="pb2.js"></script>
+<script>
+const { cel, flipbook, sheet, table } = PB, END = PB.LEN, T = (x) => x;
+sheet('L34', 0, .4, 'cut', [44, 50, 1.04, 44, 50, 1.04]);
+sheet('L18', T(0.000), T(4.100), 'roll', [54, 50, 1.16, 44, 50, 1.02], { deep: true });
+cel('if it had <failed>?', T(0.300), T(2.300), 5, 12, 11);
+cel('"<madness>" / in history', T(2.400), T(4.100), 5, 12, 11);
+sheet('L28', T(4.200), T(7.100), 'iris', [50, 50, 1.2, 50, 50, 1.02], { deep: true, at: [50, 55] });
+cel('did you know / the (rabbit)?', T(4.900), T(7.100), 5, 12, 11);
+table('R07', T(7.200), END, 'flip', .6);
+flipbook(T(7.200), END, 58);
+cel('tell me (below)', T(7.500), END, 50, 9, 10.4, 'c');
+PB.wrap();
+</script></body></html>

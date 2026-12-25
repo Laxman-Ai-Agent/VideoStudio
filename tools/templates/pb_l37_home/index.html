@@ -1,0 +1,17 @@
+<!doctype html>
+<!-- Dark World Human Files 006, pb_l37_home: he died in December 1966; forty years later, in 2006, Oswald came back to Disney -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="pb.js"></script><script src="pb2.js"></script>
+<script>
+const { cel, sheet, table, years } = PB, END = PB.LEN, T = (x) => x;
+sheet('R07', 0, .4, 'cut', [50, 46, 1.18, 50, 46, 1.18]);
+sheet('L44', T(0.000), T(3.300), 'onion', [54, 50, 1.14, 46, 50, 1.02], { deep: true });
+cel('December (1966)', T(0.600), T(3.300), 5, 12, 11);
+sheet('L01', T(3.400), T(5.300), 'rub', [46, 46, 1.2, 54, 50, 1.02]);
+cel('that (rabbit)?', T(3.900), T(5.300), 5, 12, 12);
+table('L44', T(5.400), END, 'flip');
+years(T(5.400), END, '1966', '2006', 2.6);
+cel('(40) years later', T(5.600), T(8.200), 50, 9, 11, 'c');
+cel('Oswald is (home)', T(8.400), END, 50, 9, 11, 'c');
+PB.wrap();
+</script></body></html>

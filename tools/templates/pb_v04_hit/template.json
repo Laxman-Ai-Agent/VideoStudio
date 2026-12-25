@@ -1,0 +1,13 @@
+{
+ "name": "pb_v04_hit",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Human Files 006; reuse only when the user asks",
+  "kit": "pegbar_kit"
+ },
+ "description": "four years later they draw Oswald for a trader, Charles Mintz; people go mad for him"
+}

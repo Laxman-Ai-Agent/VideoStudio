@@ -1,0 +1,13 @@
+<!doctype html>
+<!-- Dark World Human Files 006, pb_l10_artjob: he did lose a job, but elsewhere: drawing adverts in an art studio -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="pb.js"></script><script src="pb2.js"></script>
+<script>
+const { cel, sheet } = PB, END = PB.LEN, T = (x) => x;
+sheet('R02', T(0.000), T(3.600), 'iris', [50, 42, 1.12, 50, 46, 1.02], { pos: '50% 30%', at: [50, 40] });
+cel('fired? (yes)...', T(0.400), T(2.100), 5, 12, 11);
+cel('but <not there>', T(2.200), T(3.600), 5, 12, 11);
+sheet('L12', T(3.700), END, 'rub', [42, 50, 1.02, 56, 50, 1.2], { deep: true });
+cel('drawing / (adverts)', T(4.200), END, 5, 12, 12);
+PB.wrap();
+</script></body></html>

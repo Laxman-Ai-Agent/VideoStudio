@@ -1,0 +1,12 @@
+<!doctype html>
+<!-- Dark World Human Files 006, pb_l38_flips: looking back: beside every blow there is a new beginning -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="pb.js"></script><script src="pb2.js"></script>
+<script>
+const { cel, flips, table } = PB, END = PB.LEN, T = (x) => x;
+table('L21', 0, END, 'iris', .82);
+cel('every <blow>, / a new (start)', .5, T(6.332), 50, 30, 12, 'c');
+flips(T(6.532), END, [[T(6.832), T(8.232), 'bankrupt', 'Los Angeles'], [T(9.432), T(10.632), 'no rabbit', 'a mouse'], [T(11.632), T(12.932), '"madness"', 'an Oscar'], [T(14.532), T(16.032), 'banks: no', 'full park']]);
+cel('(turn) the page', T(6.732), END, 50, 9, 10, 'c');
+PB.wrap();
+</script></body></html>

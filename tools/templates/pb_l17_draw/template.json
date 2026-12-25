@@ -1,0 +1,13 @@
+{
+ "name": "pb_l17_draw",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Human Files 006; reuse only when the user asks",
+  "kit": "pegbar_kit"
+ },
+ "description": "long ears, black body, always up to mischief; people loved him"
+}

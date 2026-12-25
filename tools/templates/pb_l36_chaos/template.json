@@ -1,0 +1,13 @@
+{
+ "name": "pb_l36_chaos",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Human Files 006; reuse only when the user asks",
+  "kit": "pegbar_kit"
+ },
+ "description": "fresh asphalt melted, fake tickets, not enough food and drink; still people kept coming, wrote Smithsonian magazine"
+}

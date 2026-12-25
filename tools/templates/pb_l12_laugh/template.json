@@ -1,0 +1,13 @@
+{
+ "name": "pb_l12_laugh",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Human Files 006; reuse only when the user asks",
+  "kit": "pegbar_kit"
+ },
+ "description": "part 2: in 1921 he opens his own cartoon studio, Laugh-O-Gram; it lasts two years"
+}

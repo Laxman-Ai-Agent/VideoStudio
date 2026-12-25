@@ -1,0 +1,13 @@
+{
+ "name": "pb_l04_asks",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Human Files 006; reuse only when the user asks",
+  "kit": "pegbar_kit"
+ },
+ "description": "how did he lose a character he created; once bankrupt, how did he stand up again"
+}

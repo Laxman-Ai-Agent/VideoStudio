@@ -1,0 +1,13 @@
+{
+ "name": "pb_l20_mango",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Human Files 006; reuse only when the user asks",
+  "kit": "pegbar_kit"
+ },
+ "description": "simply: you plant a mango in a rented yard; when you leave, the tree is the owner's"
+}

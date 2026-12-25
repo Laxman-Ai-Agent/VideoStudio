@@ -1,0 +1,13 @@
+{
+ "name": "pb_l35_open",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Human Files 006; reuse only when the user asks",
+  "kit": "pegbar_kit"
+ },
+ "description": "17 July 1955: Disneyland opens; chaos on the very first day"
+}

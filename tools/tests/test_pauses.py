@@ -2,6 +2,8 @@
 import json
 import subprocess
 
+import pytest
+
 from pipeline import pauses
 from pipeline.assemble import mix_graph, swell_expr
 from pipeline.qa import duration
@@ -63,3 +65,11 @@ def test_keep_transcript_marks_stages_done_so_whisper_never_reruns(tmp_path):
     (tmp_path / "work" / "transcript.json").write_text("{}")
     pauses.keep_transcript(tmp_path)
     assert not run_stage(tmp_path, "transcribe", [audio], [words], lambda: 1 / 0, extra=MODEL)
+
+
+def test_snap_prefers_the_sentence_end_and_settle_finds_the_silence(tmp_path):
+    words = [{"text": "end.", "start": 0.0, "end": 1.0}, {"text": "this", "start": 1.4, "end": 1.5}, {"text": "story", "start": 1.6, "end": 2.0}]
+    assert pauses.snap(1.5, words) == pytest.approx(1.2)  # not 1.55, between "this" and "story"
+    wav = tmp_path / "a.wav"
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i", "aevalsrc='if(between(t,1,1.2),0,sin(2000*t))':d=2", str(wav)], check=True)
+    assert pauses.settle(wav, 1.25) == pytest.approx(1.1, abs=0.03)
