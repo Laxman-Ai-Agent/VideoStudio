@@ -9,11 +9,13 @@ Scripts: `E:\My-AI-Studio\scriprt writing\script-system\<human-files|dark-room>\
   video, one Kaggle batch per pair, own music, thumbnails, publishing files, sheet texts, no watermark. Do not ask questions.
 - Short project folder names (long paths break the final render). Render one project at a time.
 - After each finished step: tick here, update the heartbeat, commit and push.
+- The user is away with the PC on (2026-12-25, relayed by a side chat): design and content choices inside this batch are the
+  session's own to make; do not ask. Normal permission rules still apply; what needs the user's own yes is noted here and skipped.
 - Only one session works. On a scheduled start: if the heartbeat is under 30 min old, or `list_sessions` shows another
   running session in this folder, stop at once. Before redoing a step, look for its output and for a render still running.
 
 ## Heartbeat
-last active: 2026-12-25 08:40
+last active: 2026-12-25 08:52
 
 ## Progress
 - [ ] Pair 1: human-files 003, 004
@@ -26,7 +28,8 @@ last active: 2026-12-25 08:40
 - Pair 1 projects: `003_* McDonalds`, `004_* Zoho`. Done: voice 1.15x pro_bass, align, transcript, pauses, real photos (assets/real),
   98 stills pushed to Kaggle (`003/work/kaggle_hf34.json`, log next to it; rerun `kaggle\images.cmd <that json>` resumes).
 - Setup recipe: 11labs/*.txt is the spoken text (not script.txt). Copy script_to_json / commons_search / getreal / build / publish
-  helpers from Human Files 001 `scripts/`. Next: kits `tilelot_kit` (rk_) for 003, `palmroute_kit` (zv_) for 004, music, preview, QC, finals.
+  helpers from Human Files 001 `scripts/`. Also done for both: kits (tilelot_kit rk_, palmroute_kit zv_), sequences, themes, music, publish_data.py.
+  Next: images arrive -> QC, build.py, thumb_words.json, run.sh preview (one project at a time), QC, FLAG=--final, 017 publish.py, sheet.
 
 ## When all 4 pairs are ticked (user asked for this, 2026-12-25)
 1. Update `docs/STATUS.md` + `docs/CHANGELOG.md`, commit, push, check the push worked.
