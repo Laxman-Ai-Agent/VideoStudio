@@ -30,6 +30,11 @@ SWELL_LEAD = 0.8  # the soft swell is 1.6 s long and peaks in its middle: on the
 GRAPHIC = {"headline", "chart"}  # cuts into these get a whoosh unless the scene says otherwise
 
 
+def concat_line(clip: Path) -> str:
+    """ffmpeg concat list entry; an apostrophe in the folder name (McDonald's) would end the quote."""
+    return "file '" + clip.resolve().as_posix().replace("'", r"'\''") + "'\n"
+
+
 def _loudnorm_json(args: list[str]) -> dict:
     p = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", *args, "-f", "null", "-"],
                        capture_output=True, text=True, encoding="utf-8", errors="replace")
@@ -177,7 +182,7 @@ def assemble(clips: list[Path], audio: Path, out: Path, fps: int, frames: int,
     fixed to `frames`; audio = narration (+ music ducked under it + sfx), loudnorm on the mix."""
     length, lufs = frames / fps, target(out)
     lst = out.with_suffix(".concat.txt")
-    atomic_write(lst, "".join(f"file '{c.resolve().as_posix()}'\n" for c in clips))
+    atomic_write(lst, "".join(concat_line(c) for c in clips))
     tmp = out.with_name(out.stem + ".tmp.mp4")
     extra, graph = mix_graph(loudness(audio) if (music or sfx) else None, length, music, list(sfx), list(swell))
     srcs = ["-f", "concat", "-safe", "0", "-i", str(lst), "-i", str(audio), *extra]

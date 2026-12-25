@@ -26,3 +26,15 @@ def test_channel_loudness_is_in_the_cache_keys():
     from pathlib import Path
     src = (Path(assemble.__file__).parents[1] / "studio.py").read_text("utf-8")
     assert "{swell}\" + loud)" in src and "for x in looks) + loud)" in src
+
+
+def test_concat_list_survives_an_apostrophe(tmp_path):
+    import subprocess
+
+    from pipeline.assemble import concat_line
+    d = tmp_path / "McDonald's story"
+    d.mkdir()
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i", "color=d=0.2", str(d / "a.mp4")], check=True)
+    lst = d / "l.txt"
+    lst.write_text(concat_line(d / "a.mp4") * 2, "utf-8")
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(lst), "-f", "null", "-"], check=True)
