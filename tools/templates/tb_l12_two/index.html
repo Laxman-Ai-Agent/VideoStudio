@@ -1,0 +1,14 @@
+<!doctype html>
+<!-- Dark World Dark Room 004, tb_l12_two: scientists laid two roads from the nest to food, one long and one short -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="tb.js"></script><script src="tb2.js"></script>
+<script>
+const { bridges, desk, shot, tape } = TB, END = TB.LEN, T = (x) => x;
+shot('L13', T(0.000), T(3.200), 'march', [44, 50, 1.02, 56, 50, 1.18], { deep: true });
+tape('nest to /+ food', T(1.700), T(3.200), 5, 12, 9);
+desk('L13', T(3.300), END, 'cut');
+bridges(T(3.300), END, T(3.500), 99);
+tape('one long', T(4.800), END, 50, 7, 6.4, 'c');
+tape('+one short', T(5.800), END, 50, 72, 6.4, 'c');
+TB.close();
+</script></body></html>

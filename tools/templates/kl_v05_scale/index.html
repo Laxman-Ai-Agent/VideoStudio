@@ -1,0 +1,14 @@
+<!doctype html>
+<!-- Dark World Dark Room 003, kl_v05_scale: in one Google test 15 lakh phones taught one keyboard -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="kl.js"></script><script src="kl2.js"></script>
+<script>
+const { back, count, field, pic, type } = KL, END = KL.LEN, T = (x) => x;
+pic('S04', T(0.000), T(2.600), 'keys', [50, 60, 1.02, 50, 40, 1.24]);
+type('one *Google* / test', T(0.300), T(2.600), 50, 12, 9, 'c');
+back('S04', T(2.700), END, 'cut', .86);
+field(T(2.700), END);
+count(0, 1.5, T(2.800), .9, END, 50, 10, 17, '', 'M', 'c', 1);
+type('phones, one keyboard', T(3.500), END, 50, 22, 6.4, 'c');
+KL.hush();
+</script></body></html>

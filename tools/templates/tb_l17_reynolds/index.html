@@ -1,0 +1,15 @@
+<!doctype html>
+<!-- Dark World Dark Room 004, tb_l17_reynolds: long before, the programmer Craig Reynolds brought the idea into the computer; 1986 -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="tb.js"></script><script src="tb2.js"></script>
+<script>
+const { desk, dial, flock, shot, tag, tape } = TB, END = TB.LEN, T = (x) => x;
+shot('L16', T(0.000), T(5.200), 'turn', [56, 50, 1.02, 44, 50, 1.22], { deep: true });
+tag('Craig Reynolds', T(1.600), T(5.200), 6, 14, 7);
+tape('birds in a /+ computer', T(3.200), T(5.200), 5, 32, 7.4);
+desk('L16', T(5.300), END, 'cut');
+dial(1986, T(5.400), .7, END, 5, 12, 13, '', '', '');
+flock(T(5.300), END, { n: 60 });
+tape('!3 rules only', T(7.800), END, 5, 70, 7);
+TB.close();
+</script></body></html>

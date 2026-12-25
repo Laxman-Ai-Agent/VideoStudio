@@ -1,0 +1,13 @@
+{
+ "name": "kl_l39_notall",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Dark Room 003; reuse only when the user asks",
+  "kit": "keylane_kit"
+ },
+ "description": "do not think every AI on the phone works like this; many models use data already on servers"
+}

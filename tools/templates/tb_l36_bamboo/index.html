@@ -1,0 +1,14 @@
+<!doctype html>
+<!-- Dark World Dark Room 004, tb_l36_bamboo: the Zhejiang University team in China was different: 2022, ten palm-sized drones into a bamboo forest -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="tb.js"></script><script src="tb2.js"></script>
+<script>
+const { dial, shot, tag, tape } = TB, END = TB.LEN, T = (x) => x;
+shot('L32', T(0.000), T(3.700), 'turn', [44, 50, 1.02, 56, 50, 1.2], { deep: true });
+tag('Zhejiang University', T(1.300), T(3.700), 6, 14, 6.4);
+shot('L31', T(3.800), T(6.000), 'march', [54, 52, 1.02, 46, 48, 1.18]);
+tape('+palm size', T(5.200), T(6.000), 5, 12, 9);
+shot('L33', T(6.100), END, 'roll', [46, 50, 1.02, 54, 50, 1.2]);
+dial(10, T(6.200), .4, END, 5, 12, 14, '', ' drones', '+');
+TB.close();
+</script></body></html>

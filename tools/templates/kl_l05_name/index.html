@@ -1,0 +1,14 @@
+<!doctype html>
+<!-- Dark World Dark Room 003, kl_l05_name: federated learning: the data stays, the learning AI comes to the phone -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="kl.js"></script><script src="kl2.js"></script>
+<script>
+const { back, travel, type } = KL, END = KL.LEN, T = (x) => x;
+back('L02', T(0.000), T(1.800), 'chat', .7);
+type('[federated] / learning', T(0.500), T(1.800), 50, 32, 13, 'c');
+back('L12', T(1.900), END, 'cut', .8);
+travel(T(1.900), END, 'model', T(4.200));
+type('the data *stays*', T(2.200), T(4.100), 5, 9, 8.6);
+type('the AI [visits]', T(4.200), END, 5, 9, 8.6);
+KL.hush();
+</script></body></html>

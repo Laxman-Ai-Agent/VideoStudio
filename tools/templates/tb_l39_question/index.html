@@ -1,0 +1,13 @@
+<!doctype html>
+<!-- Dark World Dark Room 004, tb_l39_question: part 6, the question left at the start: how did they know the star? -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="tb.js"></script><script src="tb2.js"></script>
+<script>
+const { desk, part, shot, tape } = TB, END = TB.LEN, T = (x) => x;
+desk('L35', 0, T(4.908), 'roll', .8);
+part(6, 'who chose /+ the star?', .3, T(4.908));
+shot('L35', T(5.008), T(7.408), 'turn', [54, 50, 1.02, 46, 50, 1.16]);
+shot('L36', T(7.508), END, 'march', [44, 50, 1.02, 56, 50, 1.18], { deep: true });
+tape('!a human', T(8.308), END, 5, 12, 13);
+TB.close();
+</script></body></html>

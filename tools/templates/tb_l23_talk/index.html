@@ -1,0 +1,14 @@
+<!doctype html>
+<!-- Dark World Dark Room 004, tb_l23_talk: how they talk is simple: invisible infrared light goes down to the table, bounces up to the next -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="tb.js"></script><script src="tb2.js"></script>
+<script>
+const { bounce, desk, shot, tape } = TB, END = TB.LEN, T = (x) => x;
+shot('L21', T(0.000), T(3.300), 'turn', [54, 52, 1.02, 46, 48, 1.18], { deep: true });
+tape('how they /+ talk', T(0.600), T(3.300), 5, 12, 9);
+desk('L22', T(3.400), END, 'march');
+bounce(T(3.400), END, T(5.500), T(7.800));
+tape('!infrared', T(4.500), T(7.400), 50, 10, 8, 'c');
+tape('down, /+ then up', T(7.500), END, 50, 8, 6.6, 'c');
+TB.close();
+</script></body></html>

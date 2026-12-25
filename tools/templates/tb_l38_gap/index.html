@@ -1,0 +1,13 @@
+<!doctype html>
+<!-- Dark World Dark Room 004, tb_l38_gap: they went through gaps under 30 cm, less than a school ruler -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="tb.js"></script><script src="tb2.js"></script>
+<script>
+const { desk, ruler, shot, tape } = TB, END = TB.LEN, T = (x) => x;
+shot('L34', T(0.000), T(3.300), 'hive', [50, 54, 1.02, 50, 46, 1.26], { deep: true });
+tape('under /+ 30 cm', T(0.300), T(3.300), 5, 12, 11);
+desk('L34', T(3.400), END, 'cut');
+ruler(T(3.400), END, T(4.600));
+tape('a school ruler', T(4.000), END, 5, 8, 7);
+TB.close();
+</script></body></html>

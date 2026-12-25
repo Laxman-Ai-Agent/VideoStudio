@@ -1,0 +1,13 @@
+{
+ "name": "tb_l47_design",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Dark Room 004; reuse only when the user asks",
+  "kit": "tablebots_kit"
+ },
+ "description": "senior researchers write that reliable design methods are still needed; mostly lab experiments"
+}

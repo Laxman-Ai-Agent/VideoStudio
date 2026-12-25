@@ -1,0 +1,13 @@
+{
+ "name": "tb_l50_view",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Dark Room 004; reuse only when the user asks",
+  "kit": "tablebots_kit"
+ },
+ "description": "my view: the group spotting its own faulty robot is a much bigger thing than having no boss"
+}

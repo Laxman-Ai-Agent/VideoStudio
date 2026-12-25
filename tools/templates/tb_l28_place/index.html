@@ -1,0 +1,12 @@
+<!doctype html>
+<!-- Dark World Dark Room 004, tb_l28_place: from the distance to at least three placed robots each finds where it is -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="tb.js"></script><script src="tb2.js"></script>
+<script>
+const { desk, tape, triple } = TB, END = TB.LEN, T = (x) => x;
+desk('L21', T(0.000), END, 'hive');
+triple(T(0.000), END, T(1.000));
+tape('3 distances', T(0.900), T(3.700), 5, 9, 7);
+tape('+= my place', T(3.900), END, 5, 9, 7);
+TB.close();
+</script></body></html>

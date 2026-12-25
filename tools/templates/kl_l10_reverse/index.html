@@ -1,0 +1,16 @@
+<!doctype html>
+<!-- Dark World Dark Room 003, kl_l10_reverse: federated learning reverses it: the teacher goes to each house, books stay at home -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="kl.js"></script><script src="kl2.js"></script>
+<script>
+const { pic, type } = KL, END = KL.LEN, T = (x) => x;
+pic('L08', 0, .4, 'cut', [50, 46, 1.16, 50, 46, 1.16]);
+pic('L09', T(0.000), T(4.800), 'door', [56, 50, 1.02, 46, 48, 1.24], { deep: true });
+type('now, [reverse]', T(1.000), T(2.900), 5, 12, 9.6);
+type('the *teacher* / goes home to home', T(3.100), T(4.800), 5, 12, 7.8);
+pic('L10', T(4.900), T(6.200), 'chat', [50, 54, 1.04, 50, 48, 1.14]);
+type('books *stay*', T(5.100), T(6.200), 5, 12, 10);
+pic('L11', T(6.300), END, 'keys', [46, 50, 1.04, 56, 48, 1.2]);
+type('only the / [experience] leaves', T(7.100), END, 5, 12, 8);
+KL.hush();
+</script></body></html>

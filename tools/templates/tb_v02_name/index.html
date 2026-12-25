@@ -1,0 +1,13 @@
+<!doctype html>
+<!-- Dark World Dark Room 004, tb_v02_name: no big computer moves them; a group doing clever work is swarm intelligence -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="tb.js"></script><script src="tb2.js"></script>
+<script>
+const { desk, flock, shot, tape } = TB, END = TB.LEN, T = (x) => x;
+shot('S03', T(0.000), T(2.300), 'hive', [50, 56, 1.02, 50, 48, 1.16]);
+tape('no big /+ computer', T(0.700), T(2.300), 50, 10, 11, 'c');
+desk('S03', T(2.400), END, 'cut');
+flock(T(2.400), END, {});
+tape('swarm /! intelligence', T(5.200), END, 50, 10, 12, 'c');
+TB.close();
+</script></body></html>

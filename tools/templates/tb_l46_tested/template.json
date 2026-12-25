@@ -1,0 +1,13 @@
+{
+ "name": "tb_l46_tested",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Dark Room 004; reuse only when the user asks",
+  "kit": "tablebots_kit"
+ },
+ "description": "tested with up to 24 real robots; they will not be in our streets tomorrow"
+}

@@ -1,0 +1,13 @@
+{
+ "name": "kl_l08_old",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Dark Room 003; reuse only when the user asks",
+  "kit": "keylane_kit"
+ },
+ "description": "part 1, the old way: everybody's data brought into one big server"
+}

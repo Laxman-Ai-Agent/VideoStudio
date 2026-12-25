@@ -1,0 +1,15 @@
+<!doctype html>
+<!-- Dark World Dark Room 003, kl_l37_clinics: the idea went beyond the keyboard: 20 hospitals on five continents trained one AI together -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="kl.js"></script><script src="kl2.js"></script>
+<script>
+const { back, clinics, pic, type } = KL, END = KL.LEN, T = (x) => x;
+pic('L34', 0, T(4.585), 'unlock', [50, 50, 1.02, 50, 46, 1.26], { deep: true });
+type('beyond the / [keyboard]', .4, T(4.585), 5, 12, 9.4);
+back('L35', T(4.685), T(9.285), 'keys', .84);
+clinics(T(4.685), T(9.285), T(7.385));
+type('*20* hospitals, *5* continents', T(4.985), T(9.285), 50, 6, 7, 'c');
+pic('L35', T(9.385), END, 'chat', [46, 50, 1.02, 54, 50, 1.1]);
+type('records stayed [home]', T(9.685), END, 5, 12, 8);
+KL.hush();
+</script></body></html>

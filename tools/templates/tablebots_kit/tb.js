@@ -8,7 +8,7 @@
   sheet.textContent = `#stage{position:absolute;inset:0;overflow:hidden;background:${INK.table}} .floor{position:absolute;inset:0} .shot{position:absolute;inset:0;overflow:hidden;visibility:hidden}
     .shot .film{position:absolute;inset:-3%;background-size:cover;background-position:center} canvas.bots{position:absolute;inset:0;width:100%;height:100%;visibility:hidden}
     .tape{position:absolute;visibility:hidden;white-space:nowrap;font-family:var(--font-hero);line-height:1;text-transform:uppercase}
-    .tape>div{width:max-content;overflow:hidden;margin-bottom:.14em}.tape span{display:block;padding:.2em .34em .12em;background:${INK.dark};color:${INK.white}}.tape .y span{background:${INK.table};color:${INK.dark}}.tape .r span{background:${INK.red};color:#fff}.tape .w span{background:${INK.white};color:${INK.dark}}
+    .tape>div{width:max-content;overflow:hidden;margin-bottom:.14em}.tape span{display:block;padding:.2em .34em .12em;background:${INK.dark};color:${INK.white}}.tape .y span{background:${INK.table};color:${INK.dark};box-shadow:inset 0 0 0 .07em ${INK.dark}}.tape .r span{background:${INK.red};color:#fff}.tape .w span{background:${INK.white};color:${INK.dark}}
     .tag{position:absolute;visibility:hidden;white-space:nowrap;font-family:var(--font-script);font-weight:700;background:${INK.white};color:${INK.dark};padding:.45em .7em;border:.12em solid ${INK.dark};line-height:1.2}`;
   for (const n of ["shots", "bots", "type"]) { layers[n] = document.createElement("div"); layers[n].className = "floor"; root.append(layers[n]); }
   const add = (layer, cls, css = "") => { const d = document.createElement("div"); d.className = cls; d.style.cssText = css; layers[layer].append(d); return d; };
@@ -27,7 +27,7 @@
     clock.fromTo(film, { scale: path[2], xPercent: (50 - path[0]) * .17, yPercent: (50 - path[1]) * .17 }, { scale: path[5], xPercent: (50 - path[3]) * .17, yPercent: (50 - path[4]) * .17, duration: secs, ease: "power2.out" }, a);
     const veil = document.createElement("div"); veil.className = "floor"; box.append(veil);
     if (x.flat) { film.style.filter = `grayscale(1) contrast(1.05) blur(${.9 * q}px)`; veil.style.background = `rgba(244,184,28,${x.flat})`; }
-    else veil.style.background = `linear-gradient(0deg,rgba(23,24,27,.88) ${up ? 17 : 5}%,rgba(23,24,27,.5) ${up ? 33 : 17}%,rgba(23,24,27,0) ${up ? 50 : 32}%)`;
+    else veil.style.background = `linear-gradient(0deg,rgba(244,184,28,.97) ${up ? 19 : 7}%,rgba(244,184,28,.84) ${up ? 28 : 16}%,rgba(244,184,28,0) ${up ? 42 : 28}%)`;
     if (ARRIVE[arrive]) { const [d, f] = ARRIVE[arrive], s = { p: 0 }, paint = () => { box.style.clipPath = s.p >= 1 ? "none" : `path("${f(s.p) || "M0 0Z"}")`; }; paint(); clock.to(s, { p: 1, duration: d, ease: "none", onUpdate: paint }, a); }
     else if (arrive === "roll") { // one big robot rolls across and leaves the picture behind it
       const r = (up ? .62 : .66) * H, s = { p: 0 }, wheel = add("shots", "", `visibility:hidden;position:absolute;left:0;top:${H / 2 - r}px;width:${2 * r}px;height:${2 * r}px;border-radius:50%;background:radial-gradient(circle,${INK.table} 0 9%,${INK.dark} 9.5% 40%,#2C2E33 40.5% 66%,${INK.dark} 66.5%)`), paint = () => { const x0 = -r + s.p * (W + 2.2 * r); wheel.style.transform = `translateX(${x0 - r}px) rotate(${s.p * 260}deg)`; box.style.clipPath = s.p >= 1 ? "none" : `inset(0 ${Math.max(0, W - x0)}px 0 0)`; }; paint(); onair(wheel, a, a + .8); clock.to(s, { p: 1, duration: .8, ease: "power1.inOut", onUpdate: paint }, a); }

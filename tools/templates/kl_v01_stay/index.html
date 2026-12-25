@@ -1,0 +1,13 @@
+<!doctype html>
+<!-- Dark World Dark Room 003, kl_v01_stay: messages never leave the phone, still the keyboard AI learns from them -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="kl.js"></script><script src="kl2.js"></script>
+<script>
+const { back, guess, pic, type } = KL, END = KL.LEN, T = (x) => x;
+pic('S01', 0, T(2.500), 'cut', [50, 56, 1.02, 50, 46, 1.24], { deep: true });
+type('your messages / [never leave]', .1, T(2.500), 50, 10, 9.4, 'c');
+back('S01', T(2.600), END, 'chat', .8);
+guess(T(2.600), END, ['there', 'coming', 'free'], 1, T(3.600));
+type('the keyboard / still *learns*', T(2.900), END, 50, 14, 9.4, 'c');
+KL.hush();
+</script></body></html>

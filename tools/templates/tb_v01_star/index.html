@@ -1,0 +1,14 @@
+<!doctype html>
+<!-- Dark World Dark Room 004, tb_v01_star: 1,024 small robots with no boss stood in the shape of a star -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="tb.js"></script><script src="tb2.js"></script>
+<script>
+const { desk, dial, form, shot, tape } = TB, END = TB.LEN, T = (x) => x;
+shot('S01', 0, T(2.400), 'cut', [50, 58, 1.02, 50, 44, 1.24], { deep: true });
+dial(1024, .1, .9, T(2.400), 50, 6, 21, '', '', '+', 'c');
+tape('small robots', .7, T(2.400), 50, 23, 9, 'c');
+desk('S01', T(2.500), END, 'march');
+form('star', T(2.500), END, { dur: 2.2, at: [50, 78], size: 84 });
+tape('!no boss', T(2.900), END, 50, 10, 12, 'c');
+TB.close();
+</script></body></html>

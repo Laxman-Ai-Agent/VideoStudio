@@ -1,0 +1,14 @@
+<!doctype html>
+<!-- Dark World Dark Room 003, kl_v04_learn: it looks at the typed words and corrects its mistakes; only some numbers go back -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="kl.js"></script><script src="kl2.js"></script>
+<script>
+const { back, bubble, knobs, pic, type } = KL, END = KL.LEN, T = (x) => x;
+pic('S02', T(0.000), T(3.700), 'door', [50, 58, 1.02, 50, 46, 1.24], { deep: true });
+bubble('guess: late', T(0.400), T(3.700), 8, 14, 7);
+bubble('you wrote: soon', T(1.400), T(3.700), 92, 26, 7, true);
+back('S02', T(3.800), END, 'chat', .84);
+knobs(T(3.800), END, [T(4.500), T(5.300)]);
+type('only *numbers* / go back', T(4.200), END, 50, 10, 9, 'c');
+KL.hush();
+</script></body></html>

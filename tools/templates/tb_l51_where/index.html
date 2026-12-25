@@ -1,0 +1,12 @@
+<!doctype html>
+<!-- Dark World Dark Room 004, tb_l51_where: with a boss there is one place to look; without one the fault can come from anywhere -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="tb.js"></script><script src="tb2.js"></script>
+<script>
+const { desk, tape, where } = TB, END = TB.LEN, T = (x) => x;
+desk('L08', T(0.000), END, 'roll', .88);
+where(T(0.000), END, T(1.400), T(3.600));
+tape('one place', T(1.700), END, 27, 6, 6, 'c');
+tape('!anywhere', T(5.400), END, 73, 6, 6, 'c');
+TB.close();
+</script></body></html>

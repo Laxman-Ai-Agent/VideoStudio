@@ -1,0 +1,14 @@
+<!doctype html>
+<!-- Dark World Dark Room 003, kl_l43_opinion: my opinion: the real value is in the two locks, not only in the data staying on the phone -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="kl.js"></script><script src="kl2.js"></script>
+<script>
+const { back, gates, pic, type } = KL, END = KL.LEN, T = (x) => x;
+pic('L40', 0, .4, 'cut', [56, 50, 1.2, 56, 50, 1.2]);
+pic('L42', 0, T(6.034), 'keys', [56, 50, 1.04, 44, 50, 1.22]);
+type('my view', .5, T(6.034), 5, 12, 10);
+back('L42', T(6.134), END, 'cut', .84);
+gates(T(6.134), END, [T(6.634), T(7.434)], ['only the total', 'limit + noise']);
+type('the value is in the *locks*', T(6.434), END, 50, 9, 7, 'c');
+KL.hush();
+</script></body></html>

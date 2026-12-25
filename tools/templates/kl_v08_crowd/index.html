@@ -1,0 +1,11 @@
+<!doctype html>
+<!-- Dark World Dark Room 003, kl_v08_crowd: like one voice lost in a crowd; one person's words are very hard to find -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="kl.js"></script><script src="kl2.js"></script>
+<script>
+const { pic, type } = KL, END = KL.LEN, T = (x) => x;
+pic('S07', T(0.000), END, 'unlock', [50, 60, 1.02, 50, 40, 1.26]);
+type('one voice / in a *crowd*', T(0.500), T(3.700), 50, 11, 9.4, 'c');
+type('very [hard] to find', T(3.900), END, 50, 11, 8.4, 'c');
+KL.hush();
+</script></body></html>

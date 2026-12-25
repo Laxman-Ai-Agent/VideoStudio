@@ -1,0 +1,13 @@
+{
+ "name": "tb_l07_who",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Dark Room 004; reuse only when the user asks",
+  "kit": "tablebots_kit"
+ },
+ "description": "with no boss, who told each robot where to go? what if one breaks? how did they know the star?"
+}

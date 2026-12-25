@@ -1,0 +1,15 @@
+<!doctype html>
+<!-- Dark World Dark Room 004, tb_v03_bot: made at Harvard; each about a coin; it cannot even walk straight -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="tb.js"></script><script src="tb2.js"></script>
+<script>
+const { desk, shot, tape, wander } = TB, END = TB.LEN, T = (x) => x;
+shot('R03', T(0.000), T(2.400), 'roll', [44, 50, 1.02, 56, 50, 1.12]);
+tape('+Harvard', T(1.000), T(2.400), 50, 11, 14, 'c');
+shot('S02', T(2.500), T(5.200), 'march', [50, 58, 1.02, 50, 46, 1.2], { deep: true });
+tape('about one /+ coin', T(3.500), T(5.200), 50, 11, 11, 'c');
+desk('S02', T(5.300), END, 'cut');
+wander(T(5.300), END);
+tape("can't walk /! straight", T(5.800), END, 50, 9, 10, 'c');
+TB.close();
+</script></body></html>

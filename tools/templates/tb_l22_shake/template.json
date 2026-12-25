@@ -1,0 +1,13 @@
+{
+ "name": "tb_l22_shake",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Dark Room 004; reuse only when the user asks",
+  "kit": "tablebots_kit"
+ },
+ "description": "when the motors shake the robot slides slowly; it cannot even walk straight"
+}

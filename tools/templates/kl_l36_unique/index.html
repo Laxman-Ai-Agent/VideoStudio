@@ -1,0 +1,17 @@
+<!doctype html>
+<!-- Dark World Dark Room 003, kl_l36_unique: so the model can hardly remember what only one person wrote; 2024: 30 models in 15 countries -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="kl.js"></script><script src="kl2.js"></script>
+<script>
+const { back, count, pic, src, type } = KL, END = KL.LEN, T = (x) => x;
+pic('L32', 0, .4, 'cut', [54, 50, 1.18, 54, 50, 1.18]);
+pic('L33', T(0.000), T(5.400), 'door', [40, 54, 1.02, 58, 46, 1.24]);
+type('one voice, / lost in the [crowd]', T(1.100), T(5.400), 5, 12, 8);
+back('L33', T(5.500), END, 'keys', .8);
+count(0, 30, T(7.000), .7, END, 8, 26, 22, '', '+');
+type('models', T(7.400), END, 8, 60, 7);
+count(0, 15, T(8.400), .6, END, 56, 26, 22, '', '+');
+type('countries', T(8.800), END, 56, 60, 7);
+src('Google Research, 2024', T(9.100), END);
+KL.hush();
+</script></body></html>

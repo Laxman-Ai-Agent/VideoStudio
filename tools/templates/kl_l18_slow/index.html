@@ -1,0 +1,13 @@
+<!doctype html>
+<!-- Dark World Dark Room 003, kl_l18_slow: does the phone slow down, does the battery drain? there is a special time -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="kl.js"></script><script src="kl2.js"></script>
+<script>
+const { bubble, pic, type } = KL, END = KL.LEN, T = (x) => x;
+pic('L02', T(0.000), T(3.200), 'chat', [54, 48, 1.04, 46, 54, 1.24]);
+bubble('slow phone?', T(0.500), T(3.200), 6, 16, 6.6);
+bubble('dead battery?', T(1.800), T(3.200), 94, 32, 6.6, true);
+pic('L18', T(3.300), END, 'door', [46, 50, 1.02, 54, 50, 1.16], { deep: true });
+type('a [special] time', T(4.000), END, 5, 12, 9);
+KL.hush();
+</script></body></html>

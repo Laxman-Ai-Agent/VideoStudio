@@ -1,0 +1,15 @@
+<!doctype html>
+<!-- Dark World Dark Room 004, tb_l25_steps: part 4: how the shape is made, step by step; four robots at the edge of the group -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="tb.js"></script><script src="tb2.js"></script>
+<script>
+const { desk, part, shot, tape } = TB, END = TB.LEN, T = (x) => x;
+desk('L23', 0, T(5.911), 'roll', .8);
+part(4, 'step by step', .3, T(5.911));
+shot('L23', T(6.011), T(8.711), 'hive', [50, 44, 1.02, 50, 56, 1.18]);
+tape('+4 robots', T(6.411), T(8.711), 5, 12, 10);
+tape('at the edge', T(7.511), T(8.711), 5, 26, 7);
+shot('L24', T(8.811), END, 'cut', [46, 50, 1.02, 54, 50, 1.12]);
+tape('the /! start', T(9.111), END, 5, 12, 10);
+TB.close();
+</script></body></html>

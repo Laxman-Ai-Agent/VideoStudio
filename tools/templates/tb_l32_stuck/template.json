@@ -1,0 +1,13 @@
+{
+ "name": "tb_l32_stuck",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Dark Room 004; reuse only when the user asks",
+  "kit": "tablebots_kit"
+ },
+ "description": "the stuck robot does not know it is stuck; but the distance to its neighbours does not change; they fix it together"
+}

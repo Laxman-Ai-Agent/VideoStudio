@@ -1,0 +1,13 @@
+{
+ "name": "tb_l28_place",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Dark Room 004; reuse only when the user asks",
+  "kit": "tablebots_kit"
+ },
+ "description": "from the distance to at least three placed robots each finds where it is"
+}

@@ -1,0 +1,13 @@
+{
+ "name": "kl_l22_size",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Dark Room 003; reuse only when the user asks",
+  "kit": "keylane_kit"
+ },
+ "description": "a model that knows 10,000 words is under 1.5 MB, smaller than one ordinary photo"
+}

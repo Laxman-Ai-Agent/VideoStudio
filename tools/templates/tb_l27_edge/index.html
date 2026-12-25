@@ -1,0 +1,13 @@
+<!doctype html>
+<!-- Dark World Dark Room 004, tb_l27_edge: robots leave the edge one by one and go round the group holding the edge -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="tb.js"></script><script src="tb2.js"></script>
+<script>
+const { crawl, desk, shot, tape } = TB, END = TB.LEN, T = (x) => x;
+shot('L25', T(0.000), T(3.200), 'turn', [42, 54, 1.02, 58, 48, 1.22], { deep: true });
+tape('one /+ by one', T(1.000), T(3.200), 5, 12, 10);
+desk('L25', T(3.300), END, 'cut');
+crawl(T(3.300), END, { full: .5 });
+tape('along the edge', T(3.500), END, 4, 8, 6.4);
+TB.close();
+</script></body></html>

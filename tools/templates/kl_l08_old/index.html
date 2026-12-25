@@ -1,0 +1,13 @@
+<!doctype html>
+<!-- Dark World Dark Room 003, kl_l08_old: part 1, the old way: everybody's data brought into one big server -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="kl.js"></script><script src="kl2.js"></script>
+<script>
+const { back, chapter, travel, type } = KL, END = KL.LEN, T = (x) => x;
+back('L04', 0, T(4.878), 'door', .7);
+chapter(1, 'the [old] way', .4, T(4.878));
+back('L04', T(4.978), END, 'cut', .82);
+travel(T(4.978), END, 'data', T(6.278));
+type('everything goes *in*', T(5.478), END, 5, 9, 8.4);
+KL.hush();
+</script></body></html>

@@ -1,0 +1,13 @@
+<!doctype html>
+<!-- Dark World Dark Room 003, kl_l39_notall: do not think every AI on the phone works like this; many models use data already on servers -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="kl.js"></script><script src="kl2.js"></script>
+<script>
+const { pic, type } = KL, END = KL.LEN, T = (x) => x;
+pic('L37', 0, .4, 'cut', [56, 50, 1.14, 56, 50, 1.14]);
+pic('L36', T(0.000), T(3.700), 'keys', [56, 50, 1.02, 44, 50, 1.16]);
+type('not *every* AI', T(1.200), T(3.700), 5, 12, 9.6);
+pic('L21', T(3.800), END, 'unlock', [44, 46, 1.04, 56, 54, 1.24]);
+type('much data is / [already] on servers', T(5.000), END, 5, 12, 7.6);
+KL.hush();
+</script></body></html>

@@ -1,0 +1,15 @@
+<!doctype html>
+<!-- Dark World Dark Room 004, tb_v10_human: but a human put the star picture in them; what came from us, how from them -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="tb.js"></script><script src="tb2.js"></script>
+<script>
+const { desk, plans, shot, tape } = TB, END = TB.LEN, T = (x) => x;
+shot('S08', T(0.000), T(4.500), 'roll', [50, 46, 1.04, 50, 56, 1.24], { deep: true });
+tape('but the star /+ came from', T(0.500), T(3.400), 50, 10, 10, 'c');
+tape('!a human', T(3.500), T(4.500), 50, 11, 16, 'c');
+desk('S08', T(4.600), END, 'cut');
+plans(T(4.600), END, T(5.000));
+tape('+what: us', T(5.600), END, 50, 9, 10, 'c');
+tape('!how: them', T(7.500), END, 50, 18, 10, 'c');
+TB.close();
+</script></body></html>

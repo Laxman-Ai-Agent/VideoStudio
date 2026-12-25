@@ -1,0 +1,13 @@
+<!doctype html>
+<!-- Dark World Dark Room 003, kl_l42_guard: at last two locks on the update; a good idea alone is not enough, it needs a strong guard -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="kl.js"></script><script src="kl2.js"></script>
+<script>
+const { back, gates, pic, type } = KL, END = KL.LEN, T = (x) => x;
+back('L27', T(0.000), T(2.700), 'chat', .84);
+gates(T(0.000), T(2.700), [T(0.700), T(1.400)]);
+type('*two* locks', T(0.800), T(2.700), 50, 9, 8, 'c');
+pic('L40', T(2.800), END, 'unlock', [44, 50, 1.02, 56, 50, 1.2], { deep: true });
+type('a good idea / needs a [guard]', T(3.600), END, 5, 12, 8.6);
+KL.hush();
+</script></body></html>

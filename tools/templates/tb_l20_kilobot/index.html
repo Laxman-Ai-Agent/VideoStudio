@@ -1,0 +1,14 @@
+<!doctype html>
+<!-- Dark World Dark Room 004, tb_l20_kilobot: part 3: the Harvard robots, named Kilobots, each about the size of a coin -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="tb.js"></script><script src="tb2.js"></script>
+<script>
+const { desk, part, shot, tape } = TB, END = TB.LEN, T = (x) => x;
+desk('L04', 0, T(4.279), 'hive', .8);
+part(3, 'the robots', .3, T(4.279));
+shot('L05', T(4.379), T(6.279), 'march', [46, 54, 1.02, 54, 46, 1.2], { deep: true });
+tape('+Kilobot', T(5.079), T(6.279), 5, 12, 12);
+shot('L38', T(6.379), END, 'turn', [54, 50, 1.02, 46, 50, 1.14]);
+tape('about one /+ coin wide', T(6.979), END, 5, 12, 8.4);
+TB.close();
+</script></body></html>

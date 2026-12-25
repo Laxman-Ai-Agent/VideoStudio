@@ -1,0 +1,13 @@
+<!doctype html>
+<!-- Dark World Dark Room 004, tb_l21_legs: no wheels; three thin pin legs and two vibration motors -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="tb.js"></script><script src="tb2.js"></script>
+<script>
+const { anatomy, desk, shot, tape } = TB, END = TB.LEN, T = (x) => x;
+shot('L38', 0, .4, 'cut', [46, 50, 1.14, 46, 50, 1.14]);
+shot('L19', T(0.000), T(1.400), 'roll', [46, 50, 1.02, 54, 50, 1.14]);
+tape('no /! wheels', T(0.400), T(1.400), 5, 12, 11);
+desk('L19', T(1.500), END, 'cut');
+anatomy(T(1.500), END, T(2.100), T(3.700));
+TB.close();
+</script></body></html>

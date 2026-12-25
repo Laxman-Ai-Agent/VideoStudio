@@ -1,0 +1,13 @@
+{
+ "name": "kl_l20_night",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Dark Room 003; reuse only when the user asks",
+  "kit": "keylane_kit"
+ },
+ "description": "at night while we sleep, the charging phone quietly learns"
+}

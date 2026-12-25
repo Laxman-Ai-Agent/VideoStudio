@@ -1,0 +1,14 @@
+<!doctype html>
+<!-- Dark World Dark Room 003, kl_l24_equal: it stood level with the model that learned from 750 crore sentences on the server -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="kl.js"></script><script src="kl2.js"></script>
+<script>
+const { count, pic, type } = KL, END = KL.LEN, T = (x) => x;
+pic('L42', 0, .4, 'cut', [54, 50, 1.14, 54, 50, 1.14]);
+pic('L21', T(0.000), T(3.800), 'keys', [50, 56, 1.02, 50, 44, 1.24], { deep: true });
+count(0, 7.5, T(1.900), 1, T(3.800), 5, 12, 11, '', ' billion', 'l', 1);
+type('sentences on a server', T(2.500), T(3.800), 5, 32, 5.6);
+pic('L22', T(3.900), END, 'chat', [44, 50, 1.02, 56, 50, 1.2]);
+type('and still / [level]', T(4.600), END, 5, 12, 10);
+KL.hush();
+</script></body></html>

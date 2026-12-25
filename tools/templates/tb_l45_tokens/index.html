@@ -1,0 +1,16 @@
+<!doctype html>
+<!-- Dark World Dark Room 004, tb_l45_tokens: digital tokens: useful news earns, wrong news loses; no tokens, no voice in the group -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="tb.js"></script><script src="tb2.js"></script>
+<script>
+const { desk, shot, tape, tokens } = TB, END = TB.LEN, T = (x) => x;
+shot('R07', 0, .4, 'cut', [54, 46, 1.18, 54, 46, 1.18]);
+shot('L38', T(0.000), T(2.100), 'march', [54, 50, 1.02, 46, 50, 1.16]);
+tape('digital /+ tokens', T(0.700), T(2.100), 5, 12, 9.6);
+desk('L38', T(2.200), END, 'cut');
+tokens(T(2.200), END, [T(2.300), T(3.700), T(5.400), T(8.300)]);
+tape('good news earns', T(2.900), T(4.700), 50, 7, 7, 'c');
+tape('!wrong news pays', T(4.900), T(6.800), 50, 7, 7, 'c');
+tape('zero = no voice', T(7.100), END, 50, 7, 7, 'c');
+TB.close();
+</script></body></html>

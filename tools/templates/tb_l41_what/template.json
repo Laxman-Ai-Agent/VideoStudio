@@ -1,0 +1,13 @@
+{
+ "name": "tb_l41_what",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Dark Room 004; reuse only when the user asks",
+  "kit": "tablebots_kit"
+ },
+ "description": "what to build came from the human, how to build it the robots settled among themselves"
+}

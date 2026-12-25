@@ -1,0 +1,13 @@
+{
+ "name": "tb_l23_talk",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Dark Room 004; reuse only when the user asks",
+  "kit": "tablebots_kit"
+ },
+ "description": "how they talk is simple: invisible infrared light goes down to the table, bounces up to the next"
+}

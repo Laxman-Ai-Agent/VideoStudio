@@ -1,0 +1,13 @@
+{
+ "name": "tb_l24_dim",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Dark Room 004; reuse only when the user asks",
+  "kit": "tablebots_kit"
+ },
+ "description": "the dimmer the light, the farther the neighbour"
+}

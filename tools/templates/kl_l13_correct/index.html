@@ -1,0 +1,14 @@
+<!doctype html>
+<!-- Dark World Dark Room 003, kl_l13_correct: it sees the typing on the phone, finds where it guessed wrong, corrects itself -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="kl.js"></script><script src="kl2.js"></script>
+<script>
+const { back, bubble, pic, type } = KL, END = KL.LEN, T = (x) => x;
+pic('L43', T(0.000), T(2.100), 'unlock', [46, 50, 1.02, 54, 48, 1.16]);
+type('it sees your typing, / *here*', T(0.300), T(2.100), 5, 12, 7.6);
+back('L43', T(2.200), END, 'cut', .8);
+bubble('guess: late', T(2.500), T(5.600), 10, 26, 7);
+bubble('you wrote: soon', T(3.400), T(5.600), 90, 44, 7, true);
+type('wrong? it [fixes itself]', T(4.300), END, 50, 66, 6.6, 'c');
+KL.hush();
+</script></body></html>

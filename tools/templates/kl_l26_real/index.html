@@ -1,0 +1,14 @@
+<!doctype html>
+<!-- Dark World Dark Room 003, kl_l26_real: because it learned where people really type; people pressed the new suggestions 10 percent more -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="kl.js"></script><script src="kl2.js"></script>
+<script>
+const { count, hitkey, pic, type } = KL, END = KL.LEN, T = (x) => x;
+pic('L01', T(0.000), T(3.200), 'door', [56, 48, 1.06, 46, 52, 1.26]);
+type('it learned where / we [really] type', T(0.600), T(3.200), 5, 12, 7.4);
+hitkey(T(0.300), T(3.200), T(1.700), true);
+pic('L23', T(3.300), END, 'keys', [50, 50, 1.02, 50, 50, 1.3], { deep: true });
+count(0, 10, T(5.500), .7, END, 5, 12, 20, '+', '%');
+type('more taps', T(6.300), END, 5, 42, 8);
+KL.hush();
+</script></body></html>

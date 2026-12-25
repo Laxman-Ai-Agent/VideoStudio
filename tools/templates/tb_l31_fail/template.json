@@ -1,0 +1,13 @@
+{
+ "name": "tb_l31_fail",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Dark Room 004; reuse only when the user asks",
+  "kit": "tablebots_kit"
+ },
+ "description": "what if one stops? motors really failed and there were traffic jams"
+}

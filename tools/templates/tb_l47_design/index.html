@@ -1,0 +1,13 @@
+<!doctype html>
+<!-- Dark World Dark Room 004, tb_l47_design: senior researchers write that reliable design methods are still needed; mostly lab experiments -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="tb.js"></script><script src="tb2.js"></script>
+<script>
+const { shot, tape } = TB, END = TB.LEN, T = (x) => x;
+shot('L41', 0, .4, 'cut', [56, 50, 1.14, 56, 50, 1.14]);
+shot('L40', T(0.000), T(5.700), 'roll', [42, 50, 1.02, 58, 50, 1.28], { deep: true });
+tape('needed: methods /+ we can trust', T(0.800), T(5.700), 5, 12, 7.6);
+shot('L06', T(5.800), END, 'march', [44, 50, 1.04, 56, 50, 1.14]);
+tape('still in /! the lab', T(6.500), END, 5, 12, 10);
+TB.close();
+</script></body></html>

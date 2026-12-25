@@ -1,0 +1,13 @@
+<!doctype html>
+<!-- Dark World Dark Room 004, tb_l53_you: ants, birds, robots: which point did you like? tell us in the comments -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="tb.js"></script><script src="tb2.js"></script>
+<script>
+const { button, desk, lineup, tape } = TB, END = TB.LEN, T = (x) => x;
+desk('L10', T(0.000), T(2.200), 'march', .84);
+lineup(T(0.000), T(2.200), [T(0.400), T(1.000), T(1.600)], ['ants', 'birds', 'robots']);
+desk('L01', T(2.300), END, 'cut', .84);
+button(T(2.300), END, T(3.500));
+tape('which one /! is yours?', T(2.400), END, 50, 8, 7, 'c');
+TB.close();
+</script></body></html>

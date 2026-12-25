@@ -1,0 +1,13 @@
+<!doctype html>
+<!-- Dark World Dark Room 003, kl_l21_work: part 3, did it really work? the Google team tested it on the US English keyboard -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="kl.js"></script><script src="kl2.js"></script>
+<script>
+const { back, chapter, pic, src, type } = KL, END = KL.LEN, T = (x) => x;
+back('L19', 0, T(5.888), 'chat', .72);
+chapter(3, 'did it [work]?', .4, T(5.888));
+pic('L19', T(5.988), END, 'door', [44, 50, 1.02, 56, 50, 1.16], { deep: true });
+type('US [English] / keyboard', T(6.988), END, 5, 12, 8.6);
+src('Hard et al., Google, 2018', T(7.288), END);
+KL.hush();
+</script></body></html>

@@ -1,0 +1,12 @@
+<!doctype html>
+<!-- Dark World Dark Room 003, kl_l02_crowd: often right; it learned somewhere how crores of people write -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="kl.js"></script><script src="kl2.js"></script>
+<script>
+const { pic, type } = KL, END = KL.LEN, T = (x) => x;
+pic('L02', T(0.000), T(2.100), 'keys', [50, 54, 1.02, 50, 46, 1.2]);
+type('often [right]', T(0.500), T(2.100), 5, 12, 10);
+pic('L03', T(2.200), END, 'unlock', [40, 50, 1.02, 60, 50, 1.18], { deep: true });
+type('how *millions* / of us write', T(3.000), END, 5, 12, 9);
+KL.hush();
+</script></body></html>

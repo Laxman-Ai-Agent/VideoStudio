@@ -67,7 +67,7 @@
     return type(txt, a + .8, b, (x0 + 2 * s + 8) / X * 100, y - (tall ? 4 : 7), tall ? 6.6 : 10);
   }
   function count(from, to, a, d, b, x, y, size, pre = "", post = "", side = "l", dec = 0) {
-    const n = life(el(words, "ty", `color:${C.hot}`), a, b), v = { k: from }, put = () => { n.textContent = pre + v.k.toLocaleString("en-US", { minimumFractionDigits: dec, maximumFractionDigits: dec }) + post; }; put(); place(n, x, y, size, side);
+    const n = life(el(words, "ty", `color:${C.hot}`), a, b), v = { k: from }, put = () => { n.textContent = pre + v.k.toLocaleString("en-US", { useGrouping: from !== 2000, minimumFractionDigits: dec, maximumFractionDigits: dec }) + post; }; put(); place(n, x, y, size, side);
     time.to(v, { k: to, duration: d, ease: "power3.out", onUpdate: put }, a); time.fromTo(n, { scale: .7, transformOrigin: side === "l" ? "0 60%" : "50% 60%" }, { scale: 1, duration: .35, ease: "back.out(2)" }, a); time.to(n, { scale: 1.07, duration: .1, yoyo: true, repeat: 1 }, a + d); return n;
   }
   // lamp light that breathes over the room, and a few slow motes

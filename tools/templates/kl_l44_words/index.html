@@ -1,0 +1,13 @@
+<!doctype html>
+<!-- Dark World Dark Room 003, kl_l44_words: after the MIT experiment the sentence data does not leave is not enough for me -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="kl.js"></script><script src="kl2.js"></script>
+<script>
+const { bubble, pic, type } = KL, END = KL.LEN, T = (x) => x;
+pic('R01', T(0.000), T(1.300), 'door', [54, 50, 1.1, 46, 48, 1.2]);
+type('after *MIT*...', T(0.300), T(1.300), 5, 12, 9);
+pic('L41', T(1.400), END, 'chat', [56, 50, 1.04, 44, 50, 1.2]);
+bubble('"your data / never leaves"', T(1.700), END, 6, 14, 6.6);
+type('is [not enough]', T(3.400), END, 5, 50, 8);
+KL.hush();
+</script></body></html>

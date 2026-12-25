@@ -1,0 +1,11 @@
+<!doctype html>
+<!-- Dark World Dark Room 004, tb_l24_dim: the dimmer the light, the farther the neighbour -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="tb.js"></script><script src="tb2.js"></script>
+<script>
+const { bounce, desk, tape } = TB, END = TB.LEN, T = (x) => x;
+desk('L22', T(0.000), END, 'cut');
+bounce(T(0.000), END, -2, -1, T(0.500));
+tape('dimmer = farther', T(0.700), END, 50, 9, 8, 'c');
+TB.close();
+</script></body></html>

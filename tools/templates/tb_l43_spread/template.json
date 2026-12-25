@@ -1,0 +1,13 @@
+{
+ "name": "tb_l43_spread",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Dark Room 004; reuse only when the user asks",
+  "kit": "tablebots_kit"
+ },
+ "description": "one faulty robot can spoil the work of the whole group"
+}

@@ -1,0 +1,13 @@
+<!doctype html>
+<!-- Dark World Dark Room 004, tb_l32_stuck: the stuck robot does not know it is stuck; but the distance to its neighbours does not change; they fix it together -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="tb.js"></script><script src="tb2.js"></script>
+<script>
+const { desk, jam, tape } = TB, END = TB.LEN, T = (x) => x;
+desk('L27', T(0.000), END, 'cut');
+jam(T(0.000), END, T(4.600), T(9.200));
+tape("it doesn't /! know", T(1.000), T(3.600), 5, 9, 7);
+tape('the distance /! stays wrong', T(4.400), T(8.200), 5, 9, 7);
+tape('neighbours /+ fix it', T(8.600), END, 5, 9, 7);
+TB.close();
+</script></body></html>

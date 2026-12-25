@@ -1,0 +1,13 @@
+{
+ "name": "kl_v06_leak",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Dark Room 003; reuse only when the user asks",
+  "kit": "keylane_kit"
+ },
+ "description": "can our data be guessed from those numbers? 2019: MIT researchers brought the photo back"
+}

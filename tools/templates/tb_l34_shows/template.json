@@ -1,0 +1,13 @@
+{
+ "name": "tb_l34_shows",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Dark Room 004; reuse only when the user asks",
+  "kit": "tablebots_kit"
+ },
+ "description": "part 5: not everything that flies in a group is a swarm; drone shows"
+}

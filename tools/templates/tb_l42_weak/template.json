@@ -1,0 +1,13 @@
+{
+ "name": "tb_l42_weak",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Dark Room 004; reuse only when the user asks",
+  "kit": "tablebots_kit"
+ },
+ "description": "there is a weakness: trusting neighbours is its strength; but what if one sends wrong news?"
+}

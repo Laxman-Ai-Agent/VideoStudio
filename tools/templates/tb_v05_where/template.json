@@ -1,0 +1,13 @@
+{
+ "name": "tb_v05_where",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Dark Room 004; reuse only when the user asks",
+  "kit": "tablebots_kit"
+ },
+ "description": "how did each know where to stand? first four robots at one edge, their number is zero"
+}

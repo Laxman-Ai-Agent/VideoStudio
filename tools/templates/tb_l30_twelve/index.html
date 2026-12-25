@@ -1,0 +1,14 @@
+<!doctype html>
+<!-- Dark World Dark Room 004, tb_l30_twelve: about 12 hours, over a thousand robots, one star; a bit crooked but you know it at once -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="tb.js"></script><script src="tb2.js"></script>
+<script>
+const { desk, dial, form, shot, tape } = TB, END = TB.LEN, T = (x) => x;
+shot('L26', T(0.000), T(2.200), 'roll', [46, 50, 1.02, 54, 50, 1.14]);
+dial(12, T(0.300), .7, T(2.200), 5, 12, 16, '', ' hours', '+');
+desk('L44', T(2.300), END, 'march', .82);
+form('dense', T(2.300), END, { dur: 2.4, warp: 1, size: 80 });
+tape('a little /~ crooked', T(5.200), T(7.300), 4, 9, 6.6);
+tape('still a /! star', T(7.500), END, 4, 9, 7.6);
+TB.close();
+</script></body></html>

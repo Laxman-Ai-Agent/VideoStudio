@@ -1,0 +1,12 @@
+<!doctype html>
+<!-- Dark World Dark Room 004, tb_l13_short: ants on the short road came back sooner, the smell grew faster, soon nearly all walked there -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="tb.js"></script><script src="tb2.js"></script>
+<script>
+const { bridges, desk, tape } = TB, END = TB.LEN, T = (x) => x;
+desk('L13', T(0.000), END, 'hive');
+bridges(T(0.000), END, -1, T(1.900));
+tape('back /! sooner', T(0.700), T(4.800), 4, 8, 6.6);
+tape('nearly all /! go short', T(5.200), END, 4, 8, 6.6);
+TB.close();
+</script></body></html>

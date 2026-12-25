@@ -1,0 +1,11 @@
+<!doctype html>
+<!-- Dark World Dark Room 003, kl_l12_model: a model here = an AI program that learned to guess our next word -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="kl.js"></script><script src="kl2.js"></script>
+<script>
+const { back, guess, type } = KL, END = KL.LEN, T = (x) => x;
+back('L01', T(0.000), END, 'keys', .82);
+guess(T(0.000), END, ['home', 'late', 'soon'], 2, T(2.100));
+type('[model] = a word guesser', T(0.400), END, 50, 7, 7.6, 'c');
+KL.hush();
+</script></body></html>

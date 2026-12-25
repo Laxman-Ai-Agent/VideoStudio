@@ -1,0 +1,13 @@
+<!doctype html>
+<!-- Dark World Dark Room 004, tb_l37_share: no GPS; every drone looks with its own camera and shares what it knows with the others -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="tb.js"></script><script src="tb2.js"></script>
+<script>
+const { desk, grove, tape } = TB, END = TB.LEN, T = (x) => x;
+desk('L32', T(0.000), END, 'cut');
+grove(T(0.000), END, T(4.500));
+tape('!no GPS', T(0.200), T(2.100), 5, 8, 8);
+tape('own camera', T(2.300), T(4.100), 5, 8, 7);
+tape('+shared news', T(4.300), END, 5, 8, 7);
+TB.close();
+</script></body></html>

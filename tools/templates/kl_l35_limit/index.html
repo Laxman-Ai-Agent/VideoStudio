@@ -1,0 +1,16 @@
+<!doctype html>
+<!-- Dark World Dark Room 003, kl_l35_limit: the second lock, differential privacy: no single update may pull beyond a limit -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="kl.js"></script><script src="kl2.js"></script>
+<script>
+const { back, clip, pic, type } = KL, END = KL.LEN, T = (x) => x;
+pic('L31', T(0.000), T(2.400), 'unlock', [56, 50, 1.04, 44, 50, 1.2]);
+type('*2* differential / privacy', T(0.900), T(2.400), 5, 12, 8.4);
+back('L32', T(2.500), T(9.100), 'keys', .84);
+clip(T(2.500), T(9.100), T(4.900), T(7.400));
+type('nobody pulls *too hard*', T(3.300), T(6.400), 50, 9, 7.4, 'c');
+type('then a little [noise]', T(6.700), T(9.100), 50, 9, 7.4, 'c');
+pic('L32', T(9.200), END, 'chat', [46, 50, 1.02, 54, 50, 1.18], { deep: true });
+type('noise = tiny / *changes* in numbers', T(9.700), END, 5, 12, 7.4);
+KL.hush();
+</script></body></html>

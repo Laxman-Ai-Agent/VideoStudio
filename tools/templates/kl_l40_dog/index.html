@@ -1,0 +1,14 @@
+<!doctype html>
+<!-- Dark World Dark Room 003, kl_l40_dog: another limit: a dog photo needs somebody to name the breed; the phone has nobody for that -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="kl.js"></script><script src="kl2.js"></script>
+<script>
+const { nametag, pic, type } = KL, END = KL.LEN, T = (x) => x;
+pic('L21', 0, .4, 'cut', [56, 54, 1.24, 56, 54, 1.24]);
+pic('L38', T(0.000), T(7.600), 'chat', [42, 50, 1.02, 56, 50, 1.26], { deep: true });
+type('one more [limit]', T(0.500), T(3.300), 5, 12, 8.6);
+nametag(T(1.800), T(7.600), T(4.100), T(7.000));
+pic('L39', T(7.700), END, 'keys', [50, 54, 1.02, 50, 46, 1.14]);
+type('nobody *labels* / your photos', T(8.100), END, 5, 12, 8);
+KL.hush();
+</script></body></html>

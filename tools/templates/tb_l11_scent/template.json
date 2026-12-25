@@ -1,0 +1,13 @@
+{
+ "name": "tb_l11_scent",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Dark Room 004; reuse only when the user asks",
+  "kit": "tablebots_kit"
+ },
+ "description": "the ant leaves a smell, a pheromone; those behind choose the road that smells stronger"
+}

@@ -1,0 +1,13 @@
+{
+ "name": "tb_l19_screen",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Dark Room 004; reuse only when the user asks",
+  "kit": "tablebots_kit"
+ },
+ "description": "with only these three rules a real looking flock moved on the screen; the bats of a film too"
+}

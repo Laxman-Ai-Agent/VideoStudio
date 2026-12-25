@@ -1,0 +1,13 @@
+{
+ "name": "tb_v10_human",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Dark Room 004; reuse only when the user asks",
+  "kit": "tablebots_kit"
+ },
+ "description": "but a human put the star picture in them; what came from us, how from them"
+}
