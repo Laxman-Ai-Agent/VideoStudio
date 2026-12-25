@@ -1,0 +1,16 @@
+<!doctype html>
+<!-- Dark World Human Files 003, rk_l07_grinders: like a tiffin centre buying eight big grinders at once; what would we think? Kroc thought the same -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="rk.js"></script><script src="rk2.js"></script>
+<script>
+const { fog, say, serve } = RK, END = RK.LEN, T = (x) => x;
+serve('L13', 0, .4, 'cut', [62, 50, 1.2, 62, 50, 1.2]);
+serve('L14', T(0.000), T(3.700), 'belt', [40, 50, 1.02, 58, 50, 1.18], { deep: true });
+say('a tiffin centre buys', T(0.600), T(3.700), 5, 10, 7);
+say('{8 grinders}?', T(2.000), T(3.700), 5, 26, 13);
+fog('L14', T(3.800), T(5.000), 'shutter', .7);
+say('{?}', T(3.900), T(5.000), 50, 10, 34, 'c');
+serve('L02', T(5.100), END, 'belt', [56, 50, 1.2, 44, 50, 1.04]);
+say('Kroc wondered / the {same}', T(5.700), END, 5, 12, 10);
+RK.serveUp();
+</script></body></html>

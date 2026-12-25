@@ -1,0 +1,18 @@
+<!doctype html>
+<!-- Dark World Human Files 004, zv_v03_six: 2011: started in a palm-leaf shed with six employees; by 2025 twelve hundred, says The Week -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="zv.js"></script><script src="zv2.js"></script>
+<script>
+const { count, crowd, ink, leaf, mist, source, view } = ZV, END = ZV.over, T = (x) => x;
+view('S03', 0, .4, 'cut', [50, 50, 1.02, 50, 50, 1.02]);
+view('S01', T(0.000), T(3.500), 'fronds', [50, 46, 1.2, 50, 54, 1.02]);
+ink('{2011}', T(0.200), T(1.700), 50, 12, 22, 'c');
+leaf('a {palm leaf} shed', T(1.900), T(3.500), 50, 14, 9.4, 'c');
+view('S04', T(3.600), T(6.300), 'bus', [50, 50, 1.02, 50, 50, 1.18], { deep: true });
+ink('only {6}|people', T(4.300), T(6.300), 50, 11, 16, 'c');
+mist('S02', T(6.400), END, 'rain', .8);
+crowd(T(6.400), END, T(8.500));
+count(6, 1200, T(8.700), 1.5, END, 50, 12, 21, '', '', 'c');
+source('The Week magazine', T(10.500), END);
+ZV.home();
+</script></body></html>

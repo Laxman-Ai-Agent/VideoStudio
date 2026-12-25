@@ -1,0 +1,13 @@
+{
+ "name": "rk_l11_line",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Human Files 003; reuse only when the user asks",
+  "kit": "tilelot_kit"
+ },
+ "description": "no waiters; the customer comes to the window; the kitchen becomes a factory line, hand to hand without a stop"
+}

@@ -1,0 +1,13 @@
+{
+ "name": "rk_l28_handshake",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Human Files 003; reuse only when the user asks",
+  "kit": "tilelot_kit"
+ },
+ "description": "the family says he shook hands on a lasting share of sales; no written proof has come out"
+}

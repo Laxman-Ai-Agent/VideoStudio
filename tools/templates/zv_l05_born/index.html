@@ -1,0 +1,20 @@
+<!doctype html>
+<!-- Dark World Human Files 004, zv_l05_born: chapter 1: born 1968 in a village in Thanjavur district; middle class; father a stenographer at the Madras High Court -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="zv.js"></script><script src="zv2.js"></script>
+<script>
+const { ink, leaf, stone, view } = ZV, END = ZV.over, T = (x) => x;
+view('L08', 0, .4, 'cut', [50, 50, 1.14, 50, 50, 1.14]);
+view('L08', 0, T(7.570), 'ghat', [50, 50, 1.14, 50, 50, 1.3]);
+stone(1, 'a village {boy}', .3, T(3.670));
+ink('{1968}', T(4.170), T(5.770), 5, 12, 17);
+leaf('Thanjavur {district}', T(5.870), T(7.570), 5, 14, 9);
+view('L10', T(7.670), T(9.070), 'bus', [60, 50, 1.18, 40, 50, 1.04]);
+leaf('{middle} class', T(7.870), T(9.070), 5, 14, 9);
+view('R04', T(9.170), T(11.270), 'fronds', [50, 50, 1.02, 50, 42, 1.16]);
+leaf('Madras {High Court}', T(9.570), T(11.270), 95, 56, 8, 'r');
+view('L09', T(11.370), END, 'bus', [40, 50, 1.02, 56, 50, 1.2], { deep: true });
+leaf('{stenographer}', T(11.670), T(12.870), 5, 14, 9.6);
+leaf('he writes|what others {say}', T(13.070), END, 5, 14, 8.6);
+ZV.home();
+</script></body></html>

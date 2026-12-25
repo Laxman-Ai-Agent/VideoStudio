@@ -1,0 +1,17 @@
+<!doctype html>
+<!-- Dark World Human Files 003, rk_l29_whysell: why sell? the tax burden, Richard told the Wall Street Journal; no regrets; only the missing credit -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="rk.js"></script><script src="rk2.js"></script>
+<script>
+const { credit, cup, fog, say, serve } = RK, END = RK.LEN, T = (x) => x;
+fog('L17', T(0.000), T(5.700), 'shutter', .7);
+say('why did they {sell}?', T(0.200), T(1.500), 50, 26, 11, 'c');
+say('"we could not bear / the {taxes}"', T(1.700), T(5.700), 50, 20, 9, 'c');
+credit('Wall Street Journal', T(3.600), T(5.700));
+serve('L38', T(5.800), T(8.600), 'belt', [40, 50, 1.2, 58, 50, 1.04]);
+say('no {regrets}', T(6.800), T(8.600), 5, 14, 13);
+serve('R02', T(8.700), END, 'tiles', [56, 50, 1.16, 42, 50, 1.02]);
+say('only the missing / [credit]', T(9.800), END, 50, 11, 9, 'c');
+cup(T(4.500));
+RK.serveUp();
+</script></body></html>

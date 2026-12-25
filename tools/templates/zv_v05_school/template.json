@@ -1,0 +1,13 @@
+{
+ "name": "zv_v05_school",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Human Files 004; reuse only when the user asks",
+  "kit": "palmroute_kit"
+ },
+ "description": "who writes software in a village? they trained their own: 2005, six students; no degree, no fee, monthly money"
+}

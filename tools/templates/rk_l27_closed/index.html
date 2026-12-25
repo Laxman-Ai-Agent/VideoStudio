@@ -1,0 +1,13 @@
+<!doctype html>
+<!-- Dark World Human Files 003, rk_l27_closed: a few years later The Big M closed: it lost to a company with their own name -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="rk.js"></script><script src="rk2.js"></script>
+<script>
+const { say, serve } = RK, END = RK.LEN, T = (x) => x;
+serve('L36', 0, .4, 'cut', [60, 50, 1.18, 60, 50, 1.18]);
+serve('L37', T(0.000), T(3.900), 'shutter', [40, 50, 1.02, 58, 50, 1.18], { deep: true });
+say('The Big M: / [closed]', T(0.500), T(1.900), 5, 12, 11);
+say('beaten by their / own {name}', T(2.100), T(3.900), 5, 12, 9.6);
+serve('L37', T(4.000), END, 'cut', [58, 50, 1.18, 64, 50, 1.34]);
+RK.serveUp();
+</script></body></html>

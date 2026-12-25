@@ -1,0 +1,15 @@
+<!doctype html>
+<!-- Dark World Human Files 003, rk_v05_plot: Harry Sonneborn: the company holds the land and rents it to the operator -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="rk.js"></script><script src="rk2.js"></script>
+<script>
+const { fog, plot, say, serve } = RK, END = RK.LEN, T = (x) => x;
+serve('S05', 0, .4, 'cut', [50, 50, 1.12, 50, 50, 1.12]);
+serve('S07', T(0.000), T(4.600), 'tiles', [50, 50, 1.02, 50, 50, 1.2], { deep: true });
+say('Harry / {Sonneborn}', T(1.200), T(4.600), 50, 12, 13, 'c');
+fog('S06', T(4.700), END, 'dig', .8);
+plot(T(4.700), END, { lift: T(5.600), rent: T(7.800), tag: 'theirs' });
+say('hold the {land}', T(5.400), T(7.400), 50, 13, 12, 'c');
+say('take the {rent}', T(7.600), END, 50, 13, 12, 'c');
+RK.serveUp();
+</script></body></html>

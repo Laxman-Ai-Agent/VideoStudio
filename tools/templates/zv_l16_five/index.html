@@ -1,0 +1,15 @@
+<!doctype html>
+<!-- Dark World Human Files 004, zv_l16_five: the company's own history: of 500 networking companies only four or five were left; good software with no buyers -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="zv.js"></script><script src="zv2.js"></script>
+<script>
+const { count, ink, mist, source, storm, view } = ZV, END = ZV.over, T = (x) => x;
+mist('L25', T(0.000), T(5.800), 'ghat', .74);
+storm(T(0.000), T(5.800), T(3.000));
+count(0, 500, T(0.400), 1.3, T(3.800), 5, 12, 24);
+ink('{4 or 5} left', T(4.400), T(5.800), 5, 14, 13);
+source("the company's own history", T(0.400), T(3.200));
+view('L25', T(5.900), END, 'cut', [50, 60, 1.02, 50, 66, 1.22]);
+ink('good software,|[no buyers]', T(6.400), END, 50, 12, 9.6, 'c');
+ZV.home();
+</script></body></html>

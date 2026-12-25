@@ -1,0 +1,13 @@
+{
+ "name": "rk_l02_today",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Human Files 003; reuse only when the user asks",
+  "kit": "tilelot_kit"
+ },
+ "description": "today: over 100 countries, more than 45,000 restaurants; what did he see, why did they sell their name"
+}

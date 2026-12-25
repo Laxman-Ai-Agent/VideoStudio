@@ -1,0 +1,13 @@
+{
+ "name": "rk_l16_open",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Human Files 003; reuse only when the user asks",
+  "kit": "tilelot_kit"
+ },
+ "description": "part 3: April 15, 1955, Des Plaines near Chicago; red and white tiles; first day sales 366 dollars"
+}

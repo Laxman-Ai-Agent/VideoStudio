@@ -1,0 +1,13 @@
+{
+ "name": "zv_v08_angle",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Human Files 004; reuse only when the user asks",
+  "kit": "palmroute_kit"
+ },
+ "description": "they did not pull talent to the city, they took the office to the village; the problem is the angle we look from"
+}

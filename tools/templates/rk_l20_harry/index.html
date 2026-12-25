@@ -1,0 +1,17 @@
+<!doctype html>
+<!-- Dark World Human Files 003, rk_l20_harry: part 4: Harry Sonneborn's idea: the company holds the land and rents it to the operator -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="rk.js"></script><script src="rk2.js"></script>
+<script>
+const { fog, part, plot, say, serve } = RK, END = RK.LEN, T = (x) => x;
+serve('L27', 0, .4, 'cut', [56, 50, 1.12, 56, 50, 1.12]);
+serve('L29', 0, T(7.410), 'dig', [44, 50, 1.02, 58, 50, 1.2], { deep: true });
+part(4, 'the {land}', .3, T(3.010));
+say('Harry / {Sonneborn}', T(4.110), T(5.910), 5, 12, 10);
+say('a {finance} man', T(6.010), T(7.410), 5, 14, 10);
+fog('L28', T(7.510), END, 'dig', .8);
+plot(T(7.510), END, { lift: T(8.510), rent: T(10.710), tag: 'theirs' });
+say('hold the / {land}', T(8.410), T(10.010), 6, 14, 11);
+say('collect the / {rent}', T(10.410), END, 6, 14, 11);
+RK.serveUp();
+</script></body></html>

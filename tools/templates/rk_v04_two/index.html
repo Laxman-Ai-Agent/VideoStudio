@@ -1,0 +1,16 @@
+<!doctype html>
+<!-- Dark World Human Files 003, rk_v04_two: he sold rights to the name; of 100 dollars less than two came to him, fifty cents of it to the brothers -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="rk.js"></script><script src="rk2.js"></script>
+<script>
+const { fog, hundred, say, serve } = RK, END = RK.LEN, T = (x) => x;
+serve('S03', 0, .4, 'cut', [50, 50, 1.16, 50, 50, 1.16]);
+serve('R06', T(0.000), T(3.700), 'belt', [40, 50, 1.02, 54, 50, 1.2]);
+say('he sold the / {name}', T(0.900), T(3.700), 50, 12, 14, 'c');
+fog('S05', T(3.800), T(11.100), 'shutter', .82);
+hundred(T(3.900), T(11.100), T(6.500), T(9.400));
+say('out of {$100}', T(4.500), T(11.100), 50, 13, 13, 'c');
+serve('S05', T(11.200), END, 'plate', [50, 50, 1.3, 50, 50, 1.12], { at: [50, 60] });
+say('so how did it / {survive}?', T(11.700), END, 50, 12, 12, 'c');
+RK.serveUp();
+</script></body></html>

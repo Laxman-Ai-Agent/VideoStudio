@@ -1,0 +1,15 @@
+<!doctype html>
+<!-- Dark World Human Files 003, rk_l03_income: the income that built the company did not come from burgers; then where from -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="rk.js"></script><script src="rk2.js"></script>
+<script>
+const { say, serve } = RK, END = RK.LEN, T = (x) => x;
+serve('L17', 0, .4, 'cut', [56, 50, 1.16, 56, 50, 1.16]);
+serve('L39', T(0.000), T(3.200), 'belt', [50, 50, 1.02, 50, 50, 1.16], { shade: 'left' });
+say('the {money}...', T(0.700), T(3.200), 5, 16, 13);
+serve('L01', T(3.300), T(5.200), 'belt', [50, 50, 1.3, 50, 50, 1.12]);
+say('not from / [burgers]', T(3.600), T(5.200), 5, 12, 13);
+serve('L28', T(5.300), END, 'dig', [50, 50, 1.02, 50, 56, 1.14], { deep: true });
+say('then from {where}?', T(5.600), END, 50, 14, 11, 'c');
+RK.serveUp();
+</script></body></html>

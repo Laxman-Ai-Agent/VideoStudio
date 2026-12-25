@@ -1,0 +1,13 @@
+{
+ "name": "zv_l15_bubble",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Human Files 004; reuse only when the user asks",
+  "kit": "palmroute_kit"
+ },
+ "description": "the real test came in 2001: the internet bubble burst, telecom crashed; most of their customers were there"
+}

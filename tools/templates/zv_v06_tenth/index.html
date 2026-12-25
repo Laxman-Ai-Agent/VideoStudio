@@ -1,0 +1,11 @@
+<!doctype html>
+<!-- Dark World Human Files 004, zv_v06_tenth: now one in ten Zoho employees came from that school -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="zv.js"></script><script src="zv2.js"></script>
+<script>
+const { ink, mist, tenth } = ZV, END = ZV.over, T = (x) => x;
+mist('S06', T(0.000), END, 'cut', .78);
+tenth(T(0.000), END, T(2.300));
+ink('{1 in 10}', T(1.000), END, 50, 13, 20, 'c');
+ZV.home();
+</script></body></html>

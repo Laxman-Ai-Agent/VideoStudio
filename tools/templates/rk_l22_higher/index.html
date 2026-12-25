@@ -1,0 +1,15 @@
+<!doctype html>
+<!-- Dark World Human Files 003, rk_l22_higher: one step more: a fixed rent or a share of sales, whichever is higher; a busy shop pays more -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="rk.js"></script><script src="rk2.js"></script>
+<script>
+const { fog, higher, say, serve } = RK, END = RK.LEN, T = (x) => x;
+fog('L31', T(0.000), T(11.200), 'shutter', .82);
+say('one step {further}', T(0.400), T(2.200), 50, 16, 11, 'c');
+higher(T(2.300), T(11.200), { fix: T(2.600), part: T(4.000), pick: T(6.600) });
+say('which is / {higher}?', T(5.600), T(7.700), 6, 16, 11);
+say('busy shop, / {bigger} rent', T(8.200), T(11.200), 6, 16, 10);
+serve('L05', T(11.300), END, 'plate', [50, 50, 1.02, 50, 50, 1.2], { at: [50, 50] });
+say('{this} is the money', T(11.500), END, 50, 14, 11, 'c');
+RK.serveUp();
+</script></body></html>

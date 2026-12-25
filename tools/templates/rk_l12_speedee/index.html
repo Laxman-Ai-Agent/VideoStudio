@@ -1,0 +1,15 @@
+<!doctype html>
+<!-- Dark World Human Files 003, rk_l12_speedee: fifteen cents, in your hand in under a minute; the name: Speedee Service System -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="rk.js"></script><script src="rk2.js"></script>
+<script>
+const { say, serve, tally } = RK, END = RK.LEN, T = (x) => x;
+serve('R01', T(0.000), T(2.300), 'tiles', [50, 50, 1.02, 50, 44, 1.18]);
+say('{15} cents', T(0.900), T(2.300), 5, 58, 11);
+serve('L21', T(2.400), T(4.400), 'belt', [40, 50, 1.02, 60, 50, 1.16], { deep: true });
+say('in your hand', T(2.500), T(4.400), 5, 10, 7.6);
+tally(0, 60, T(2.600), 1.4, T(4.400), 5, 24, 18, '', ' sec');
+serve('R03', T(4.500), END, 'plate', [50, 50, 1.02, 40, 40, 1.24], { at: [35, 40] });
+say('{Speedee} Service System', T(6.200), END, 50, 62, 8.6, 'c');
+RK.serveUp();
+</script></body></html>

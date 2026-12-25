@@ -1,0 +1,19 @@
+<!doctype html>
+<!-- Dark World Human Files 003, rk_l24_clean: same taste, speed and cleanliness everywhere; surprise checks; time to lean, time to clean -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="rk.js"></script><script src="rk2.js"></script>
+<script>
+const { say, serve, slip } = RK, END = RK.LEN, T = (x) => x;
+serve('L33', T(0.000), T(3.300), 'tiles', [40, 50, 1.02, 58, 50, 1.16], { deep: true });
+say('one more / {obsession}', T(0.800), T(3.300), 5, 12, 10);
+serve('L20', T(3.400), T(8.200), 'belt', [40, 50, 1.02, 60, 50, 1.2]);
+slip('same {taste}', T(4.500), T(8.200), 6, 0, 7);
+slip('same {speed}', T(5.600), T(8.200), 38, 0, 7);
+slip('same {clean} floor', T(6.600), T(8.200), 68, 0, 7);
+serve('L33', T(8.300), T(11.800), 'shutter', [60, 60, 1.34, 46, 50, 1.14]);
+say('{surprise} checks', T(9.600), T(11.800), 5, 14, 11);
+serve('L32', T(11.900), END, 'belt', [40, 50, 1.02, 56, 50, 1.18], { deep: true });
+say('time to {lean}?', T(12.200), END, 95, 12, 9.6, 'r');
+say('time to {clean}!', T(14.000), END, 95, 28, 9.6, 'r');
+RK.serveUp();
+</script></body></html>

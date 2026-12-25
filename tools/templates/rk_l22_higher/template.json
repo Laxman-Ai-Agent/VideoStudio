@@ -1,0 +1,13 @@
+{
+ "name": "rk_l22_higher",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Human Files 003; reuse only when the user asks",
+  "kit": "tilelot_kit"
+ },
+ "description": "one step more: a fixed rent or a share of sales, whichever is higher; a busy shop pays more"
+}

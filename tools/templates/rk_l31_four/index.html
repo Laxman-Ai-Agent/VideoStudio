@@ -1,0 +1,11 @@
+<!doctype html>
+<!-- Dark World Human Files 003, rk_l31_four: in four pieces: brothers the system, Kroc took it from town to town, Sonneborn the money; the name went to Kroc -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="rk.js"></script><script src="rk2.js"></script>
+<script>
+const { fog, relay, say } = RK, END = RK.LEN, T = (x) => x;
+fog('L21', 0, END, 'dig', .84);
+say('the story in {four} slips', .4, T(4.620), 50, 30, 9, 'c');
+relay(T(4.720), END, [[T(4.820), 'the brothers', 'the system'], [T(6.620), 'Ray Kroc', 'every town'], [T(8.420), 'Sonneborn', 'the money'], [T(11.420), 'the name?', 'Ray Kroc']]);
+RK.serveUp();
+</script></body></html>

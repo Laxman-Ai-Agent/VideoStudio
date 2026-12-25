@@ -1,0 +1,17 @@
+<!doctype html>
+<!-- Dark World Human Files 003, rk_l11_line: no waiters; the customer comes to the window; the kitchen becomes a factory line, hand to hand without a stop -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="rk.js"></script><script src="rk2.js"></script>
+<script>
+const { belt, fog, say, serve } = RK, END = RK.LEN, T = (x) => x;
+serve('L18', T(0.000), T(1.500), 'tiles', [30, 50, 1.3, 40, 50, 1.2]);
+say('[no] waiters', T(0.300), T(1.500), 95, 14, 11, 'r');
+serve('L16', T(1.600), T(4.700), 'belt', [60, 50, 1.16, 40, 50, 1.02]);
+say('come to / the {window}', T(2.600), T(4.700), 5, 12, 11);
+serve('L20', T(4.800), T(7.600), 'shutter', [56, 50, 1.16, 42, 50, 1.02], { deep: true });
+say('a kitchen like / a {factory line}', T(5.400), T(7.600), 5, 12, 9);
+fog('L21', T(7.700), END, 'belt', .6);
+belt(T(7.700), END);
+say('hand to hand, {no stop}', T(8.200), END, 50, 9, 8, 'c');
+RK.serveUp();
+</script></body></html>

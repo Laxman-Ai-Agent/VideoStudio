@@ -1,0 +1,16 @@
+<!doctype html>
+<!-- Dark World Human Files 004, zv_l33_view: my view: taking the office there matters more than living there; a rich man can live anywhere, a job near home is rare -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="zv.js"></script><script src="zv2.js"></script>
+<script>
+const { ink, leaf, view } = ZV, END = ZV.over, T = (x) => x;
+view('L31', 0, .4, 'cut', [50, 50, 1.04, 50, 50, 1.04]);
+view('L29', T(0.000), T(6.000), 'bus', [58, 50, 1.22, 42, 50, 1.02]);
+leaf('he {lives} there: fine', T(2.000), T(3.800), 5, 14, 8.4);
+ink('the {office} is there:|that is big', T(4.000), T(6.000), 5, 12, 9);
+view('L05', T(6.100), T(8.500), 'rain', [40, 50, 1.02, 58, 50, 1.14]);
+ink('the rich live|{anywhere}', T(6.600), T(8.500), 5, 12, 11);
+view('L40', T(8.600), END, 'ghat', [44, 50, 1.02, 56, 50, 1.22], { deep: true });
+ink('a job near home|is {rare}', T(9.800), END, 5, 12, 10);
+ZV.home();
+</script></body></html>

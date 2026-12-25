@@ -1,0 +1,16 @@
+<!doctype html>
+<!-- Dark World Human Files 003, rk_v07_today: 1961 he bought the brothers out; today 100+ countries, 45,000+ restaurants -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="rk.js"></script><script src="rk2.js"></script>
+<script>
+const { fog, roads, say, serve, tally } = RK, END = RK.LEN, T = (x) => x;
+serve('S03', 0, .4, 'cut', [50, 50, 1.04, 50, 50, 1.04]);
+serve('R03', T(0.000), T(5.200), 'tiles', [36, 50, 1.02, 58, 50, 1.14]);
+say('{1961}', T(0.200), T(1.800), 50, 12, 18, 'c');
+say('he {buys} it all', T(2.100), T(5.200), 50, 13, 12, 'c');
+fog('S08', T(5.300), END, 'plate', .6);
+roads(T(5.300), END, T(6.100), T(10.100), 30);
+say('{100+} countries', T(7.100), T(8.600), 50, 13, 11, 'c');
+tally(0, 45000, T(8.700), 1.2, END, 50, 13, 20, '', '+', 'c');
+RK.serveUp();
+</script></body></html>

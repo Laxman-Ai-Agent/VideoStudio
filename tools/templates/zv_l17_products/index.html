@@ -1,0 +1,17 @@
+<!doctype html>
+<!-- Dark World Human Files 004, zv_l17_products: they stopped depending on one sector; ManageEngine in 2002, Zoho.com in 2005 -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="zv.js"></script><script src="zv2.js"></script>
+<script>
+const { ink, leaf, view } = ZV, END = ZV.over, T = (x) => x;
+view('L25', 0, .4, 'cut', [50, 66, 1.22, 50, 66, 1.22]);
+view('L39', T(0.000), T(2.800), 'bus', [40, 50, 1.02, 58, 50, 1.16]);
+ink('never {one}|sector again', T(0.600), T(2.800), 5, 12, 10);
+view('L19', T(2.900), T(6.800), 'rain', [50, 50, 1.3, 50, 50, 1.08]);
+ink('{2002}', T(3.100), T(4.800), 5, 12, 16);
+leaf('{ManageEngine}', T(5.000), T(6.800), 5, 14, 11);
+view('L27', T(6.900), END, 'fronds', [50, 50, 1.02, 50, 50, 1.18], { deep: true });
+ink('{2005}', T(7.100), T(8.500), 5, 12, 16);
+leaf('{Zoho}.com', T(8.800), END, 5, 14, 13);
+ZV.home();
+</script></body></html>

@@ -1,0 +1,15 @@
+<!doctype html>
+<!-- Dark World Human Files 004, zv_l29_stop: December 2, 2026: software openings are poor now, so the school takes no new students for that course -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="zv.js"></script><script src="zv2.js"></script>
+<script>
+const { ink, leaf, view } = ZV, END = ZV.over, T = (x) => x;
+view('L35', 0, .4, 'cut', [58, 50, 1.2, 58, 50, 1.2]);
+view('L35', T(0.000), T(4.000), 'cut', [58, 50, 1.2, 66, 50, 1.38]);
+ink('{2 December}|2026', T(0.600), T(2.100), 5, 12, 12);
+ink('a [hard] truth', T(2.400), T(4.000), 5, 14, 12);
+view('L36', T(4.100), END, 'rain', [40, 50, 1.02, 60, 50, 1.2], { deep: true });
+leaf('fewer {software} jobs', T(4.600), T(7.000), 5, 14, 9);
+leaf('no new {students}|in that course', T(7.800), END, 5, 14, 9);
+ZV.home();
+</script></body></html>

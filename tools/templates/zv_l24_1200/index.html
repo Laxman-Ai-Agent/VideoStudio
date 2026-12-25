@@ -1,0 +1,15 @@
+<!doctype html>
+<!-- Dark World Human Files 004, zv_l24_1200: The Week: by 2025, twelve hundred people work in that same village, writing software the world uses -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="zv.js"></script><script src="zv2.js"></script>
+<script>
+const { count, crowd, ink, leaf, mist, source, view } = ZV, END = ZV.over, T = (x) => x;
+mist('L06', T(0.000), T(5.900), 'rain', .78);
+crowd(T(0.000), T(5.900), T(2.900));
+source('The Week magazine', T(0.300), T(2.700));
+count(6, 1200, T(3.100), 1.6, T(5.900), 5, 14, 20);
+leaf('in the {same} village', T(3.500), T(5.900), 5, 44, 5.6);
+view('L30', T(6.000), END, 'ghat', [40, 50, 1.02, 60, 50, 1.18], { deep: true });
+ink('software for|the {world}', T(7.900), END, 5, 12, 11);
+ZV.home();
+</script></body></html>

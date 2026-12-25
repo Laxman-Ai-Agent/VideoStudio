@@ -1,0 +1,13 @@
+<!doctype html>
+<!-- Dark World Human Files 003, rk_v06_higher: a fixed rent or a share of sales, whichever is higher; the better the shop, the more rent -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="rk.js"></script><script src="rk2.js"></script>
+<script>
+const { fog, higher, say, serve } = RK, END = RK.LEN, T = (x) => x;
+fog('S06', T(0.000), T(5.300), 'cut', .82);
+higher(T(0.000), T(5.300), { fix: T(0.400), part: T(1.700), pick: T(3.900) });
+say('the {higher} one', T(3.300), T(5.300), 50, 14, 12, 'c');
+serve('S03', T(5.400), END, 'belt', [50, 50, 1.2, 50, 50, 1.04]);
+say('busy shop, / {bigger} rent', T(6.200), END, 50, 12, 12, 'c');
+RK.serveUp();
+</script></body></html>

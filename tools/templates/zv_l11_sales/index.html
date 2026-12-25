@@ -1,0 +1,15 @@
+<!doctype html>
+<!-- Dark World Human Files 004, zv_l11_sales: selling software that watches big networks; sales 350,000 dollars that year, over a million the next -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="zv.js"></script><script src="zv2.js"></script>
+<script>
+const { ink, leaf, mist, sheaves, view } = ZV, END = ZV.over, T = (x) => x;
+view('L18', 0, .4, 'cut', [64, 56, 1.34, 64, 56, 1.34]);
+view('L19', T(0.000), T(2.800), 'fronds', [50, 50, 1.02, 50, 50, 1.24], { deep: true });
+leaf('software that|{watches} networks', T(0.600), T(2.800), 5, 14, 8.4);
+mist('L19', T(2.900), END, 'cut', .8);
+sheaves(T(2.900), END, T(4.100), T(7.200));
+ink('{sales}', T(3.200), T(5.800), 5, 16, 15);
+ink('one year|[later]', T(5.900), END, 5, 16, 12);
+ZV.home();
+</script></body></html>

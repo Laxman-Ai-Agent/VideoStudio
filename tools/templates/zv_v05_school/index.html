@@ -1,0 +1,19 @@
+<!doctype html>
+<!-- Dark World Human Files 004, zv_v05_school: who writes software in a village? they trained their own: 2005, six students; no degree, no fee, monthly money -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="zv.js"></script><script src="zv2.js"></script>
+<script>
+const { ink, leaf, view } = ZV, END = ZV.over, T = (x) => x;
+view('S03', 0, .4, 'cut', [50, 46, 1.2, 50, 46, 1.2]);
+view('S04', T(0.000), T(2.800), 'rain', [50, 50, 1.22, 50, 50, 1.04]);
+ink('who writes|the {code}?', T(0.500), T(2.800), 50, 11, 13, 'c');
+view('S06', T(2.900), T(9.500), 'bus', [50, 50, 1.02, 50, 46, 1.24], { deep: true });
+leaf('they {trained}|their own', T(3.700), T(5.700), 50, 13, 10, 'c');
+ink('{2005}', T(5.900), T(7.300), 50, 12, 20, 'c');
+leaf('{6} students', T(7.500), T(9.500), 50, 14, 11, 'c');
+view('S07', T(9.600), END, 'fronds', [50, 50, 1.02, 50, 50, 1.22], { deep: true });
+leaf('no {degree}', T(9.900), END, 50, 10, 10, 'c');
+leaf('no {fee}', T(11.100), END, 50, 18, 10, 'c');
+leaf('paid {every month}', T(13.900), END, 50, 26, 9, 'c');
+ZV.home();
+</script></body></html>

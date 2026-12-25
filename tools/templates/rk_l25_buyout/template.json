@@ -1,0 +1,13 @@
+{
+ "name": "rk_l25_buyout",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Human Files 003; reuse only when the user asks",
+  "kit": "tilelot_kit"
+ },
+ "description": "part 5: they did not get along; in 1961 he bought the company for 2.7 million; a million each after tax"
+}

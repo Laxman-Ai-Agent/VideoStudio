@@ -1,0 +1,13 @@
+{
+ "name": "rk_l31_four",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Human Files 003; reuse only when the user asks",
+  "kit": "tilelot_kit"
+ },
+ "description": "in four pieces: brothers the system, Kroc took it from town to town, Sonneborn the money; the name went to Kroc"
+}

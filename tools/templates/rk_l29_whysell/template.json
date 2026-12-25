@@ -1,0 +1,13 @@
+{
+ "name": "rk_l29_whysell",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Human Files 003; reuse only when the user asks",
+  "kit": "tilelot_kit"
+ },
+ "description": "why sell? the tax burden, Richard told the Wall Street Journal; no regrets; only the missing credit"
+}

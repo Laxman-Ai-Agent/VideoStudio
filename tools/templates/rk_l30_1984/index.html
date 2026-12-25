@@ -1,0 +1,15 @@
+<!doctype html>
+<!-- Dark World Human Files 003, rk_l30_1984: 1984: Kroc died aged 81; by then about 7,500 restaurants -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="rk.js"></script><script src="rk2.js"></script>
+<script>
+const { fog, roads, say, serve, tally } = RK, END = RK.LEN, T = (x) => x;
+serve('R02', 0, .4, 'cut', [42, 50, 1.02, 42, 50, 1.02]);
+serve('L08', T(0.000), T(4.100), 'plate', [50, 50, 1.02, 50, 50, 1.18], { at: [50, 40] });
+say('{1984}', T(0.300), T(1.700), 5, 12, 15);
+say('he was {81}', T(1.900), T(4.100), 5, 14, 12);
+fog('L23', T(4.200), END, 'cut', .66);
+roads(T(4.200), END, T(4.400), T(6.200), 34);
+tally(0, 7500, T(4.800), 1.4, END, 50, 12, 22, '~', '', 'c');
+RK.serveUp();
+</script></body></html>

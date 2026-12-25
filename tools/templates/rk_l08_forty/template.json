@@ -1,0 +1,13 @@
+{
+ "name": "rk_l08_forty",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Human Files 003; reuse only when the user asks",
+  "kit": "tilelot_kit"
+ },
+ "description": "eight machines: forty milkshakes at a time; who are all those customers"
+}

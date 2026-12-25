@@ -1,0 +1,15 @@
+<!doctype html>
+<!-- Dark World Human Files 004, zv_l18_ledgers: like the corner shop that keeps bills, stock and customers in separate books; Zoho puts them online in one place -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="zv.js"></script><script src="zv2.js"></script>
+<script>
+const { ink, leaf, ledgers, mist, view } = ZV, END = ZV.over, T = (x) => x;
+view('L27', 0, .4, 'cut', [50, 50, 1.18, 50, 50, 1.18]);
+view('L26', T(0.000), T(1.800), 'ghat', [40, 50, 1.02, 58, 50, 1.16], { deep: true });
+leaf('the {corner} shop', T(0.300), T(1.800), 5, 14, 9);
+mist('L26', T(1.900), END, 'cut', .78);
+ledgers(T(1.900), END, [[T(2.000), 'bills'], [T(2.600), 'stock'], [T(3.200), 'customers']], T(6.600));
+ink('separate|[books]', T(3.800), T(6.400), 5, 16, 11);
+ink('{one} place,|online', T(7.000), END, 5, 16, 11);
+ZV.home();
+</script></body></html>

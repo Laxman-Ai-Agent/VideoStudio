@@ -1,0 +1,13 @@
+{
+ "name": "zv_l11_sales",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Human Files 004; reuse only when the user asks",
+  "kit": "palmroute_kit"
+ },
+ "description": "selling software that watches big networks; sales 350,000 dollars that year, over a million the next"
+}

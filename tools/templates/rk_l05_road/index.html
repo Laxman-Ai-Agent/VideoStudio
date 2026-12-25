@@ -1,0 +1,22 @@
+<!doctype html>
+<!-- Dark World Human Files 003, rk_l05_road: five shakes at once; about fifteen years from town to town; near fifty the sales fell; old soda shops closed; cheaper machines -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="rk.js"></script><script src="rk2.js"></script>
+<script>
+const { fog, say, serve, tally } = RK, END = RK.LEN, T = (x) => x;
+serve('L03', 0, .4, 'cut', [50, 44, 1.14, 50, 44, 1.14]);
+serve('L03', T(0.000), T(2.800), 'cut', [50, 44, 1.14, 50, 40, 1.34], { shade: 'left' });
+tally(1, 5, T(1.000), .7, T(2.800), 5, 10, 24);
+say('shakes at once', T(1.600), T(2.800), 5, 40, 8);
+serve('R07', T(2.900), T(6.400), 'belt', [50, 60, 1.02, 50, 46, 1.24]);
+say('{15 years} / town to town', T(3.600), T(6.400), 5, 12, 10);
+serve('L09', T(6.500), T(10.300), 'shutter', [60, 50, 1.2, 40, 50, 1.02]);
+say('near 50, / sales [fell]', T(7.800), T(10.300), 5, 12, 11);
+serve('L11', T(10.400), T(13.000), 'tiles', [40, 40, 1.04, 58, 56, 1.18]);
+say('people left / the {cities}', T(11.000), T(13.000), 95, 12, 9, 'r');
+serve('L10', T(13.100), T(15.700), 'belt', [50, 50, 1.02, 50, 50, 1.16], { deep: true });
+say('soda shops / [closed]', T(13.800), T(15.700), 5, 12, 11);
+fog('L03', T(15.800), END, 'shutter', .6);
+say('and [cheaper] machines came', T(16.500), END, 50, 26, 9, 'c');
+RK.serveUp();
+</script></body></html>

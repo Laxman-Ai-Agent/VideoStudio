@@ -1,0 +1,16 @@
+<!doctype html>
+<!-- Dark World Human Files 003, rk_l13_vision: Kroc in the car park talking to customers; he saw such a restaurant at every junction in the country -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="rk.js"></script><script src="rk2.js"></script>
+<script>
+const { fog, roads, say, serve, slip } = RK, END = RK.LEN, T = (x) => x;
+serve('R03', 0, .4, 'cut', [40, 40, 1.24, 40, 40, 1.24]);
+serve('L22', T(0.000), T(3.400), 'belt', [40, 50, 1.02, 58, 50, 1.18], { deep: true });
+say('he asked the / {customers}', T(1.400), T(3.400), 5, 12, 10);
+serve('L23', T(3.500), T(5.300), 'plate', [50, 60, 1.02, 50, 50, 1.14], { at: [50, 40] });
+say('"every {junction}..."', T(4.100), T(5.300), 50, 12, 11, 'c');
+fog('L23', T(5.400), END, 'cut', .66);
+roads(T(5.400), END, T(5.600), T(7.800), 24);
+slip("Kroc's own {memoir}", T(7.400), END, 6, 0, 5);
+RK.serveUp();
+</script></body></html>

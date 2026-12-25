@@ -1,0 +1,18 @@
+<!doctype html>
+<!-- Dark World Human Files 004, zv_l20_offer: a big offer in 2007: Marc Benioff of Salesforce wanted to buy Zoho; Outlook Business reported it -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="zv.js"></script><script src="zv2.js"></script>
+<script>
+const { ink, leaf, source, view, wayside } = ZV, END = ZV.over, T = (x) => x;
+view('L27', 0, .4, 'cut', [60, 50, 1.04, 60, 50, 1.04]);
+view('L28', T(0.000), T(3.200), 'fronds', [50, 50, 1.2, 40, 50, 1.02]);
+ink('{2007}: a|big offer', T(0.900), T(3.200), 5, 12, 11);
+view('R03', T(3.300), T(8.000), 'bus', [50, 60, 1.02, 50, 40, 1.22]);
+leaf('{Salesforce}', T(3.600), T(5.100), 95, 14, 9, 'r');
+leaf('Marc {Benioff}', T(5.200), T(6.500), 95, 14, 9, 'r');
+ink('"sell me|{Zoho}"', T(6.700), T(8.000), 95, 12, 11, 'r');
+view('L28', T(8.100), END, 'cut', [40, 50, 1.02, 50, 50, 1.14]);
+source('Outlook Business magazine', T(8.300), END);
+wayside(T(7.900));
+ZV.home();
+</script></body></html>

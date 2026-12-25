@@ -1,0 +1,13 @@
+{
+ "name": "zv_l13_eight",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Human Files 004; reuse only when the user asks",
+  "kit": "palmroute_kit"
+ },
+ "description": "the condition: take it to the share market in eight years, or show a way to return the money"
+}

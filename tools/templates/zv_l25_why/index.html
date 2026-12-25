@@ -1,0 +1,17 @@
+<!doctype html>
+<!-- Dark World Human Files 004, zv_l25_why: why: calm for employees, a better local economy; talent is already in the villages, our work is to grow it -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="zv.js"></script><script src="zv2.js"></script>
+<script>
+const { ink, leaf, source, view } = ZV, END = ZV.over, T = (x) => x;
+view('L30', 0, .4, 'cut', [60, 50, 1.18, 60, 50, 1.18]);
+view('R07', T(0.000), T(2.900), 'fronds', [50, 50, 1.02, 50, 42, 1.16]);
+ink('but {why}?', T(0.200), T(1.500), 5, 14, 15);
+leaf('{calm} for people', T(1.700), T(3.200), 5, 14, 9);
+view('L06', T(3.000), T(7.200), 'bus', [50, 46, 1.18, 50, 54, 1.02]);
+leaf('a stronger|{local} economy', T(3.700), T(5.600), 5, 14, 9);
+source('The Week magazine', T(5.700), T(7.200));
+view('L25', T(7.300), END, 'ghat', [50, 66, 1.4, 50, 60, 1.16]);
+ink('"{talent} is already|in the villages"', T(7.500), END, 50, 11, 9, 'c');
+ZV.home();
+</script></body></html>

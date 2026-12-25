@@ -1,0 +1,15 @@
+<!doctype html>
+<!-- Dark World Human Files 004, zv_v02_where: Mathalamparai near Tenkasi by the Western Ghats; the idea of founder Sridhar Vembu -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="zv.js"></script><script src="zv2.js"></script>
+<script>
+const { ink, leaf, view } = ZV, END = ZV.over, T = (x) => x;
+view('S02', 0, .4, 'cut', [50, 44, 1.22, 50, 44, 1.22]);
+view('S09', T(0.000), T(1.800), 'rain', [50, 56, 1.02, 50, 46, 1.16]);
+leaf('{Mathalamparai}', T(0.600), T(1.800), 50, 14, 9.4, 'c');
+view('R05', T(1.900), T(4.500), 'bus', [50, 50, 1.02, 60, 50, 1.18]);
+leaf('near Tenkasi,|{Western Ghats}', T(2.100), T(4.500), 50, 13, 9, 'c');
+view('S03', T(4.600), END, 'ghat', [50, 50, 1.16, 50, 50, 1.02], { deep: true });
+ink('Sridhar|{Vembu}', T(5.500), END, 50, 11, 15, 'c');
+ZV.home();
+</script></body></html>

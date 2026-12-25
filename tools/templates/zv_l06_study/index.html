@@ -1,0 +1,18 @@
+<!doctype html>
+<!-- Dark World Human Files 004, zv_l06_study: Tamil medium until class ten; IIT Madras; Princeton PhD; wireless engineer at Qualcomm -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="zv.js"></script><script src="zv2.js"></script>
+<script>
+const { ink, leaf, view } = ZV, END = ZV.over, T = (x) => x;
+view('L09', 0, .4, 'cut', [56, 50, 1.2, 56, 50, 1.2]);
+view('L10', T(0.000), T(2.900), 'rain', [40, 50, 1.02, 58, 50, 1.16], { deep: true });
+leaf('{Tamil} medium|to class 10', T(0.600), T(2.900), 5, 14, 8.6);
+view('L11', T(3.000), T(4.700), 'bus', [40, 50, 1.02, 60, 50, 1.14]);
+leaf('{IIT} Madras', T(3.200), T(4.700), 5, 14, 11);
+view('L12', T(4.800), T(8.500), 'bus', [40, 50, 1.02, 60, 50, 1.16]);
+leaf('{Princeton}', T(5.800), T(7.000), 5, 14, 11);
+ink('{PhD}', T(7.100), T(8.500), 5, 14, 20);
+view('L13', T(8.600), END, 'fronds', [44, 50, 1.02, 58, 50, 1.2], { deep: true });
+leaf('{wireless} engineer|at Qualcomm', T(9.600), END, 95, 14, 8.4, 'r');
+ZV.home();
+</script></body></html>

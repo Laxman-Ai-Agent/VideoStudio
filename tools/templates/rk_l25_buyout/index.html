@@ -1,0 +1,18 @@
+<!doctype html>
+<!-- Dark World Human Files 003, rk_l25_buyout: part 5: they did not get along; in 1961 he bought the company for 2.7 million; a million each after tax -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="rk.js"></script><script src="rk2.js"></script>
+<script>
+const { fog, part, say, serve, split27, tally } = RK, END = RK.LEN, T = (x) => x;
+serve('L32', 0, .4, 'cut', [56, 50, 1.18, 56, 50, 1.18]);
+serve('L35', 0, T(5.530), 'dig', [40, 50, 1.02, 58, 50, 1.16]);
+part(5, 'the {break}', .3, T(3.230));
+say('they never / [agreed]', T(3.430), T(5.530), 5, 12, 11);
+serve('L34', T(5.630), T(10.530), 'tiles', [50, 50, 1.02, 50, 50, 1.2], { deep: true });
+say('{1961}', T(6.030), T(7.530), 5, 14, 15);
+tally(0, 2700000, T(7.630), 1.4, T(10.530), 5, 14, 14, '$');
+fog('L34', T(10.630), END, 'cut', .8);
+split27(T(10.630), END, T(11.630), ['Richard, $1M', 'Maurice, $1M', 'taxes']);
+say('after {tax}, / $1M each', T(11.430), END, 6, 14, 9.6);
+RK.serveUp();
+</script></body></html>

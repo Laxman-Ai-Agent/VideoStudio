@@ -1,0 +1,12 @@
+<!doctype html>
+<!-- Dark World Human Files 004, zv_l03_crore: reports based on company filings: Zoho's income in financial year 2025 was 12,313 crore rupees -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="zv.js"></script><script src="zv2.js"></script>
+<script>
+const { count, ink, leaf, mist } = ZV, END = ZV.over, T = (x) => x;
+mist('L30', T(0.000), END, 'rain', .66);
+leaf('company {filings}, FY 2025', T(0.300), END, 50, 12, 6.6, 'c');
+count(0, 12313, T(3.800), 2.4, END, 50, 30, 25, '₹', '', 'c');
+ink('[crore]', T(6.200), END, 50, 58, 10, 'c');
+ZV.home();
+</script></body></html>

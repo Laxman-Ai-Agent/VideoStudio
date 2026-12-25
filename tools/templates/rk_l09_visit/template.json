@@ -1,0 +1,13 @@
+{
+ "name": "rk_l09_visit",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Human Files 003; reuse only when the user asks",
+  "kit": "tilelot_kit"
+ },
+ "description": "part 2: in 1954 he goes to see; Richard and Maurice McDonald run it"
+}

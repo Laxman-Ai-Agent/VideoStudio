@@ -1,0 +1,13 @@
+{
+ "name": "rk_l13_vision",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Human Files 003; reuse only when the user asks",
+  "kit": "tilelot_kit"
+ },
+ "description": "Kroc in the car park talking to customers; he saw such a restaurant at every junction in the country"
+}

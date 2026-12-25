@@ -1,0 +1,13 @@
+{
+ "name": "zv_l35_ask",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Human Files 004; reuse only when the user asks",
+  "kit": "palmroute_kit"
+ },
+ "description": "your turn: should companies come to villages or should we go to the cities; comment and follow"
+}

@@ -1,0 +1,13 @@
+<!doctype html>
+<!-- Dark World Human Files 003, rk_l33_sides: some say it would have stayed a village shop; others say he took the credit for the brothers' work -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="rk.js"></script><script src="rk2.js"></script>
+<script>
+const { say, serve } = RK, END = RK.LEN, T = (x) => x;
+serve('L15', 0, .4, 'cut', [58, 56, 1.24, 58, 56, 1.24]);
+serve('L40', T(0.000), T(3.800), 'shutter', [30, 50, 1.02, 34, 50, 1.2]);
+say('without him: / one {small} shop', T(1.200), T(3.800), 95, 12, 8.6, 'r');
+serve('L40', T(3.900), END, 'cut', [34, 50, 1.2, 70, 50, 1.2]);
+say('or: he took / [their] credit', T(4.800), END, 5, 12, 9);
+RK.serveUp();
+</script></body></html>

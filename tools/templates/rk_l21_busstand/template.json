@@ -1,0 +1,13 @@
+{
+ "name": "rk_l21_busstand",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Human Files 003; reuse only when the user asks",
+  "kit": "tilelot_kit"
+ },
+ "description": "like a complex near our bus stand: whoever runs the hotel, the owner gets rent every month"
+}

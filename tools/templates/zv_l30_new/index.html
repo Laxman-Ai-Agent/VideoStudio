@@ -1,0 +1,14 @@
+<!doctype html>
+<!-- Dark World Human Files 004, zv_l30_new: from now on: medical equipment, chip design, robotics -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="zv.js"></script><script src="zv2.js"></script>
+<script>
+const { leaf, view } = ZV, END = ZV.over, T = (x) => x;
+view('L36', 0, .4, 'cut', [60, 50, 1.2, 60, 50, 1.2]);
+view('L38', T(0.000), T(1.900), 'bus', [40, 50, 1.02, 58, 50, 1.16], { side: 'l' });
+leaf('{medical} machines', T(0.600), END, 5, 10, 8);
+view('L37', T(2.000), END, 'bus', [40, 50, 1.02, 58, 50, 1.2], { deep: true, side: 'l' });
+leaf('{chip} design', T(2.000), END, 5, 25, 8);
+leaf('{robotics}', T(2.800), END, 5, 40, 8);
+ZV.home();
+</script></body></html>

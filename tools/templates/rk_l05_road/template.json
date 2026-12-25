@@ -1,0 +1,13 @@
+{
+ "name": "rk_l05_road",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Human Files 003; reuse only when the user asks",
+  "kit": "tilelot_kit"
+ },
+ "description": "five shakes at once; about fifteen years from town to town; near fifty the sales fell; old soda shops closed; cheaper machines"
+}

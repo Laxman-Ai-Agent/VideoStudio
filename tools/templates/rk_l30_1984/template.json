@@ -1,0 +1,13 @@
+{
+ "name": "rk_l30_1984",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Human Files 003; reuse only when the user asks",
+  "kit": "tilelot_kit"
+ },
+ "description": "1984: Kroc died aged 81; by then about 7,500 restaurants"
+}

@@ -1,0 +1,13 @@
+<!doctype html>
+<!-- Dark World Human Files 003, rk_l21_busstand: like a complex near our bus stand: whoever runs the hotel, the owner gets rent every month -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="rk.js"></script><script src="rk2.js"></script>
+<script>
+const { say, serve } = RK, END = RK.LEN, T = (x) => x;
+serve('L30', T(0.000), T(3.600), 'tiles', [40, 50, 1.02, 60, 50, 1.16], { deep: true });
+say('the {bus stand} / complex', T(0.600), T(2.300), 5, 12, 9.6);
+say('{any} hotel inside', T(2.500), T(4.000), 5, 12, 9);
+serve('L31', T(4.100), END, 'belt', [50, 50, 1.02, 50, 50, 1.2], { deep: true });
+say('the owner gets / rent {every month}', T(4.500), END, 5, 12, 9);
+RK.serveUp();
+</script></body></html>

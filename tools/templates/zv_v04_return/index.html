@@ -1,0 +1,17 @@
+<!doctype html>
+<!-- Dark World Human Files 004, zv_v04_return: born in a village himself; PhD in America, years in Silicon Valley; in 2019 he left it all and came here -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="zv.js"></script><script src="zv2.js"></script>
+<script>
+const { ink, leaf, mist, route, view } = ZV, END = ZV.over, T = (x) => x;
+view('S09', T(0.000), T(2.900), 'ghat', [50, 44, 1.18, 50, 56, 1.02]);
+leaf('born in a|{village} too', T(0.800), T(2.900), 50, 13, 10, 'c');
+view('S05', T(3.000), T(6.300), 'bus', [50, 50, 1.02, 50, 44, 1.18], { deep: true });
+ink('a {PhD},|then [California]', T(3.400), T(6.300), 50, 11, 11.4, 'c');
+mist('S05', T(6.400), T(8.900), 'cut', .74);
+route(T(6.400), T(8.900), 'village', 'America', [[T(6.900), -1, 1.7]]);
+ink('{2019}', T(6.600), T(8.900), 50, 12, 18, 'c');
+view('S03', T(9.000), END, 'fronds', [50, 50, 1.02, 50, 46, 1.2]);
+ink('he {came}|home', T(9.300), END, 50, 11, 15, 'c');
+ZV.home();
+</script></body></html>

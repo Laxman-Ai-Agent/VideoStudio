@@ -1,0 +1,18 @@
+<!doctype html>
+<!-- Dark World Human Files 003, rk_v03_shop: 1954: the brothers' small burger shop, order in under a minute; he will take it across the country; first one at 52 -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="rk.js"></script><script src="rk2.js"></script>
+<script>
+const { say, serve, tally } = RK, END = RK.LEN, T = (x) => x;
+serve('L03', 0, .4, 'cut', [50, 50, 1.1, 50, 50, 1.1]);
+serve('R05', T(0.000), T(4.800), 'plate', [50, 50, 1.02, 50, 36, 1.16]);
+say('{1954}', T(0.200), T(1.800), 50, 12, 18, 'c');
+say('the brothers / {McDonald}', T(2.000), T(4.800), 50, 64, 9, 'c');
+serve('S04', T(4.900), T(7.600), 'belt', [50, 50, 1.02, 50, 50, 1.2], { deep: true });
+tally(0, 60, T(5.400), 1.3, T(7.600), 50, 13, 22, '', ' sec', 'c');
+serve('S08', T(7.700), T(11.500), 'dig', [50, 60, 1.02, 50, 44, 1.2]);
+say('"across the / {country}"', T(8.800), T(11.500), 50, 12, 12, 'c');
+serve('S03', T(11.600), END, 'tiles', [50, 50, 1.02, 50, 50, 1.16], { deep: true });
+say('first one / at {52}', T(12.000), END, 50, 12, 15, 'c');
+RK.serveUp();
+</script></body></html>

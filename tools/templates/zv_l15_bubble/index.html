@@ -1,0 +1,17 @@
+<!doctype html>
+<!-- Dark World Human Files 004, zv_l15_bubble: the real test came in 2001: the internet bubble burst, telecom crashed; most of their customers were there -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="zv.js"></script><script src="zv2.js"></script>
+<script>
+const { ink, leaf, view } = ZV, END = ZV.over, T = (x) => x;
+view('L22', 0, .4, 'cut', [50, 50, 1.3, 50, 50, 1.3]);
+view('L23', T(0.000), T(3.400), 'rain', [50, 50, 1.02, 50, 50, 1.22], { deep: true });
+ink('the {test}:', T(0.300), T(1.800), 5, 14, 12);
+ink('[2001]', T(1.900), T(3.400), 5, 14, 19);
+view('L24', T(3.500), T(7.000), 'bus', [40, 50, 1.02, 60, 50, 1.18], { deep: true });
+leaf('the {bubble} bursts', T(4.000), T(5.400), 5, 14, 9);
+leaf('telecom {falls}', T(5.500), T(7.000), 5, 14, 9);
+view('L24', T(7.100), END, 'cut', [60, 60, 1.24, 50, 66, 1.42]);
+ink('their [customers]|were there', T(7.600), END, 95, 12, 9, 'r');
+ZV.home();
+</script></body></html>

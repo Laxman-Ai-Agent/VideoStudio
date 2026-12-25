@@ -1,0 +1,13 @@
+{
+ "name": "zv_l10_cards",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Human Files 004; reuse only when the user asks",
+  "kit": "palmroute_kit"
+ },
+ "description": "he joined in May 1997; ten dollars of visiting cards and a trade show in Las Vegas; the PhD engineer became a salesman"
+}

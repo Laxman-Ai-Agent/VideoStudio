@@ -1,0 +1,13 @@
+{
+ "name": "zv_l32_return",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Human Files 004; reuse only when the user asks",
+  "kit": "palmroute_kit"
+ },
+ "description": "the man who left home to study came back bringing the jobs with him"
+}

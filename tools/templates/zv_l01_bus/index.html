@@ -1,0 +1,18 @@
+<!doctype html>
+<!-- Dark World Human Files 004, zv_l01_bus: hook: a software job means a bus to the city, a big dream means a flight to America; Sridhar Vembu went the other way -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="zv.js"></script><script src="zv2.js"></script>
+<script>
+const { ink, leaf, view } = ZV, END = ZV.over, T = (x) => x;
+view('L01', 0, T(3.200), 'cut', [40, 50, 1.03, 58, 50, 1.18], { deep: true });
+ink('a {software} job?', .15, T(1.900), 5, 14, 12);
+leaf('pack your {bag}', T(2.200), T(4.000), 5, 14, 9);
+view('L02', T(3.300), T(5.600), 'bus', [40, 50, 1.02, 58, 46, 1.16]);
+leaf('to the {city}', T(4.100), T(5.600), 95, 14, 10, 'r');
+view('L03', T(5.700), T(7.900), 'rain', [40, 60, 1.02, 60, 40, 1.2], { deep: true });
+leaf('or {America}', T(6.500), T(7.900), 5, 14, 11);
+view('L04', T(8.000), END, 'ghat', [50, 50, 1.18, 50, 46, 1.02]);
+ink('Sridhar {Vembu}', T(8.800), T(10.500), 5, 14, 11);
+ink('went in [reverse]', T(10.600), END, 5, 14, 11);
+ZV.home();
+</script></body></html>

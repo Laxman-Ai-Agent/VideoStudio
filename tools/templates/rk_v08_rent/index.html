@@ -1,0 +1,15 @@
+<!doctype html>
+<!-- Dark World Human Files 003, rk_v08_rent: outside a burger business, behind it a rent business; share, comment, subscribe -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="rk.js"></script><script src="rk2.js"></script>
+<script>
+const { counterbell, fog, say, serve } = RK, END = RK.LEN, T = (x) => x;
+serve('S09', T(0.000), T(2.700), 'belt', [50, 50, 1.2, 50, 50, 1.04], { deep: true });
+say('outside: / [burgers]', T(0.900), T(2.700), 50, 12, 14, 'c');
+serve('S01', T(2.800), T(6.300), 'dig', [50, 50, 1.02, 50, 62, 1.24]);
+say('behind it: / {rent}', T(3.700), T(6.300), 50, 12, 15, 'c');
+fog('S09', T(6.400), END, 'tiles', .74);
+say('{share} it', T(6.800), T(9.100), 50, 22, 15, 'c');
+counterbell(T(8.700), END, 56);
+RK.serveUp();
+</script></body></html>

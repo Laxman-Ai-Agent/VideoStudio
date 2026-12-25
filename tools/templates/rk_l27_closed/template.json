@@ -1,0 +1,13 @@
+{
+ "name": "rk_l27_closed",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Human Files 003; reuse only when the user asks",
+  "kit": "tilelot_kit"
+ },
+ "description": "a few years later The Big M closed: it lost to a company with their own name"
+}

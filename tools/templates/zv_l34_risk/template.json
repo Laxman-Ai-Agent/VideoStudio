@@ -1,0 +1,13 @@
+{
+ "name": "zv_l34_risk",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Human Files 004; reuse only when the user asks",
+  "kit": "palmroute_kit"
+ },
+ "description": "there is a risk too: a village on one company and one sector suffers when it slows; so new skills came at the right time"
+}

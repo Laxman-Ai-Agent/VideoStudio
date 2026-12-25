@@ -1,0 +1,13 @@
+{
+ "name": "rk_l14_me",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Human Files 003; reuse only when the user asks",
+  "kit": "tilelot_kit"
+ },
+ "description": "the brothers had already licensed a few; who will travel the country? What about me?"
+}

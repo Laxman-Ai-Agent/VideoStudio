@@ -1,0 +1,13 @@
+{
+ "name": "zv_l29_stop",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Human Files 004; reuse only when the user asks",
+  "kit": "palmroute_kit"
+ },
+ "description": "December 2, 2026: software openings are poor now, so the school takes no new students for that course"
+}

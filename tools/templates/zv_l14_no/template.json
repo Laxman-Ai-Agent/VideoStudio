@@ -1,0 +1,13 @@
+{
+ "name": "zv_l14_no",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Human Files 004; reuse only when the user asks",
+  "kit": "palmroute_kit"
+ },
+ "description": "the team did not like running a company on someone else's timeline; they said no"
+}

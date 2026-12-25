@@ -1,0 +1,13 @@
+{
+ "name": "rk_l32_lesson",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Human Files 003; reuse only when the user asks",
+  "kit": "tilelot_kit"
+ },
+ "description": "a good idea runs one shop; the discipline to do it the same every time runs a big company"
+}

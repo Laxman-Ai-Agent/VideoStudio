@@ -1,0 +1,13 @@
+{
+ "name": "zv_l16_five",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Human Files 004; reuse only when the user asks",
+  "kit": "palmroute_kit"
+ },
+ "description": "the company's own history: of 500 networking companies only four or five were left; good software with no buyers"
+}

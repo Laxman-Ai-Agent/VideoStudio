@@ -1,0 +1,13 @@
+{
+ "name": "zv_l30_new",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Human Files 004; reuse only when the user asks",
+  "kit": "palmroute_kit"
+ },
+ "description": "from now on: medical equipment, chip design, robotics"
+}

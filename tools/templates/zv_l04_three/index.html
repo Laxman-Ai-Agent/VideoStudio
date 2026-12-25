@@ -1,0 +1,16 @@
+<!doctype html>
+<!-- Dark World Human Files 004, zv_l04_three: how did it grow without outside money, what did he tell the buyers, why a village; starting from childhood -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="zv.js"></script><script src="zv2.js"></script>
+<script>
+const { ink, leaf, view } = ZV, END = ZV.over, T = (x) => x;
+view('L22', T(0.000), T(3.200), 'fronds', [40, 50, 1.02, 58, 50, 1.18]);
+ink('no {outside} money?', T(0.800), T(3.200), 5, 14, 10);
+view('L28', T(3.300), T(5.800), 'bus', [50, 50, 1.02, 50, 50, 1.2], { deep: true });
+ink('what did the|[buyers] hear?', T(3.800), T(5.800), 5, 12, 10);
+view('L07', T(5.900), T(8.700), 'ghat', [40, 50, 1.02, 58, 50, 1.18], { deep: true });
+ink('and why a|{village}?', T(7.000), T(8.700), 95, 12, 11, 'r');
+view('L08', T(8.800), END, 'rain', [50, 50, 1.02, 50, 50, 1.14]);
+leaf('from the {beginning}', T(9.000), END, 50, 16, 9, 'c');
+ZV.home();
+</script></body></html>
