@@ -7,7 +7,7 @@ const { cel, sheet, sync, table } = PB, END = PB.LEN, T = (x) => x;
 table('S08', T(0.000), T(3.100), 'flip');
 sync(T(0.000), T(3.100));
 cel('Steamboat / (Willie)', T(0.900), T(3.100), 50, 11, 14, 'c');
-sheet('S08', T(3.200), END, 'roll', [50, 46, 1.2, 50, 54, 1.02], { deep: true });
+sheet('S08', T(3.200), END, 'roll', [50, 50, 1.5, 50, 50, 1.32], { org: '50% 88%' });
 cel('a (star) / overnight', T(3.700), END, 50, 10, 14, 'c');
 PB.wrap();
 </script></body></html>

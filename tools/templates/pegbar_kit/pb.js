@@ -19,7 +19,7 @@
 
   // photo on a sheet. how: cut | flip | roll | iris | rub | onion. cam = [x, y, zoom, x, y, zoom]
   function sheet(k, a, b, how, cam, o = {}) {
-    const till = b < LAST - .05 ? b + 1 : b, box = show(make(low, "sh"), a, till), ph = make(box, "ph"), len = till - a, url = S.images[idx[k]], dm = (S.depths || [])[idx[k]]; if (o.pos) ph.style.backgroundPosition = o.pos;
+    const till = b < LAST - .05 ? b + 1 : b, box = show(make(low, "sh"), a, till), ph = make(box, "ph"), len = till - a, url = S.images[idx[k]], dm = (S.depths || [])[idx[k]]; if (o.pos) ph.style.backgroundPosition = o.pos; if (o.org) ph.style.transformOrigin = o.org;
     if (!(o.deep && dm && window.WKDepth.attach(ph, url, dm, film, a, len, { dir: [cam[3] < cam[0] ? -1 : 1, .15], amt: .031, zoom: 1.075, ease: "sine.inOut" }))) ph.style.backgroundImage = `url("${url}")`;
     const at = (i) => ({ scale: cam[i + 2] + (o.wash ? .08 : 0), x: (50 - cam[i]) * W / 600, y: (50 - cam[i + 1]) * H / 600 }); film.fromTo(ph, at(0), { ...at(3), duration: len, ease: "power1.out" }, a);
     if (o.wash) { ph.style.filter = `blur(${1.5 * m}px) saturate(.8)`; make(box, "", `position:absolute;inset:0;background:rgba(251,248,241,${o.wash})`); }

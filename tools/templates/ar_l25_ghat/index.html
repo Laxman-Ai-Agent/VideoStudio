@@ -5,9 +5,9 @@
 <script>
 const { dusk, ghat, ink, trek } = AR, END = AR.LEN, T = (x) => x;
 trek('R07', 0, .4, 'cut', [56, 50, 1.16, 56, 50, 1.16]);
-trek('L29', T(0.000), T(3.900), 'ember', [50, 50, 1.02, 50, 56, 1.2], { deep: true });
+trek('S07', T(0.000), T(3.900), 'ember', [50, 50, 1.02, 50, 56, 1.2], { deep: true, pos: '50% 66%' });
 ink('~Dammanapalli~ / ghat', T(1.100), T(3.900), 5, 12, 11);
-dusk('L29', T(4.000), T(8.500), 'haze', .62);
+dusk('S07', T(4.000), T(8.500), 'haze', .62);
 ghat(T(4.000), T(8.500), T(4.200), T(6.400));
 ink('one *narrow* / road', T(4.200), T(8.500), 5, 14, 10);
 trek('L35', T(8.600), END, 'lantern', [50, 50, 1.02, 50, 50, 1.16], { at: [50, 60] });

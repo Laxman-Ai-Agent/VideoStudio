@@ -3,12 +3,11 @@
 <html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
 <body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="pb.js"></script><script src="pb2.js"></script>
 <script>
-const { cel, sheet } = PB, END = PB.LEN, T = (x) => x;
-sheet('L36', 0, .4, 'cut', [50, 44, 1.2, 50, 44, 1.2]);
-sheet('L35', T(0.000), T(3.300), 'flip', [44, 50, 1.02, 54, 50, 1.14], { deep: true });
+const { cel, statues, table } = PB, END = PB.LEN, T = (x) => x;
+table('L35', T(0.000), END, 'flip', .8);
+statues(T(0.000), END, T(3.400), T(5.000));
 cel('a (funny) Oscar', T(1.200), T(3.300), 5, 12, 11);
-sheet('L35', T(3.400), END, 'cut', [36, 50, 1.42, 62, 54, 1.42]);
 cel('(1) big', T(3.500), END, 5, 12, 12);
-cel('+ (7) small', T(4.800), END, 95, 12, 12, 'r');
+cel('+ (7) small', T(4.800), END, 5, 28, 12);
 PB.wrap();
 </script></body></html>
