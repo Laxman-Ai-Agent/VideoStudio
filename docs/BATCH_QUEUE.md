@@ -13,7 +13,7 @@ Scripts: `E:\My-AI-Studio\scriprt writing\script-system\<human-files|dark-room>\
   running session in this folder, stop at once. Before redoing a step, look for its output and for a render still running.
 
 ## Heartbeat
-last active: 2026-12-25 08:10
+last active: 2026-12-25 08:21
 
 ## Progress
 - [ ] Pair 1: human-files 003, 004
@@ -23,6 +23,10 @@ last active: 2026-12-25 08:10
 
 ## Notes for the next session
 (where each topic stands: project folder, done steps, next step)
+- Pair 1 projects: `003_* McDonalds`, `004_* Zoho`. Done: voice 1.15x pro_bass, align, transcript, pauses, real photos (assets/real),
+  98 stills pushed to Kaggle (`003/work/kaggle_hf34.json`, log next to it; rerun `kaggle\images.cmd <that json>` resumes).
+- Setup recipe: 11labs/*.txt is the spoken text (not script.txt). Copy script_to_json / commons_search / getreal / build / publish
+  helpers from Human Files 001 `scripts/`. Next: kits `tilelot_kit` (rk_) for 003, `palmroute_kit` (zv_) for 004, music, preview, QC, finals.
 
 ## When all 4 pairs are ticked (user asked for this, 2026-12-25)
 1. Update `docs/STATUS.md` + `docs/CHANGELOG.md`, commit, push, check the push worked.
