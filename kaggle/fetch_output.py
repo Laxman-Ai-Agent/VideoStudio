@@ -30,8 +30,9 @@ def listing(api, kernel: str) -> dict:
 
 
 def fetch(name: str, url: str, root: Path) -> bool:
-    dst = (root / name).resolve()
-    if root.resolve() not in dst.parents:
+    root = Path(os.path.abspath(root))  # not resolve(): it reads the disk, and a folder made by another thread meanwhile changes the answer
+    dst = Path(os.path.abspath(root / name))
+    if root not in dst.parents:
         raise ValueError(f"unsafe name {name!r}")
     if dst.exists():
         return True

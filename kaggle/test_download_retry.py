@@ -32,3 +32,10 @@ def test_short_body_is_not_done(tmp_path, monkeypatch):
     import fetch_output
     assert fetch_output.fetch("a.png", "u", tmp_path) is False
     assert not (tmp_path / "a.png").exists()
+    # the name check never reads the disk (30 Dec: folders made by parallel threads made good names "unsafe")
+    import pytest
+    with monkeypatch.context() as m:
+        m.setattr(fetch_output.Path, "resolve", lambda *a, **k: pytest.fail("resolve() races with mkdir"))
+        assert fetch_output.fetch("out/b.png", "u", tmp_path / "new") is False
+        with pytest.raises(ValueError):
+            fetch_output.fetch("../b.png", "u", tmp_path)
