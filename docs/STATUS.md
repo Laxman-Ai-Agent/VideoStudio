@@ -5,6 +5,10 @@ Updated 2026-12-25. Pipeline: transcript (Kaggle Whisper + align_mms) -> fact ch
 metadata, sheet. Health Decode finals up to 31, Dark World up to 26. Per-project history: `docs/STATUS_ARCHIVE_2026-11.md`
 (read only the project you need, `grep -n`), `docs/CHANGELOG.md`, git log. Commands: `docs/COMMANDS.md`.
 
+## Scene sounds from Earshot (2026-12-30) - IN THE PIPELINE, first real video pending
+- `params.cues` takes Earshot ids (`[2.5, "door/creak"]`, bed `[0, "rain/window", 6]`): rules in docs/AUDIO_BGM.md "Scene sounds".
+- Levels (events 10 LU, beds 20 LU under the voice) are a first setting: ask the user after the first new video.
+
 ## Batch of 8 topics (2026-12-25): `docs/BATCH_QUEUE.md`, 2 topics at a time
 - Done: Human Files 003 Ray Kroc (376 s + 84 s, `tilelot_kit` + `rk_`), 004 Sridhar Vembu (345 s + 79 s, `palmroute_kit` + `zv_`): 4 finals,
   sheet texts in, VIDEO GENERATED. 

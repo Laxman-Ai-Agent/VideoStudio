@@ -20,7 +20,7 @@ from .config import BRAND, ENGINES, ROOT, TOOLS
 from .contracts import (Brand, RenderReport, Resolved, ResolvedScene, Scene, ScenePlan, SceneRender,
                         TemplateSpec, ThemeSpec, Word, Prepared)
 from .project import atomic_write
-from . import depth, grade, textzone
+from . import depth, earshot, grade, textzone
 from .fonts import FONTS, font_css  # noqa: F401  (rnd.font_css kept for callers)
 from .theme import TRANSITIONS, transitions  # noqa: F401  (moved to theme.py 2026-11-10; render.transitions kept)
 
@@ -190,7 +190,7 @@ def plan_jobs(plan: ScenePlan, resolved: Resolved, brand: Brand, fmt: str, root:
         ovl_key = [(file_hash(f), {k: v for k, v in pl.items() if k != "id" or "manual" in pl}) for f, pl in ovl]  # a bare id changes nothing
         caps = (caption_pages(s, words, CAPTION_WORDS["portrait" if h > w else "landscape"])
                 if brand.captions and words and style.captions.get("style") != "off" else None)
-        key = hashlib.sha256(json.dumps([s.model_dump(mode="json"), name, tpl_hash[name], asset_hash,
+        key = hashlib.sha256(json.dumps([{**s.model_dump(mode="json"), "params": earshot.without_sounds(s.params)}, name, tpl_hash[name], asset_hash,
                                          brand_hash, fmt, w, h, brand.fps, caps, trans[s.id], ovl_key] + ([(manual or {})[s.id]] if (manual or {}).get(s.id) else [])).encode()).hexdigest()[:16]
         jobs.append(Job(s, r, name, asset, w, h, brand.fps, frame_count(s, brand.fps),
                         out_dir / f"scene_{s.id:03d}.mp4", key, brand, caps, layers, trans[s.id], style, ovl, (manual or {}).get(s.id), a2))
@@ -302,7 +302,7 @@ def build(job: Job, build_dir: Path, template: str, error: str = "") -> None:
         d = _dims(src)  # pixel size: studio.js places overlays before the image has loaded
         ovl.append({"src": name, **pl, "w": d["asset_w"], "h": d["asset_h"], "cx": _centre_x(src)})
     scene = {"id": s.id, "w": job.w, "h": job.h, "fps": job.fps, "duration": job.duration,
-             "text": s.on_screen_text, "query": s.query, "visual_type": s.visual_type, "narration": s.narration, "params": s.params,
+             "text": s.on_screen_text, "query": s.query, "visual_type": s.visual_type, "narration": s.narration, "params": earshot.without_sounds(s.params),
              "asset": asset_name, "asset2": asset2, "images": images, "depths": depths, "fit": fit, **_dims(job.layers[0] if template == "cutout_title" else job.asset if asset_name else None),
              "colors": {**st.colors, "marker": st.colors.get("highlight") or st.colors.get("accent", "")},
              "theme": st.name, "style": {"background": st.background, "text": st.text, "motion": st.motion, "captions": st.captions},

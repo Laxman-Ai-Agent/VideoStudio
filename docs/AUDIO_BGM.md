@@ -30,6 +30,17 @@ Applies to every future video, all channels.
   `acrossfade=d=3:c1=tri:c2=tri` in the music script (pipeline `-stream_loop` has no crossfade).
 - SFX: a soft `swell` at cuts (max one per 20 s, `WHOOSH_GAP`), pops max one per 8 s; no sharp whoosh (user 2026-12-20).
 
+## Scene sounds (Earshot, every new video, all channels; user 2026-12-30)
+- While planning scenes.json, give a scene the real sound of what it shows: `params.cues` = `[[seconds in the scene, "door/creak"]]`.
+  Third value = an ambience bed of that many seconds: `[0, "rain/window", 6]`. Works beside `"click"`, `"bell"`, `"impact"`.
+- Pick ids by name, never by a sentence (Earshot ignores "slow", "deep"): `grep -i door _library/earshot/sounds.txt` (922).
+- The time is the spoken word's time, or the frame the thing moves. Risers and whooshes peak on it by themselves; the rest starts on it.
+- Only what is on screen or named in the voice. About one event per 15-20 s, one bed at a time, the same id at most twice in a video.
+  No cartoon, 8-bit or interface chimes; no sharp whoosh; no screams, gunshots or gore (monetization). Nothing fitting = no sound.
+- Level: events 10 LU, beds 20 LU under the voice (`SFX_UNDER`, `BED_UNDER`). Changing a sound re-mixes only, no scene re-render.
+- `studio.cmd run` renders the missing wavs into `_library/sfx/scene|bed`; precheck stops on an unknown id and says when a video has none.
+- Music stays with `tools/midi_bgm.py`: Earshot does not make music.
+
 ## Master
 - loudnorm I=-14, TP=-1.5, LRA=11; 48 kHz, AAC 192k+ (already in assemble.py, plus a peak limiter).
 

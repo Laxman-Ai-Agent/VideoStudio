@@ -49,3 +49,6 @@ Creative rules from the user's corrections. Newest last. Format: date · rule ·
 
 ## 2026-12-20
 - 2026-12-20 . Transition sounds are soft and rare: a smooth air swell (sfx/swell), at most one per 20 s, data pops at most one per 8 s; music 15 LU under the narration (was 12), fuller cinematic range (lowpass 6 kHz, was 2.2). Music = cinematic orchestral score (warm strings, low brass, soft timpani, slow swells). No sharp whoosh. . ("marinapdu vache sound smooth ga vundela... background koncham volume tagginchi hollywod and range sound")
+
+## 2026-12-30
+- 2026-12-30 . Every new video, every channel: scenes get the real sound of what they show from Earshot (`params.cues`, docs/AUDIO_BGM.md "Scene sounds"), chosen while writing scenes.json. Music is still composed per video. ("కొత్త videos లో scene కి సరిపోయే SFX Earshot నుంచి వస్తాయి")

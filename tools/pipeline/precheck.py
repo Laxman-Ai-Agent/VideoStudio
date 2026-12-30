@@ -14,6 +14,8 @@ import tempfile
 from collections import Counter
 from pathlib import Path
 
+from . import earshot
+
 SLACK = 0.5  # s between the last scene end and the narration length
 _ID_CALL = re.compile(r"\b(?:shot|plate|photo|frame|still|img)\(\s*[\"']([A-Z]{1,2}\d{2,3})[\"']")
 _BAD_NAME = re.compile(r"^\s*(?:const|let|var)\s+(top|parent|name|status|length|origin|location|self|frames)\b", re.M)
@@ -67,6 +69,7 @@ def check(plan, root: Path, templates: Path, audio_len: float | None, transcript
                 errs.append(f"{tag}: written code {code} not in tools/templates")
             else:
                 errs += [f"{tag} ({code}): {e}" for e in check_code(html.read_text("utf-8"), p.get("names", []))]
+    errs += earshot.problems(plan, root / "_library")
     end = plan.scenes[-1].end if plan.scenes else 0
     for what, n in (("narration audio", audio_len), ("transcript", transcript_len)):
         if n and abs(end - n) > SLACK:
@@ -178,6 +181,8 @@ def gate(plan, root: Path, templates: Path, audio: Path, transcript_len: float, 
         print(f"    pacing: {w}")
     for w in repeats(plan, MAX_REPEAT - 1):
         print(f"    repeat: {w}")
+    if not any(earshot.scene_cues(s.params or {}) for s in plan.scenes):
+        print("    sound: no scene has a real sound (params.cues, docs/AUDIO_BGM.md Scene sounds)")
     for e in problems:
         print(f"    {e}")
     if problems:

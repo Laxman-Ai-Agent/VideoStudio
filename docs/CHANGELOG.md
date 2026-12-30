@@ -1,5 +1,6 @@
 # Changelog
 
+- 2026-12-30: Scene sounds from Earshot (`pipeline/earshot.py`, tests): `params.cues` takes any of 922 real sounds by id, rendered once into `_library/sfx/scene|bed`; precheck stops on an unknown id; a sound change re-mixes without re-rendering; `.venv` folders are not indexed as pictures.
 - 2026-12-26: Dark Room 005 radar and 006 humanoid robots: four finals, two new kits (`mistdial_kit` + 63 `md_`, `lanestep_kit` + 72 `lp_` sequences), 104 Kaggle stills in one batch, own music, thumbnails, publishing files, sheet rows. Human Files 004 Zoho re-rendered with the founder's photo card, Zoho page and logo. The 8-topic batch is done.
 - 2026-12-25: Dark Room 003 federated learning and 004 swarm robots: four finals, two new kits, own music ("Night Charge", "One Thousand Coins"), thumbnails, publishing files, sheet rows. `tools/.cache/nap.ps1` sleeps the PC between usage-limit sessions.
 - 2026-12-25: Human Files 005 Alluri Sitarama Raju and 006 Walt Disney: four finals, two new kits (`arrowpost_kit` + 45 `ar_`, `pegbar_kit` + 53 `pb_` sequences), 103 Kaggle stills in one batch, own music, thumbnails, publishing files, sheet rows. 003 + 004 long finals replaced (chapter pauses moved to sentence ends).

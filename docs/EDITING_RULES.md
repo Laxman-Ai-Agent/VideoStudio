@@ -66,6 +66,7 @@ Where a rule below clashes with an older user rule, the "Our stack" note says wh
 2. All stills share one grade and grain.
 3. All text (Telugu too) crisp, inside safe zones, synced to word times.
 4. SFX hits, cuts and music ducking locked together.
+5. Scenes that show something with a sound have it (`params.cues`, docs/AUDIO_BGM.md "Scene sounds").
 5. On the preview sheet: headings over the subject, murky frames, lines through labels, a visible grain-tile grid,
    headings always in one spot, one transition on repeat. Precheck cannot see these (every kit's code differs).
 

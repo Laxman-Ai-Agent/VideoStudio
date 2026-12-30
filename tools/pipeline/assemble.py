@@ -6,6 +6,7 @@ import re
 import subprocess
 from pathlib import Path
 
+from . import earshot
 from .project import atomic_write
 
 LUFS, TRUE_PEAK, LRA = -14.0, -1.5, 11.0
@@ -19,6 +20,7 @@ PEAK_GUARD = f"{_LIMIT},{_LIMIT}"
 # +2.8 dBTP at 326.8 s): off, with the coder / tools that measured closest to the mix. Every AAC encode uses this.
 AAC = ["-c:a", "aac", "-b:a", "192k", "-aac_coder", "fast", "-aac_pns", "0", "-aac_is", "0", "-aac_tns", "0"]
 MUSIC_UNDER, SFX_UNDER, POP_UNDER = 15.0, 10.0, 20.0  # LU below the narration before ducking
+BED_UNDER = 20.0  # an ambience bed (rain, wind, a crowd) under a scene: heard in the gaps, never over the voice
 IMPACT_UNDER = 12.0  # sub drop at a documentary pause: felt, under the music swell (tools/sfx_gen.py makes them)
 # user 2026-12-03: music was inaudible at 18 LU + ratio 8; now low but heard under speech
 DUCK = "sidechaincompress=threshold=0.05:ratio=3:attack=30:release=500"
@@ -122,7 +124,8 @@ def sfx_cues(scenes: list[tuple[int, float, str, dict]], library: Path,
         if f := pick("impact", k):
             cues.append((a + 0.05, f))
     for sid, start, _, params in scenes:  # exact cues of a written scene: params.cues = [[seconds in the scene, "click" | "bell" | "impact" ...]]
-        cues += [(start + float(t), f) for t, kind in params.get("cues", []) if (f := pick(kind, 0))]
+        cues += [(start + float(c[0]), f) for c in params.get("cues", []) if not earshot.is_id(c[1]) and (f := pick(c[1], 0))]
+        cues += earshot.cues(sid, start, params, library)  # "door/creak": a real sound of what the scene shows
     last = -POP_GAP
     for sid, start, _, params in scenes:
         html = templates / str(params.get("code")) / "index.html" if templates and params.get("code") else None
@@ -166,7 +169,8 @@ def mix_graph(narration_lufs: float | None, length: float, music: Path | None,
     first = 2 + (1 if music else 0)
     for i, (t, f) in enumerate(sfx):
         inputs += ["-i", str(f)]
-        under = {"pop": POP_UNDER, "impact": IMPACT_UNDER, "swell": 18.0, "click": 4.0, "bell": 7.0}.get(f.parent.name, SFX_UNDER)
+        under = {"pop": POP_UNDER, "impact": IMPACT_UNDER, "swell": 18.0, "click": 4.0, "bell": 7.0,
+                 "scene": SFX_UNDER, "bed": BED_UNDER}.get(f.parent.name, SFX_UNDER)
         parts.append(f"[{first + i}:a]aresample=48000,volume={_gain(base - under, f)}dB,"
                      f"adelay={int(t * 1000)}:all=1[s{i}]")
         mixin.append(f"[s{i}]")
