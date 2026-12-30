@@ -23,9 +23,10 @@ canvas{inset:0}
 #line{height:calc(var(--u)*.55);border-radius:9px;background:linear-gradient(90deg,#ff2d88,#ff2d88 60%,#40e0ff)}
 #fol{display:flex;align-items:center;gap:.55em;font-weight:800;font-size:var(--ff);background:#f01f68;border-radius:9em;padding:.42em 1.15em .42em .45em;letter-spacing:.05em;white-space:nowrap;box-shadow:0 calc(var(--u)*1) calc(var(--u)*4) rgba(240,31,104,.45)}
 #fol .h{width:1.75em;height:1.75em;background:#fff;border-radius:50%;display:grid;place-items:center}#fol svg{width:1.05em}
-#pill{display:flex;align-items:stretch;height:var(--ph);filter:drop-shadow(0 calc(var(--u)*1) calc(var(--u)*2) rgba(0,0,0,.45))}
-#ic{width:var(--ph);border-radius:calc(var(--u)*1.8);background:linear-gradient(45deg,#ffb13d,#f01f68 48%,#a62bd0);display:grid;place-items:center;z-index:2}#ic svg{width:62%}
-#txt{background:#fff;color:#14141c;font-weight:800;font-size:var(--hf);display:flex;align-items:center;white-space:nowrap;border-radius:0 calc(var(--u)*1.8) calc(var(--u)*1.8) 0;border-right:calc(var(--u)*1.1) solid #f01f68;margin-left:calc(var(--u)*-1.6);padding:0 .7em 0 1.15em}
+#pill,#wa{display:flex;align-items:stretch;height:var(--ph);filter:drop-shadow(0 calc(var(--u)*1) calc(var(--u)*2) rgba(0,0,0,.45))}
+#ic,#wi{width:var(--ph);border-radius:calc(var(--u)*1.8);background:linear-gradient(45deg,#ffb13d,#f01f68 48%,#a62bd0);display:grid;place-items:center;z-index:2}#ic svg,#wi svg{width:62%}#wi{background:linear-gradient(45deg,#12a84a,#2fe074)}
+#txt,#wt{background:#fff;color:#14141c;font-weight:800;font-size:var(--hf);display:flex;align-items:center;white-space:nowrap;border-radius:0 calc(var(--u)*1.8) calc(var(--u)*1.8) 0;border-right:calc(var(--u)*1.1) solid #f01f68;margin-left:calc(var(--u)*-1.6);padding:0 .7em 0 1.15em}
+#wt{border-right-color:#25d366;letter-spacing:.045em}
 #more{font-weight:600;color:#d3d3e0;font-size:var(--mf);white-space:nowrap}
 #cur{width:calc(var(--u)*5.6);z-index:9}
 </style></head><body><div id="r"><div class="gl" id="g1"></div><div class="gl" id="g2"></div><div id="beam"></div><canvas id="cv"></canvas>
@@ -35,16 +36,17 @@ canvas{inset:0}
 <div id="brand"></div><div id="tag">ZUMBA . FITNESS . WELLNESS</div><div id="line"></div>
 <div id="fol"><span class="h"><svg viewBox="0 0 24 22"><path fill="#f01f68" d="M12 21C5 15.500 1 11.700 1 7.200A5.700 5.700 0 0 1 12 4.600 5.700 5.700 0 0 1 23 7.200C23 11.700 19 15.500 12 21Z"/></svg></span>FOLLOW US</div>
 <div id="pill"><div id="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1"><rect x="2.500" y="2.500" width="19" height="19" rx="5.600"/><circle cx="12" cy="12" r="4.500"/><circle cx="17.400" cy="6.600" r=".7" fill="#fff"/></svg></div><div id="txt">@blazebeats_zumba</div></div>
+<div id="wa"><div id="wi"><svg viewBox="0 0 24 24" fill="#fff"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.030-.967-.273-.099-.471-.148-.670.150-.197.297-.767.966-.940 1.164-.173.199-.347.223-.644.075-.297-.150-1.255-.463-2.390-1.475-.883-.788-1.480-1.761-1.653-2.059-.173-.297-.018-.458.130-.606.134-.133.298-.347.446-.520.149-.174.198-.298.298-.497.099-.198.050-.371-.025-.520-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.500-.669-.510-.173-.008-.371-.010-.570-.010-.198 0-.520.074-.792.372-.272.297-1.040 1.016-1.040 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.200 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.360.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.570-.347m-5.421 7.403h-.004a9.870 9.870 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.860 9.860 0 0 1-1.510-5.260c.001-5.450 4.436-9.884 9.888-9.884 2.640 0 5.122 1.030 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.450-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.050 0C5.495 0 .160 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.890-5.335 11.893-11.893a11.821 11.821 0 0 0-3.480-8.413Z"/></svg></div><div id="wt">93983 21142</div></div>
 <div id="more">Follow for more</div>
 <svg id="cur" viewBox="0 0 24 24"><path d="M3 2 L21 11 L13 13.500 L9.500 21 Z" fill="#fff" stroke="#14141c" stroke-width="1.600" stroke-linejoin="round"/></svg></div></div>
 <script src="gsap.min.js"></script><script>
-const V=location.hash==="#9x16",W=V?1080:1920,H=V?1920:1080,u=10.8,$=(s)=>document.querySelector(s),D=6.8,r=$("#r");
-const L=V?{av:66,avx:50,avy:62.500,lg:21,lx:77,ly:92,bx:50,by:104.500,bf:10.400,tf:4.150,ty:119.500,ly2:126.800,lw:48,py:133,ph:9.600,hf:4.700,fy:146.500,ff:3.900,my:160,mf:3.900}
-         :{av:80,avx:48,avy:50,lg:19,lx:80,ly:79,bx:96,by:21,bf:9.100,tf:3.750,ty:35.300,ly2:42.600,lw:44,py:49,ph:9.200,hf:4.500,fy:62.500,ff:3.700,my:74.500,mf:3.700};
+const V=location.hash==="#9x16",W=V?1080:1920,H=V?1920:1080,u=10.8,$=(s)=>document.querySelector(s),D=7.8,r=$("#r");
+const L=V?{av:66,avx:50,avy:58,lg:21,lx:77,ly:87.500,bx:50,by:99,bf:10.400,tf:4.150,ty:113.700,ly2:120.500,lw:48,py:125.500,wy:137.500,ph:9.600,hf:4.700,fy:150.500,ff:3.900,my:162.500,mf:3.900}
+         :{av:80,avx:48,avy:50,lg:19,lx:80,ly:79,bx:96,by:15,bf:9.100,tf:3.750,ty:29,ly2:36,lw:44,py:41.500,wy:53.500,ph:9.200,hf:4.500,fy:66.500,ff:3.700,my:78,mf:3.700};
 const st=r.style;st.width=W+"px";st.height=H+"px";st.setProperty("--u",u+"px");for(const[k,v]of[["av",L.av],["lg",L.lg],["bf",L.bf],["tf",L.tf],["ph",L.ph],["hf",L.hf],["ff",L.ff],["mf",L.mf]])st.setProperty("--"+k,v*u+"px");
 $("#brand").innerHTML=[..."BLAZE BEATS"].map(c=>`<i>${c}</i>`).join("")+'<span class="tm">™</span>';
 const at=(e,x,y,c)=>gsap.set(e,{left:x*u,top:y*u,xPercent:c?-50:0,yPercent:c===2?-50:0});
-at("#av",L.avx,L.avy,2);at("#logo",L.lx,L.ly,2);for(const[e,y]of[["#brand",L.by],["#tag",L.ty],["#line",L.ly2],["#pill",L.py],["#fol",L.fy],["#more",L.my]])at(e,L.bx,y,V?1:0);
+at("#av",L.avx,L.avy,2);at("#logo",L.lx,L.ly,2);for(const[e,y]of[["#brand",L.by],["#tag",L.ty],["#line",L.ly2],["#pill",L.py],["#wa",L.wy],["#fol",L.fy],["#more",L.my]])at(e,L.bx,y,V?1:0);
 gsap.set("#line",{width:L.lw*u});for(const[e,x,y,s]of[["#w1",L.avx,L.avy,L.av],["#w2",L.lx,L.ly,L.lg]]){at(e,x,y,2);gsap.set(e,{width:s*u,height:s*u,opacity:0})}
 gsap.set("#g1",{left:(V?-20:-14)*u,top:(V?70:20)*u,width:100*u,height:100*u,background:"radial-gradient(closest-side,rgba(255,45,136,.55),rgba(255,45,136,.2) 55%,transparent)"});gsap.set("#g2",{left:(V?20:95)*u,top:(V?-35:-35)*u,width:95*u,height:95*u,background:"radial-gradient(closest-side,rgba(20,190,215,.5),rgba(20,190,215,.17) 55%,transparent)"});
 const t=gsap.timeline({paused:true});
@@ -66,6 +68,8 @@ t.fromTo(["#g1","#g2"],{scale:.2,opacity:0},{scale:1,opacity:1,duration:1.300,ea
  .fromTo("#line",{scaleX:0,transformOrigin:V?"50% 50%":"0% 50%"},{scaleX:1,duration:.5,ease:"expo.out"},2.85)
  .fromTo("#ic",{scale:0,rotation:-90},{scale:1,rotation:0,duration:.5,ease:"back.out(2)"},3.1)
  .fromTo("#txt",{clipPath:"inset(0 100% 0 0)"},{clipPath:"inset(0 0% 0 0)",duration:.55,ease:"power3.inOut"},3.35)
+ .fromTo("#wi",{scale:0,rotation:-90},{scale:1,rotation:0,duration:.5,ease:"back.out(2)"},3.45)
+ .fromTo("#wt",{clipPath:"inset(0 100% 0 0)"},{clipPath:"inset(0 0% 0 0)",duration:.55,ease:"power3.inOut"},3.65)
  .fromTo("#fol",{scale:0},{scale:1,duration:.5,ease:"back.out(2)"},3.85)
  .fromTo("#more",{opacity:0,y:3*u},{opacity:1,y:0,duration:.45,ease:"power3.out"},4.25)
  .fromTo("#cur",{x:(V?90:150)*u,y:(V?178:104)*u,opacity:0},{x:()=>cx()*u,y:()=>(L.fy+4.200)*u,opacity:1,duration:.65,ease:"power3.out"},4.1)

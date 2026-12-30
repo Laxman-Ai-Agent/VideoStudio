@@ -16,7 +16,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 from pipeline.assemble import AAC  # noqa: E402
 from sfx_gen import SR, swell, tone, whoosh  # noqa: E402
 
-DUR = 6.8
+DUR = 7.8
 
 
 def sound(out: Path) -> None:
@@ -34,6 +34,7 @@ def sound(out: Path) -> None:
     put(swell(1.0, 2600, 9), 1.8, .26)                                           # letters rise
     put(tone(.5, 2093, 2093, .16, 0, 50), 2.66, .12)                             # the TM mark
     put(whoosh(.5, .5, 500, 3000, 12), 3.3, .17, -.3); put(lib("pop/gen_pop_1.wav"), 3.12, .3, -.2)
+    put(whoosh(.5, .5, 600, 3400, 14), 3.62, .13, .3); put(lib("pop/gen_pop_2.wav"), 3.47, .26, .2)   # WhatsApp row
     put(lib("pop/gen_pop_3.wav"), 3.9, .32)
     put(lib("click/gen_button_press.wav"), 4.8, .5)
     for i, f in enumerate((1046.5, 1318.5, 1568, 2093)):                         # closing chime, a C major roll
