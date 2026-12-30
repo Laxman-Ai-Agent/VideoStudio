@@ -37,7 +37,7 @@ Applies to every future video, all channels.
 - The time is the spoken word's time, or the frame the thing moves. Risers and whooshes peak on it by themselves; the rest starts on it.
 - Only what is on screen or named in the voice. About one event per 15-20 s, one bed at a time, the same id at most twice in a video.
   No cartoon, 8-bit or interface chimes; no sharp whoosh; no screams, gunshots or gore (monetization). Nothing fitting = no sound.
-- Level: events 10 LU, beds 20 LU under the voice (`SFX_UNDER`, `BED_UNDER`). Changing a sound re-mixes only, no scene re-render.
+- Level (user approved 2026-12-30): events 10 LU, beds 20 LU under the voice (`SFX_UNDER`, `BED_UNDER`). Changing a sound re-mixes only, no scene re-render.
 - `studio.cmd run` renders the missing wavs into `_library/sfx/scene|bed`; precheck stops on an unknown id and says when a video has none.
 - Music stays with `tools/midi_bgm.py`: Earshot does not make music.
 
