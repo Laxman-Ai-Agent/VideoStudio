@@ -1,0 +1,16 @@
+<!doctype html>
+<!-- Dark World Zumba 015, zp_h12_load: effort the body is not used to, all at once -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="pf.js"></script><script src="pf2.js"></script>
+<script>
+const { floor, pic, say, strands } = PF, END = PF.LEN, T = (x) => x;
+pic('L03', 0, .4, 'cut', [46, 52, 1.05, 46, 52, 1.05]);
+pic('L19', T(0.000), T(1.600), 'mirror', [46, 50, 1.03, 54, 50, 1.18]);
+say('not [used] / to it', T(0.600), T(1.600), 5, 12, 12);
+floor(T(1.700), END, 'step');
+strands(T(1.700), END, { tear: T(5.200), n: 9 });
+say('sudden [load]', T(1.900), T(3.700), 5, 8, 11, { dark: true });
+say('muscle [fibres]', T(3.800), T(5.100), 5, 8, 11, { dark: true });
+say('tiny [tears]', T(5.200), END, 5, 8, 11, { dark: true });
+PF.end();
+</script></body></html>

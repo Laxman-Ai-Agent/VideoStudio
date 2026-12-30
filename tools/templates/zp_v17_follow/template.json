@@ -1,0 +1,13 @@
+{
+ "name": "zp_v17_follow",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Zumba 015; reuse only when the user asks",
+  "kit": "pivotfloor_kit"
+ },
+ "description": "tell us in the comments, follow the page"
+}

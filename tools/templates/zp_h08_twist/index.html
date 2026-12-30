@@ -1,0 +1,13 @@
+<!doctype html>
+<!-- Dark World Zumba 015, zp_h08_twist: all that turning pressure lands on knee and ankle -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="pf.js"></script><script src="pf2.js"></script>
+<script>
+const { climb, floor, pic, say } = PF, END = PF.LEN, T = (x) => x;
+floor(T(0.000), T(3.300), 'step');
+climb(T(0.000), T(3.300), T(2.700), T(1.900));
+say('the twist / climbs [up]', T(0.500), T(3.300), 5, 20, 11, { dark: true });
+pic('L12', T(3.400), END, 'mirror', [46, 50, 1.05, 54, 50, 1.22], { deep: true });
+say('knee + / [ankle]', T(3.400), END, 5, 14, 13);
+PF.end();
+</script></body></html>

@@ -1,0 +1,13 @@
+<!doctype html>
+<!-- Dark World Zumba 015, zp_v07_smooth: a smoother sole turns easily -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="pf.js"></script><script src="pf2.js"></script>
+<script>
+const { floor, pic, say, turn } = PF, END = PF.LEN, T = (x) => x;
+floor(T(0.000), T(2.000), 'turn');
+turn(T(0.000), T(2.000), T(0.300), 'both', { go2: T(0.700) });
+say('{smooth} sole', T(0.600), T(2.000), 50, 10, 12, { dark: true });
+pic('S08', T(2.100), END, 'sole', [50, 54, 1.04, 50, 46, 1.2]);
+say('turns {easy}', T(2.200), END, 50, 10, 13);
+PF.end();
+</script></body></html>

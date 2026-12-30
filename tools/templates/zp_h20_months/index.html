@@ -1,0 +1,14 @@
+<!doctype html>
+<!-- Dark World Zumba 015, zp_h20_months: months of practice: more blood vessels and mitochondria -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="pf.js"></script><script src="pf2.js"></script>
+<script>
+const { cells, floor, pic, say } = PF, END = PF.LEN, T = (x) => x;
+pic('L27', 0, .4, 'cut', [54, 50, 1.2, 54, 50, 1.2]);
+pic('L38', T(0.000), T(2.500), 'turn', [46, 50, 1.03, 54, 50, 1.2], { deep: true });
+say('{months} of / practice', T(0.800), T(2.500), 5, 12, 10);
+floor(T(2.600), END, 'step');
+cells(T(2.600), END, [T(3.600), T(4.800)], ['NEW', 'MONTHS IN']);
+say('vessels + / {power}', T(3.600), END, 4, 8, 8.4, { dark: true });
+PF.end();
+</script></body></html>

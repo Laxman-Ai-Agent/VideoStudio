@@ -1,0 +1,12 @@
+<!doctype html>
+<!-- Dark World Zumba 015, zp_h18_less: that lowers pain and the chance of injury -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="pf.js"></script><script src="pf2.js"></script>
+<script>
+const { drop, floor, pic, say } = PF, END = PF.LEN, T = (x) => x;
+pic('L25', T(0.000), T(0.700), 'cut', [52, 50, 1.14, 54, 50, 1.2]);
+floor(T(0.800), END, 'turn');
+drop(T(0.800), END, [T(1.100), T(2.000)], ['PAIN', 'INJURY']);
+say('both / go {down}', T(1.400), END, 5, 22, 12, { dark: true });
+PF.end();
+</script></body></html>

@@ -1,0 +1,13 @@
+<!doctype html>
+<!-- Dark World Zumba 015, zp_h11_speed: mistake 2: full energy on the first day -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="pf.js"></script><script src="pf2.js"></script>
+<script>
+const { mark, pic, say } = PF, END = PF.LEN, T = (x) => x;
+mark(2, 'full speed, / [day one]', 0, T(4.515));
+pic('L18', T(4.615), T(6.715), 'sole', [44, 52, 1.03, 56, 48, 1.22], { deep: true });
+say('100% / [energy]', T(5.315), T(6.715), 5, 12, 14);
+pic('L03', T(6.815), END, 'step', [54, 48, 1.22, 46, 52, 1.05]);
+say('trying too [hard]', T(7.015), END, 5, 14, 11);
+PF.end();
+</script></body></html>

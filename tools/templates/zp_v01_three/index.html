@@ -1,0 +1,18 @@
+<!doctype html>
+<!-- Dark World Zumba 015, zp_v01_three: three beginner mistakes -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="pf.js"></script><script src="pf2.js"></script>
+<script>
+const { pic, say } = PF, END = PF.LEN, T = (x) => x;
+pic('S01', 0, T(2.200), 'cut', [50, 54, 1.03, 50, 46, 1.24], { deep: true, side: 'none' });
+say('New to / Zumba?', .1, T(2.200), 50, 55, 14);
+pic('S04', T(2.300), T(3.500), 'step', [54, 50, 1.2, 48, 50, 1.05]);
+say('[3 mistakes]', T(2.300), T(3.500), 50, 10, 14);
+pic('S02', T(3.600), T(5.300), 'sole', [50, 56, 1.04, 50, 46, 1.2]);
+say('wrong / [shoes]', T(4.000), T(5.300), 50, 9, 15);
+pic('S03', T(5.400), T(7.700), 'step', [50, 54, 1.03, 50, 46, 1.2], { deep: true, side: 'none' });
+say('full speed, / [day one]', T(5.700), T(7.700), 50, 56, 12);
+pic('S11', T(7.800), END, 'mirror', [50, 46, 1.2, 50, 54, 1.04]);
+say('[comparing]', T(8.000), END, 50, 10, 13);
+PF.end();
+</script></body></html>

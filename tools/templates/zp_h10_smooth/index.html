@@ -1,0 +1,15 @@
+<!doctype html>
+<!-- Dark World Zumba 015, zp_h10_smooth: choose shoes whose sole turns easily -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="pf.js"></script><script src="pf2.js"></script>
+<script>
+const { floor, pic, say, turn } = PF, END = PF.LEN, T = (x) => x;
+pic('L13', 0, .4, 'cut', [46, 50, 1.04, 46, 50, 1.04]);
+pic('L17', T(0.000), T(1.900), 'step', [46, 50, 1.03, 54, 50, 1.2]);
+say('for / {dance fitness}', T(0.700), T(1.900), 5, 12, 12);
+floor(T(2.000), T(4.400), 'turn');
+turn(T(2.000), T(4.400), T(2.300), 'both', { go2: T(2.800) });
+pic('L16', T(4.500), END, 'sole', [54, 52, 1.2, 46, 48, 1.03]);
+say('sole that {turns}', T(4.500), END, 5, 14, 10.5);
+PF.end();
+</script></body></html>

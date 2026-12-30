@@ -1,0 +1,14 @@
+<!doctype html>
+<!-- Dark World Zumba 015, zp_h23_plant: mitochondria are small power plants in muscle cells -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="pf.js"></script><script src="pf2.js"></script>
+<script>
+const { floor, pic, plant, say } = PF, END = PF.LEN, T = (x) => x;
+pic('L15', 0, .4, 'cut', [54, 50, 1.18, 54, 50, 1.18]);
+pic('L29', 0, T(3.910), 'turn', [44, 50, 1.03, 56, 50, 1.25], { deep: true });
+say('{mitochondria}', .4, T(3.910), 5, 14, 11);
+floor(T(4.010), END, 'step');
+plant(T(4.010), END, T(4.510), T(5.210));
+say('tiny / {power} / plants', T(6.210), END, 5, 18, 11, { dark: true });
+PF.end();
+</script></body></html>

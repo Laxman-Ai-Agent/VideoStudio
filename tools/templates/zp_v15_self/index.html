@@ -1,0 +1,13 @@
+<!doctype html>
+<!-- Dark World Zumba 015, zp_v15_self: compare with yesterday's you -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="pf.js"></script><script src="pf2.js"></script>
+<script>
+const { floor, mine, pic, say } = PF, END = PF.LEN, T = (x) => x;
+floor(0, T(4.381), 'step');
+mine(0, T(4.381), [T(3.481), T(3.981)]);
+say('not [them]', T(2.881), T(3.881), 50, 12, 14, { dark: true });
+say('only {you}', T(3.981), T(4.381), 50, 12, 14, { dark: true });
+pic('S13', T(4.481), END, 'mirror', [50, 46, 1.2, 50, 54, 1.03], { deep: true });
+PF.end();
+</script></body></html>

@@ -1,0 +1,14 @@
+<!doctype html>
+<!-- Dark World Zumba 015, zp_h15_notbad: these small tears are not harm; they come on the way to getting stronger -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="pf.js"></script><script src="pf2.js"></script>
+<script>
+const { floor, pic, say, strands } = PF, END = PF.LEN, T = (x) => x;
+floor(T(0.000), T(3.500), 'mirror');
+strands(T(0.000), T(3.500), { n: 9, heal: T(1.600) });
+say('not {damage}', T(1.800), T(3.500), 5, 8, 12, { dark: true });
+pic('L23', T(3.600), T(4.600), 'turn', [46, 50, 1.03, 52, 50, 1.14]);
+say('getting / {stronger}', T(3.700), T(4.600), 5, 12, 12);
+pic('L24', T(4.700), END, 'step', [54, 50, 1.16, 48, 50, 1.03]);
+PF.end();
+</script></body></html>

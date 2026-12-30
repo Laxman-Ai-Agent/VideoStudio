@@ -1,0 +1,13 @@
+{
+ "name": "zp_h15_notbad",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Zumba 015; reuse only when the user asks",
+  "kit": "pivotfloor_kit"
+ },
+ "description": "these small tears are not harm; they come on the way to getting stronger"
+}

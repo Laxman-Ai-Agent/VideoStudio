@@ -1,0 +1,13 @@
+<!doctype html>
+<!-- Dark World Zumba 015, zp_h05_shoes: mistake 1: shoes. steps go sideways and round -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="pf.js"></script><script src="pf2.js"></script>
+<script>
+const { mark, pic, say } = PF, END = PF.LEN, T = (x) => x;
+mark(1, 'wrong / [shoes]', 0, T(5.143));
+pic('L08', T(5.243), T(7.943), 'step', [44, 50, 1.03, 56, 50, 1.2], { deep: true });
+say('steps go / [sideways]', T(6.743), T(7.943), 5, 12, 12);
+pic('L09', T(8.043), END, 'turn', [54, 50, 1.2, 46, 50, 1.03]);
+say('and [round]', T(8.343), END, 5, 14, 14);
+PF.end();
+</script></body></html>

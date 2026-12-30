@@ -1,0 +1,12 @@
+<!doctype html>
+<!-- Dark World Zumba 015, zp_h04_clarity: the answer is inside the muscle -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="pf.js"></script><script src="pf2.js"></script>
+<script>
+const { pic, say, trio } = PF, END = PF.LEN, T = (x) => x;
+pic('L26', 0, .4, 'cut', [54, 50, 1.2, 54, 50, 1.2]);
+pic('L23', T(0.000), T(2.700), 'turn', [44, 50, 1.03, 56, 50, 1.25], { deep: true });
+say('look inside / the {muscle}', T(0.500), T(2.700), 5, 14, 12);
+trio(T(2.800), END, [T(2.900), T(3.250), T(3.600)], ['SHOES', 'SPEED', 'COMPARING'], [], 'sole');
+PF.end();
+</script></body></html>

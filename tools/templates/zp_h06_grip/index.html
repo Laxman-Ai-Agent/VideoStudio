@@ -1,0 +1,13 @@
+<!doctype html>
+<!-- Dark World Zumba 015, zp_h06_grip: running shoes grip the floor -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="pf.js"></script><script src="pf2.js"></script>
+<script>
+const { pic, say } = PF, END = PF.LEN, T = (x) => x;
+pic('L09', 0, .4, 'cut', [46, 50, 1.03, 46, 50, 1.03]);
+pic('L10', T(0.000), T(2.000), 'sole', [46, 54, 1.03, 54, 46, 1.25], { deep: true });
+say('deep [grip]', T(1.100), T(2.000), 5, 14, 14);
+pic('L11', T(2.100), END, 'step', [54, 52, 1.2, 46, 48, 1.04]);
+say('holds the / floor [tight]', T(2.500), END, 5, 12, 11.5);
+PF.end();
+</script></body></html>

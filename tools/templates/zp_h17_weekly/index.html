@@ -1,0 +1,13 @@
+<!doctype html>
+<!-- Dark World Zumba 015, zp_h17_weekly: raise the effort slowly week by week, says ACSM -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="pf.js"></script><script src="pf2.js"></script>
+<script>
+const { floor, from, pic, say, stairs } = PF, END = PF.LEN, T = (x) => x;
+pic('L25', T(0.000), T(1.000), 'mirror', [46, 50, 1.03, 52, 50, 1.14]);
+floor(T(1.100), END, 'step');
+stairs(T(1.100), END, [T(1.200), T(1.600), T(2.000), T(2.500)]);
+say('week / by {week}', T(1.200), END, 5, 20, 12, { dark: true });
+from('ACSM', T(2.900), END);
+PF.end();
+</script></body></html>

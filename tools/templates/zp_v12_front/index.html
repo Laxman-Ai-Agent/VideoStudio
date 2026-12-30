@@ -1,0 +1,14 @@
+<!doctype html>
+<!-- Dark World Zumba 015, zp_v12_front: mistake 3: comparing with the front row -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="pf.js"></script><script src="pf2.js"></script>
+<script>
+const { floor, mark, pic, rows, say } = PF, END = PF.LEN, T = (x) => x;
+mark(3, '[comparing]', 0, T(3.513));
+floor(T(3.613), T(6.713), 'step');
+rows(T(3.613), T(6.713), T(5.213));
+say('the front [row]', T(3.913), T(6.713), 50, 12, 11, { dark: true });
+pic('S11', T(6.813), END, 'mirror', [50, 54, 1.04, 50, 46, 1.2]);
+say('how so {easy}?', T(7.713), END, 50, 10, 12);
+PF.end();
+</script></body></html>

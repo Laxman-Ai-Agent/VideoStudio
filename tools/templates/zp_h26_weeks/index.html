@@ -1,0 +1,14 @@
+<!doctype html>
+<!-- Dark World Zumba 015, zp_h26_weeks: a new body needs a few weeks for these changes -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="pf.js"></script><script src="pf2.js"></script>
+<script>
+const { floor, pic, road, say } = PF, END = PF.LEN, T = (x) => x;
+pic('L38', 0, .4, 'cut', [46, 50, 1.03, 46, 50, 1.03]);
+pic('L32', T(0.000), T(2.200), 'mirror', [46, 50, 1.03, 54, 50, 1.2], { deep: true });
+say('your [new] / body', T(0.500), T(2.200), 5, 12, 12.5);
+floor(T(2.300), END, 'step');
+road(T(2.300), END, T(2.500), 1.9);
+say('takes a few {weeks}', T(3.500), END, 5, 8, 10, { dark: true });
+PF.end();
+</script></body></html>

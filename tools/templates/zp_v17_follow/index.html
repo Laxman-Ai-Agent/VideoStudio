@@ -1,0 +1,13 @@
+<!doctype html>
+<!-- Dark World Zumba 015, zp_v17_follow: tell us in the comments, follow the page -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="pf.js"></script><script src="pf2.js"></script>
+<script>
+const { floor, pad, pic, say } = PF, END = PF.LEN, T = (x) => x;
+pic('S14', T(0.000), T(4.500), 'sole', [50, 54, 1.03, 50, 46, 1.22], { deep: true });
+say('which {tip} / next?', T(0.600), T(1.900), 50, 9, 13);
+say('{comment} / below', T(2.000), T(4.500), 50, 9, 13);
+floor(T(4.600), END, 'step');
+pad(T(4.600), END, T(5.200), { word: 'FOLLOW', done: 'FOLLOWING' });
+PF.end();
+</script></body></html>

@@ -1,0 +1,18 @@
+<!doctype html>
+<!-- Dark World Zumba 015, zp_h03_asks: three questions -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="pf.js"></script><script src="pf2.js"></script>
+<script>
+const { from, pic, say } = PF, END = PF.LEN, T = (x) => x;
+pic('L37', 0, .4, 'cut', [54, 50, 1.22, 54, 50, 1.22]);
+pic('L39', 0, T(3.204), 'mirror', [50, 54, 1.02, 50, 46, 1.14]);
+say('Three / [questions]', .5, T(3.204), 5, 14, 15);
+pic('L05', T(3.304), T(5.404), 'sole', [46, 52, 1.03, 54, 48, 1.2], { deep: true });
+say('1. why do / shoes [hurt]?', T(3.704), T(5.404), 5, 12, 11);
+pic('L06', T(5.504), T(8.904), 'step', [54, 50, 1.2, 46, 50, 1.03], { deep: true });
+say('2. why so [sore] / the next day?', T(6.404), T(8.904), 5, 12, 10.5);
+pic('L26', T(9.004), END, 'mirror', [46, 50, 1.03, 54, 50, 1.2]);
+say('3. and / [comparing]?', T(9.404), END, 5, 12, 8.6);
+from('ACSM', T(10.304), END);
+PF.end();
+</script></body></html>

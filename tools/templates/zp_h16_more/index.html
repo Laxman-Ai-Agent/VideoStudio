@@ -1,0 +1,14 @@
+<!doctype html>
+<!-- Dark World Zumba 015, zp_h16_more: too hard on day one means many more of them -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="pf.js"></script><script src="pf2.js"></script>
+<script>
+const { floor, pic, say, strands } = PF, END = PF.LEN, T = (x) => x;
+pic('L24', 0, .4, 'cut', [48, 50, 1.03, 48, 50, 1.03]);
+pic('L18', T(0.000), T(1.800), 'mirror', [56, 48, 1.2, 46, 52, 1.05]);
+say('but too much / on [day one]...', T(0.700), T(1.800), 5, 12, 11);
+floor(T(1.900), END, 'step');
+strands(T(1.900), END, { n: 7, more: T(2.600) });
+say('many [more]', T(2.700), END, 5, 8, 12, { dark: true });
+PF.end();
+</script></body></html>

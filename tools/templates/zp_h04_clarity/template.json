@@ -1,0 +1,13 @@
+{
+ "name": "zp_h04_clarity",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Zumba 015; reuse only when the user asks",
+  "kit": "pivotfloor_kit"
+ },
+ "description": "the answer is inside the muscle"
+}
