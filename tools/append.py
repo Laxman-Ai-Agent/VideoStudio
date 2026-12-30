@@ -1,10 +1,10 @@
 r"""Put the Zumba end card on the end of a finished video (Zumba Fitness only).
 
-    tools\.venv\Scripts\python.exe tools\append.py "<video.mp4>" 16x9 [zumba_outro]
+    tools\.venv\Scripts\python.exe tools\append.py "<video.mp4>" 16x9 [zumba_endcard]
 
 Tries the concat demuxer with stream copy (no quality lost, seconds); re-encodes only if the clip and the
 video do not match. The original is replaced once the new file checks out, and a .bak is kept beside it
-until the next run. Build the card first: tools/templates/zumba_endcard/build.py
+until the next run. Default card: tools/templates/zumba_outro (build.py there makes it); zumba_endcard = the old one.
 """
 import json
 import subprocess
@@ -13,7 +13,7 @@ from pathlib import Path
 
 from pipeline.assemble import AAC
 
-CARD = Path(__file__).resolve().parent / "templates/zumba_endcard"
+CARD = Path(__file__).resolve().parent / "templates/zumba_outro"
 
 
 def probe(f: Path) -> dict:
@@ -30,7 +30,7 @@ def probe(f: Path) -> dict:
 def append(video: Path, fmt: str, card: str = CARD.name) -> Path:
     end = CARD.with_name(card) / f"end_{fmt}.mp4"
     if not end.exists():
-        raise SystemExit(f"no end card: {end} (run templates/zumba_endcard/build.py)")
+        raise SystemExit(f"no end card: {end} (run templates/{card}/build.py)")
     a, b = probe(video), probe(end)
     out = video.with_name(video.stem + "_end.mp4")
     same = all(a[k] == b[k] for k in ("w", "h", "fps", "pix", "vcodec", "acodec", "rate", "ch"))

@@ -55,7 +55,7 @@
 - [Video flow, all channels](video-flow-all-channels.md) - the 009/010 way (0% look, no dead 4 s, captions, one Kaggle batch, finals, sheet H) is the standard everywhere
 - [Fresh subscribe per video](subscribe-fresh-per-video.md) - Subscribe/bell drawn new in every video's kit, all channels
 - [Cover private parts](cover-private-parts.md) - clothing or a crop on every figure, anatomy included; monetization
-- [Zumba end card](zumba-end-card.md) - every Zumba video ends with Prashanth + BlazeBeats card and SFX
+- [Zumba end card](zumba-end-card.md) - every Zumba video ends with the BLAZE BEATS outro (zumba_outro, default of append.py), SFX included
 - [Hollywood visuals by default](hollywood-visuals-default.md) - ALL channels: docs/EDITING_RULES.md 1-10 (pacing, 3 layers, motion physics, word sync, qa_preview, chapters.txt)
 - [Dark World logo](darkworld-logo.md) - use tools/templates/darkworld_brand/logo.png in new DW videos where needed
 - [Title style](title-style.md) - all channels: longer Telugu + English titles ending with | English keyword; pick without asking

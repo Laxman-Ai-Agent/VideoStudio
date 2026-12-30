@@ -1,6 +1,6 @@
 r"""The animated Blaze Beats outro (user, 2026-12-30): both reference cards blended. outro.html -> end_16x9.mp4 / end_9x16.mp4.
     tools\.venv\Scripts\python.exe tools\templates\zumba_outro\build.py [--stills]
-Put it on a finished video: tools/append.py "<video.mp4>" 16x9 zumba_outro"""
+Put it on a finished video: tools/append.py "<video.mp4>" 16x9"""
 import shutil
 import subprocess
 import sys

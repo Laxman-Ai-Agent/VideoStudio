@@ -7,8 +7,8 @@ metadata, sheet. Health Decode finals up to 31, Dark World up to 26. Per-project
 
 ## Zumba 015 beginners, three mistakes (2026-12-30) - BOTH FINALS DONE, sheet texts in, VIDEO GENERATED; user uploads
 - Long 198 s + short 108 s (`pivotfloor_kit` + 50 `zp_`), own music, first video with Earshot scene sounds (7 + 6 events).
-- New outro `tools/templates/zumba_outro` (BLAZE BEATS, WhatsApp number): `append.py <video> <fmt> zumba_outro` BEFORE `batch.py finish`; the `.bak.mp4` it leaves can go.
-- Open: is this outro the standard Zumba end card from now on? (user). The ACE link in the script folder's facts.md opens an unrelated article.
+- New outro `tools/templates/zumba_outro` (BLAZE BEATS, WhatsApp number): the standard Zumba end card from now on (user, 2026-12-30), `append.py <video> <fmt>` BEFORE `batch.py finish`; the `.bak.mp4` it leaves can go.
+- The ACE link in the script folder's facts.md opens an unrelated article.
 
 ## Scene sounds from Earshot (2026-12-30) - IN THE PIPELINE, first real video pending
 - `params.cues` takes Earshot ids (`[2.5, "door/creak"]`, bed `[0, "rain/window", 6]`): rules in docs/AUDIO_BGM.md "Scene sounds".
