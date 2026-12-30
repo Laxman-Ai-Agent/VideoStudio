@@ -1,15 +1,5 @@
 [
  {
-  "project": "006_వాల్ట్ డిస్నీ",
-  "date": "2026-12-25",
-  "hook": "commentator_for_rabbit",
-  "palette": "animation paper white + yellow + red + pencil blue",
-  "texture": "paper_peg_holes",
-  "layout": "animation_table_cels",
-  "transition": "peg_strip_iris",
-  "bgm": "The Peg Bar, own track, music box"
- },
- {
   "project": "projects/Dark Room/004_Swarm robots",
   "date": "2026-12-25",
   "hook": "1,024 robots build a star with no leader",
@@ -48,5 +38,15 @@
   "layout": "race bib labels, drawn robot on lane lines",
   "transition": "lane strips and toppling panels",
   "bgm": "Seventeen Falls, G major 104 BPM, pizzicato and marimba"
+ },
+ {
+  "project": "015_కొత్తగా జుంబా మొదలుపెట్టేవాళ్లు చేసే మూడు తప్పులు",
+  "date": "2026-12-30",
+  "hook": "three wrong moves shown on the dance floor",
+  "palette": "birch wood, hot pink tape, green tape, aubergine",
+  "texture": "wood floor planks",
+  "layout": "drawings on the floor beside taped words",
+  "transition": "shoe print, turn, side step, mirror",
+  "bgm": "First Class, F major 98 BPM guitar and electric piano"
  }
 ]

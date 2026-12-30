@@ -154,7 +154,7 @@ def finish(project: Path, auto_thumb: bool = True) -> Path:
             continue
         meta = json.loads((O / "metadata.json").read_text("utf-8"))
         dst = O / title_file(meta["title"])
-        vids = [v for v in O.glob("*.mp4") if not v.name.startswith("preview")]
+        vids = [v for v in O.glob("*.mp4") if not v.name.startswith("preview") and not v.name.endswith(".bak.mp4")]  # .bak = append.py's copy without the end card
         fin = [v for v in vids if v.name.startswith("final")] or ([dst] if dst.exists() else vids)
         if not fin:
             raise SystemExit(f"no final video in {O}")
