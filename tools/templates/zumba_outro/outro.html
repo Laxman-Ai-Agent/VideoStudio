@@ -1,0 +1,83 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Blaze Beats outro</title>
+<style>
+@font-face{font-family:M;src:url("../../../_brand/fonts/Montserrat/Montserrat[wght].ttf");font-weight:100 900}
+*{box-sizing:border-box}html,body{margin:0;background:#09090f;overflow:hidden}
+#r{position:relative;overflow:hidden;font-family:M,sans-serif;color:#fff;background:linear-gradient(135deg,#25262f 0%,#111219 42%,#09090f 100%)}
+#r>*,.c{position:absolute}
+.gl{border-radius:50%}
+#beam{inset:-30%;background:linear-gradient(115deg,transparent 44%,rgba(255,255,255,.13) 50%,transparent 56%)}
+canvas{inset:0}
+#cam{inset:0}#cam>*{position:absolute}
+#av{width:var(--av);height:var(--av)}
+#av>*{position:absolute;inset:0;border-radius:50%}
+#av .pic{inset:3.2%;overflow:hidden;background:#e8ebf5}#av .pic img{width:100%;display:block}
+#av .halo{inset:-4%;box-shadow:0 0 calc(var(--u)*9) rgba(255,45,136,.5),0 0 calc(var(--u)*16) rgba(64,224,255,.28)}
+#av svg{overflow:visible;width:100%;height:100%;transform:rotate(-90deg)}
+.sw{position:absolute;inset:-20%;background:linear-gradient(110deg,transparent 40%,rgba(255,255,255,.75) 50%,transparent 60%)}
+#logo{width:var(--lg);height:var(--lg)}#logo img{width:100%;height:100%;display:block;border-radius:50%;box-shadow:0 0 0 calc(var(--u)*.32) #fff,0 calc(var(--u)*1.4) calc(var(--u)*5) rgba(0,0,0,.6)}
+.wave{border-radius:50%;border:calc(var(--u)*.5) solid #40e0ff}
+#brand{font-weight:900;white-space:nowrap;line-height:1;font-size:var(--bf);letter-spacing:.005em;overflow:hidden;padding:.12em .1em .12em 0}
+#brand i{font-style:normal;display:inline-block;white-space:pre}
+#brand .tm{font-size:.42em;font-weight:800;vertical-align:.92em;margin-left:.1em;line-height:0;display:inline-block}
+#tag{font-weight:800;color:#40e0ff;white-space:nowrap;font-size:var(--tf);letter-spacing:.1em}
+#line{height:calc(var(--u)*.55);border-radius:9px;background:linear-gradient(90deg,#ff2d88,#ff2d88 60%,#40e0ff)}
+#fol{display:flex;align-items:center;gap:.55em;font-weight:800;font-size:var(--ff);background:#f01f68;border-radius:9em;padding:.42em 1.15em .42em .45em;letter-spacing:.05em;white-space:nowrap;box-shadow:0 calc(var(--u)*1) calc(var(--u)*4) rgba(240,31,104,.45)}
+#fol .h{width:1.75em;height:1.75em;background:#fff;border-radius:50%;display:grid;place-items:center}#fol svg{width:1.05em}
+#pill{display:flex;align-items:stretch;height:var(--ph);filter:drop-shadow(0 calc(var(--u)*1) calc(var(--u)*2) rgba(0,0,0,.45))}
+#ic{width:var(--ph);border-radius:calc(var(--u)*1.8);background:linear-gradient(45deg,#ffb13d,#f01f68 48%,#a62bd0);display:grid;place-items:center;z-index:2}#ic svg{width:62%}
+#txt{background:#fff;color:#14141c;font-weight:800;font-size:var(--hf);display:flex;align-items:center;white-space:nowrap;border-radius:0 calc(var(--u)*1.8) calc(var(--u)*1.8) 0;border-right:calc(var(--u)*1.1) solid #f01f68;margin-left:calc(var(--u)*-1.6);padding:0 .7em 0 1.15em}
+#more{font-weight:600;color:#d3d3e0;font-size:var(--mf);white-space:nowrap}
+#cur{width:calc(var(--u)*5.6);z-index:9}
+</style></head><body><div id="r"><div class="gl" id="g1"></div><div class="gl" id="g2"></div><div id="beam"></div><canvas id="cv"></canvas>
+<div id="cam"><div id="av"><div class="halo"></div><div class="pic"><img src="prashanth.webp"><div class="sw" id="s1"></div></div>
+<svg viewBox="0 0 100 100"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#40e0ff"/><stop offset=".55" stop-color="#ff2d88"/><stop offset="1" stop-color="#ffc44c"/></linearGradient></defs><circle id="ring" cx="50" cy="50" r="49" fill="none" stroke="url(#lg)" stroke-width="1.5" pathLength="100" stroke-dasharray="100" stroke-linecap="round"/><circle id="dash" cx="50" cy="50" r="52.4" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width=".45" pathLength="100" stroke-dasharray="18 7"/></svg></div>
+<div class="wave" id="w1"></div><div class="wave" id="w2"></div><div id="logo"><img src="logo.png"></div>
+<div id="brand"></div><div id="tag">ZUMBA . FITNESS . WELLNESS</div><div id="line"></div>
+<div id="fol"><span class="h"><svg viewBox="0 0 24 22"><path fill="#f01f68" d="M12 21C5 15.500 1 11.700 1 7.200A5.700 5.700 0 0 1 12 4.600 5.700 5.700 0 0 1 23 7.200C23 11.700 19 15.500 12 21Z"/></svg></span>FOLLOW US</div>
+<div id="pill"><div id="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1"><rect x="2.500" y="2.500" width="19" height="19" rx="5.600"/><circle cx="12" cy="12" r="4.500"/><circle cx="17.400" cy="6.600" r=".7" fill="#fff"/></svg></div><div id="txt">@blazebeats_zumba</div></div>
+<div id="more">Follow for more</div>
+<svg id="cur" viewBox="0 0 24 24"><path d="M3 2 L21 11 L13 13.500 L9.500 21 Z" fill="#fff" stroke="#14141c" stroke-width="1.600" stroke-linejoin="round"/></svg></div></div>
+<script src="gsap.min.js"></script><script>
+const V=location.hash==="#9x16",W=V?1080:1920,H=V?1920:1080,u=10.8,$=(s)=>document.querySelector(s),D=6.8,r=$("#r");
+const L=V?{av:66,avx:50,avy:62.500,lg:21,lx:77,ly:92,bx:50,by:104.500,bf:10.400,tf:4.150,ty:119.500,ly2:126.800,lw:48,py:133,ph:9.600,hf:4.700,fy:146.500,ff:3.900,my:160,mf:3.900}
+         :{av:80,avx:48,avy:50,lg:19,lx:80,ly:79,bx:96,by:21,bf:9.100,tf:3.750,ty:35.300,ly2:42.600,lw:44,py:49,ph:9.200,hf:4.500,fy:62.500,ff:3.700,my:74.500,mf:3.700};
+const st=r.style;st.width=W+"px";st.height=H+"px";st.setProperty("--u",u+"px");for(const[k,v]of[["av",L.av],["lg",L.lg],["bf",L.bf],["tf",L.tf],["ph",L.ph],["hf",L.hf],["ff",L.ff],["mf",L.mf]])st.setProperty("--"+k,v*u+"px");
+$("#brand").innerHTML=[..."BLAZE BEATS"].map(c=>`<i>${c}</i>`).join("")+'<span class="tm">™</span>';
+const at=(e,x,y,c)=>gsap.set(e,{left:x*u,top:y*u,xPercent:c?-50:0,yPercent:c===2?-50:0});
+at("#av",L.avx,L.avy,2);at("#logo",L.lx,L.ly,2);for(const[e,y]of[["#brand",L.by],["#tag",L.ty],["#line",L.ly2],["#pill",L.py],["#fol",L.fy],["#more",L.my]])at(e,L.bx,y,V?1:0);
+gsap.set("#line",{width:L.lw*u});for(const[e,x,y,s]of[["#w1",L.avx,L.avy,L.av],["#w2",L.lx,L.ly,L.lg]]){at(e,x,y,2);gsap.set(e,{width:s*u,height:s*u,opacity:0})}
+gsap.set("#g1",{left:(V?-20:-14)*u,top:(V?70:20)*u,width:100*u,height:100*u,background:"radial-gradient(closest-side,rgba(255,45,136,.55),rgba(255,45,136,.2) 55%,transparent)"});gsap.set("#g2",{left:(V?20:95)*u,top:(V?-35:-35)*u,width:95*u,height:95*u,background:"radial-gradient(closest-side,rgba(20,190,215,.5),rgba(20,190,215,.17) 55%,transparent)"});
+const t=gsap.timeline({paused:true});
+t.fromTo(["#g1","#g2"],{scale:.2,opacity:0},{scale:1,opacity:1,duration:1.300,ease:"expo.out",stagger:.15},0)
+ .fromTo("#beam",{xPercent:-60},{xPercent:130,duration:1.900,ease:"power2.inOut"},0)
+ .fromTo("#cam",{scale:.975},{scale:1.02,duration:D,ease:"sine.out"},0)
+ .fromTo("#ring",{strokeDashoffset:100},{strokeDashoffset:0,duration:.85,ease:"power3.inOut"},.15)
+ .fromTo("#av .pic",{scale:0,rotation:-14},{scale:1,rotation:0,duration:.8,ease:"back.out(1.7)"},.5)
+ .fromTo("#av .halo",{opacity:0,scale:.7},{opacity:1,scale:1,duration:.7,ease:"power3.out"},.62)
+ .fromTo("#w1",{scale:.92,opacity:.9},{scale:1.32,opacity:0,duration:.9,ease:"power2.out",immediateRender:false},.68)
+ .fromTo("#dash",{opacity:0,rotation:-60,svgOrigin:"50 50"},{opacity:1,rotation:100,svgOrigin:"50 50",duration:D-.8,ease:"power1.out"},.8)
+ .fromTo("#s1",{xPercent:-90},{xPercent:90,duration:.9,ease:"power2.inOut"},1.15)
+ .fromTo("#logo",{scale:0,rotation:-120},{scale:1,rotation:0,duration:.75,ease:"back.out(2.1)"},1.3)
+ .fromTo("#w2",{scale:.9,opacity:1},{scale:1.9,opacity:0,duration:.7,ease:"power2.out",immediateRender:false},1.52)
+ .fromTo("#brand i",{yPercent:125,rotation:8},{yPercent:0,rotation:0,duration:.6,ease:"back.out(1.5)",stagger:.045},1.85)
+ .fromTo("#brand .tm",{scale:0,opacity:0},{scale:1,opacity:1,duration:.4,ease:"back.out(3)"},2.65)
+ .to("#brand i",{color:"#7df0ff",duration:.13,yoyo:true,repeat:1,stagger:.04,ease:"sine.inOut"},2.75)
+ .fromTo("#tag",{opacity:0,letterSpacing:".32em",filter:"blur(8px)"},{opacity:1,letterSpacing:".1em",filter:"blur(0px)",duration:.6,ease:"power3.out"},2.6)
+ .fromTo("#line",{scaleX:0,transformOrigin:V?"50% 50%":"0% 50%"},{scaleX:1,duration:.5,ease:"expo.out"},2.85)
+ .fromTo("#ic",{scale:0,rotation:-90},{scale:1,rotation:0,duration:.5,ease:"back.out(2)"},3.1)
+ .fromTo("#txt",{clipPath:"inset(0 100% 0 0)"},{clipPath:"inset(0 0% 0 0)",duration:.55,ease:"power3.inOut"},3.35)
+ .fromTo("#fol",{scale:0},{scale:1,duration:.5,ease:"back.out(2)"},3.85)
+ .fromTo("#more",{opacity:0,y:3*u},{opacity:1,y:0,duration:.45,ease:"power3.out"},4.25)
+ .fromTo("#cur",{x:(V?90:150)*u,y:(V?178:104)*u,opacity:0},{x:()=>cx()*u,y:()=>(L.fy+4.200)*u,opacity:1,duration:.65,ease:"power3.out"},4.1)
+ .to("#cur",{scale:.82,duration:.1,yoyo:true,repeat:1},4.8).to("#fol",{scale:.92,duration:.1,yoyo:true,repeat:1},4.8)
+ .fromTo("#fol .h svg",{scale:1},{scale:1.45,duration:.16,yoyo:true,repeat:3,ease:"sine.inOut"},4.95)
+ .to("#cur",{x:"+="+9*u,y:"+="+7*u,opacity:0,duration:.4,ease:"power2.in"},5.35)
+ .to("#r",{opacity:0,duration:.35},D-.36);
+function cx(){const b=$("#fol");return V?L.bx+b.offsetWidth/2/u-5:L.bx+b.offsetWidth/u-6}
+const cv=$("#cv"),g=cv.getContext("2d");cv.width=W;cv.height=H;const R=(n)=>{const x=Math.sin(n*127.1)*43758.5453;return x-Math.floor(x)};
+const hue=["#40e0ff","#ff2d88","#ffc44c","#ffffff"];
+function paint(s){g.clearRect(0,0,W,H);for(let i=0;i<46;i++){const x=(R(i)*W+Math.sin(s*.7+i)*14),y=((R(i+99)*H-s*(16+R(i+7)*34))%H+H)%H;g.globalAlpha=(.12+.4*R(i+3))*Math.min(1,s/1.2)*(.6+.4*Math.sin(s*2+i));g.fillStyle=hue[i%4];g.beginPath();g.arc(x,y,1.4+R(i+5)*3.2,0,7);g.fill()}
+ const burst=(t0,x,y,r0,n,far)=>{const k=(s-t0)/.8;if(k<0||k>1)return;const e=1-Math.pow(1-k,3);for(let i=0;i<n;i++){const a=i/n*6.283+R(i)*.3,q=r0+far*e*(.6+.4*R(i+40));g.globalAlpha=1-k;g.strokeStyle=hue[i%3];g.lineWidth=5*(1-k)+1;g.lineCap="round";g.beginPath();g.moveTo(x+Math.cos(a)*q,y+Math.sin(a)*q);g.lineTo(x+Math.cos(a)*(q+26*(1-k)),y+Math.sin(a)*(q+26*(1-k)));g.stroke()}};
+ burst(.68,L.avx*u,L.avy*u,L.av*u*.52,34,150);burst(1.52,L.lx*u,L.ly*u,L.lg*u*.52,18,80);const f=$("#fol");burst(4.86,(V?L.bx:L.bx+f.offsetWidth/2/u)*u,L.fy*u+f.offsetHeight/2,f.offsetWidth/2,20,60)}
+window.seek=(s)=>{t.time(s);paint(s)};window.DUR=D;document.fonts.load("900 40px M").then(()=>{t.invalidate();seek(0);window.ready=1});
+</script></body></html>

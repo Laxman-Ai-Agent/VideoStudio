@@ -1,6 +1,6 @@
 r"""Put the Zumba end card on the end of a finished video (Zumba Fitness only).
 
-    tools\.venv\Scripts\python.exe tools\append.py "<video.mp4>" 16x9
+    tools\.venv\Scripts\python.exe tools\append.py "<video.mp4>" 16x9 [zumba_outro]
 
 Tries the concat demuxer with stream copy (no quality lost, seconds); re-encodes only if the clip and the
 video do not match. The original is replaced once the new file checks out, and a .bak is kept beside it
@@ -27,8 +27,8 @@ def probe(f: Path) -> dict:
             "rate": a.get("sample_rate"), "ch": a.get("channels")}
 
 
-def append(video: Path, fmt: str) -> Path:
-    end = CARD / f"end_{fmt}.mp4"
+def append(video: Path, fmt: str, card: str = CARD.name) -> Path:
+    end = CARD.with_name(card) / f"end_{fmt}.mp4"
     if not end.exists():
         raise SystemExit(f"no end card: {end} (run templates/zumba_endcard/build.py)")
     a, b = probe(video), probe(end)
@@ -60,6 +60,6 @@ def append(video: Path, fmt: str) -> Path:
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 3:
+    if len(sys.argv) not in (3, 4):
         raise SystemExit(__doc__)
-    append(Path(sys.argv[1]), sys.argv[2])
+    append(Path(sys.argv[1]), *sys.argv[2:])
