@@ -64,3 +64,4 @@
 - [Deep Think audio rule](deep-think-channel.md) — every Deep Think video: 1.0x, voice preset english (smooth, -18 LUFS), projects/Deep Think
 - [Blender hero shots](blender-hero-shots.md) — from the next video: 1-2 per long video via kaggle\blender.cmd, machines / glass / planets only, CPU preview first
 - [Flat-video checks](flat-video-checks.md) — precheck stops on repeated photos / no depth shots; measure first, then write rules
+- [Phone stand 3D sample](phone-stand-3d-sample.md) - PAUSED 2026-12-30: 3D Builds trial, shape saved, checks + Try it left; resume only when asked
