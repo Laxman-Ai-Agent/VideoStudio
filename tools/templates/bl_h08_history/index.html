@@ -1,0 +1,15 @@
+<!doctype html>
+<!-- Dark World Blind Spot 001, bl_h08_history: Indian and world history, new inventions -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="um.js"></script><script src="um2.js"></script>
+<script>
+const { say, view } = UM, LEN = UM.LEN, END = LEN, T = (x) => x;
+view('R01', 0, .4, 'cut', [54, 46, 1.25, 54, 46, 1.25]);
+view('R02', 0, T(0.900), 'cut', [46, 50, 1.04, 54, 48, 1.18], { dusk: .3 });
+say('history of / [India]', .1, T(0.900), 6, 58, 12);
+view('R03', T(0.900), T(2.000), 'pass', [54, 50, 1.18, 46, 50, 1.03], { back: true, dusk: .55 });
+say('and the / [world]', T(1.100), T(2.000), 95, 13, 12, 'r');
+view('R04', T(2.000), END, 'blink', [44, 52, 1.03, 56, 50, 1.2], { dusk: .6 });
+say('new / [inventions]', T(2.400), END, 6, 57, 12);
+UM.close();
+</script></body></html>

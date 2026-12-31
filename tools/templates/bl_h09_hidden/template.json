@@ -1,0 +1,13 @@
+{
+ "name": "bl_h09_hidden",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Blind Spot 001; reuse only when the user asks",
+  "kit": "umbra_kit"
+ },
+ "description": "mysteries, and the many things we do not know yet"
+}

@@ -1,15 +1,5 @@
 [
  {
-  "project": "projects/Dark Room/004_Swarm robots",
-  "date": "2026-12-25",
-  "hook": "1,024 robots build a star with no leader",
-  "palette": "egg-yolk yellow, black, signal red",
-  "texture": "soft studio yellow with blurred stills",
-  "layout": "stacked label strips, ring robots in rows",
-  "transition": "strip wipes and dot-grid shutters",
-  "bgm": "One Thousand Coins, D dorian, 104 BPM"
- },
- {
   "project": "projects/Dark Room/003_Federated learning",
   "date": "2026-12-25",
   "hook": "your messages never leave the phone, yet the AI learns from them",
@@ -48,5 +38,15 @@
   "layout": "drawings on the floor beside taped words",
   "transition": "shoe print, turn, side step, mirror",
   "bgm": "First Class, F major 98 BPM guitar and electric piano"
+ },
+ {
+  "project": "001_Introduction Video (Blind Spot)",
+  "date": "2026-12-31",
+  "hook": "a black spot hides the picture, then opens",
+  "palette": "plum, burning apricot, cream, lilac",
+  "texture": "photographs covered by an eclipse with a burning rim",
+  "layout": "big lower-case English words beside a covered photo",
+  "transition": "eclipse iris, pass, blink, burst of holes",
+  "bgm": "First Light Behind the Spot, A major 84 BPM harp, strings, horn"
  }
 ]

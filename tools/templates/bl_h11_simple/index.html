@@ -1,0 +1,15 @@
+<!doctype html>
+<!-- Dark World Blind Spot 001, bl_h11_simple: wonders we do not know, told so they are easy to understand: that is my goal -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="um.js"></script><script src="um2.js"></script>
+<script>
+const { knot, night, say, view } = UM, LEN = UM.LEN, END = LEN, T = (x) => x;
+view('L14', 0, .4, 'cut', [50, 46, 1.03, 50, 46, 1.03]);
+view('L15', 0, T(2.300), 'blink', [50, 58, 1.22, 50, 46, 1.03], { deep: true });
+say('unknown / [wonders]', T(0.400), T(2.300), 5, 14, 10);
+night(T(2.300), END);
+knot(T(2.200), END, T(3.100));
+say('complex', T(2.300), T(3.200), 50, 14, 11, 'c');
+say('made [simple]', T(3.250), END, 50, 14, 11, 'c');
+UM.close();
+</script></body></html>

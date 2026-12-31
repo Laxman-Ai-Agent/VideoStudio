@@ -1,0 +1,13 @@
+<!doctype html>
+<!-- Dark World Blind Spot 001, bl_h12_time: pause; every day at 5:30 in the evening -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="um.js"></script><script src="um2.js"></script>
+<script>
+const { dial, night, say, view } = UM, LEN = UM.LEN, END = LEN, T = (x) => x;
+night(0, .9);
+view('L16', 0, END, 'iris', [54, 50, 1.03, 46, 48, 1.2], { from: [50, 50], dim: .3 });
+say('every [evening]', .5, END, 6, 14, 11);
+dial(.9, END, T(3.652), 73, 44, 27);
+say('[5:30] pm', T(3.402), END, 6, 38, 17);
+UM.close();
+</script></body></html>

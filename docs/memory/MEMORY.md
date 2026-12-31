@@ -61,7 +61,13 @@
 - [Title style](title-style.md) - all channels: longer Telugu + English titles ending with | English keyword; pick without asking
 - [Mid-video CTA pop-ups](cta-mid-video-popups.md) - small Like/Subscribe/bell in a corner mid-video with SFX; ref sheet in tools/templates/cta_ref
 - [Web evidence scenes](web-evidence-scenes.md) - all channels: cited news/study -> page screenshot + word highlight, docs/WEB_EVIDENCE.md
-- [Deep Think audio rule](deep-think-channel.md) — every Deep Think video: 1.0x, voice preset english (smooth, -18 LUFS), projects/Deep Think
+- [Deep Think audio rule](deep-think-channel.md) — every Deep Think video: 1.0x, voice preset english (smooth, -18 LUFS), Frank voice from 003 on (kaggle\tts.cmd)
 - [Blender hero shots](blender-hero-shots.md) — from the next video: 1-2 per long video via kaggle\blender.cmd, machines / glass / planets only, CPU preview first
 - [Flat-video checks](flat-video-checks.md) — precheck stops on repeated photos / no depth shots; measure first, then write rules
+- [Dark Room + The Human Files](dark-room-human-files.md) — two new Telugu channels (2026-12-24): Dark World rules, own folders + sheet tabs, no watermark until handles are given
+- [Prepare next while Kaggle runs](prepare-next-while-kaggle-runs.md) — images or renders running: plan the next pending projects and push their images, do not idle
+- [Show real face + company](show-real-face-and-company.md) — person video: real face is first priority (small credited card if no free photo); company: logo or website screenshot
+- [Earshot scene sounds](earshot-scene-sounds.md) - every new video: real scene SFX by id in params.cues (docs/AUDIO_BGM.md); not for music
+- [Talking clip motion edit](talking-clip-motion-edit.md) — raw phone clip: morphing window, circle, half screen, Telugu + English text, denoise; _library/talkclip_kit
 - [Phone stand 3D sample](phone-stand-3d-sample.md) - PAUSED 2026-12-30: 3D Builds trial, shape saved, checks + Try it left; resume only when asked
+- [Blind Spot channel](blind-spot-channel.md) — new Telugu channel (2026-12-31): Dark World rules, own folder + sheet tab, no logo / handles yet so no watermark

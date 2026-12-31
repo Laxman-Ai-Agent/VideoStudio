@@ -91,6 +91,7 @@ CHANNELS = {
     "Healthdecode": Channel("Health-Decode", darkworld_cells, {}),  # same two output files, same headings
     "Dark Room": Channel("Dark-Room", darkworld_cells, {}),  # both follow Dark World's rules (user, 2026-12-24)
     "The Human Files": Channel("The-Human-Files", darkworld_cells, {}),
+    "Blind Spot": Channel("Blind-Spot", darkworld_cells, {}),  # Dark World rules (2026-12-31)
     "Deep Think": Channel("Deep-Think", zumba_cells, {}),  # English; texts in metadata.json like Zumba (user, 2026-12-23)
 }
 

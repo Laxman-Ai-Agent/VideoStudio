@@ -1,0 +1,14 @@
+<!doctype html>
+<!-- Dark World Blind Spot 001, bl_v03_miss: but there are truths our eyes do not see -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="um.js"></script><script src="um2.js"></script>
+<script>
+const { peep, say, view } = UM, LEN = UM.LEN, END = LEN, T = (x) => x;
+view('S02', 0, .4, 'cut', [50, 46, 1.03, 50, 46, 1.03]);
+view('S03', 0, T(2.500), 'blink', [50, 48, 1.03, 50, 44, 1.6], { deep: true });
+say('but not / [everything]', T(0.600), T(2.500), 50, 11, 11, 'c');
+peep('S04', T(2.500), END, [[T(2.650), 24, 16, 14], [T(3.000), 78, 26, 15], [T(3.500), 51, 43, 14]], T(4.100));
+say('never / [noticed]', T(3.100), T(4.600), 50, 56, 11, 'c');
+say('right in / [front of you]', T(4.700), END, 50, 56, 11, 'c');
+UM.close();
+</script></body></html>

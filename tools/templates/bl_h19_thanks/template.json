@@ -1,0 +1,13 @@
+{
+ "name": "bl_h19_thanks",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Blind Spot 001; reuse only when the user asks",
+  "kit": "umbra_kit"
+ },
+ "description": "thank you friends, see you in the next video"
+}

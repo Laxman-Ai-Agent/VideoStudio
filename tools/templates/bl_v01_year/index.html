@@ -1,0 +1,13 @@
+<!doctype html>
+<!-- Dark World Blind Spot 001, bl_v01_year: Happy New Year 2027, friends -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="um.js"></script><script src="um2.js"></script>
+<script>
+const { orb, say, view, year } = UM, LEN = UM.LEN, END = LEN, T = (x) => x;
+view('S01', 0, END, 'cut', [50, 58, 1.02, 50, 44, 1.22], { deep: true });
+orb(0, T(1.000), [[0, 50, 40, 60], [T(0.150), 50, 40, 56], [T(0.950), 170, 12, 44]]);
+say('happy / [new year]', .1, T(1.000), 50, 13, 12, 'c');
+year(T(0.850), END, T(1.450));
+say('_hi, friends', T(2.100), END, 50, 50, 7, 'c');
+UM.close();
+</script></body></html>

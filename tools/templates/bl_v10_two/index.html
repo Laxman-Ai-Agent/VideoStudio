@@ -1,0 +1,11 @@
+<!doctype html>
+<!-- Dark World Blind Spot 001, bl_v10_two: one Short, one full video -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="um.js"></script><script src="um2.js"></script>
+<script>
+const { screens, view } = UM, LEN = UM.LEN, END = LEN, T = (x) => x;
+view('S13', 0, .4, 'cut', [50, 44, 1.22, 50, 44, 1.22]);
+view('S13', 0, END, 'cut', [50, 44, 1.22, 50, 50, 1.3], { dim: .62, soft: 1 });
+screens(0, END, 'S12', 'R01', .05, T(1.100));
+UM.close();
+</script></body></html>

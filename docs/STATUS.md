@@ -1,9 +1,15 @@
 # Status
 
-Updated 2026-12-25. Pipeline: transcript (Kaggle Whisper + align_mms) -> fact check -> scenes -> assets brief -> Kaggle stills + image QC
+Updated 2026-12-31. Pipeline: transcript (Kaggle Whisper + align_mms) -> fact check -> scenes -> assets brief -> Kaggle stills + image QC
 -> precheck / pacing / hook / layout QA -> render (HyperFrames, depth parallax) -> mix (own music, SFX, -14 LUFS) -> QA -> finals,
 metadata, sheet. Health Decode finals up to 31, Dark World up to 26. Per-project history: `docs/STATUS_ARCHIVE_2026-11.md`
 (read only the project you need, `grep -n`), `docs/CHANGELOG.md`, git log. Commands: `docs/COMMANDS.md`.
+
+## Blind Spot 001 channel introduction (2026-12-31) - new Telugu channel
+- Dark World rules, folder `projects/Blind Spot`, sheet tab `Blind-Spot`. Long 79.5 s + short 46.2 s, `umbra_kit` + 33 `bl_`, own music.
+- The BLIND SPOT wordmark (O = eclipse) is drawn in the kit: no logo or handles given yet, so no watermark.
+- Learned: the sequence writer carries the last picture into the next opening only when it is a `view()` in the last 4 lines, and without its
+  options (dim, dusk): after a drawing or a dimmed picture write that first line yourself. The rolling year digit = false "text off the frame".
 
 ## Zumba 015 beginners, three mistakes (2026-12-30) - BOTH FINALS DONE, sheet texts in, VIDEO GENERATED; user uploads
 - Long 198 s + short 108 s (`pivotfloor_kit` + 50 `zp_`), own music, first video with Earshot scene sounds (7 + 6 events).
