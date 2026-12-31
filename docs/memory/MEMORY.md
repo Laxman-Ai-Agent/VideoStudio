@@ -59,7 +59,7 @@
 - [Hollywood visuals by default](hollywood-visuals-default.md) - ALL channels: docs/EDITING_RULES.md 1-10 (pacing, 3 layers, motion physics, word sync, qa_preview, chapters.txt)
 - [Dark World logo](darkworld-logo.md) - use tools/templates/darkworld_brand/logo.png in new DW videos where needed
 - [Title style](title-style.md) - all channels: longer Telugu + English titles ending with | English keyword; pick without asking
-- [Mid-video CTA pop-ups](cta-mid-video-popups.md) - small Like/Subscribe/bell in a corner mid-video with SFX; ref sheet in tools/templates/cta_ref
+- [Mid-video CTA pop-ups](cta-mid-video-popups.md) - Like/Subscribe/bell exactly two times: once small in a corner mid-video, once at the ending, with SFX; ref sheet in tools/templates/cta_ref
 - [Web evidence scenes](web-evidence-scenes.md) - all channels: cited news/study -> page screenshot + word highlight, docs/WEB_EVIDENCE.md
 - [Deep Think audio rule](deep-think-channel.md) — every Deep Think video: 1.0x, voice preset english (smooth, -18 LUFS), Frank voice from 003 on (kaggle\tts.cmd)
 - [Blender hero shots](blender-hero-shots.md) — from the next video: 1-2 per long video via kaggle\blender.cmd, machines / glass / planets only, CPU preview first

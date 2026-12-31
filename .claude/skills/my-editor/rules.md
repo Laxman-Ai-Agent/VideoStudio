@@ -54,4 +54,4 @@ Creative rules from the user's corrections. Newest last. Format: date · rule ·
 - 2026-12-30 . Every new video, every channel: scenes get the real sound of what they show from Earshot (`params.cues`, docs/AUDIO_BGM.md "Scene sounds"), chosen while writing scenes.json. Music is still composed per video. ("కొత్త videos లో scene కి సరిపోయే SFX Earshot నుంచి వస్తాయి")
 
 ## 2026-12-31
-- 2026-12-31 . Every channel, long and short: small Like / Subscribe / bell pop-ups come in the middle of the video too, designed new for each video (docs/EDITING_RULES.md 2; precheck stops without one). ("anni chanel ki idi apply avvali")
+- 2026-12-31 . Every channel, long and short: the Like / Subscribe / bell beat comes exactly two times, one small pop-up mid-video and one at the ending, designed new for each video (docs/EDITING_RULES.md 2; precheck stops without one). ("anni chanel ki idi apply avvali", "madyalo okasari ... malli ending lo ... only two times")

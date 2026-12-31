@@ -10,7 +10,7 @@ metadata:
 design-animation appear **in the middle of the video too**, not just at the closing CTA.
 
 **Why:** keeps the call to action visible without a long end-card interruption.
-**How to apply:** 1-2 times mid-video, drop a small Like / Subscribe / bell group in a corner or along
+**How to apply:** exactly ONCE mid-video (plus once at the ending, two in total; user 2026-12-31 "only two times"), drop a small Like / Subscribe / bell group in a corner or along
 a side (never blocking captions or the subject), animate it in, press it (thumb/subscribe/bell ring),
 pop it out after ~2-3 s, with a short SFX (pop / click / ding). One big centred CTA beat is still fine
 where it fits. The design stays drawn fresh per video, per [[subscribe-fresh-per-video]]; the reference
