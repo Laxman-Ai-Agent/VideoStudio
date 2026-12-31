@@ -5,6 +5,10 @@ Updated 2026-12-31. Pipeline: transcript (Kaggle Whisper + align_mms) -> fact ch
 metadata, sheet. Health Decode finals up to 31, Dark World up to 26. Per-project history: `docs/STATUS_ARCHIVE_2026-11.md`
 (read only the project you need, `grep -n`), `docs/CHANGELOG.md`, git log. Commands: `docs/COMMANDS.md`.
 
+## Rule for every channel (2026-12-31): mid-video Subscribe pop-up
+- Precheck now stops a preview with no Like / Subscribe / bell pop-up mid-video (most recent videos had it only at the end). Old projects
+  previewed again also stop: add the pop-up, or create `work/visual.ok`. Finished finals are untouched.
+
 ## Blind Spot 001 channel introduction (2026-12-31) - new Telugu channel
 - Dark World rules, folder `projects/Blind Spot`, sheet tab `Blind-Spot`. Long 79.5 s + short 46.2 s, `umbra_kit` + 33 `bl_`, own music.
 - The BLIND SPOT wordmark (O = eclipse) is drawn in the kit: no logo or handles given yet, so no watermark.

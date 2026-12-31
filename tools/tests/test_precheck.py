@@ -88,7 +88,7 @@ def test_pacing_flags_long_stretches_without_a_new_element(tmp_path):
 def test_gate_stops_preview_on_long_static_stretch_until_ok(tmp_path, monkeypatch):
     (tmp_path / "s1").mkdir()
     (tmp_path / "s1" / "index.html").write_text(SEQ, "utf-8")  # nothing new 5.0-14.0 s
-    plan = _plan([_scene(1, 0, 14, code="s1", names=["L01", "L02"])])
+    plan = _plan([_scene(1, 0, 14, code="s1", cues=[[5, "bell"]], names=["L01", "L02"])])
     monkeypatch.setattr("pipeline.qa.duration", lambda f: 14.0)
     proj = tmp_path / "p"
     (proj / "work").mkdir(parents=True)
@@ -117,7 +117,8 @@ def test_gate_stops_flat_videos_with_repeated_pictures_or_no_depth_shots(tmp_pat
     for name, js in (("flat", 'shot("L01", { t: 0 }); say("the deep sea"); // deep: later'), ("deep", 'shot("L01", { t: 0, deep: 1 });')):
         (tmp_path / name).mkdir()
         (tmp_path / name / "index.html").write_text(f"<script>{js}</script>", "utf-8")
-    plan = lambda code, n: _plan([_scene(i + 1, i * 5, i * 5 + 5, code=code, names=["L01"], images=["a.png"] if i < n else []) for i in range(4)])
+    plan = lambda code, n: _plan([_scene(i + 1, i * 5, i * 5 + 5, code=code, names=["L01"], images=["a.png"] if i < n else [],
+                                          cues=[[1, "bell"]] if i == 1 else []) for i in range(4)])
     assert precheck.repeats(plan("deep", 3)) == []
     assert "a.png is in 4 scenes" in precheck.repeats(plan("deep", 4))[0]
     assert precheck.depth_scenes(plan("flat", 1), tmp_path) == 0  # neither a comment nor words on screen
@@ -131,3 +132,11 @@ def test_gate_stops_flat_videos_with_repeated_pictures_or_no_depth_shots(tmp_pat
     assert run(plan("deep", 4), short) is False and run(plan("deep", 4), None) is True  # finals are not stopped
     (long / "work" / "visual.ok").write_text("fine", "utf-8")
     assert run(plan("flat", 4), long) is True
+
+
+def test_every_video_needs_a_subscribe_popup_in_the_middle_not_only_at_the_end(tmp_path):
+    plan = lambda *at: _plan([_scene(i + 1, i * 25, i * 25 + 25, code="x", cues=[[t - i * 25, "bell"] for t in at if t // 25 == i]) for i in range(4)])
+    assert precheck.mid_popup(plan(50)) and precheck.mid_popup(plan(40, 97))
+    assert not precheck.mid_popup(plan()) and not precheck.mid_popup(plan(2, 97))
+    assert any("pop-up" in w for w in precheck.visuals(plan(97), tmp_path, wide=False))
+    assert not precheck.visuals(plan(50, 97), tmp_path, wide=False)

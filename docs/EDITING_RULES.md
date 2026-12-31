@@ -18,6 +18,9 @@ Where a rule below clashes with an older user rule, the "Our stack" note says wh
 - Hook (0-30 s): new shot / angle / overlay every 2-3 s.
 - Body: refresh every 4-6 s, on new phrases or ideas.
 - Long-form: a pattern interrupt every 45-60 s (full-screen bold question on dark, split-screen, dramatic zoom shift).
+- Subscribe pop-up, every channel, 16:9 and 9:16: 1-2 times mid-video a small Like / Subscribe / bell group slides into a
+  corner, is pressed, the bell rings, and it leaves after 2-3 s; never over captions or the subject. Drawn new in every video's
+  kit. Put `click` + `bell` in that scene's `params.cues`: precheck stops without a `bell` at 10-85% of the video. The closing press stays.
 - J/L-cuts: whoosh or next-scene audio starts 0.3-0.5 s before the picture cut.
 
 ## 3. Camera, depth, transitions

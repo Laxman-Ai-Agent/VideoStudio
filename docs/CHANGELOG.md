@@ -1,5 +1,6 @@
 # Changelog
 
+- 2026-12-31: Mid-video Like / Subscribe / bell pop-up is enforced on every channel: precheck stops a preview without a `bell` cue at 10-85% of the video (`precheck.mid_popup`, test); rule in EDITING_RULES 2.
 - 2026-12-31: Blind Spot, a new Telugu channel (`config.CHANNELS`, `script_sheet` tab `Blind-Spot`, assets-first, publishing files as Dark World), and its 001 introduction: `umbra_kit` + 33 `bl_` sequences, 34 Kaggle stills, 5 free photos, own music, thumbnails.
 - 2026-12-30: Zumba 015 beginner mistakes: two finals, `pivotfloor_kit` + 50 `zp_` sequences, 53 Kaggle stills (17 redone: bare feet, brand logos, doubled reflections), own music, new animated BLAZE BEATS outro (`zumba_outro`, 7.8 s) and `append.py` card argument.
 - 2026-12-30: Scene sounds from Earshot (`pipeline/earshot.py`, tests): `params.cues` takes any of 922 real sounds by id, rendered once into `_library/sfx/scene|bed`; precheck stops on an unknown id; a sound change re-mixes without re-rendering; `.venv` folders are not indexed as pictures.

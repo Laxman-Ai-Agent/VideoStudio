@@ -158,12 +158,23 @@ def depth_scenes(plan, templates: Path) -> int | None:
     return sum(bool(_DEEP.search(c)) for c in code)
 
 
+def mid_popup(plan, lo: float = .10, hi: float = .85) -> bool:
+    """A Like / Subscribe / bell pop-up in the middle of the video, not only at the end (user 2026-12-31, all channels)."""
+    # ponytail: found by its "bell" sound in params.cues, since every kit draws it differently; a bell for something else also passes
+    end = max((s.end for s in plan.scenes), default=0)
+    return any(c[1] == "bell" and lo * end <= s.start + float(c[0]) <= hi * end
+               for s in plan.scenes for c in (s.params or {}).get("cues", []))
+
+
 def visuals(plan, templates: Path, wide: bool) -> list[str]:
-    """What makes a video look flat: repeated pictures, and (16:9) too few depth shots."""
+    """Look rules that stop a preview: repeated pictures, (16:9) too few depth shots, no mid-video Subscribe pop-up."""
     out = repeats(plan)
     n = depth_scenes(plan, templates) if wide else None
     if n is not None and n < (want := min(MIN_DEPTH, len(plan.scenes))):
         out.append(f"{n} sequence(s) with a 2.5D depth shot (want >= {want}): WKDepth on hero photos, see motion.md")
+    if not mid_popup(plan):
+        out.append('no Like / Subscribe / bell pop-up mid-video: draw a new small one in this kit, with a "bell" cue at 10-85%'
+                   " of the video (docs/EDITING_RULES.md 2)")
     return out
 
 
@@ -171,7 +182,7 @@ def gate(plan, root: Path, templates: Path, audio: Path, transcript_len: float, 
          words: list | None = None) -> bool:
     """Check + print for `studio run` before any render; False = stop. Pacing warns over MAX_STILL and, when
     `project` is given (preview runs), stops over HARD_STILL unless work/pacing.ok exists, and on flat visuals
-    (repeated pictures, no depth shots) unless work/visual.ok exists."""
+    (repeated pictures, no depth shots, no mid-video pop-up) unless work/visual.ok exists."""
     from .qa import duration
     problems, slow = check(plan, root, templates, duration(audio), transcript_len), pacing(plan, templates)
     for w in hook(plan, templates, words):
@@ -193,7 +204,7 @@ def gate(plan, root: Path, templates: Path, audio: Path, transcript_len: float, 
               " plate, cam move) in those sequences, or create work/pacing.ok, then run again.")
     flat = visuals(plan, templates, project.name == "16x9") if project and not (project / "work" / "visual.ok").exists() else []
     if flat and not problems:
-        print("  STOP: the video would look flat; fix this, or create work/visual.ok, then run again.")
+        print("  STOP: look rules; fix this, or create work/visual.ok, then run again.")
         for w in flat:
             print(f"    visual: {w}")
     return not problems and not frozen and not flat
