@@ -1,0 +1,13 @@
+{
+ "name": "rn_s01_told",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Behind The Names 001; reuse only when the user asks",
+  "kit": "wiperglass_kit"
+ },
+ "description": "hook: 1999, Ford's team told Ratan Tata he should never have got into cars"
+}

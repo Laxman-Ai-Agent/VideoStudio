@@ -1,0 +1,18 @@
+<!doctype html>
+<!-- Dark World Behind The Names 001, rn_l05_asks: who said that, how did he respond, why did India feel it lost a family member in 2024; one step at a time -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="wg.js"></script><script src="wg2.js"></script>
+<script>
+const { glass, plate, say } = WG, END = WG.LEN, T = (x) => x;
+glass('L20', T(0.000), T(2.500), 'pane', [44, 50, 1.02, 56, 50, 1.14], { deep: true });
+say('<who> said it?', T(0.200), T(2.500), 5, 16, 13);
+say('how did he <answer>?', T(1.300), T(2.500), 5, 32, 13);
+glass('L39', T(2.600), T(7.400), 'wipe', [50, 56, 1.02, 50, 46, 1.18], { deep: true });
+say('why did so many people...', T(2.800), T(5.000), 5, 14, 11);
+say('...feel they lost / one of their <own>?', T(5.100), T(7.400), 5, 14, 12);
+glass('L39', T(7.500), T(9.800), 'cut', [50, 46, 1.18, 54, 40, 1.4], {});
+plate('2024', T(8.300), T(9.800), 6, 15, 15);
+glass('L40', T(9.900), END, 'mirror', [50, 56, 1.02, 50, 48, 1.2], { sh: 't', deep: true });
+say('one <step> at a time', T(10.200), END, 50, 11, 13, 'c');
+WG.park();
+</script></body></html>

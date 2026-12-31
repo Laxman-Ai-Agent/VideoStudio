@@ -1,0 +1,11 @@
+<!doctype html>
+<!-- Dark World Behind The Names 001, rn_s03_between: so what actually happened in between? -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="wg.js"></script><script src="wg2.js"></script>
+<script>
+const { glass, say } = WG, END = WG.LEN, T = (x) => x;
+glass('R19', 0, .4, 'cut', [46, 50, 1.12, 46, 50, 1.12]);
+glass('S10', T(0.000), END, 'pane', [50, 56, 1.02, 50, 46, 1.24], { deep: true });
+say('what happened / <in between>?', T(0.300), END, 50, 10, 17, 'c');
+WG.park();
+</script></body></html>

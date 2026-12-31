@@ -1,0 +1,14 @@
+<!doctype html>
+<!-- Dark World Behind The Names 001, rn_l06_born: chapter: the boy. Born in Bombay in 1937 into one of India's most famous business families -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="wg.js"></script><script src="wg2.js"></script>
+<script>
+const { dim, glass, part, plate, say } = WG, END = WG.LEN, T = (x) => x;
+dim('L05', T(0.000), T(2.000), 'wipe');
+part('the <boy>', T(0.100), T(2.000));
+glass('L05', T(2.100), END, 'pane', [44, 52, 1.04, 58, 48, 1.2], { deep: true });
+plate('BOMBAY', T(2.200), END, 6, 14, 11);
+plate('*1937', T(2.900), END, 6, 32, 15);
+say('a <famous> family', T(4.400), END, 6, 55, 10);
+WG.park();
+</script></body></html>

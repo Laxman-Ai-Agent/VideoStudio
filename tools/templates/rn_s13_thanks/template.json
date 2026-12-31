@@ -1,0 +1,13 @@
+{
+ "name": "rn_s13_thanks",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Behind The Names 001; reuse only when the user asks",
+  "kit": "wiperglass_kit"
+ },
+ "description": "this time Ford thanked Tata for doing them a favor: the same word from the other side of the table"
+}

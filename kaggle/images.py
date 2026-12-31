@@ -33,7 +33,7 @@ SIZES = {"16:9": (1344, 768), "9:16": (768, 1344), "1:1": (864, 1152),  # square
 
 # Channels whose videos use real, copyright-free assets first; AI images only for scenes those leave uncovered.
 # Every other channel (Health Decode, Zumba ...) keeps AI images for every ai_generate asset.
-ASSETS_FIRST = {"The Dark World", "Dark Room", "The Human Files", "Blind Spot"}  # the last three follow Dark World's rules (user, 2026-12-24)
+ASSETS_FIRST = {"The Dark World", "Dark Room", "The Human Files", "Blind Spot", "Behind The Names"}  # the last four follow Dark World's rules (user, 2026-12-24)
 FREE = ("cc0", "public domain", "pexels", "pixabay", "unsplash", "cc by")  # cc by / by-sa: credits.txt names the author
 NOT_FREE = ("nc", "nd", "copyright", "all rights", "editorial")
 MIN_SIDE = 720  # px, shorter side of a still that may stand in for an AI image (1080p finals)

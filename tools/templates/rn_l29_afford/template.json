@@ -1,0 +1,13 @@
+{
+ "name": "rn_l29_afford",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Behind The Names 001; reuse only when the user asks",
+  "kit": "wiperglass_kit"
+ },
+ "description": "chapter: the one lakh car. Back to the family; a car they could afford"
+}

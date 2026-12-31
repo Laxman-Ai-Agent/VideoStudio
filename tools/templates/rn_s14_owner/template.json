@@ -1,0 +1,13 @@
+{
+ "name": "rn_s14_owner",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Behind The Names 001; reuse only when the user asks",
+  "kit": "wiperglass_kit"
+ },
+ "description": "the man told he did not belong in cars owned two of Britain's most famous brands"
+}

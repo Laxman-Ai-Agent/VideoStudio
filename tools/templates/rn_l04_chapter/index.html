@@ -1,0 +1,15 @@
+<!doctype html>
+<!-- Dark World Behind The Names 001, rn_l04_chapter: but the Nano is one chapter; years before someone told Tata he should never have built a car -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="wg.js"></script><script src="wg2.js"></script>
+<script>
+const { dim, glass, say } = WG, END = WG.LEN, T = (x) => x;
+glass('R12', 0, .4, 'cut', [54, 50, 1.12, 54, 50, 1.12]);
+glass('R24', T(0.000), T(2.300), 'cut', [46, 52, 1.02, 54, 48, 1.16], { sh: 't' });
+say('just <one> chapter', T(0.600), T(2.300), 5, 9, 13);
+glass('L19', T(2.400), T(6.000), 'wipe', [40, 50, 1.02, 60, 50, 1.18], { deep: true });
+say('years before, / someone <told> him', T(2.800), T(6.000), 5, 13, 12);
+dim('L13', T(6.100), END, 'mist');
+say('you should (never) / have built a car', T(6.300), END, 50, 28, 15, 'c');
+WG.park();
+</script></body></html>

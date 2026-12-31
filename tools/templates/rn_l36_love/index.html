@@ -1,0 +1,12 @@
+<!doctype html>
+<!-- Dark World Behind The Names 001, rn_l36_love: chapter: the man. Why so much love? What he did when nobody was keeping score -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="wg.js"></script><script src="wg2.js"></script>
+<script>
+const { dim, glass, part, say } = WG, END = WG.LEN, T = (x) => x;
+dim('L35', T(0.000), T(2.900), 'pane');
+part('why so much <love>?', T(0.300), T(2.900));
+glass('R06', T(3.000), END, 'mist', [44, 50, 1.02, 58, 44, 1.2], { sh: 't' });
+say('when <nobody> kept score', T(4.300), END, 5, 8, 11.5);
+WG.park();
+</script></body></html>

@@ -1,0 +1,13 @@
+{
+ "name": "rn_l36_love",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Behind The Names 001; reuse only when the user asks",
+  "kit": "wiperglass_kit"
+ },
+ "description": "chapter: the man. Why so much love? What he did when nobody was keeping score"
+}

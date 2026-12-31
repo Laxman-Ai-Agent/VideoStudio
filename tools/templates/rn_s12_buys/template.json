@@ -1,0 +1,13 @@
+{
+ "name": "rn_s12_buys",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Behind The Names 001; reuse only when the user asks",
+  "kit": "wiperglass_kit"
+ },
+ "description": "Tata Motors buys Jaguar and Land Rover for about 2.3 billion dollars"
+}

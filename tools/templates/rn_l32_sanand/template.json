@@ -1,0 +1,13 @@
+{
+ "name": "rn_l32_sanand",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Behind The Names 001; reuse only when the user asks",
+  "kit": "wiperglass_kit"
+ },
+ "description": "October 2008: the whole project moves to Sanand in Gujarat; buyers get it in 2009"
+}

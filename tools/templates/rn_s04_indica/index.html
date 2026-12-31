@@ -1,0 +1,15 @@
+<!doctype html>
+<!-- Dark World Behind The Names 001, rn_s04_indica: 1998: Tata Motors launches the Indica, designed and built in India -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="wg.js"></script><script src="wg2.js"></script>
+<script>
+const { glass, plate, say } = WG, END = WG.LEN, T = (x) => x;
+glass('S10', 0, .4, 'cut', [50, 46, 1.24, 50, 46, 1.24]);
+glass('S09', T(0.000), T(3.000), 'wipe', [44, 50, 1.02, 56, 50, 1.2], { deep: true });
+plate('*1998', T(0.400), T(3.000), 50, 10, 22, 'c');
+glass('R08', T(3.100), T(4.500), 'mirror', [46, 50, 1.02, 54, 50, 1.1], { pos: '36% 50%' });
+say('Tata <Indica>', T(3.400), T(4.500), 50, 10, 21, 'c');
+glass('R09', T(4.600), END, 'pane', [54, 50, 1.02, 46, 50, 1.12], { pos: '70% 50%' });
+say('<designed> and / <built> in India', T(4.700), END, 50, 9, 16, 'c');
+WG.park();
+</script></body></html>

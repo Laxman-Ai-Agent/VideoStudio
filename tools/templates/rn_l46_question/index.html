@@ -1,0 +1,15 @@
+<!doctype html>
+<!-- Dark World Behind The Names 001, rn_l46_question: was the Nano a failure or a brave idea too early? comment below -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="wg.js"></script><script src="wg2.js"></script>
+<script>
+const { dash, fork, glass, say } = WG, END = WG.LEN, T = (x) => x;
+glass('L41', 0, .4, 'cut', [44, 50, 1.02, 44, 50, 1.02]);
+glass('L40', T(0.000), END, 'wipe', [50, 54, 1.04, 50, 50, 1.16], { fog: .95 });
+say('what about <you>?', T(0.400), T(1.700), 5, 12, 14);
+fork(T(1.800), END, T(2.400), T(4.300), ['A FAILURE'], ['BRAVE,', 'TOO EARLY']);
+say('the Nano was...', T(2.000), T(7.100), 50, 8, 11, 'c');
+say('tell me in the <comments>', T(7.200), END, 50, 8, 11, 'c');
+dash(T(4.700), 88.9, 72, .8, { len: 3.9 });
+WG.park();
+</script></body></html>

@@ -1,0 +1,13 @@
+{
+ "name": "rn_l06_born",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Behind The Names 001; reuse only when the user asks",
+  "kit": "wiperglass_kit"
+ },
+ "description": "chapter: the boy. Born in Bombay in 1937 into one of India's most famous business families"
+}

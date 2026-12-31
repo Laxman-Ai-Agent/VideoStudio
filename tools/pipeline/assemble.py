@@ -10,7 +10,7 @@ from . import earshot
 from .project import atomic_write
 
 LUFS, TRUE_PEAK, LRA = -14.0, -1.5, 11.0
-CHANNEL_LUFS = {"Deep Think": -16.0}  # user, 2026-12-22: this channel's voice stays soft
+CHANNEL_LUFS = {"Deep Think": -16.0, "Behind The Names": -16.0}  # user, 2026-12-22: this channel's voice stays soft
 # linear loudnorm cannot limit and AAC adds overshoot (05 final measured -0.9 dBTP vs QA max -1.0):
 # a brick-wall limiter at -2 dBFS after loudnorm keeps the encoded true peak under the QA limit
 # twice: one pass let a single peak through (Zumba 008, 6.2 s: +1.2 dBTP)

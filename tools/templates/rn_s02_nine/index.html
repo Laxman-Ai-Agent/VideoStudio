@@ -1,0 +1,15 @@
+<!doctype html>
+<!-- Dark World Behind The Names 001, rn_s02_nine: nine years later Ford was selling him Jaguar and Land Rover -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="wg.js"></script><script src="wg2.js"></script>
+<script>
+const { dim, glass, say, years } = WG, END = WG.LEN, T = (x) => x;
+dim('S05', T(0.000), T(2.300), 'wipe');
+years(T(0.000), T(2.300), 1999, 2008, 1.3);
+say('<9 years> later', T(0.200), T(2.300), 50, 10, 17, 'c');
+glass('R18', T(2.400), T(4.200), 'mirror', [44, 50, 1.02, 54, 50, 1.12], { pos: '42% 50%', deep: true });
+say('<Jaguar>', T(3.500), T(4.200), 50, 10, 25, 'c');
+glass('R19', T(4.300), END, 'back', [54, 50, 1.02, 46, 50, 1.12], { pos: '58% 50%' });
+say('<Land / Rover>', T(4.400), END, 50, 8, 23, 'c');
+WG.park();
+</script></body></html>

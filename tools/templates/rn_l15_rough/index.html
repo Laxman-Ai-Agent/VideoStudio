@@ -1,0 +1,16 @@
+<!doctype html>
+<!-- Dark World Behind The Names 001, rn_l15_rough: the start was rough: slow sales, complaints, losing money -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="wg.js"></script><script src="wg2.js"></script>
+<script>
+const { dim, glass, say } = WG, END = WG.LEN, T = (x) => x;
+glass('R10', 0, .4, 'cut', [54, 50, 1.0, 54, 50, 1.0]);
+glass('L16', T(0.000), T(3.600), 'wipe', [42, 50, 1.02, 58, 50, 1.18], { deep: true });
+say('a (rough) start', T(0.700), T(2.100), 5, 14, 14);
+say('slow (sales)', T(2.300), T(3.600), 5, 14, 14);
+glass('R10', T(3.700), T(5.300), 'back', [50, 50, 1.0, 46, 48, 1.12], { sh: 't' });
+say('angry (customers)', T(4.000), T(5.300), 5, 9, 13);
+dim('L16', T(5.400), END, 'pane');
+say('losing (money)', T(5.700), END, 50, 34, 19, 'c');
+WG.park();
+</script></body></html>

@@ -1,0 +1,12 @@
+<!doctype html>
+<!-- Dark World Behind The Names 001, rn_l34_neighbours: nobody wants the neighbours to think they bought the cheapest anything -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="wg.js"></script><script src="wg2.js"></script>
+<script>
+const { glass, say } = WG, END = WG.LEN, T = (x) => x;
+glass('R13', 0, .4, 'cut', [56, 52, 1.12, 56, 52, 1.12]);
+glass('L31', T(0.000), END, 'wipe', [50, 46, 1.2, 42, 42, 1.46], {});
+say("let's be <honest>", T(0.200), T(1.700), 5, 14, 12);
+say('what will the / (neighbors) say?', T(1.900), END, 5, 13, 13);
+WG.park();
+</script></body></html>

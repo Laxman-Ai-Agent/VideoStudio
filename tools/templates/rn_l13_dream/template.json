@@ -1,0 +1,13 @@
+{
+ "name": "rn_l13_dream",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Behind The Names 001; reuse only when the user asks",
+  "kit": "wiperglass_kit"
+ },
+ "description": "chapter: the dream. It sounded silly: a passenger car designed and built in India by an Indian company"
+}

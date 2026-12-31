@@ -1,0 +1,17 @@
+<!doctype html>
+<!-- Dark World Behind The Names 001, rn_l37_taj: November 2008: the Taj Mahal Palace hotel, owned by the Tata group, is attacked; many die, hotel staff too -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="wg.js"></script><script src="wg2.js"></script>
+<script>
+const { glass, plate, say } = WG, END = WG.LEN, T = (x) => x;
+glass('R06', 0, .4, 'cut', [58, 44, 1.2, 58, 44, 1.2]);
+glass('R14', T(0.000), T(4.200), 'wipe', [44, 52, 1.02, 54, 48, 1.18], { sh: 't', deep: true });
+plate('NOV 2008', T(0.500), T(1.700), 5, 10, 12);
+say('the <Taj>, Mumbai', T(1.800), T(4.200), 5, 9, 14);
+glass('R15', T(4.300), T(7.400), 'mist', [44, 50, 1.02, 54, 50, 1.2], { sh: 'r' });
+say('under <attack>', T(6.000), T(7.400), 94, 26, 14, 'r');
+glass('L33', T(7.500), END, 'pane', [50, 54, 1.02, 50, 46, 1.18], { deep: true });
+say('so many <lives>', T(7.800), END, 5, 14, 13);
+say('hotel staff too', T(9.500), END, 5, 29, 9);
+WG.park();
+</script></body></html>

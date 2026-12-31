@@ -1,0 +1,15 @@
+<!doctype html>
+<!-- Dark World Behind The Names 001, rn_l22_decides: then and there he decided not to sell: keep the car business and fix it -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="wg.js"></script><script src="wg2.js"></script>
+<script>
+const { dim, glass, lever, say } = WG, END = WG.LEN, T = (x) => x;
+glass('L21', 0, .4, 'cut', [56, 46, 1.2, 56, 46, 1.2]);
+glass('R03', T(0.000), T(4.000), 'mirror', [50, 50, 1.02, 60, 54, 1.3], { sh: 'l' });
+say('his <decision>', T(0.900), T(4.000), 5, 14, 14);
+dim('L15', T(4.100), END, 'wipe');
+lever(T(4.100), END, T(5.800), 'SELL', 'FIX IT');
+say('keep it...', T(4.200), T(5.700), 50, 12, 14, 'c');
+say('and <fix> it', T(5.800), END, 50, 12, 14, 'c');
+WG.park();
+</script></body></html>

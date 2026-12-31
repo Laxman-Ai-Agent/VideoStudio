@@ -1,15 +1,5 @@
 [
  {
-  "project": "projects/Dark Room/003_Federated learning",
-  "date": "2026-12-25",
-  "hook": "your messages never leave the phone, yet the AI learns from them",
-  "palette": "electric blue, midnight, lamp orange, cream",
-  "texture": "glassy blue gradient with night photographs",
-  "layout": "keyboard keys, chat bubbles, small cards",
-  "transition": "tile grid and light sweeps",
-  "bgm": "Night Charge, E-flat lydian 74 BPM, electric piano and kalimba"
- },
- {
   "project": "projects/Dark Room/005_Radar",
   "date": "2026-12-26",
   "hook": "a plane found behind a cloud, and the inventor caught by his own radar",
@@ -48,5 +38,15 @@
   "layout": "big lower-case English words beside a covered photo",
   "transition": "eclipse iris, pass, blink, burst of holes",
   "bgm": "First Light Behind the Spot, A major 84 BPM harp, strings, horn"
+ },
+ {
+  "project": "projects/Behind The Names/001_Ratan Tata and the Ford Favor",
+  "date": "2026-12-31",
+  "hook": "a family of three on one scooter in the rain",
+  "palette": "monsoon slate, nano yellow, tail-lamp red, fog white",
+  "texture": "wet windscreen glass and rain streaks",
+  "layout": "number plates and driving words over full photographs",
+  "transition": "windscreen wiper, rolling window, rear-view mirror",
+  "bgm": "Nine Years of Quiet Work, G minor to B-flat 76 BPM, felt piano and cello"
  }
 ]

@@ -1,0 +1,14 @@
+<!doctype html>
+<!-- Dark World Behind The Names 001, rn_l12_legend: he was taking over from J. R. D. Tata, treated like a living legend -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="wg.js"></script><script src="wg2.js"></script>
+<script>
+const { glass, say } = WG, END = WG.LEN, T = (x) => x;
+glass('L13', 0, .4, 'cut', [40, 48, 1.4, 40, 48, 1.4]);
+glass('L12', T(0.000), T(2.900), 'mist', [60, 44, 1.44, 50, 50, 1.1], {});
+say('whose <chair>?', T(0.300), T(1.200), 5, 14, 14);
+say('J. R. D. <Tata>', T(1.300), T(2.900), 5, 13, 18);
+glass('L41', T(3.000), END, 'wipe', [44, 50, 1.02, 56, 50, 1.16], { deep: true });
+say('a living / <legend>', T(4.300), END, 5, 13, 17);
+WG.park();
+</script></body></html>

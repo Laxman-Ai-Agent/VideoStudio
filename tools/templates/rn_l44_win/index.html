@@ -1,0 +1,14 @@
+<!doctype html>
+<!-- Dark World Behind The Names 001, rn_l44_win: opinion: the Ford deal gets the headlines, but the real win is the Nano -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="wg.js"></script><script src="wg2.js"></script>
+<script>
+const { glass, say } = WG, END = WG.LEN, T = (x) => x;
+glass('L22', 0, .4, 'cut', [44, 50, 1.04, 44, 50, 1.04]);
+glass('L25', T(0.000), T(5.800), 'mist', [44, 50, 1.02, 56, 50, 1.2], { deep: true });
+say('the Ford deal: / <headlines>', T(1.100), T(3.500), 5, 13, 13);
+say('not his / (biggest) win', T(3.700), T(5.800), 5, 13, 14);
+glass('R24', T(5.900), END, 'mirror', [50, 52, 1.0, 50, 48, 1.12], { sh: 't', deep: true });
+say('the real <win>? the Nano', T(7.000), END, 5, 8, 13);
+WG.park();
+</script></body></html>

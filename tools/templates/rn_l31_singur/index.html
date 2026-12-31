@@ -1,0 +1,17 @@
+<!doctype html>
+<!-- Dark World Behind The Names 001, rn_l31_singur: getting it to showrooms was not smooth; the first factory at Singur; protests over farmland stopped it -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="wg.js"></script><script src="wg2.js"></script>
+<script>
+const { glass, plate, say } = WG, END = WG.LEN, T = (x) => x;
+glass('R11', 0, .4, 'cut', [40, 50, 1.16, 40, 50, 1.16]);
+glass('L28', T(0.000), T(4.100), 'wipe', [44, 50, 1.02, 56, 50, 1.14], { deep: true });
+say('(not) so smooth', T(1.100), T(4.100), 5, 14, 14);
+glass('L28', T(4.200), T(7.100), 'cut', [56, 50, 1.14, 50, 46, 1.36], {});
+plate('SINGUR', T(5.100), T(7.100), 6, 14, 13);
+say('West Bengal', T(5.900), T(7.100), 6, 35, 9);
+glass('L27', T(7.200), END, 'back', [42, 50, 1.02, 58, 50, 1.2], { deep: true });
+say('protests over / (farmland)', T(7.800), END, 5, 13, 13);
+say('work <stops>', T(9.600), END, 5, 41, 11);
+WG.park();
+</script></body></html>

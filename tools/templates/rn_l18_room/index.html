@@ -1,0 +1,15 @@
+<!doctype html>
+<!-- Dark World Behind The Names 001, rn_l18_room: according to Praveen Kadle, who sat in that meeting, it did not go well -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="wg.js"></script><script src="wg2.js"></script>
+<script>
+const { glass, say } = WG, END = WG.LEN, T = (x) => x;
+glass('R22', 0, .4, 'cut', [52, 48, 1.18, 52, 48, 1.18]);
+glass('L19', T(0.000), T(4.900), 'wipe', [60, 50, 1.18, 42, 50, 1.02], { deep: true });
+say('<Praveen Kadle>', T(0.500), T(4.900), 5, 13, 14);
+say('Tata executive', T(1.700), T(4.900), 5, 28, 9);
+say('he was in <the room>', T(2.900), T(4.900), 5, 40, 10);
+glass('L19', T(5.000), END, 'cut', [42, 50, 1.02, 50, 44, 1.5], {});
+say('it went (badly)', T(5.300), END, 5, 14, 15);
+WG.park();
+</script></body></html>

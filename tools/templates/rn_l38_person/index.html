@@ -1,0 +1,16 @@
+<!doctype html>
+<!-- Dark World Behind The Names 001, rn_l38_person: he did not just send a statement: he went to meet the families himself; a trust was set up -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="wg.js"></script><script src="wg2.js"></script>
+<script>
+const { card, dim, glass, say } = WG, END = WG.LEN, T = (x) => x;
+dim('L33', T(0.000), T(3.200), 'wipe');
+card('R26', T(0.100), T(3.500), 72, 45, 66, { r: .85, pos: '88% 30%' });
+say('not just a / (statement)', T(1.400), T(3.500), 5, 32, 15);
+glass('L34', T(3.300), T(6.900), 'back', [44, 50, 1.02, 56, 50, 1.2], { deep: true });
+say('he went <himself>', T(3.800), T(6.900), 5, 14, 14);
+glass('L33', T(7.000), END, 'mist', [50, 46, 1.18, 46, 50, 1.04], {});
+say('a <trust> for them', T(7.400), T(9.600), 5, 14, 13);
+say('and for <others> hurt', T(9.700), END, 5, 14, 13);
+WG.park();
+</script></body></html>

@@ -1,0 +1,14 @@
+<!doctype html>
+<!-- Dark World Behind The Names 001, rn_l09_office: back in the family business in the early 1960s nobody gave him a corner office -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="wg.js"></script><script src="wg2.js"></script>
+<script>
+const { glass, plate, say } = WG, END = WG.LEN, T = (x) => x;
+glass('L09', 0, .4, 'cut', [50, 46, 1.18, 50, 46, 1.18]);
+glass('L12', T(0.000), T(4.000), 'wipe', [44, 50, 1.02, 56, 50, 1.18], { deep: true });
+say('back to the / family <business>', T(0.500), T(2.600), 5, 13, 12);
+plate('*EARLY 1960s', T(2.700), T(4.000), 6, 14, 12);
+glass('L12', T(4.100), END, 'cut', [56, 50, 1.18, 60, 44, 1.44], {});
+say('no (corner office)', T(4.800), END, 5, 14, 13);
+WG.park();
+</script></body></html>

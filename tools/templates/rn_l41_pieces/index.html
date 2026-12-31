@@ -1,0 +1,15 @@
+<!doctype html>
+<!-- Dark World Behind The Names 001, rn_l41_pieces: the pieces together: grandmother, limestone, doubted chairman, Ford's two brands -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="wg.js"></script><script src="wg2.js"></script>
+<script>
+const { dim, glass, say, stops } = WG, END = WG.LEN, T = (x) => x;
+dim('L42', T(0.000), T(12.100), 'pane');
+say('the <pieces>', T(0.200), T(12.100), 50, 7, 11, 'c');
+stops(T(1.400), T(12.100), [['L07', 'raised by his / grandmother', T(2.600), '88% 50%'], ['L11', 'shoveling / limestone', T(5.600), '74% 50%'], ['R01', 'the doubted / chairman', T(9.000), '50% 22%']]);
+glass('R08', T(12.200), T(14.400), 'back', [48, 52, 1.0, 54, 48, 1.1], { sh: 't' });
+say('Ford (brushed off) his car', T(12.600), T(14.400), 5, 9, 11);
+glass('R19', T(14.500), END, 'wipe', [46, 50, 1.1, 54, 52, 1.0], { sh: 't' });
+say('then <sold> him two brands', T(14.900), END, 5, 9, 11.5);
+WG.park();
+</script></body></html>

@@ -1,0 +1,16 @@
+<!doctype html>
+<!-- Dark World Behind The Names 001, rn_l35_mistake: 2013: he admits that marketing it as the cheapest was a mistake; production ends in 2018 -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="wg.js"></script><script src="wg2.js"></script>
+<script>
+const { card, dim, glass, plate, say, sticker } = WG, END = WG.LEN, T = (x) => x;
+dim('R13', T(0.000), T(5.400), 'back');
+card('R07', T(0.200), T(5.400), 24, 46, 62, { r: .85, pos: '16% 40%', from: -1 });
+plate('*2013', T(0.400), T(5.400), 46, 13, 11);
+sticker(T(2.500), T(5.400), ['CHEAPEST', 'CAR'], 151, 44, 17, T(4.200));
+say('"a (mistake)"', T(4.400), T(5.400), 46, 58, 11);
+glass('L32', T(5.500), END, 'wipe', [50, 50, 1.02, 50, 50, 1.24], { deep: true });
+say('the last one', T(5.900), END, 5, 14, 12);
+plate('2018', T(7.200), END, 6, 30, 14);
+WG.park();
+</script></body></html>

@@ -1,0 +1,17 @@
+<!doctype html>
+<!-- Dark World Behind The Names 001, rn_s13_thanks: this time Ford thanked Tata for doing them a favor: the same word from the other side of the table -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="wg.js"></script><script src="wg2.js"></script>
+<script>
+const { dim, echo, glass, say, table } = WG, END = WG.LEN, T = (x) => x;
+glass('R17', 0, .4, 'cut', [56, 50, 1.22, 56, 50, 1.22]);
+glass('S08', T(0.000), T(3.800), 'wipe', [50, 54, 1.02, 50, 46, 1.2], { deep: true });
+say('this time, / Ford says <thanks>', T(1.400), T(3.800), 50, 9, 16, 'c');
+dim('S08', T(3.900), T(7.200), 'mist');
+table(T(3.900), T(7.200), T(4.600), 'a favor', { back: true });
+say('for "a <favor>"', T(4.000), T(7.200), 50, 9, 18, 'c');
+dim('S08', T(7.300), END, 'cut');
+echo(T(7.300), END, T(7.400), T(8.300));
+say('the <same> word', T(7.400), END, 50, 10, 18, 'c');
+WG.park();
+</script></body></html>

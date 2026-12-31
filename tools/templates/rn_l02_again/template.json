@@ -1,0 +1,13 @@
+{
+ "name": "rn_l02_again",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Behind The Names 001; reuse only when the user asks",
+  "kit": "wiperglass_kit"
+ },
+ "description": "Ratan Tata saw this over and over on Indian streets; he wrote about it on Instagram in 2022"
+}

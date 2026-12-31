@@ -1,0 +1,13 @@
+{
+ "name": "rn_l42_care",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Behind The Names 001; reuse only when the user asks",
+  "kit": "wiperglass_kit"
+ },
+ "description": "even the Nano came from a moment of care on a rainy road; he died in October 2024 aged 86"
+}

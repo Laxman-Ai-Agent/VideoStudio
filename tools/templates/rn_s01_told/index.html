@@ -1,0 +1,16 @@
+<!doctype html>
+<!-- Dark World Behind The Names 001, rn_s01_told: hook: 1999, Ford's team told Ratan Tata he should never have got into cars -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="wg.js"></script><script src="wg2.js"></script>
+<script>
+const { card, dim, glass, plate, say } = WG, END = WG.LEN, T = (x) => x;
+glass('S01', 0, T(3.500), 'cut', [50, 54, 1.02, 50, 46, 1.2], { deep: true });
+plate('*1999', T(0.100), T(3.500), 50, 9, 24, 'c');
+say('<Ford> told him', T(2.100), T(3.500), 50, 33, 17, 'c');
+dim('S11', T(3.600), T(6.200), 'wipe');
+card('R01', T(3.700), T(6.200), 50, 50, 68, { r: .78, pos: '50% 20%' });
+say('Ratan <Tata>', T(4.000), T(6.200), 50, 9, 18, 'c');
+glass('S11', T(6.300), END, 'pane', [48, 50, 1.02, 52, 50, 1.16], {});
+say('he should (never) / have built cars', T(6.400), END, 50, 10, 16, 'c');
+WG.park();
+</script></body></html>

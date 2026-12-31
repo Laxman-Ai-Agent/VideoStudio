@@ -1,0 +1,13 @@
+<!doctype html>
+<!-- Dark World Behind The Names 001, rn_s14_owner: the man told he did not belong in cars owned two of Britain's most famous brands -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="wg.js"></script><script src="wg2.js"></script>
+<script>
+const { card, dim, glass, say } = WG, END = WG.LEN, T = (x) => x;
+dim('S02', T(0.000), T(3.300), 'pane');
+card('R02', T(0.100), T(3.300), 50, 52, 62, { r: .9, pos: '8% 30%' });
+say('he (does not) / belong in cars', T(1.200), T(3.700), 50, 9, 16, 'c');
+glass('R16', T(3.400), END, 'wipe', [44, 50, 1.02, 56, 50, 1.16], { pos: '40% 50%' });
+say('he <owns> two / British icons', T(4.000), END, 50, 9, 18, 'c');
+WG.park();
+</script></body></html>

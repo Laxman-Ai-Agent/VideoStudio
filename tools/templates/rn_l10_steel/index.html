@@ -1,0 +1,16 @@
+<!doctype html>
+<!-- Dark World Behind The Names 001, rn_l10_steel: straight to the Tata Steel plant in Jamshedpur; he shovelled limestone beside the furnaces -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="wg.js"></script><script src="wg2.js"></script>
+<script>
+const { glass, plate, say } = WG, END = WG.LEN, T = (x) => x;
+glass('L12', 0, .4, 'cut', [60, 44, 1.44, 60, 44, 1.44]);
+glass('L10', T(0.000), T(4.000), 'pane', [44, 54, 1.02, 56, 44, 1.2], { deep: true });
+say('straight to / <Tata Steel>', T(0.500), T(4.000), 5, 13, 13);
+plate('JAMSHEDPUR', T(2.500), T(4.000), 6, 45, 9);
+glass('L11', T(4.100), T(7.200), 'wipe', [42, 50, 1.02, 58, 50, 1.2], { deep: true });
+say('shoveling <limestone>', T(5.600), T(7.200), 5, 14, 12);
+glass('L10', T(7.300), END, 'mirror', [54, 40, 1.24, 46, 54, 1.06], {});
+say('beside the (furnaces)', T(7.500), END, 5, 14, 12);
+WG.park();
+</script></body></html>

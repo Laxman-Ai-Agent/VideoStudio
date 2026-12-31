@@ -1,0 +1,13 @@
+{
+ "name": "rn_l35_mistake",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Behind The Names 001; reuse only when the user asks",
+  "kit": "wiperglass_kit"
+ },
+ "description": "2013: he admits that marketing it as the cheapest was a mistake; production ends in 2018"
+}

@@ -1,0 +1,13 @@
+{
+ "name": "rn_l38_person",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Behind The Names 001; reuse only when the user asks",
+  "kit": "wiperglass_kit"
+ },
+ "description": "he did not just send a statement: he went to meet the families himself; a trust was set up"
+}

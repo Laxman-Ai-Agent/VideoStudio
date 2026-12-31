@@ -1,0 +1,17 @@
+<!doctype html>
+<!-- Dark World Behind The Names 001, rn_l17_detroit: chapter: Detroit 1999. The Tata team flies out to sell the whole car business to Ford -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="wg.js"></script><script src="wg2.js"></script>
+<script>
+const { dim, flight, glass, plate, say } = WG, END = WG.LEN, T = (x) => x;
+glass('L43', 0, .4, 'cut', [46, 50, 1.02, 46, 50, 1.02]);
+glass('L17', T(0.000), T(1.500), 'wipe', [42, 50, 1.02, 56, 50, 1.14], { deep: true });
+plate('*1999', T(0.300), T(1.500), 6, 14, 18);
+dim('L17', T(1.600), T(3.700), 'mist');
+flight(T(1.600), T(3.700), T(1.900));
+glass('R21', T(3.800), T(5.600), 'pane', [50, 50, 1.04, 50, 46, 1.14], { sh: 't' });
+say('the plan: <sell>', T(4.500), T(5.600), 5, 9, 13);
+glass('R22', T(5.700), END, 'mirror', [48, 52, 1.04, 52, 48, 1.18], { sh: 't' });
+say('all the cars, to (Ford)', T(5.900), END, 5, 9, 13);
+WG.park();
+</script></body></html>

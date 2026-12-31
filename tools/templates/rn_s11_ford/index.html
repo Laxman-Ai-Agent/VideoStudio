@@ -1,0 +1,13 @@
+<!doctype html>
+<!-- Dark World Behind The Names 001, rn_s11_ford: 2008: the tables turned; Ford was losing billions and had to sell -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="wg.js"></script><script src="wg2.js"></script>
+<script>
+const { dim, glass, plate, say } = WG, END = WG.LEN, T = (x) => x;
+dim('S07', T(0.000), T(3.700), 'mist');
+plate('*2008', T(0.600), T(4.100), 50, 9, 24, 'c');
+say('the tables / <turn>', T(1.800), T(4.100), 50, 34, 22, 'c');
+glass('S07', T(3.800), END, 'wipe', [46, 54, 1.02, 54, 46, 1.22], { deep: true });
+say('Ford: losing / (billions)', T(4.300), END, 50, 9, 20, 'c');
+WG.park();
+</script></body></html>

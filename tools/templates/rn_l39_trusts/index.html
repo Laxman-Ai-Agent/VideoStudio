@@ -1,0 +1,21 @@
+<!doctype html>
+<!-- Dark World Behind The Names 001, rn_l39_trusts: Tata Trusts own about two thirds of Tata Sons; the profit goes to schools, hospitals and research -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="wg.js"></script><script src="wg2.js"></script>
+<script>
+const { dim, glass, say, wheel } = WG, END = WG.LEN, T = (x) => x;
+dim('R26', T(0.000), T(7.600), 'pane');
+wheel(T(0.200), T(7.600), T(5.200));
+say('the <money> side', T(0.500), T(2.100), 5, 26, 12);
+say('Tata <Trusts>', T(2.200), T(7.600), 5, 16, 14);
+say('= charities', T(3.600), T(7.600), 5, 32, 10);
+say('own <two thirds> / of Tata Sons', T(5.300), T(7.600), 5, 45, 11);
+glass('L35', T(7.700), T(12.500), 'wipe', [44, 50, 1.02, 56, 50, 1.2], { deep: true });
+say('company profit...', T(8.000), T(10.200), 5, 14, 11);
+say('<schools>', T(11.700), T(12.500), 5, 14, 18);
+glass('L36', T(12.600), T(13.500), 'cut', [46, 50, 1.02, 52, 50, 1.1], {});
+say('<hospitals>', T(12.700), T(13.500), 5, 14, 18);
+glass('L37', T(13.600), END, 'cut', [46, 50, 1.02, 54, 50, 1.12], {});
+say('<research>', T(13.700), END, 5, 14, 18);
+WG.park();
+</script></body></html>

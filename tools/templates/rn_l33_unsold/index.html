@@ -1,0 +1,15 @@
+<!doctype html>
+<!-- Dark World Behind The Names 001, rn_l33_unsold: it did not sell as expected; the label: cheapest car in the world -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="wg.js"></script><script src="wg2.js"></script>
+<script>
+const { glass, say, sticker } = WG, END = WG.LEN, T = (x) => x;
+glass('L30', 0, .4, 'cut', [58, 50, 1.2, 58, 50, 1.2]);
+glass('L31', T(0.000), T(4.000), 'mist', [50, 52, 1.02, 50, 46, 1.2], { deep: true });
+say('and then...', T(0.100), T(0.900), 5, 14, 13);
+say("it just (didn't sell)", T(1.000), T(4.000), 5, 14, 13);
+glass('R13', T(4.100), END, 'pane', [50, 52, 1.0, 56, 52, 1.12], { sh: 'r', deep: true });
+say('the <label>', T(4.700), END, 94, 9, 14, 'r');
+sticker(T(6.600), END, ['CHEAPEST', 'CAR'], 136, 52, 20);
+WG.park();
+</script></body></html>

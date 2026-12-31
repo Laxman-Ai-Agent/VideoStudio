@@ -1,0 +1,12 @@
+<!doctype html>
+<!-- Dark World Behind The Names 001, rn_l03_reason: that one image is the reason the Nano exists -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="wg.js"></script><script src="wg2.js"></script>
+<script>
+const { glass, say } = WG, END = WG.LEN, T = (x) => x;
+glass('L02', T(0.000), T(2.400), 'back', [58, 50, 1.2, 46, 50, 1.04], {});
+say('that <one image>', T(0.300), T(2.400), 5, 14, 14);
+glass('R12', T(2.500), END, 'mirror', [46, 52, 1.0, 54, 50, 1.12], { sh: 'r', deep: true });
+say('the <Nano>', T(2.600), END, 94, 14, 17, 'r');
+WG.park();
+</script></body></html>

@@ -1,0 +1,14 @@
+<!doctype html>
+<!-- Dark World Behind The Names 001, rn_s07_why: according to Praveen Kadle, who was there: why had Tata entered cars at all? -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="wg.js"></script><script src="wg2.js"></script>
+<script>
+const { glass, say } = WG, END = WG.LEN, T = (x) => x;
+glass('R21', 0, .4, 'cut', [50, 50, 1.16, 50, 50, 1.16]);
+glass('S01', T(0.000), T(4.700), 'wipe', [50, 46, 1.2, 50, 54, 1.04], {});
+say('<Praveen / Kadle>', T(0.400), T(4.700), 50, 9, 19, 'c');
+say('was in the room', T(2.300), T(4.700), 50, 31, 11, 'c');
+glass('S08', T(4.800), END, 'back', [50, 50, 1.3, 50, 46, 1.1], {});
+say('"(why) did / you even / enter cars?"', T(5.000), END, 50, 9, 18, 'c');
+WG.park();
+</script></body></html>

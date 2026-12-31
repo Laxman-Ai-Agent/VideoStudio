@@ -1,0 +1,16 @@
+<!doctype html>
+<!-- Dark World Behind The Names 001, rn_l40_dogs: at Bombay House stray dogs were let inside and given shelter; he made sure of it himself -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="wg.js"></script><script src="wg2.js"></script>
+<script>
+const { glass, plate, say } = WG, END = WG.LEN, T = (x) => x;
+glass('L37', 0, .4, 'cut', [54, 50, 1.12, 54, 50, 1.12]);
+glass('L38', T(0.000), T(4.000), 'mirror', [44, 52, 1.02, 56, 50, 1.2], { deep: true });
+plate('BOMBAY HOUSE', T(0.600), T(4.000), 6, 14, 10);
+say('the head office', T(1.600), T(4.000), 6, 31, 9);
+glass('L38', T(4.100), T(7.000), 'cut', [56, 50, 1.2, 50, 60, 1.5], {});
+say('stray <dogs>: / welcome', T(4.300), T(7.000), 5, 13, 14);
+glass('R23', T(7.100), END, 'wipe', [50, 62, 1.0, 50, 58, 1.1], { pos: '50% 68%', sh: 'r' });
+say('he made <sure>', T(7.300), END, 94, 14, 13, 'r');
+WG.park();
+</script></body></html>

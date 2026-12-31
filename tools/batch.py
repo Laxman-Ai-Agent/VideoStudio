@@ -33,7 +33,7 @@ AUDIO = (".wav", ".mp3", ".m4a", ".flac")
 FMTS = (("16x9", "16X9", "LONG VIDEO (16:9)"), ("9x16", "9X16", "SHORT VIDEO (9:16)"))
 CHANNEL_DIR = {"Healthdecode": "Health_Decode_Channel", "The Dark World": "Dark_World_Channel",
                "Dark Room": "Dark_Room_Channel", "The Human Files": "Human_Files_Channel",
-               "Blind Spot": "Blind_Spot_Channel"}
+               "Blind Spot": "Blind_Spot_Channel", "Behind The Names": "Behind_The_Names_Channel"}
 
 
 def md5(f: Path) -> str:
@@ -148,7 +148,7 @@ def title_file(title: str) -> str:
 
 def finish(project: Path, auto_thumb: bool = True) -> Path:
     chan = CHANNEL_DIR.get(project.parent.name, project.parent.name.replace(" ", "_") + "_Channel")
-    dw, lines = chan in ("Dark_World_Channel", "Dark_Room_Channel", "Human_Files_Channel", "Blind_Spot_Channel"), []
+    dw, lines = chan in ("Dark_World_Channel", "Dark_Room_Channel", "Human_Files_Channel", "Blind_Spot_Channel", "Behind_The_Names_Channel"), []
     for fmt, up, label in FMTS:
         O = project / fmt / "output"
         if not (O / "metadata.json").exists():

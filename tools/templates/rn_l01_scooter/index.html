@@ -1,0 +1,16 @@
+<!doctype html>
+<!-- Dark World Behind The Names 001, rn_l01_scooter: hook: a father, his wife and a small child on one scooter on a wet road -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="wg.js"></script><script src="wg2.js"></script>
+<script>
+const { glass, rain, say } = WG, END = WG.LEN, T = (x) => x;
+glass('L01', 0, T(3.700), 'cut', [44, 52, 1.02, 56, 48, 1.2], { deep: true, sh: 'l' });
+rain(0, END, 1);
+say('one <scooter>', .2, T(3.700), 5, 14, 15);
+say('<two> people', T(1.600), T(3.700), 5, 29, 15);
+glass('L02', T(3.800), T(6.500), 'wipe', [42, 50, 1.04, 58, 50, 1.2], { deep: true });
+say('and a <child> / in between', T(4.100), T(6.500), 5, 14, 14);
+glass('L03', T(6.600), END, 'back', [50, 56, 1.02, 50, 46, 1.22], { deep: true });
+say('wet. / (slippery).', T(7.000), END, 5, 14, 17);
+WG.park();
+</script></body></html>

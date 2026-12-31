@@ -1,0 +1,17 @@
+<!doctype html>
+<!-- Dark World Behind The Names 001, rn_l02_again: Ratan Tata saw this over and over on Indian streets; he wrote about it on Instagram in 2022 -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="wg.js"></script><script src="wg2.js"></script>
+<script>
+const { card, comment, dim, glass, plate, say } = WG, END = WG.LEN, T = (x) => x;
+glass('L03', 0, .4, 'cut', [50, 46, 1.22, 50, 46, 1.22]);
+glass('L43', T(0.000), T(4.200), 'pane', [46, 50, 1.02, 54, 50, 1.14], { sh: 'r' });
+card('R01', T(0.100), T(4.200), 25, 45, 68, { r: .78, from: -1, pos: '50% 20%' });
+say('Ratan <Tata>', T(0.200), T(4.200), 48, 22, 16);
+say('saw it again / and again', T(1.500), T(4.200), 48, 41, 11);
+dim('L01', T(4.300), END, 'wipe');
+say('he wrote about it <himself>', T(4.500), END, 50, 14, 11, 'c');
+comment(T(5.200), END, 32, 36, 114, 'Families on scooters. Slippery roads...', 1.6);
+plate('*2022', T(6.600), END, 50, 68, 10, 'c');
+WG.park();
+</script></body></html>

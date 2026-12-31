@@ -1,0 +1,12 @@
+<!doctype html>
+<!-- Dark World Behind The Names 001, rn_l20_charity: you pour years into a dream and someone treats it like charity -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="wg.js"></script><script src="wg2.js"></script>
+<script>
+const { glass, say } = WG, END = WG.LEN, T = (x) => x;
+glass('L22', T(0.000), T(4.200), 'wipe', [44, 50, 1.02, 56, 50, 1.2], { deep: true });
+say('years of <work>', T(1.600), T(4.200), 5, 14, 14);
+glass('L20', T(4.300), END, 'mist', [56, 50, 1.14, 46, 50, 1.32], {});
+say('treated like / (charity)', T(4.600), END, 5, 14, 16);
+WG.park();
+</script></body></html>

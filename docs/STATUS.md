@@ -9,6 +9,13 @@ metadata, sheet. Health Decode finals up to 31, Dark World up to 26. Per-project
 - Precheck now stops a preview with no Like / Subscribe / bell pop-up mid-video (most recent videos had it only at the end). Old projects
   previewed again also stop: add the pop-up, or create `work/visual.ok`. Finished finals are untouched.
 
+## Behind The Names 001 Ratan Tata (2026-12-31) - new ENGLISH channel, DONE
+- Folder `projects/Behind The Names`, sheet tab `Behind-The-Name`, Dark World rules, English screen text and upload texts, mix -16 LUFS.
+- Voice untouched (user): 1.00x, no EQ, no pauses added. Long 403.5 s + short 99.3 s, `wiperglass_kit` + 46 + 15 `rn_` sequences, own music.
+- Subscribe / bell exactly twice per video (mid + ending). No logo or handles yet, so no watermark.
+- 3 photos are GODL-India (attribution): the credit line in the description must stay. No AI picture of Ratan Tata.
+- Finals QA PASS (-16.6 / -16.7 LUFS), sheet row 2 filled (J1:R1 headings added), H = VIDEO GENERATED. User uploads; the two MP4s still have to be dragged into the Drive folder "Behind The Names" (connector limit about 7 MB).
+
 ## Blind Spot 001 channel introduction (2026-12-31) - new Telugu channel
 - Dark World rules, folder `projects/Blind Spot`, sheet tab `Blind-Spot`. Long 79.5 s + short 46.2 s, `umbra_kit` + 33 `bl_`, own music.
 - The BLIND SPOT wordmark (O = eclipse) is drawn in the kit: no logo or handles given yet, so no watermark.

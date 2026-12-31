@@ -1,0 +1,15 @@
+<!doctype html>
+<!-- Dark World Behind The Names 001, rn_l19_why: Ford asked why Tata entered cars at all; buying it would be doing Tata a favor -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="wg.js"></script><script src="wg2.js"></script>
+<script>
+const { dim, glass, say, table } = WG, END = WG.LEN, T = (x) => x;
+glass('L19', 0, .4, 'cut', [50, 44, 1.5, 50, 44, 1.5]);
+glass('L18', T(0.000), T(5.900), 'back', [44, 50, 1.02, 56, 50, 1.2], { deep: true });
+say('<Ford> asked:', T(0.400), T(5.900), 5, 13, 11);
+say('"why did you even / (start) making cars?"', T(1.900), T(5.900), 5, 27, 12);
+dim('L18', T(6.000), END, 'pane');
+table(T(6.100), END, T(7.500), 'a favor');
+say('buying it? "a <favor>"', T(6.500), END, 50, 8, 12, 'c');
+WG.park();
+</script></body></html>
