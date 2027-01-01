@@ -1,0 +1,16 @@
+<!doctype html>
+<!-- Dark World Deep Think 003, qu_s06_cancel: wrong answers cancel each other like waves in water, so the right one is left standing -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="qf.js"></script><script src="qf2.js"></script>
+<script>
+const { field, lens, paths, psi } = QF, END = QF.LEN, T = (x) => x;
+field(T(0.120), T(4.450), { op: .25, k: .4 });
+paths(T(0.120), T(4.450), T(1.910), null);
+psi('wrong answers / !cancel! out', T(1.910), T(4.450), 50, 10, 15, 'c');
+lens('S07', T(4.450), T(6.990), 'ring', [50, 50, 1.25, 50, 50, 1.03], { deep: true });
+psi('like <waves> / in water', T(4.450), T(6.990), 50, 9, 17, 'c');
+field(T(6.990), END, { op: .25, k: .4 });
+paths(T(6.090), END, T(6.990), T(8.270));
+psi('the <right> one / is left', T(6.990), END, 50, 10, 16, 'c');
+QF.done();
+</script></body></html>

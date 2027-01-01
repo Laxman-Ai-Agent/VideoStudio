@@ -1,0 +1,13 @@
+{
+ "name": "qu_l24_important",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Deep Think 003; reuse only when the user asks",
+  "kit": "fringe_kit"
+ },
+ "description": "both tests were designed to be hard for normal computers; they solve no real problem; useful comes next"
+}

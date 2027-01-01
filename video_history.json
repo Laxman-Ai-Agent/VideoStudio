@@ -1,15 +1,5 @@
 [
  {
-  "project": "projects/Dark Room/005_Radar",
-  "date": "2026-12-26",
-  "hook": "a plane found behind a cloud, and the inventor caught by his own radar",
-  "palette": "mist white, bottle green, crimson",
-  "texture": "fog fading over photographs",
-  "layout": "open headings on mist, radar dials, distance rulers",
-  "transition": "ring ripples and soft fades",
-  "bgm": "Thirteen Kilometres, D dorian 82 BPM, vibraphone echo"
- },
- {
   "project": "projects/Dark Room/006_Humanoid robots",
   "date": "2026-12-26",
   "hook": "a robot beats the human record and falls at the finish",
@@ -48,5 +38,15 @@
   "layout": "number plates and driving words over full photographs",
   "transition": "windscreen wiper, rolling window, rear-view mirror",
   "bgm": "Nine Years of Quiet Work, G minor to B-flat 76 BPM, felt piano and cello"
+ },
+ {
+  "project": "projects/Deep Think/003_Quantum Computing Explained Simply",
+  "date": "2027-01-01",
+  "hook": "kinetic question over a real gold cryostat",
+  "palette": "void black, cryostat gold, ice blue",
+  "texture": "interference fringes, gold dust",
+  "layout": "text lands in two places and settles beside full pictures",
+  "transition": "double slit, ring and lens openings",
+  "bgm": "Below Threshold, B minor 88 BPM, two phasing electric pianos"
  }
 ]

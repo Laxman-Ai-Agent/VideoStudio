@@ -1,0 +1,14 @@
+<!doctype html>
+<!-- Dark World Deep Think 003, qu_l23_ibm: IBM pushed back: a smarter method on a normal supercomputer would do it in about two and a half days -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="qf.js"></script><script src="qf2.js"></script>
+<script>
+const { field, lens, origin, psi, spans } = QF, END = QF.LEN, T = (x) => x;
+lens('R03', T(0.120), T(2.390), 'tier', [44, 50, 1.02, 56, 50, 1.16], { sh: 't', deep: true });
+psi('<IBM> pushed back', T(0.120), T(2.390), 5, 9, 15);
+field(T(2.390), END, { op: .25, k: .35 });
+psi('a (smarter) method', T(3.130), END, 5, 10, 14);
+spans(T(2.390), END, [['Google\'s chip Sycamore', '200 seconds', .03, T(2.390), '#8FDCFF'], ['the best supercomputer, said IBM', '2.5 days', .24, T(5.750), '#FF6B5E']], { y0: 50, gap: 24 });
+origin('IBM', T(6.570), END);
+QF.done();
+</script></body></html>

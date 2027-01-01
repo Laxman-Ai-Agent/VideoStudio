@@ -1,0 +1,17 @@
+<!doctype html>
+<!-- Dark World Deep Think 003, qu_l14_interference: the real trick: interference, waves bumping into each other; they stack up or wipe each other out -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="qf.js"></script><script src="qf2.js"></script>
+<script>
+const { haze, lens, psi, sum } = QF, END = QF.LEN, T = (x) => x;
+lens('L15', 0, .4, 'cut', [50, 50, 1.22, 50, 50, 1.22]);
+lens('L16', T(0.120), T(7.970), 'ring', [50, 50, 1.25, 50, 50, 1.02], { deep: true, sh: 'l' });
+psi('the real <trick>', T(0.380), T(4.220), 5, 15, 15);
+psi('<interference>', T(4.220), T(7.970), 5, 15, 20);
+haze('L17', T(7.970), T(10.790), 'slit');
+sum(T(7.970), END, T(9.030), T(10.790));
+psi('in step: / <bigger>', T(9.030), T(10.790), 4, 20, 11);
+haze('L18', T(10.790), END, 'twin');
+psi('opposite: / (nothing)', T(10.790), END, 4, 20, 11);
+QF.done();
+</script></body></html>

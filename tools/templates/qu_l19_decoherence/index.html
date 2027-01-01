@@ -1,0 +1,13 @@
+<!doctype html>
+<!-- Dark World Deep Think 003, qu_l19_decoherence: decoherence: the qubit turns back into an ordinary useless bit -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="qf.js"></script><script src="qf2.js"></script>
+<script>
+const { coin, field, psi } = QF, END = QF.LEN, T = (x) => x;
+field(T(0.120), END, { op: .5, k: .5 });
+psi('<decoherence>', T(1.180), T(2.760), 50, 34, 24, 'c');
+coin(T(2.760), END, T(4.880), '0', 88.9, 54, 17);
+psi('the quantum <magic> is gone', T(4.880), T(6.760), 50, 9, 12, 'c');
+psi('just an ordinary (bit)', T(6.760), END, 50, 9, 13, 'c');
+QF.done();
+</script></body></html>

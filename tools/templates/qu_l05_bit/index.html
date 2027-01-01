@@ -1,0 +1,15 @@
+<!doctype html>
+<!-- Dark World Deep Think 003, qu_l05_bit: chapter: bits. A bit is a switch, off or on, zero or one -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="qf.js"></script><script src="qf2.js"></script>
+<script>
+const { bits, field, lens, psi } = QF, END = QF.LEN, T = (x) => x;
+lens('L07', 0, T(4.734), 'slit', [42, 50, 1.02, 58, 50, 1.18], { deep: true });
+psi('the <bit>', T(.3), T(4.734), 5, 16, 24);
+field(T(4.734), END, { op: .35, k: .3 });
+bits(T(4.734), END, { nx: 3, ny: 1, x: 27, y: 46, sx: 46, z: 2.5, at: [T(7.014), T(8.674)] });
+psi('a tiny <switch>', T(5.814), T(7.014), 50, 20, 14, 'c');
+psi('off <or> on', T(7.014), T(8.674), 50, 20, 15, 'c');
+psi('(0) or <1>', T(8.674), END, 50, 14, 20, 'c');
+QF.done();
+</script></body></html>

@@ -1,0 +1,14 @@
+<!doctype html>
+<!-- Dark World Deep Think 003, qu_l16_program: a quantum program: paths to wrong answers cancel, the right one gets louder -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="qf.js"></script><script src="qf2.js"></script>
+<script>
+const { field, paths, psi } = QF, END = QF.LEN, T = (x) => x;
+field(T(0.120), END, { op: .25, k: .4 });
+paths(T(0.120), END, T(5.030), T(6.610), { x0: 70 });
+psi('a quantum / <program>', T(0.120), T(2.740), 4, 24, 10.5);
+psi('!wrong! paths / cancel', T(3.460), T(6.610), 4, 24, 10.5);
+psi('the <right> one / gets louder', T(6.610), T(10.550), 4, 24, 10.5);
+psi('most likely / to <show up>', T(12.350), END, 4, 24, 10.5);
+QF.done();
+</script></body></html>

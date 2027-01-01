@@ -1,0 +1,13 @@
+{
+ "name": "qu_l21_cold",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Deep Think 003; reuse only when the user asks",
+  "kit": "fringe_kit"
+ },
+ "description": "the chip at 15 thousandths of a degree above absolute zero; deep space 2.7 degrees; colder than outer space"
+}

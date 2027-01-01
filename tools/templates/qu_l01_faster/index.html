@@ -1,0 +1,17 @@
+<!doctype html>
+<!-- Dark World Deep Think 003, qu_l01_faster: hook: people think a quantum computer is a faster normal one that tries every answer at once; the trick is stranger -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="qf.js"></script><script src="qf2.js"></script>
+<script>
+const { field, lens, psi } = QF, END = QF.LEN, T = (x) => x;
+lens('R01', 0, T(1.920), 'cut', [44, 60, 1.05, 54, 42, 1.28], { deep: true, sh: 'l' });
+psi('<Quantum> / computer', .25, T(1.920), 5, 16, 17);
+lens('L06', T(1.920), T(4.700), 'slit', [42, 50, 1.03, 58, 50, 1.2], { deep: true });
+psi('just a / <faster> one?', T(2.400), T(4.700), 5, 15, 15);
+lens('L14', T(4.700), T(8.270), 'coin', [50, 54, 1.02, 50, 46, 1.34], {});
+psi('every answer, / at the <same time>?', T(5.440), T(8.270), 5, 14, 14);
+field(T(8.270), END, { op: .8, k: .6 });
+psi('!Not! how it works.', T(8.570), T(10.490), 50, 38, 17, 'c');
+psi('The real trick is / a lot (stranger)', T(10.490), END, 50, 30, 16, 'c');
+QF.done();
+</script></body></html>

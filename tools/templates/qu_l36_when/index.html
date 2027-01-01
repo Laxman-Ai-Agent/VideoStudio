@@ -1,0 +1,19 @@
+<!doctype html>
+<!-- Dark World Deep Think 003, qu_l36_when: chapter: when? Nobody agrees. Google: about five years; Jensen Huang: fifteen to thirty -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="qf.js"></script><script src="qf2.js"></script>
+<script>
+const { field, lens, port, psi, when } = QF, END = QF.LEN, T = (x) => x;
+lens('R09', 0, .4, 'cut', [50, 56, 1.12, 50, 56, 1.12]);
+lens('L40', 0, T(2.8), 'twin', [48, 50, 1.2, 50, 50, 1.03], { sh: 't' });
+lens('L39', T(2.8), T(8.439), 'slit', [50, 54, 1.02, 50, 48, 1.3], { deep: true, sh: 't' });
+psi('<when>?', T(.3), T(6.199), 50, 10, 28, 'c');
+psi('nobody !agrees!', T(6.199), T(8.439), 50, 10, 18, 'c');
+field(T(8.439), END, { op: .22, k: .35 });
+psi('two <answers>', T(8.439), T(14.979), 5, 8, 12);
+when(T(8.439), END, T(12.919), T(20.729));
+port('R13', T(17.419), END, 88, 20, 24, { pos: '50% 22%' });
+psi('the same <January>', T(14.979), T(22.609), 5, 8, 12);
+psi('later he (softened) it', T(22.609), END, 5, 8, 12);
+QF.done();
+</script></body></html>

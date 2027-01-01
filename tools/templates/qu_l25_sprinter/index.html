@@ -1,0 +1,12 @@
+<!doctype html>
+<!-- Dark World Deep Think 003, qu_l25_sprinter: like a sprinter beating a car on a track built for sprinters -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="qf.js"></script><script src="qf2.js"></script>
+<script>
+const { lens, psi } = QF, END = QF.LEN, T = (x) => x;
+lens('L32', 0, .4, 'cut', [54, 46, 1.2, 54, 46, 1.2]);
+lens('L27', T(0.120), END, 'twin', [40, 52, 1.03, 58, 50, 1.22], { deep: true, sh: 't' });
+psi('a <sprinter> beats a car...', T(0.940), T(2.860), 5, 9, 13);
+psi('...on a track built for (sprinters)', T(2.860), END, 5, 9, 12);
+QF.done();
+</script></body></html>

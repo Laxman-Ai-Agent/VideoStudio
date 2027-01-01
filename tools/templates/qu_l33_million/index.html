@@ -1,0 +1,16 @@
+<!doctype html>
+<!-- Dark World Deep Think 003, qu_l33_million: 2025: Craig Gidney, Google: just under a million qubits needed; Willow has 105 -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="qf.js"></script><script src="qf2.js"></script>
+<script>
+const { field, line, origin, psi, swarm } = QF, END = QF.LEN, T = (x) => x;
+field(T(0.120), END, { op: .22, k: .35 });
+psi('how many would it / <take>?', T(0.120), T(2.940), 5, 8, 12);
+psi('Craig <Gidney>, 2025', T(2.940), T(4.800), 5, 8, 12);
+swarm(T(0.120), END, T(4.800), T(9.460));
+psi('just under a (million) qubits', T(4.800), T(8.540), 5, 8, 12);
+line('each point = 1,000 qubits', T(5.700), END, 5, 40, 4.6, 26);
+psi('Willow has <105>', T(9.460), END, 5, 8, 14);
+origin('C. Gidney, arXiv', T(2.940), T(8.540));
+QF.done();
+</script></body></html>

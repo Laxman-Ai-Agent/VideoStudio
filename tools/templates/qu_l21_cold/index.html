@@ -1,0 +1,14 @@
+<!doctype html>
+<!-- Dark World Deep Think 003, qu_l21_cold: the chip at 15 thousandths of a degree above absolute zero; deep space 2.7 degrees; colder than outer space -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="qf.js"></script><script src="qf2.js"></script>
+<script>
+const { field, lens, plates, psi } = QF, END = QF.LEN, T = (x) => x;
+field(T(0.120), T(11.710), { op: .25, k: .35 });
+plates(T(0.120), T(11.710), [['a normal room', '293 K', T(1.020), '#F0B64A', 0], ['deep space', '2.7 K', T(8.330), '#F6F0E4', 2], ['the chip', '0.015 K', T(2.780), '#8FDCFF', 4.4]]);
+psi('the (bottom)', T(0.120), T(7.190), 5, 24, 13);
+psi('just above / absolute <zero>', T(4.950), T(7.190), 5, 42, 8.5);
+lens('L25', T(11.710), END, 'ring', [56, 50, 1.24, 46, 50, 1.03], { deep: true });
+psi('(colder) than / outer space', T(14.110), END, 5, 15, 16);
+QF.done();
+</script></body></html>

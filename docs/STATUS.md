@@ -1,9 +1,14 @@
 # Status
 
-Updated 2026-12-31. Pipeline: transcript (Kaggle Whisper + align_mms) -> fact check -> scenes -> assets brief -> Kaggle stills + image QC
+Updated 2027-01-01. Pipeline: transcript (Kaggle Whisper + align_mms) -> fact check -> scenes -> assets brief -> Kaggle stills + image QC
 -> precheck / pacing / hook / layout QA -> render (HyperFrames, depth parallax) -> mix (own music, SFX, -14 LUFS) -> QA -> finals,
 metadata, sheet. Health Decode finals up to 31, Dark World up to 26. Per-project history: `docs/STATUS_ARCHIVE_2026-11.md`
 (read only the project you need, `grep -n`), `docs/CHANGELOG.md`, git log. Commands: `docs/COMMANDS.md`.
+
+## Deep Think 003 Quantum Computing (2027-01-01) - finals rendered, sheet, Drive copy
+- Long 509.9 s + short 94.7 s, `fringe_kit` + 40 `qu_l` + 8 `qu_s` sequences, 14 free photos (credits in the description) + 52 Kaggle stills, own music.
+- Kit class names must not equal one in `_shared/studio.css` (`.tx`, `.bd`, `.fill`, `.mark`...): `.tx` squeezed every year label to two letters.
+- Videos are copied to Drive: `VideoStudio/Deep Think/<project>/<fmt>/output/` (rclone, private).
 
 ## Rule for every channel (2026-12-31): mid-video Subscribe pop-up
 - Precheck now stops a preview with no Like / Subscribe / bell pop-up mid-video (most recent videos had it only at the end). Old projects

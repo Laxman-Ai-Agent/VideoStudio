@@ -1,0 +1,13 @@
+{
+ "name": "qu_l36_when",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Deep Think 003; reuse only when the user asks",
+  "kit": "fringe_kit"
+ },
+ "description": "chapter: when? Nobody agrees. Google: about five years; Jensen Huang: fifteen to thirty"
+}

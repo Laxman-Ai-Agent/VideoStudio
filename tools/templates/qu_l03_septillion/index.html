@@ -1,0 +1,17 @@
+<!doctype html>
+<!-- Dark World Deep Think 003, qu_l03_septillion: the same job would take today's fastest supercomputer ten septillion years: 1 and 25 zeros; longer than the universe has existed -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="qf.js"></script><script src="qf2.js"></script>
+<script>
+const { haze, lens, line, psi, zeros } = QF, END = QF.LEN, T = (x) => x;
+lens('R02', 0, .4, 'cut', [56, 50, 1.16, 56, 50, 1.16]);
+lens('R04', T(0.120), T(4.560), 'slit', [40, 50, 1.02, 60, 50, 1.16], { sh: 't' });
+psi('the same job, / on the <fastest> supercomputer', T(2.460), T(4.560), 5, 7, 12);
+haze('L04', T(4.560), T(10.340), 'coin');
+psi('ten <septillion> years', T(4.560), T(10.340), 50, 16, 15, 'c');
+zeros(T(6.920), T(10.340), 2.6);
+line('Google\'s own estimate', T(7.780), T(10.340), 50, 66, 4.2, 60, 'c');
+lens('L04', T(10.340), END, 'ring', [50, 52, 1.5, 50, 48, 1.02], { deep: true, sh: 'b' });
+psi('longer than the / <universe> has existed', T(10.900), END, 50, 50, 12, 'c');
+QF.done();
+</script></body></html>

@@ -1,0 +1,15 @@
+<!doctype html>
+<!-- Dark World Deep Think 003, qu_l24_important: both tests were designed to be hard for normal computers; they solve no real problem; useful comes next -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="qf.js"></script><script src="qf2.js"></script>
+<script>
+const { haze, lens, psi } = QF, END = QF.LEN, T = (x) => x;
+lens('L28', T(0.120), T(4.340), 'coin', [50, 50, 1.03, 50, 46, 1.2], { deep: true });
+psi('what it <tells> you', T(1.820), T(4.340), 5, 15, 13);
+haze('L03', T(4.340), T(12.610), 'slit');
+psi('both tests: made to be / <hard> for normal computers', T(4.340), T(9.110), 50, 30, 12, 'c');
+psi('!no! real-world / problem solved', T(9.110), T(12.610), 50, 30, 15, 'c');
+lens('L32', T(12.610), END, 'ring', [46, 54, 1.03, 54, 46, 1.2], { deep: true });
+psi('next goal: / something <useful>', T(13.570), END, 5, 15, 14);
+QF.done();
+</script></body></html>

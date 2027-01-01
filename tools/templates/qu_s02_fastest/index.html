@@ -1,0 +1,16 @@
+<!doctype html>
+<!-- Dark World Deep Think 003, qu_s02_fastest: is it the fastest computer ever built? not quite; bits are switches, zero or one -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="qf.js"></script><script src="qf2.js"></script>
+<script>
+const { bits, field, lens, psi } = QF, END = QF.LEN, T = (x) => x;
+lens('S10', 0, .4, 'cut', [50, 48, 1.02, 50, 48, 1.02]);
+lens('R09', T(0.120), T(5.570), 'tier', [50, 54, 1.03, 50, 46, 1.22], {});
+psi('the <fastest> / computer ever?', T(1.470), T(3.730), 50, 9, 13, 'c');
+psi('not !quite!', T(3.730), T(5.570), 50, 11, 19, 'c');
+field(T(5.570), END, { op: .35, k: .3 });
+bits(T(5.570), END, { y: 64, at: [T(7.770), T(9.030), T(9.270)] });
+psi('normal: <bits>', T(5.570), T(9.030), 50, 14, 16, 'c');
+psi('(0) or <1>', T(9.030), END, 50, 13, 22, 'c');
+QF.done();
+</script></body></html>

@@ -1,0 +1,17 @@
+<!doctype html>
+<!-- Dark World Deep Think 003, qu_l20_fridge: the chip sits in a tall golden dilution refrigerator, hanging like a chandelier, layer after layer -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="qf.js"></script><script src="qf2.js"></script>
+<script>
+const { haze, lens, psi, slab } = QF, END = QF.LEN, T = (x) => x;
+lens('R07', T(0.120), T(2.250), 'tier', [50, 54, 1.03, 52, 46, 1.2], { deep: true });
+psi('a tall, / <golden> machine', T(2.890), T(4.490), 5, 15, 14);
+haze('R06', T(2.250), T(7.330), 'ring');
+slab('R01', T(4.490), T(7.330), 76, 43, 74, { r: .75, pos: '50% 50%' });
+psi('<dilution> / refrigerator', T(5.290), T(7.330), 5, 26, 15);
+lens('R01', T(7.330), T(10.350), 'coin', [54, 40, 1.24, 46, 58, 1.04], { deep: true });
+psi('like a <chandelier>', T(9.010), T(10.350), 5, 15, 15);
+lens('R06', T(10.350), END, 'slit', [50, 50, 1.02, 50, 50, 1.3], { sh: 'n' });
+psi('<layer> after layer', T(10.350), END, 50, 72, 13, 'c');
+QF.done();
+</script></body></html>

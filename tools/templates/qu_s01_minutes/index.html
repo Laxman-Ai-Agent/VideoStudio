@@ -1,0 +1,21 @@
+<!doctype html>
+<!-- Dark World Deep Think 003, qu_s01_minutes: hook: Willow did in under five minutes what would take a supercomputer ten septillion years -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="qf.js"></script><script src="qf2.js"></script>
+<script>
+const { field, lens, psi, tally, zeros } = QF, END = QF.LEN, T = (x) => x;
+lens('S02', 0, T(2.300), 'cut', [50, 56, 1.04, 50, 46, 1.26], { deep: true });
+psi('<Willow>', .2, T(2.300), 50, 9, 24, 'c');
+lens('R01', T(2.300), T(5.400), 'slit', [50, 46, 1.2, 50, 56, 1.03], { deep: true });
+tally('05:00', T(2.720), .9, T(5.400), 50, 10, 24, 'c');
+psi('under (five) / minutes', T(3.880), T(5.400), 50, 26, 13, 'c');
+lens('S03', T(5.400), T(8.030), 'coin', [50, 54, 1.03, 50, 46, 1.24], { deep: true });
+psi('a <supercomputer> / needs...', T(6.250), T(8.030), 50, 10, 12, 'c');
+field(T(8.030), T(10.270), { op: .4, k: .5 });
+psi('ten <septillion> / years', T(8.030), T(10.270), 50, 12, 16, 'c');
+zeros(T(8.130), T(10.270), 1.0);
+lens('S10', T(10.270), END, 'ring', [50, 50, 1.5, 50, 48, 1.02], {});
+psi('<Google\'s> / own estimate', T(10.270), T(12.710), 50, 10, 14, 'c');
+psi('longer than the / (universe) / has existed', T(12.710), END, 50, 9, 13, 'c');
+QF.done();
+</script></body></html>

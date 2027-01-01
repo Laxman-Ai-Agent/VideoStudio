@@ -1,0 +1,13 @@
+{
+ "name": "qu_s08_question",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Deep Think 003; reuse only when the user asks",
+  "kit": "fringe_kit"
+ },
+ "description": "had you heard that the record came from a test made just for quantum chips? yes or no in the comments"
+}

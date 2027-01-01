@@ -1,0 +1,17 @@
+<!doctype html>
+<!-- Dark World Deep Think 003, qu_l32_codes: 3: breaking codes. Peter Shor, 1994: a big enough quantum computer could crack the encryption of online banking -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="qf.js"></script><script src="qf2.js"></script>
+<script>
+const { haze, ket, lens, port, psi } = QF, END = QF.LEN, T = (x) => x;
+lens('L35', 0, .4, 'cut', [52, 50, 1.03, 52, 50, 1.03]);
+lens('L36', T(0.120), T(3.680), 'coin', [50, 50, 1.03, 50, 50, 1.26], { deep: true });
+psi('3. breaking / <codes>', T(1.360), T(3.680), 5, 14, 17);
+haze('L36', T(3.680), T(9.320), 'twin');
+port('R12', T(3.680), T(9.320), 75, 46, 62, { pos: '50% 16%' });
+ket('1994', T(3.960), T(9.320), 5, 20, 12);
+psi('Peter <Shor>', T(5.880), T(9.320), 5, 42, 17);
+lens('L36', T(9.320), END, 'cut', [50, 50, 1.26, 50, 50, 1.6], {});
+psi('the lock on your / online (banking)', T(9.800), END, 5, 14, 13);
+QF.done();
+</script></body></html>

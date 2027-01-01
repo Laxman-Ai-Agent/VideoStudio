@@ -1,0 +1,17 @@
+<!doctype html>
+<!-- Dark World Deep Think 003, qu_s03_qubit: a qubit sits in a mix of zero and one at the same time; linked qubits act as one system -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="qf.js"></script><script src="qf2.js"></script>
+<script>
+const { coin, field, lens, pair, psi } = QF, END = QF.LEN, T = (x) => x;
+lens('S04', T(0.120), T(2.910), 'coin', [50, 54, 1.03, 50, 46, 1.2], { deep: true });
+psi('Willow: / <qubits>', T(0.120), T(2.910), 50, 9, 18, 'c');
+field(T(2.910), END, { op: .45, k: .5 });
+coin(T(2.910), T(8.130), null, '0', 50, 96, 19);
+psi('(0) and <1>', T(4.310), T(6.030), 50, 14, 21, 'c');
+psi('at the <same> time', T(6.030), T(8.130), 50, 16, 13, 'c');
+pair(T(8.130), END, T(9.190), null);
+psi('(linked)', T(9.190), T(10.310), 50, 13, 20, 'c');
+psi('one <big> system', T(10.310), END, 50, 14, 14, 'c');
+QF.done();
+</script></body></html>

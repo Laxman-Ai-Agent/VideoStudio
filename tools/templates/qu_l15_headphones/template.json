@@ -1,0 +1,13 @@
+{
+ "name": "qu_l15_headphones",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Deep Think 003; reuse only when the user asks",
+  "kit": "fringe_kit"
+ },
+ "description": "noise-cancelling headphones use the same idea"
+}

@@ -1,0 +1,14 @@
+<!doctype html>
+<!-- Dark World Deep Think 003, qu_s08_question: had you heard that the record came from a test made just for quantum chips? yes or no in the comments -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="qf.js"></script><script src="qf2.js"></script>
+<script>
+const { lens, line, press, psi } = QF, END = QF.LEN, T = (x) => x;
+lens('S09', 0, .4, 'cut', [50, 54, 1.04, 50, 54, 1.04]);
+lens('S02', T(0.120), END, 'tier', [50, 46, 1.24, 50, 56, 1.04], { deep: true });
+psi('did you / <know> this?', T(0.120), T(4.910), 50, 9, 17, 'c');
+psi('(yes) or !no!', T(4.910), END, 50, 10, 20, 'c');
+line('tell me in the comments', T(5.730), END, 50, 24, 5.4, 80, 'c');
+press(T(2.370), 4.0, 50, 153, 1.7, true);
+QF.done();
+</script></body></html>

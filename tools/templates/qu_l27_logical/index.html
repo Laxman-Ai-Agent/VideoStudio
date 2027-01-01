@@ -1,0 +1,15 @@
+<!doctype html>
+<!-- Dark World Deep Think 003, qu_l27_logical: physical qubits grouped into one logical qubit, a team that checks each other's work -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="qf.js"></script><script src="qf2.js"></script>
+<script>
+const { lens, press, psi } = QF, END = QF.LEN, T = (x) => x;
+lens('L30', T(0.120), T(6.930), 'ring', [50, 50, 1.25, 52, 50, 1.03], { deep: true });
+psi('many <physical> qubits...', T(0.420), T(2.510), 5, 14, 11);
+psi('one (logical) / qubit', T(2.510), T(6.930), 5, 14, 15);
+lens('L31', T(6.930), END, 'tier', [50, 54, 1.03, 50, 46, 1.2], { sh: 't' });
+psi('like a <team>...', T(8.550), T(9.890), 5, 9, 14);
+psi('...checking each other\'s (work)', T(9.890), END, 5, 9, 12);
+press(T(1.320), 3.4, 148, 78, 1.05);
+QF.done();
+</script></body></html>

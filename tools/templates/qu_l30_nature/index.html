@@ -1,0 +1,21 @@
+<!doctype html>
+<!-- Dark World Deep Think 003, qu_l30_nature: 1: simulating nature; Feynman suggested it in 1981; new materials, better batteries -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="qf.js"></script><script src="qf2.js"></script>
+<script>
+const { haze, ket, lens, psi, slab } = QF, END = QF.LEN, T = (x) => x;
+lens('L41', 0, .4, 'cut', [52, 48, 1.24, 52, 48, 1.24]);
+lens('L33', T(0.120), T(8.940), 'ring', [34, 50, 1.03, 30, 50, 1.14], { deep: true });
+psi('1. simulating / <nature>', T(1.220), T(2.840), 5, 14, 10.5);
+psi('molecules follow / (quantum) rules', T(2.840), T(6.960), 5, 14, 10.5);
+psi('their <native> language', T(6.960), T(8.940), 5, 14, 12);
+haze('L21', T(8.940), T(13.530), 'slit');
+slab('R11', T(8.940), T(13.530), 76, 48, 76, { r: 1, pos: '50% 30%' });
+psi('Richard / <Feynman>', T(8.940), T(13.530), 5, 18, 17);
+ket('1981', T(11.850), T(13.530), 5, 62, 11);
+lens('L33', T(13.530), T(16.490), 'cut', [34, 50, 1.03, 30, 50, 1.14], {});
+psi('new <materials>', T(15.090), T(16.490), 5, 15, 15);
+lens('L34', T(16.490), END, 'tier', [44, 50, 1.03, 54, 50, 1.16], {});
+psi('better (batteries)', T(16.490), END, 5, 15, 15);
+QF.done();
+</script></body></html>

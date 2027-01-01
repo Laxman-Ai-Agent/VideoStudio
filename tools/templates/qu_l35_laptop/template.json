@@ -1,0 +1,13 @@
+{
+ "name": "qu_l35_laptop",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Deep Think 003; reuse only when the user asks",
+  "kit": "fringe_kit"
+ },
+ "description": "for games, email, videos your laptop stays faster and cheaper; a quantum computer is a specialised tool"
+}

@@ -1,0 +1,13 @@
+{
+ "name": "qu_s05_test",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Deep Think 003; reuse only when the user asks",
+  "kit": "fringe_kit"
+ },
+ "description": "how? the test was built just for it; no real-world use yet, easy for qubits, hard for normal chips"
+}

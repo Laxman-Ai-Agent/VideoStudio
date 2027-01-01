@@ -1,0 +1,15 @@
+<!doctype html>
+<!-- Dark World Deep Think 003, qu_l09_coin: a coin spinning is neither heads nor tails; one clear answer only when it falls flat -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="qf.js"></script><script src="qf2.js"></script>
+<script>
+const { lens, psi } = QF, END = QF.LEN, T = (x) => x;
+lens('L10', T(0.120), T(3.440), 'coin', [46, 54, 1.03, 56, 48, 1.24], { deep: true });
+psi('still <spinning>', T(2.720), T(3.440), 5, 14, 15);
+psi('not heads. / not (tails).', T(3.440), T(5.460), 5, 14, 15);
+lens('L10', T(3.440), T(5.460), 'cut', [56, 48, 1.24, 50, 52, 1.55], {});
+lens('L11', T(5.460), END, 'ring', [50, 50, 1.3, 50, 50, 1.04], { deep: true });
+psi('one <clear> answer', T(5.980), END, 5, 14, 14);
+psi('only when it (falls)', T(6.980), END, 5, 31, 10);
+QF.done();
+</script></body></html>

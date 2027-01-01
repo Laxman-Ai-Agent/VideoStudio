@@ -1,0 +1,14 @@
+<!doctype html>
+<!-- Dark World Deep Think 003, qu_l11_spooky: Einstein hated it; in a 1947 letter he called it spooky action at a distance -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="qf.js"></script><script src="qf2.js"></script>
+<script>
+const { ket, lens, line, psi, slab } = QF, END = QF.LEN, T = (x) => x;
+lens('L13', T(0.120), END, 'tier', [44, 50, 1.04, 56, 50, 1.2], { sh: 'l' });
+slab('R10', T(0.120), END, 77, 48, 78, { r: .8, pos: '50% 20%' });
+psi('<Einstein> / hated it', T(0.120), T(2.180), 5, 16, 17);
+ket('1947', T(2.960), T(4.040), 5, 18, 15);
+line('a letter to Max Born', T(3.460), T(4.040), 5, 46, 5);
+psi('"(spooky) action / at a distance"', T(4.040), END, 5, 22, 13);
+QF.done();
+</script></body></html>

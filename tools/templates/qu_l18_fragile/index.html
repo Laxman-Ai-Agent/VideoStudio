@@ -1,0 +1,18 @@
+<!doctype html>
+<!-- Dark World Deep Think 003, qu_l18_fragile: chapter: the catch. Qubits are fragile: heat, vibration, a weak radio signal -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="qf.js"></script><script src="qf2.js"></script>
+<script>
+const { haze, ket, lens, psi } = QF, END = QF.LEN, T = (x) => x;
+lens('L21', 0, .4, 'cut', [50, 40, 1.45, 50, 40, 1.45]);
+lens('L22', 0, T(7.460), 'coin', [50, 50, 1.02, 52, 54, 1.3], { deep: true });
+psi('the <catch>', T(.3), T(4.860), 5, 15, 22);
+psi('insanely (fragile)', T(5.640), T(7.460), 5, 15, 16);
+haze('L22', T(7.460), T(12.590), 'twin');
+ket('heat', T(8.340), T(12.590), 8, 18, 14, 'l', '#FF6B5E');
+ket('vibration', T(9.540), T(12.590), 20, 38, 14);
+ket('radio', T(11.620), T(12.590), 32, 58, 14, 'l', '#8FDCFF');
+lens('L23', T(12.590), END, 'ring', [50, 50, 1.02, 50, 50, 1.22], { deep: true });
+psi('knocked !out!', T(12.590), END, 5, 15, 17);
+QF.done();
+</script></body></html>

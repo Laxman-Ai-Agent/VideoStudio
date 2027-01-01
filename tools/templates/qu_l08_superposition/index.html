@@ -1,0 +1,13 @@
+<!doctype html>
+<!-- Dark World Deep Think 003, qu_l08_superposition: superposition: a mix of zero and one at the same time -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="qf.js"></script><script src="qf2.js"></script>
+<script>
+const { coin, field, line, psi } = QF, END = QF.LEN, T = (x) => x;
+field(T(0.120), END, { op: .5, k: .5 });
+coin(T(0.120), T(5.040), null, '0', 88.9, 56, 17);
+psi('(0) and <1>, mixed', T(1.680), T(5.040), 50, 9, 14, 'c');
+psi('<superposition>', T(6.000), END, 50, 32, 25, 'c');
+line('a mix of both, at the same time', T(6.500), END, 50, 66, 5, 70, 'c');
+QF.done();
+</script></body></html>

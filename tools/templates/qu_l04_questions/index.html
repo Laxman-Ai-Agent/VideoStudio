@@ -1,0 +1,19 @@
+<!doctype html>
+<!-- Dark World Deep Think 003, qu_l04_questions: three questions: what goes on inside, why colder than space, why not on your desk -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="qf.js"></script><script src="qf2.js"></script>
+<script>
+const { coin, field, lens, psi } = QF, END = QF.LEN, T = (x) => x;
+lens('L04', 0, .4, 'cut', [50, 48, 1.02, 50, 48, 1.02]);
+lens('R07', T(0.120), T(3.110), 'tier', [50, 54, 1.0, 50, 46, 1.2], { sh: 'l' });
+psi('what is going on / <inside>?', T(0.850), T(3.110), 5, 15, 14);
+lens('L25', T(3.110), T(6.210), 'slit', [44, 50, 1.04, 56, 50, 1.22], { deep: true });
+psi('why (colder) / than outer space?', T(4.210), T(6.210), 5, 15, 14);
+lens('L05', T(6.210), T(10.650), 'coin', [50, 46, 1.02, 50, 56, 1.24], { deep: true });
+psi('why not / on <your desk>?', T(7.850), T(10.650), 5, 15, 14);
+field(T(10.650), END, { op: .7, k: .4 });
+psi('one step at a time', T(10.650), T(12.730), 50, 38, 13, 'c');
+coin(T(12.730), END, null, '1', 88.9, 52, 15);
+psi('a single <bit>', T(13.330), END, 50, 13, 13, 'c');
+QF.done();
+</script></body></html>

@@ -1,0 +1,13 @@
+<!doctype html>
+<!-- Dark World Deep Think 003, qu_s04_cold: the chip stays colder than outer space in a tall golden fridge -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="qf.js"></script><script src="qf2.js"></script>
+<script>
+const { field, lens, plates, psi } = QF, END = QF.LEN, T = (x) => x;
+lens('R06', T(0.120), T(4.310), 'ring', [50, 46, 1.22, 50, 54, 1.03], { deep: true });
+psi('(colder) than / outer space', T(2.430), T(4.310), 50, 9, 16, 'c');
+field(T(4.310), END, { op: .3, k: .35 });
+plates(T(4.310), END, [['deep space', '2.7 K', T(5.350), '#F6F0E4', 2], ['the chip', '0.015 K', T(5.950), '#8FDCFF', 4.5]]);
+psi('a tall <golden> / fridge', T(5.350), END, 50, 9, 15, 'c');
+QF.done();
+</script></body></html>

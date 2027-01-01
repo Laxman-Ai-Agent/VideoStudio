@@ -1,0 +1,18 @@
+<!doctype html>
+<!-- Dark World Deep Think 003, qu_s05_test: how? the test was built just for it; no real-world use yet, easy for qubits, hard for normal chips -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="qf.js"></script><script src="qf2.js"></script>
+<script>
+const { field, lens, press, psi } = QF, END = QF.LEN, T = (x) => x;
+lens('S03', T(0.120), T(4.280), 'slit', [50, 46, 1.22, 50, 54, 1.03], {});
+psi('so <how>?', T(0.120), T(4.280), 50, 10, 22, 'c');
+lens('S09', T(4.280), T(7.350), 'tier', [50, 56, 1.03, 50, 46, 1.24], { deep: true });
+psi('a test built / <just for it>', T(4.960), T(7.350), 50, 9, 15, 'c');
+field(T(7.350), END, { op: .8, k: .55 });
+psi('a special / <math problem>', T(7.350), T(8.830), 50, 34, 14, 'c');
+psi('!no! real-world / use yet', T(8.830), T(11.110), 50, 34, 17, 'c');
+psi('(easy) for qubits', T(11.810), END, 50, 30, 13, 'c');
+psi('!hard! for / normal chips', T(13.530), END, 50, 46, 15, 'c');
+press(T(12.110), 3.2, 50, 153, 1.5);
+QF.done();
+</script></body></html>

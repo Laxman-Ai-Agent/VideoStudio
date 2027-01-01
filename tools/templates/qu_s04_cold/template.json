@@ -1,0 +1,13 @@
+{
+ "name": "qu_s04_cold",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Deep Think 003; reuse only when the user asks",
+  "kit": "fringe_kit"
+ },
+ "description": "the chip stays colder than outer space in a tall golden fridge"
+}

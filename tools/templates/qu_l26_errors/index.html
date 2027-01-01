@@ -1,0 +1,17 @@
+<!doctype html>
+<!-- Dark World Deep Think 003, qu_l26_errors: the bigger news is errors: more qubits usually means more mistakes -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><script src="gsap.min.js"></script><script src="scene.js"></script><script src="studio.js"></script></head>
+<body><div id="root" data-composition-id="root" data-width="{{W}}" data-height="{{H}}" data-start="0" data-duration="{{DUR}}"><div id="stage"></div></div><script src="qf.js"></script><script src="qf2.js"></script>
+<script>
+const { field, lens, psi } = QF, END = QF.LEN, T = (x) => x;
+lens('L27', 0, .4, 'cut', [58, 50, 1.22, 58, 50, 1.22]);
+lens('L02', T(0.120), T(3.840), 'slit', [58, 50, 1.22, 44, 50, 1.03], { deep: true });
+psi('the <bigger> news', T(0.900), T(2.020), 5, 15, 16);
+psi('!errors!', T(2.020), T(3.840), 5, 15, 26);
+lens('L29', T(3.840), T(8.620), 'coin', [42, 50, 1.03, 60, 50, 1.24], { deep: true });
+psi('more qubits...', T(4.220), T(6.260), 5, 15, 14);
+psi('...more !mistakes!', T(6.260), T(8.620), 5, 15, 14);
+field(T(8.620), END, { op: .75, k: .5 });
+psi('Willow: the (opposite)', T(8.620), END, 50, 36, 17, 'c');
+QF.done();
+</script></body></html>

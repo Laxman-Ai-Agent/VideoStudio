@@ -1,0 +1,13 @@
+{
+ "name": "qu_l23_ibm",
+ "version": 1,
+ "engine": "hyperframes",
+ "visual_types": [
+  "motion_graphic"
+ ],
+ "params": {
+  "code": "written for Dark World Deep Think 003; reuse only when the user asks",
+  "kit": "fringe_kit"
+ },
+ "description": "IBM pushed back: a smarter method on a normal supercomputer would do it in about two and a half days"
+}
