@@ -99,3 +99,16 @@ def test_scaled_gemini_sparkle_over_an_edge_is_removed(tmp_path):
     Image.fromarray(np.round(marked).astype(np.uint8)).save(tmp_path / "a.png")
     out = np.asarray(thumb.clean(tmp_path / "a.png"), float)
     assert np.abs(out[box] - art[box]).mean() < 2
+
+
+def test_inset_gemini_sparkle_is_removed_on_both_shapes(tmp_path):
+    for size, crop in (((2000, 1125), None), ((1500, 2000), 1080 / 1500)):
+        name, x, y, n = thumb.SCALED[size][-1]
+        a = np.asarray(Image.open(thumb.ASSETS / f"{name}.png"), float)[..., None] / 255
+        art = np.full((size[1], size[0], 3), 40.0)
+        art[y:y + n, x:x + n] = 40 * (1 - a) + 255 * a
+        Image.fromarray(art.round().astype(np.uint8)).save(tmp_path / "a.png")
+        out = np.asarray(thumb.clean(tmp_path / "a.png"), float)
+        if crop:
+            out = out[300:1600]
+        assert np.abs(out - 40).max() < 8

@@ -26,7 +26,9 @@ BOXES = {(1493, 2000): ("sparkle_34", 1354, 1858, 96), (1500, 2000): ("sparkle_3
 EXTRA = {(1500, 2000): [("sparkle_34m", 1373, 1872, 51), ("sparkle_34b", 1355, 1855, 96)],
          (2000, 1125): [("sparkle_169b", 1873, 998, 86)]}
 # the full-size sparkle after a resize to 2000 wide: known spot and strength, rim left to smooth
-SCALED = {(2000, 1125): ("sparkle_169s", 1880, 1005, 73)}
+# (the "w" ones are fainter and sit further in from the corner, seen 2027-01-01)
+SCALED = {(2000, 1125): [("sparkle_169s", 1880, 1005, 73), ("sparkle_169w", 1775, 900, 75)],
+          (1500, 2000): [("sparkle_34w", 1201, 1701, 99)]}
 PAD, MIN_GAIN = 24, 2.0
 DEBUG = bool(os.environ.get("THUMB_DEBUG"))
 
@@ -124,6 +126,11 @@ def unblend_exact(img: np.ndarray, spot: tuple, rim: bool = False) -> bool:
     if edge_score(img[box], weight) - edge_score(plain, weight) < MIN_GAIN:
         return False
     if rim:  # a resized sparkle leaves a hairline outline
+        if name.endswith("w"):  # over fine detail: refill only the thin line from both sides
+            wide = slice(y - 4, y + n + 4), slice(x - 4, x + n + 4)
+            img[box] = plain
+            img[wide] = smooth_fill(img[wide], np.pad(weight > 0.03, 4), 300)
+            return True
         ring = ndimage.binary_dilation(weight > 0.02)
         plain = np.where(ring[..., None], ndimage.median_filter(plain, size=(5, 5, 1)), plain)
     img[box] = plain
@@ -138,7 +145,7 @@ def clean(src: Path) -> Image.Image:
         img[:band], img[size[1] - band:] = 0, 0  # the sparkle sits in the black band
     elif BOXES.get(size, ("",))[0] == "sparkle_full":  # never resized: exact spot and strength, no search
         unblend_exact(img, BOXES[size])
-    elif size in SCALED and unblend_exact(img, SCALED[size], rim=True):
+    elif any(unblend_exact(img, spot, rim=True) for spot in SCALED.get(size, [])):
         pass
     else:
         if size not in BOXES:
