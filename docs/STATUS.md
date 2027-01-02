@@ -6,7 +6,7 @@ metadata, sheet. Health Decode finals up to 31, Dark World up to 26. Per-project
 (read only the project you need, `grep -n`), `docs/CHANGELOG.md`, git log. Commands: `docs/COMMANDS.md`.
 
 ## Image collection merged into `_library` (2027-01-02)
-- 68 photos (`_library/photos`) + 32 logos (`_library/logos`), all PD / CC0 / CC BY with source and author in `_library/index.json`: resolve picks them by itself.
+- 66 photos (`_library/photos`) + 32 logos (`_library/logos`), all PD / CC0 / CC BY with source and author in `_library/index.json`: resolve picks them by itself.
 - `_library/_check/` = everything else from the old Assest-collection (unknown, SA, NC licences, posts, clips): never picked automatically;
   search `_library/_check/list.csv` (title, licence, source, reason) and check the licence before using one by hand.
 - The asset-collector MCP still runs from `E:/My-AI-Studio/Assest-collection` (code, not only images).

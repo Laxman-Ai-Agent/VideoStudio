@@ -1,6 +1,6 @@
 # Changelog
 
-- 2027-01-02: Assest-collection images merged into `_library` (68 photos, 32 logos indexed with licence + author; the rest in `_library/_check`, which `assets.media_files` skips, test)
+- 2027-01-02: Assest-collection images merged into `_library` (66 photos, 32 logos indexed with licence + author; the rest in `_library/_check`, which `assets.media_files` skips, test)
 - 2027-01-01: Deep Think 003 Quantum Computing: two finals, `fringe_kit` (interference fringes) + 48 `qu_` sequences, 14 free photos, 52 Kaggle stills, own music ("Below Threshold"), thumbnails, sheet row, Drive copy.
 - 2026-12-31: Behind The Names, a new English channel (`config.CHANNELS`, `script_sheet` tab `Behind-The-Name`, -16 LUFS, publishing files as Dark World), and its 001 Ratan Tata: `wiperglass_kit` + 61 `rn_` sequences, 27 free photos, own music. The sequence writer no longer carries a picture over a dimmed ground, and takes a length for sound beds.
 - 2026-12-31: Mid-video Like / Subscribe / bell pop-up is enforced on every channel: precheck stops a preview without a `bell` cue at 10-85% of the video (`precheck.mid_popup`, test); rule in EDITING_RULES 2.
