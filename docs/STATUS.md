@@ -9,7 +9,7 @@ metadata, sheet. Health Decode finals up to 31, Dark World up to 26. Per-project
 - 66 photos (`_library/photos`) + 32 logos (`_library/logos`), all PD / CC0 / CC BY with source and author in `_library/index.json`: resolve picks them by itself.
 - `_library/_check/` = everything else from the old Assest-collection (unknown, SA, NC licences, posts, clips): never picked automatically;
   search `_library/_check/list.csv` (title, licence, source, reason) and check the licence before using one by hand.
-- The asset-collector MCP still runs from `E:/My-AI-Studio/Assest-collection` (code, not only images).
+- The asset-collector MCP now lives in `asset_collector/` (own `.venv`, not in git; setup in its README). Its downloads and CLIP model: `_library/_check/collector/`.
 
 ## Deep Think 003 Quantum Computing (2027-01-01) - finals rendered, sheet, Drive copy
 - Long 509.9 s + short 94.7 s, `fringe_kit` + 40 `qu_l` + 8 `qu_s` sequences, 14 free photos (credits in the description) + 52 Kaggle stills, own music.
