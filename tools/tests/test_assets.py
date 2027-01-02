@@ -54,6 +54,14 @@ def test_icon_pack_files_are_described_by_name(tmp_path):
     assert next(iter(idx.assets.values())).description == "heart pulse icon"
 
 
+def test_check_folder_is_never_indexed(tmp_path):
+    lib = tmp_path / "_library"
+    for d in ("photos", "_check/images"):
+        (lib / d).mkdir(parents=True)
+        (lib / d / "x.jpg").write_bytes(d.encode())
+    assert [p.parent.name for p in assets.media_files(lib)] == ["photos"]
+
+
 def test_resolve_order_template_missing(tmp_path):
     root, proj, lib = _setup(tmp_path)
     idx = assets.update(proj / "assets", assets.index_path(proj / "assets"), **NO_PROBE)

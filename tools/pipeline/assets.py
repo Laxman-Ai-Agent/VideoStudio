@@ -36,9 +36,10 @@ def index_path(base: Path) -> Path:
 
 def media_files(base: Path) -> list[Path]:
     # raw_footage originals are indexed as their cut shots (assets/shots, shots stage) instead;
+    # _library/_check = unknown / SA / NC licences: never picked automatically (_check/list.csv);
     # A012.png / A012_x.png belong to visual-assets.json, which already describes them
     return sorted(p for p in base.rglob("*") if p.is_file() and p.suffix.lower() in IMAGE | VIDEO
-                  and not {THUMBS, "raw_footage", ".venv"} & set(p.relative_to(base).parts[:-1])
+                  and not {THUMBS, "raw_footage", ".venv", "_check"} & set(p.relative_to(base).parts[:-1])
                   and not ASSET_ID.match(p.stem.lower()))
 
 
